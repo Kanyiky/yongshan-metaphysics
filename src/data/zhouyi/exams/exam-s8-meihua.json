@@ -23,18 +23,18 @@
         {
           "id": "C",
           "text": "世爻所在之卦",
-          "explain": "世爻属于六爻。"
+          "explain": "世爻所在之卦不能成立。动在下卦，下卦为用"
         },
         {
           "id": "D",
           "text": "日主所在之柱",
-          "explain": "日主属于八字。"
+          "explain": "日主所在之柱不能成立。动在下卦，下卦为用"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "动在下卦，下卦为用。",
+      "explanation": "动在下卦，下卦为用",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -59,7 +59,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "上卦为体。",
+      "explanation": "上兑下坎且二爻动时，上卦兑为体。",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -78,12 +78,12 @@
         {
           "id": "B",
           "text": "用生体",
-          "explain": "「用生体」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "用生体不能成立。金生水，体生用"
         },
         {
           "id": "C",
           "text": "用克体",
-          "explain": "「用克体」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "用克体不能成立。金生水，体生用"
         },
         {
           "id": "D",
@@ -94,7 +94,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "金生水，体生用。",
+      "explanation": "金生水，体生用",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -108,7 +108,7 @@
         {
           "id": "A",
           "text": "体用",
-          "explain": "体用是中心。"
+          "explain": "体用。梅花综合体用、生克和卦象"
         },
         {
           "id": "B",
@@ -118,7 +118,7 @@
         {
           "id": "C",
           "text": "卦象",
-          "explain": "卦象辅助判断。"
+          "explain": "卦象。梅花综合体用、生克和卦象"
         },
         {
           "id": "D",
@@ -131,7 +131,7 @@
         "B",
         "C"
       ],
-      "explanation": "梅花综合体用、生克和卦象。",
+      "explanation": "梅花综合体用、生克和卦象",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -150,13 +150,13 @@
         {
           "id": "B",
           "text": "错误",
-          "explain": "世应属于六爻。"
+          "explain": "错误。梅花不装世应"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "梅花不装世应。",
+      "explanation": "梅花不装世应",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -170,7 +170,7 @@
         {
           "id": "A",
           "text": "六",
-          "explain": "动爻用六除。"
+          "explain": "六。时间起卦取动爻，通常除以几？"
         },
         {
           "id": "B",
@@ -191,7 +191,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "动爻除六。",
+      "explanation": "时间起卦取动爻，通常除以几？",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -205,12 +205,12 @@
         {
           "id": "A",
           "text": "体有泄气、耗失之患",
-          "explain": "体生用为泄。"
+          "explain": "体有泄气、耗失之患。体生用在通行说法中通常表示？"
         },
         {
           "id": "B",
           "text": "用生体，有进益",
-          "explain": "「用生体，有进益」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "用生体，有进益不能成立。体生用为泄"
         },
         {
           "id": "C",
@@ -226,7 +226,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "体生用为泄。",
+      "explanation": "体生用在通行说法中通常表示？",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -251,7 +251,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "保留算式。",
+      "explanation": "梅花起卦的算式可以省略，只保留最后卦名。",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -265,28 +265,28 @@
         {
           "id": "A",
           "text": "水",
-          "explain": "「水」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "水。坎卦的通行基本象是？"
         },
         {
           "id": "B",
           "text": "火",
-          "explain": "「火」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "火不能成立。坎水"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "「山」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "山不能成立。坎水"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "「泽」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "泽不能成立。坎水"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坎水。",
+      "explanation": "坎卦的通行基本象是？",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -300,28 +300,28 @@
         {
           "id": "A",
           "text": "泽",
-          "explain": "「泽」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "泽。兑卦的通行基本象是？"
         },
         {
           "id": "B",
           "text": "山",
-          "explain": "「山」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "山不能成立。兑泽"
         },
         {
           "id": "C",
           "text": "雷",
-          "explain": "「雷」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "雷不能成立。兑泽"
         },
         {
           "id": "D",
           "text": "风",
-          "explain": "「风」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "风不能成立。兑泽"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "兑泽。",
+      "explanation": "兑卦的通行基本象是？",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -335,29 +335,29 @@
         {
           "id": "A",
           "text": "定六亲",
-          "explain": "六亲属于六爻。"
+          "explain": "定六亲。梅花不走六亲和世应"
         },
         {
           "id": "B",
           "text": "定世应",
-          "explain": "世应属于六爻。"
+          "explain": "定世应。梅花不走六亲和世应"
         },
         {
           "id": "C",
           "text": "定体用",
-          "explain": "体用属于梅花。"
+          "explain": "定体用不能成立。梅花不走六亲和世应"
         },
         {
           "id": "D",
           "text": "看体用生克",
-          "explain": "生克属于梅花。"
+          "explain": "看体用生克不能成立。梅花不走六亲和世应"
         }
       ],
       "answer": [
         "A",
         "B"
       ],
-      "explanation": "梅花不走六亲和世应。",
+      "explanation": "梅花不走六亲和世应",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -382,7 +382,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "教学卦须标明示范。",
+      "explanation": "教学卦须标明示范",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -401,23 +401,23 @@
         {
           "id": "B",
           "text": "代替体用成为唯一中心",
-          "explain": "体用仍是中心。"
+          "explain": "代替体用成为唯一中心不能成立。互卦在梅花分析中的位置是？"
         },
         {
           "id": "C",
           "text": "等于六爻用神",
-          "explain": "用神属于六爻。"
+          "explain": "等于六爻用神不能成立。互卦在梅花分析中的位置是？"
         },
         {
           "id": "D",
           "text": "等于八字日主",
-          "explain": "日主属于八字。"
+          "explain": "等于八字日主不能成立。互卦在梅花分析中的位置是？"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "互卦是辅助。",
+      "explanation": "互卦在梅花分析中的位置是？",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -436,23 +436,23 @@
         {
           "id": "B",
           "text": "日主改变",
-          "explain": "日主属于八字。"
+          "explain": "日主改变不能成立。动爻变则成变卦"
         },
         {
           "id": "C",
           "text": "世爻改变",
-          "explain": "世爻属于六爻。"
+          "explain": "世爻改变不能成立。动爻变则成变卦"
         },
         {
           "id": "D",
           "text": "年柱改变",
-          "explain": "年柱属于八字。"
+          "explain": "年柱改变不能成立。动爻变则成变卦"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "动爻变则成变卦。",
+      "explanation": "动爻变则成变卦",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -477,7 +477,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "结论保持条件性。",
+      "explanation": "结论保持条件性",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -496,23 +496,23 @@
         {
           "id": "B",
           "text": "一",
-          "explain": "「一」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "一不能成立。兑二"
         },
         {
           "id": "C",
           "text": "六",
-          "explain": "「六」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "六不能成立。兑二"
         },
         {
           "id": "D",
           "text": "八",
-          "explain": "「八」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "八不能成立。兑二"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "兑二。",
+      "explanation": "先天数中，兑为几？",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -531,23 +531,23 @@
         {
           "id": "B",
           "text": "三",
-          "explain": "「三」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "三不能成立。坎六"
         },
         {
           "id": "C",
           "text": "二",
-          "explain": "「二」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "二不能成立。坎六"
         },
         {
           "id": "D",
           "text": "四",
-          "explain": "「四」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "四不能成立。坎六"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坎六。",
+      "explanation": "先天数中，坎为几？",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -566,7 +566,7 @@
         {
           "id": "B",
           "text": "便于复核生克",
-          "explain": "生克必须写明。"
+          "explain": "便于复核生克。依据用于复核，不是为了改换体系"
         },
         {
           "id": "C",
@@ -584,7 +584,7 @@
         "B",
         "C"
       ],
-      "explanation": "依据用于复核，不是为了改换体系。",
+      "explanation": "依据用于复核，不是为了改换体系",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -609,7 +609,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "二爻在下卦。",
+      "explanation": "二爻动时，动爻位于下卦。",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -628,7 +628,7 @@
         {
           "id": "B",
           "text": "只写必然吉凶",
-          "explain": "「只写必然吉凶」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "只写必然吉凶不能成立。梅花结论要有依据"
         },
         {
           "id": "C",
@@ -638,13 +638,13 @@
         {
           "id": "D",
           "text": "改用六爻月破",
-          "explain": "月破属于六爻。"
+          "explain": "改用六爻月破不能成立。梅花结论要有依据"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "梅花结论要有依据。",
+      "explanation": "梅花结论要有依据",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -668,18 +668,18 @@
         {
           "id": "C",
           "text": "先排八字大运",
-          "explain": "大运属于八字。"
+          "explain": "先排八字大运不能成立。起卦前必须先做什么？"
         },
         {
           "id": "D",
           "text": "先定六爻用神",
-          "explain": "用神属于六爻。"
+          "explain": "先定六爻用神不能成立。起卦前必须先做什么？"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先声明规则。",
+      "explanation": "起卦前必须先做什么？",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -704,7 +704,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "梅花不走六爻月破步骤。",
+      "explanation": "梅花不走六爻月破步骤",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",

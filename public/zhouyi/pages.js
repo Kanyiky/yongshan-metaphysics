@@ -306,6 +306,7 @@
           correctAnswers: { [question.id]: "见参考分析过程" },
           kind: "subjective"
         });
+        line.textContent = examHistoryText(S.read().examRecords[examId]);
         document.getElementById("exam-essay-form").hidden = true;
       });
       return;

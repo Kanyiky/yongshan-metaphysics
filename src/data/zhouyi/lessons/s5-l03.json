@@ -89,7 +89,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "排盘错误要先改正。",
+      "explanation": "排盘错误要先改正",
       "chapter": "八字排盘基础",
       "difficulty": "medium"
     },
@@ -112,7 +112,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "日柱依据干支日序。",
+      "explanation": "日柱依据干支日序",
       "chapter": "八字排盘基础",
       "difficulty": "medium"
     },
@@ -134,7 +134,7 @@
         {
           "id": "C",
           "text": "日柱是否符合干支日序",
-          "explain": "日柱要查日序。"
+          "explain": "日柱是否符合干支日序。检查清单围绕年、月、日、时的推算依据"
         },
         {
           "id": "D",
@@ -147,7 +147,7 @@
         "B",
         "C"
       ],
-      "explanation": "检查清单围绕年、月、日、时的推算依据。",
+      "explanation": "检查清单围绕年、月、日、时的推算依据",
       "chapter": "八字排盘基础",
       "difficulty": "medium"
     },
@@ -180,7 +180,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "先会检查，再谈分析。",
+      "explanation": "先会检查，再谈分析",
       "chapter": "八字排盘基础",
       "difficulty": "medium"
     }

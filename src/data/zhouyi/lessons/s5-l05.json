@@ -81,18 +81,18 @@
         {
           "id": "C",
           "text": "年支",
-          "explain": "年支不是月令。"
+          "explain": "年支不能成立。月柱为丙寅时，月令通常指哪一个字？"
         },
         {
           "id": "D",
           "text": "日支",
-          "explain": "日支不是月令。"
+          "explain": "日支不能成立。月柱为丙寅时，月令通常指哪一个字？"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "月令看月支。",
+      "explanation": "月柱为丙寅时，月令通常指哪一个字？",
       "chapter": "月令与月支",
       "difficulty": "medium"
     },
@@ -115,7 +115,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "木日主逢寅卯月通常得令。",
+      "explanation": "木日主逢寅卯月通常得令",
       "chapter": "月令与月支",
       "difficulty": "medium"
     },
@@ -127,28 +127,28 @@
         {
           "id": "A",
           "text": "金",
-          "explain": "「金」符合本题所问的通行规则，所以应当选择或判定为正确。"
+          "explain": "金。申月的月令五行是？"
         },
         {
           "id": "B",
           "text": "木",
-          "explain": "「木」不符合本题所问的通行规则，所以不能作为正确答案。"
+          "explain": "木不能成立。申酉属金"
         },
         {
           "id": "C",
           "text": "火",
-          "explain": "「火」不符合本题所问的通行规则，所以不能作为正确答案。"
+          "explain": "火不能成立。申酉属金"
         },
         {
           "id": "D",
           "text": "水",
-          "explain": "「水」不符合本题所问的通行规则，所以不能作为正确答案。"
+          "explain": "水不能成立。申酉属金"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "申酉属金。",
+      "explanation": "申月的月令五行是？",
       "chapter": "月令与月支",
       "difficulty": "medium"
     },
@@ -171,7 +171,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "得令只是旺衰判断的第一步。",
+      "explanation": "得令只是旺衰判断的第一步",
       "chapter": "月令与月支",
       "difficulty": "medium"
     }

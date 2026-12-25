@@ -23,7 +23,7 @@
         {
           "id": "C",
           "text": "体卦是哪一卦",
-          "explain": "体卦属于梅花。"
+          "explain": "体卦是哪一卦不能成立。教学盘日柱戊辰，综合分析的第一步应确认什么？"
         },
         {
           "id": "D",
@@ -34,7 +34,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "先定日主。",
+      "explanation": "教学盘日柱戊辰，综合分析的第一步应确认什么？",
       "chapter": "日主与十神综合判断",
       "lessonId": "s8-l03",
       "stageId": "s8",
@@ -59,7 +59,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "先检查排盘。",
+      "explanation": "综合分析八字时，可以跳过排盘检查直接定格局。",
       "chapter": "八字排盘检查",
       "lessonId": "s8-l02",
       "stageId": "s8",
@@ -94,7 +94,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "寅月木克土。",
+      "explanation": "戊土日主生于寅月，月令关系首先应怎样写？",
       "chapter": "五行旺衰综合分析",
       "lessonId": "s8-l04",
       "stageId": "s8",
@@ -108,7 +108,7 @@
         {
           "id": "A",
           "text": "核对四柱",
-          "explain": "排盘是前提。"
+          "explain": "核对四柱。八字流程不包含梅花体用"
         },
         {
           "id": "B",
@@ -131,7 +131,7 @@
         "B",
         "C"
       ],
-      "explanation": "八字流程不包含梅花体用。",
+      "explanation": "八字流程不包含梅花体用",
       "chapter": "建立完整的八字分析流程",
       "lessonId": "s8-l01",
       "stageId": "s8",
@@ -155,18 +155,18 @@
         {
           "id": "C",
           "text": "先定世应",
-          "explain": "世应属于六爻。"
+          "explain": "先定世应不能成立。先原局，后岁运"
         },
         {
           "id": "D",
           "text": "先定体用",
-          "explain": "体用属于梅花。"
+          "explain": "先定体用不能成立。先原局，后岁运"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先原局，后岁运。",
+      "explanation": "先原局，后岁运",
       "chapter": "大运与流年分析",
       "lessonId": "s8-l06",
       "stageId": "s8",
@@ -191,7 +191,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "案例须标明示范性质。",
+      "explanation": "案例须标明示范性质",
       "chapter": "八字真实案例研读",
       "lessonId": "s8-l07",
       "stageId": "s8",
@@ -226,7 +226,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "戊见丙为偏印。",
+      "explanation": "戊见丙为偏印",
       "chapter": "日主与十神综合判断",
       "lessonId": "s8-l03",
       "stageId": "s8",
@@ -245,23 +245,23 @@
         {
           "id": "B",
           "text": "因为要先摇卦",
-          "explain": "八字不摇卦。"
+          "explain": "因为要先摇卦不能成立。取用思路必须声明"
         },
         {
           "id": "C",
           "text": "因为要先定体用",
-          "explain": "体用属于梅花。"
+          "explain": "因为要先定体用不能成立。取用思路必须声明"
         },
         {
           "id": "D",
           "text": "因为考试会锁课",
-          "explain": "本课程不锁课。"
+          "explain": "因为考试会锁课不能成立。取用思路必须声明"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "取用思路必须声明。",
+      "explanation": "取用思路必须声明",
       "chapter": "格局与用神分析",
       "lessonId": "s8-l05",
       "stageId": "s8",
@@ -286,7 +286,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "流日不替代原局。",
+      "explanation": "流日不替代原局",
       "chapter": "大运与流年分析",
       "lessonId": "s8-l06",
       "stageId": "s8",
@@ -305,23 +305,23 @@
         {
           "id": "B",
           "text": "丙",
-          "explain": "「丙」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "丙不能成立。月令看月支"
         },
         {
           "id": "C",
           "text": "戊",
-          "explain": "「戊」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "戊不能成立。月令看月支"
         },
         {
           "id": "D",
           "text": "申",
-          "explain": "「申」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "申不能成立。月令看月支"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "月令看月支。",
+      "explanation": "教学盘月柱丙寅，月令通常指？",
       "chapter": "五行旺衰综合分析",
       "lessonId": "s8-l04",
       "stageId": "s8",
@@ -340,7 +340,7 @@
         {
           "id": "B",
           "text": "按步骤写出依据",
-          "explain": "过程可以复核。"
+          "explain": "按步骤写出依据。案例要标明性质并写出依据"
         },
         {
           "id": "C",
@@ -357,7 +357,7 @@
         "A",
         "B"
       ],
-      "explanation": "案例要标明性质并写出依据。",
+      "explanation": "案例要标明性质并写出依据",
       "chapter": "八字真实案例研读",
       "lessonId": "s8-l07",
       "stageId": "s8",
@@ -371,7 +371,7 @@
         {
           "id": "A",
           "text": "先改正月柱再分析",
-          "explain": "月令依赖月柱。"
+          "explain": "先改正月柱再分析。八字排盘检查发现月柱错误，下一步是？"
         },
         {
           "id": "B",
@@ -392,7 +392,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "先改正排盘。",
+      "explanation": "八字排盘检查发现月柱错误，下一步是？",
       "chapter": "八字排盘检查",
       "lessonId": "s8-l02",
       "stageId": "s8",
@@ -417,7 +417,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "格局与用神互相参照。",
+      "explanation": "格局与用神互相参照",
       "chapter": "格局与用神分析",
       "lessonId": "s8-l05",
       "stageId": "s8",
@@ -441,7 +441,7 @@
         {
           "id": "C",
           "text": "只写一个吉字",
-          "explain": "「只写一个吉字」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "只写一个吉字不能成立。结论保持条件性"
         },
         {
           "id": "D",
@@ -452,7 +452,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "结论保持条件性。",
+      "explanation": "结论保持条件性",
       "chapter": "建立完整的八字分析流程",
       "lessonId": "s8-l01",
       "stageId": "s8",
@@ -476,18 +476,18 @@
         {
           "id": "C",
           "text": "辰是世爻",
-          "explain": "世爻属于六爻。"
+          "explain": "辰是世爻不能成立。日支可看根气"
         },
         {
           "id": "D",
           "text": "辰是体卦",
-          "explain": "体卦属于梅花。"
+          "explain": "辰是体卦不能成立。日支可看根气"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "日支可看根气。",
+      "explanation": "日支可看根气",
       "chapter": "五行旺衰综合分析",
       "lessonId": "s8-l04",
       "stageId": "s8",
@@ -512,7 +512,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "日主不能改成年干。",
+      "explanation": "日主不能改成年干",
       "chapter": "日主与十神综合判断",
       "lessonId": "s8-l03",
       "stageId": "s8",
@@ -531,12 +531,12 @@
         {
           "id": "B",
           "text": "世爻",
-          "explain": "世爻属于六爻。"
+          "explain": "世爻不能成立。岁运分析主要看岁运对什么的作用？"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "体卦属于梅花。"
+          "explain": "体卦不能成立。岁运分析主要看岁运对什么的作用？"
         },
         {
           "id": "D",
@@ -547,7 +547,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "岁运看用神。",
+      "explanation": "岁运分析主要看岁运对什么的作用？",
       "chapter": "大运与流年分析",
       "lessonId": "s8-l06",
       "stageId": "s8",
@@ -561,29 +561,29 @@
         {
           "id": "A",
           "text": "定世应",
-          "explain": "世应属于六爻。"
+          "explain": "定世应。八字综合分析不走世应和体用"
         },
         {
           "id": "B",
           "text": "定体用",
-          "explain": "体用属于梅花。"
+          "explain": "定体用。八字综合分析不走世应和体用"
         },
         {
           "id": "C",
           "text": "核对四柱",
-          "explain": "这是八字步骤。"
+          "explain": "核对四柱不能成立。八字综合分析不走世应和体用"
         },
         {
           "id": "D",
           "text": "列出十神",
-          "explain": "这是八字步骤。"
+          "explain": "列出十神不能成立。八字综合分析不走世应和体用"
         }
       ],
       "answer": [
         "A",
         "B"
       ],
-      "explanation": "八字综合分析不走世应和体用。",
+      "explanation": "八字综合分析不走世应和体用",
       "chapter": "建立完整的八字分析流程",
       "lessonId": "s8-l01",
       "stageId": "s8",
@@ -618,7 +618,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "戊见庚为食神。",
+      "explanation": "戊见庚为食神",
       "chapter": "日主与十神综合判断",
       "lessonId": "s8-l03",
       "stageId": "s8",
@@ -643,7 +643,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "月令与月破不是同一个概念。",
+      "explanation": "月令与月破不是同一个概念",
       "chapter": "五行旺衰综合分析",
       "lessonId": "s8-l04",
       "stageId": "s8",
@@ -678,7 +678,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "戊见甲为七杀。",
+      "explanation": "戊见甲为七杀",
       "chapter": "日主与十神综合判断",
       "lessonId": "s8-l03",
       "stageId": "s8",
@@ -713,7 +713,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "年柱看立春。",
+      "explanation": "排盘检查中，年柱通常先核对哪一个界限？",
       "chapter": "八字排盘检查",
       "lessonId": "s8-l02",
       "stageId": "s8",
@@ -738,7 +738,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "日主是日柱天干，戊辰日的日主为戊土。",
+      "explanation": "日主是日柱天干，戊辰日的日主为戊土",
       "chapter": "日主与十神综合判断",
       "lessonId": "s8-l03",
       "stageId": "s8",
@@ -763,7 +763,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "月令通常指月支。",
+      "explanation": "月令通常指月支",
       "chapter": "五行旺衰综合分析",
       "lessonId": "s8-l04",
       "stageId": "s8",

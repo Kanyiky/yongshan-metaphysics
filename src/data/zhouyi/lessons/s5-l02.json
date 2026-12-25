@@ -91,7 +91,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "年柱通常以立春为界。",
+      "explanation": "年柱通常以立春为界",
       "chapter": "年柱、月柱、日柱、时柱",
       "difficulty": "medium"
     },
@@ -114,7 +114,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "月令通常指月支。",
+      "explanation": "月令通常指月支",
       "chapter": "年柱、月柱、日柱、时柱",
       "difficulty": "medium"
     },
@@ -147,7 +147,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "日主是日干，日支另有作用。",
+      "explanation": "日主是日干，日支另有作用",
       "chapter": "年柱、月柱、日柱、时柱",
       "difficulty": "medium"
     },
@@ -182,7 +182,7 @@
         "B",
         "D"
       ],
-      "explanation": "四柱分工不同，时柱与时辰直接相关。",
+      "explanation": "四柱分工不同，时柱与时辰直接相关",
       "chapter": "年柱、月柱、日柱、时柱",
       "difficulty": "medium"
     }

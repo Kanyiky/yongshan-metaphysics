@@ -100,7 +100,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "八字先取出生时间，再换成四柱干支。",
+      "explanation": "八字先取出生时间，再换成四柱干支",
       "chapter": "四柱八字的形成",
       "difficulty": "medium"
     },
@@ -123,7 +123,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "日主专指日柱天干。",
+      "explanation": "日主专指日柱天干",
       "chapter": "四柱八字的形成",
       "difficulty": "medium"
     },
@@ -158,7 +158,7 @@
         "B",
         "D"
       ],
-      "explanation": "四柱各含干支，合计八字，并且包括时柱。",
+      "explanation": "四柱各含干支，合计八字，并且包括时柱",
       "chapter": "四柱八字的形成",
       "difficulty": "medium"
     },
@@ -191,7 +191,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "日主只看日柱天干。",
+      "explanation": "日主只看日柱天干",
       "chapter": "四柱八字的形成",
       "difficulty": "medium"
     }

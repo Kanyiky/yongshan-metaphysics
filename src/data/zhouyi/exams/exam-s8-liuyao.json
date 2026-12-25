@@ -18,23 +18,23 @@
         {
           "id": "B",
           "text": "日主",
-          "explain": "日主属于八字。"
+          "explain": "日主不能成立。六爻以用神为中心"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "体卦属于梅花。"
+          "explain": "体卦不能成立。六爻以用神为中心"
         },
         {
           "id": "D",
           "text": "命宫",
-          "explain": "命宫属于紫微。"
+          "explain": "命宫不能成立。六爻以用神为中心"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "六爻以用神为中心。",
+      "explanation": "六爻以用神为中心",
       "chapter": "六爻用神与世应分析",
       "lessonId": "s8-l09",
       "stageId": "s8",
@@ -59,7 +59,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "体系不能混用。",
+      "explanation": "体系不能混用",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -83,18 +83,18 @@
         {
           "id": "C",
           "text": "改用日主",
-          "explain": "日主属于八字。"
+          "explain": "改用日主不能成立。装卦缺少世应时应当怎样？"
         },
         {
           "id": "D",
           "text": "改用体卦",
-          "explain": "体卦属于梅花。"
+          "explain": "改用体卦不能成立。装卦缺少世应时应当怎样？"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先补装卦。",
+      "explanation": "装卦缺少世应时应当怎样？",
       "chapter": "六爻完整起卦与装卦",
       "lessonId": "s8-l08",
       "stageId": "s8",
@@ -108,17 +108,17 @@
         {
           "id": "A",
           "text": "月建",
-          "explain": "月建影响旺衰。"
+          "explain": "月建。六爻综合看月日和动变"
         },
         {
           "id": "B",
           "text": "日辰",
-          "explain": "日辰影响旺衰。"
+          "explain": "日辰。六爻综合看月日和动变"
         },
         {
           "id": "C",
           "text": "动爻与变爻",
-          "explain": "动变影响用神。"
+          "explain": "动爻与变爻。六爻综合看月日和动变"
         },
         {
           "id": "D",
@@ -131,7 +131,7 @@
         "B",
         "C"
       ],
-      "explanation": "六爻综合看月日和动变。",
+      "explanation": "六爻综合看月日和动变",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -156,7 +156,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "用神为主，世应为辅。",
+      "explanation": "用神为主，世应为辅",
       "chapter": "六爻用神与世应分析",
       "lessonId": "s8-l09",
       "stageId": "s8",
@@ -180,7 +180,7 @@
         {
           "id": "C",
           "text": "因为要先定体用",
-          "explain": "体用属于梅花。"
+          "explain": "因为要先定体用不能成立。保留起卦记录"
         },
         {
           "id": "D",
@@ -191,7 +191,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "保留起卦记录。",
+      "explanation": "保留起卦记录",
       "chapter": "六爻完整起卦与装卦",
       "lessonId": "s8-l08",
       "stageId": "s8",
@@ -210,12 +210,12 @@
         {
           "id": "B",
           "text": "只看日主强弱",
-          "explain": "日主属于八字。"
+          "explain": "只看日主强弱不能成立。动爻要连同变爻和月日一起看"
         },
         {
           "id": "C",
           "text": "只看体用生克",
-          "explain": "体用属于梅花。"
+          "explain": "只看体用生克不能成立。动爻要连同变爻和月日一起看"
         },
         {
           "id": "D",
@@ -226,7 +226,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "动爻要连同变爻和月日一起看。",
+      "explanation": "动爻要连同变爻和月日一起看",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -251,7 +251,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "月破是月建所冲。",
+      "explanation": "月破是月建所冲",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -286,7 +286,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "用神依问题而定。",
+      "explanation": "用神依问题而定",
       "chapter": "六爻用神与世应分析",
       "lessonId": "s8-l09",
       "stageId": "s8",
@@ -310,7 +310,7 @@
         {
           "id": "C",
           "text": "定体用",
-          "explain": "体用属于梅花。"
+          "explain": "定体用不能成立。六爻与梅花步骤不同"
         },
         {
           "id": "D",
@@ -323,7 +323,7 @@
         "B",
         "D"
       ],
-      "explanation": "六爻与梅花步骤不同。",
+      "explanation": "六爻与梅花步骤不同",
       "chapter": "六爻完整起卦与装卦",
       "lessonId": "s8-l08",
       "stageId": "s8",
@@ -348,7 +348,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "教学卦不是古籍原例。",
+      "explanation": "教学卦不是古籍原例",
       "chapter": "六爻完整起卦与装卦",
       "lessonId": "s8-l08",
       "stageId": "s8",
@@ -367,12 +367,12 @@
         {
           "id": "B",
           "text": "日主",
-          "explain": "日主属于八字。"
+          "explain": "日主不能成立。旬空依日柱之旬"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "体卦属于梅花。"
+          "explain": "体卦不能成立。旬空依日柱之旬"
         },
         {
           "id": "D",
@@ -383,7 +383,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "旬空依日柱之旬。",
+      "explanation": "旬空依日柱之旬",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -402,7 +402,7 @@
         {
           "id": "B",
           "text": "只写最后吉凶",
-          "explain": "「只写最后吉凶」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "只写最后吉凶不能成立。动变要分步记录"
         },
         {
           "id": "C",
@@ -412,13 +412,13 @@
         {
           "id": "D",
           "text": "改用梅花比和",
-          "explain": "比和属于梅花。"
+          "explain": "改用梅花比和不能成立。动变要分步记录"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "动变要分步记录。",
+      "explanation": "动变要分步记录",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -443,7 +443,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "必须记录月建。",
+      "explanation": "必须记录月建",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -467,18 +467,18 @@
         {
           "id": "C",
           "text": "改看日主",
-          "explain": "日主属于八字。"
+          "explain": "改看日主不能成立。世爻为兄弟、用神为官鬼时，判断应以谁为主？"
         },
         {
           "id": "D",
           "text": "改看体卦",
-          "explain": "体卦属于梅花。"
+          "explain": "改看体卦不能成立。世爻为兄弟、用神为官鬼时，判断应以谁为主？"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "用神为主。",
+      "explanation": "世爻为兄弟、用神为官鬼时，判断应以谁为主？",
       "chapter": "六爻用神与世应分析",
       "lessonId": "s8-l09",
       "stageId": "s8",
@@ -492,7 +492,7 @@
         {
           "id": "A",
           "text": "所问之事",
-          "explain": "问题决定用神。"
+          "explain": "所问之事。六爻记录包括问题、装卦和月日"
         },
         {
           "id": "B",
@@ -502,7 +502,7 @@
         {
           "id": "C",
           "text": "月日",
-          "explain": "月日决定旺衰。"
+          "explain": "月日。六爻记录包括问题、装卦和月日"
         },
         {
           "id": "D",
@@ -515,7 +515,7 @@
         "B",
         "C"
       ],
-      "explanation": "六爻记录包括问题、装卦和月日。",
+      "explanation": "六爻记录包括问题、装卦和月日",
       "chapter": "六爻完整起卦与装卦",
       "lessonId": "s8-l08",
       "stageId": "s8",
@@ -539,18 +539,18 @@
         {
           "id": "C",
           "text": "只写一个卦名",
-          "explain": "缺少分析过程。"
+          "explain": "只写一个卦名不能成立。结论保持条件性"
         },
         {
           "id": "D",
           "text": "改用八字格局名称",
-          "explain": "格局属于八字。"
+          "explain": "改用八字格局名称不能成立。结论保持条件性"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "结论保持条件性。",
+      "explanation": "结论保持条件性",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -575,7 +575,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "官鬼可以作用神。",
+      "explanation": "官鬼可以作用神",
       "chapter": "六爻用神与世应分析",
       "lessonId": "s8-l09",
       "stageId": "s8",
@@ -594,23 +594,23 @@
         {
           "id": "B",
           "text": "只保留变卦",
-          "explain": "本卦仍要保留。"
+          "explain": "只保留变卦不能成立。本卦变卦分开"
         },
         {
           "id": "C",
           "text": "改写成四柱",
-          "explain": "四柱属于八字。"
+          "explain": "改写成四柱不能成立。本卦变卦分开"
         },
         {
           "id": "D",
           "text": "改写成体用",
-          "explain": "体用属于梅花。"
+          "explain": "改写成体用不能成立。本卦变卦分开"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "本卦变卦分开。",
+      "explanation": "本卦变卦分开",
       "chapter": "六爻完整起卦与装卦",
       "lessonId": "s8-l08",
       "stageId": "s8",
@@ -629,7 +629,7 @@
         {
           "id": "B",
           "text": "先写吉凶再补问题",
-          "explain": "「先写吉凶再补问题」需要对照本题标准答案判断是否成立，不能只看字面。"
+          "explain": "先写吉凶再补问题不能成立。按六爻自己的顺序判断"
         },
         {
           "id": "C",
@@ -639,13 +639,13 @@
         {
           "id": "D",
           "text": "先定体用再定世应",
-          "explain": "体用属于梅花。"
+          "explain": "先定体用再定世应不能成立。按六爻自己的顺序判断"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "按六爻自己的顺序判断。",
+      "explanation": "按六爻自己的顺序判断",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -670,7 +670,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "日辰必须记录。",
+      "explanation": "日辰必须记录",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",
@@ -705,7 +705,7 @@
       "answer": [
         "A"
       ],
-      "explanation": "六爻不采用梅花体用作为判断依据。",
+      "explanation": "六爻不采用梅花体用作为判断依据",
       "chapter": "六爻综合占断",
       "lessonId": "s8-l10",
       "stageId": "s8",

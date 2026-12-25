@@ -81,18 +81,18 @@
         {
           "id": "C",
           "text": "火",
-          "explain": "「火」不符合本题所问的通行规则，所以不能作为正确答案。"
+          "explain": "火不能成立。戊土为日主"
         },
         {
           "id": "D",
           "text": "金",
-          "explain": "「金」不符合本题所问的通行规则，所以不能作为正确答案。"
+          "explain": "金不能成立。戊土为日主"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "戊土为日主。",
+      "explanation": "日柱为戊辰时，日主的五行是？",
       "chapter": "日主的概念",
       "difficulty": "medium"
     },
@@ -115,7 +115,7 @@
       "answer": [
         "B"
       ],
-      "explanation": "日主与日支要分开。",
+      "explanation": "日主与日支要分开",
       "chapter": "日主的概念",
       "difficulty": "medium"
     },
@@ -142,13 +142,13 @@
         {
           "id": "D",
           "text": "因为年干才是日主",
-          "explain": "日主不是年干。"
+          "explain": "因为年干才是日主不能成立。十神是相对于日主的关系"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "十神是相对于日主的关系。",
+      "explanation": "十神是相对于日主的关系",
       "chapter": "日主的概念",
       "difficulty": "medium"
     },
@@ -160,7 +160,7 @@
         {
           "id": "A",
           "text": "日主有阴阳",
-          "explain": "例如戊为阳土。"
+          "explain": "日主有阴阳。日主固定为日干，并具有阴阳五行"
         },
         {
           "id": "B",
@@ -183,7 +183,7 @@
         "B",
         "D"
       ],
-      "explanation": "日主固定为日干，并具有阴阳五行。",
+      "explanation": "日主固定为日干，并具有阴阳五行",
       "chapter": "日主的概念",
       "difficulty": "medium"
     }

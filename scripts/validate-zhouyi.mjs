@@ -20,14 +20,39 @@ function bodyText(data) {
   ].join("");
 }
 
+const banned = [
+  "放在本阶段，是因为前面的基础已经具备",
+  "分开来记，本课有这几项",
+  "如果换一本教材",
+  "这一项有固定含义",
+  "这个问题可以不作回答",
+  "不必写出判断依据",
+  "符合本题所问的通行规则",
+  "符合本题所考查的通行规则",
+  "对照这个例子，先回答",
+  "两问都要写出依据",
+  "的名称记住了，却说不出它成立的条件",
+  "不是本题应取的答案",
+];
+
+function checkBanned(text, where) {
+  for (const phrase of banned) {
+    if ((text || "").includes(phrase)) errors.push(`${where} 含有模板句：${phrase}`);
+  }
+}
+
 function checkQuestion(q, where) {
   const text = q.question || "";
   if (text.includes("正确答案是")) errors.push(`${where} 题干泄露答案`);
   if (text.includes("……") || text.includes("...")) errors.push(`${where} 题干被截断`);
   if (q.type === "judge" && text.includes("请选择全部正确选项")) errors.push(`${where} 判断题误带多选提示`);
   if (!q.lessonId && where.startsWith("exam-")) errors.push(`${where} 缺少 lessonId`);
+  checkBanned(text, where);
+  checkBanned(q.explanation, where);
   for (const opt of q.options || []) {
     if (!opt.explain || opt.explain.length < 6) errors.push(`${where} 选项 ${opt.id} 解析过短`);
+    checkBanned(opt.text, where);
+    checkBanned(opt.explain, where);
   }
 }
 
@@ -49,6 +74,7 @@ for (const lesson of allLessons) {
     errors.push(`${lesson.id} 随堂练习数量应为 3-5`);
   }
   if (bodyText(data).length < 800) errors.push(`${lesson.id} 正文不足 800 字`);
+  checkBanned(JSON.stringify(data), lesson.id);
   if (lesson.stageId === "s7" && (!Array.isArray(data.quotes) || data.quotes.length < 1)) {
     errors.push(`${lesson.id} 第七阶段缺少原文`);
   }
