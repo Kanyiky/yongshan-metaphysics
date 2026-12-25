@@ -1,0 +1,847 @@
+{
+  "id": "exam-s8-bazi",
+  "stageId": "s8",
+  "title": "第八阶段 · 八字理论考试",
+  "drawCount": 20,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s8-bazi-q01",
+      "type": "single",
+      "question": "日主是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "日柱天干",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "年柱天干",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "世爻",
+          "explain": "六爻。"
+        },
+        {
+          "id": "D",
+          "text": "体卦",
+          "explain": "梅花。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "日主。",
+      "chapter": "日主的概念",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q02",
+      "type": "single",
+      "question": "甲日见辛，十神为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "正官",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "七杀",
+          "explain": "七杀是庚。"
+        },
+        {
+          "id": "C",
+          "text": "正财",
+          "explain": "正财是己。"
+        },
+        {
+          "id": "D",
+          "text": "食神",
+          "explain": "食神是丙。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "正官。",
+      "chapter": "正官与七杀",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q03",
+      "type": "single",
+      "question": "甲日见庚，十神为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "七杀",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "正官",
+          "explain": "正官是辛。"
+        },
+        {
+          "id": "C",
+          "text": "偏财",
+          "explain": "偏财是戊。"
+        },
+        {
+          "id": "D",
+          "text": "伤官",
+          "explain": "伤官是丁。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "七杀。",
+      "chapter": "正官与七杀",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q04",
+      "type": "judge",
+      "question": "八字月柱通常按节气换月。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "通行规则。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是如此。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "换月。",
+      "chapter": "年柱、月柱、日柱、时柱",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q05",
+      "type": "single",
+      "question": "寅月的月令五行偏于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "木",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "金",
+          "explain": "申酉。"
+        },
+        {
+          "id": "C",
+          "text": "水",
+          "explain": "亥子。"
+        },
+        {
+          "id": "D",
+          "text": "火",
+          "explain": "巳午。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "月令。",
+      "chapter": "月令与月支",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q06",
+      "type": "single",
+      "question": "甲日见乙，十神为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "劫财",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "比肩",
+          "explain": "比肩是甲。"
+        },
+        {
+          "id": "C",
+          "text": "正印",
+          "explain": "正印是癸。"
+        },
+        {
+          "id": "D",
+          "text": "食神",
+          "explain": "食神是丙。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "劫财。",
+      "chapter": "比肩与劫财",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q07",
+      "type": "single",
+      "question": "甲日见丙，十神为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "食神",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "伤官",
+          "explain": "伤官是丁。"
+        },
+        {
+          "id": "C",
+          "text": "正官",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "偏印",
+          "explain": "偏印是壬。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "食神。",
+      "chapter": "食神与伤官",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q08",
+      "type": "single",
+      "question": "甲日见己，十神为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "正财",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "偏财",
+          "explain": "偏财是戊。"
+        },
+        {
+          "id": "C",
+          "text": "正官",
+          "explain": "正官是辛。"
+        },
+        {
+          "id": "D",
+          "text": "比肩",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "正财。",
+      "chapter": "正财与偏财",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q09",
+      "type": "single",
+      "question": "甲日见癸，十神为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "正印",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "偏印",
+          "explain": "偏印是壬。"
+        },
+        {
+          "id": "C",
+          "text": "伤官",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "七杀",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "正印。",
+      "chapter": "正印与偏印",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q10",
+      "type": "judge",
+      "question": "判断旺衰可以只数五行个数，不必看月令。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "必须看月令等。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "旺衰。",
+      "chapter": "五行旺衰",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q11",
+      "type": "single",
+      "question": "得令主要指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "月令支持日主",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "时柱有财",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "年柱有冲",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "只看生肖",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "得令。",
+      "chapter": "得令、得地与得势",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q12",
+      "type": "single",
+      "question": "格局常从何处取？",
+      "options": [
+        {
+          "id": "A",
+          "text": "月令",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "只看时柱",
+          "explain": "不够。"
+        },
+        {
+          "id": "C",
+          "text": "世爻",
+          "explain": "六爻。"
+        },
+        {
+          "id": "D",
+          "text": "体卦",
+          "explain": "梅花。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "格局。",
+      "chapter": "八字格局",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q13",
+      "type": "judge",
+      "question": "用神是命局平衡的关键，喜神辅助用神。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "定义。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是如此。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用神。",
+      "chapter": "用神与喜神",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q14",
+      "type": "single",
+      "question": "忌神是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "妨害用神或加剧失衡的力量",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "日主别名",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "世爻别名",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "体卦别名",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "忌神。",
+      "chapter": "忌神与闲神",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q15",
+      "type": "single",
+      "question": "大运通常表示？",
+      "options": [
+        {
+          "id": "A",
+          "text": "十年阶段",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "一个时辰",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "一爻",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "一宫",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "大运。",
+      "chapter": "大运与流年",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q16",
+      "type": "multiple",
+      "question": "八字分析流程包括？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "定日主",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "看月令",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "先定世应",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "取用神",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "流程。",
+      "chapter": "八字综合命局分析",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q17",
+      "type": "single",
+      "question": "年柱通常以何为界？",
+      "options": [
+        {
+          "id": "A",
+          "text": "立春",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "公历元旦",
+          "explain": "不是八字通行。"
+        },
+        {
+          "id": "C",
+          "text": "冬至 alone",
+          "explain": "不是年柱主规则。"
+        },
+        {
+          "id": "D",
+          "text": "农历初一",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "立春。",
+      "chapter": "年柱、月柱、日柱、时柱",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q18",
+      "type": "judge",
+      "question": "排盘错误时可以继续分析格局。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "应先改正。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "排盘。",
+      "chapter": "八字排盘基础",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q19",
+      "type": "single",
+      "question": "比肩的定义是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "同我且同阴阳",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "克我且同阴阳",
+          "explain": "七杀。"
+        },
+        {
+          "id": "C",
+          "text": "我生且同阴阳",
+          "explain": "食神。"
+        },
+        {
+          "id": "D",
+          "text": "生我且异阴阳",
+          "explain": "正印。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "比肩。",
+      "chapter": "比肩与劫财",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q20",
+      "type": "single",
+      "question": "伤官的定义是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "我生且异阴阳",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "我生且同阴阳",
+          "explain": "食神。"
+        },
+        {
+          "id": "C",
+          "text": "同我",
+          "explain": "比劫。"
+        },
+        {
+          "id": "D",
+          "text": "克我",
+          "explain": "官杀。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "伤官。",
+      "chapter": "食神与伤官",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q21",
+      "type": "single",
+      "question": "偏财的定义是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "我克且同阴阳",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "我克且异阴阳",
+          "explain": "正财。"
+        },
+        {
+          "id": "C",
+          "text": "生我",
+          "explain": "印。"
+        },
+        {
+          "id": "D",
+          "text": "克我",
+          "explain": "官杀。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "偏财。",
+      "chapter": "正财与偏财",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q22",
+      "type": "single",
+      "question": "偏印的定义是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "生我且同阴阳",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "生我且异阴阳",
+          "explain": "正印。"
+        },
+        {
+          "id": "C",
+          "text": "我生",
+          "explain": "食伤。"
+        },
+        {
+          "id": "D",
+          "text": "同我",
+          "explain": "比劫。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "偏印。",
+      "chapter": "正印与偏印",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q23",
+      "type": "judge",
+      "question": "得地通常指地支通根。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "定义。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是通根。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "得地。",
+      "chapter": "得令、得地与得势",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q24",
+      "type": "single",
+      "question": "流年是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "当年干支",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "世爻",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "体卦",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "流年。",
+      "chapter": "大运与流年",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q25",
+      "type": "multiple",
+      "question": "十神推导需要？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "日主",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "五行生克",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "阴阳同异",
+          "explain": "正确。"
+        },
+        {
+          "id": "D",
+          "text": "先定世爻",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "十神。",
+      "chapter": "十神的形成",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-bazi-q26",
+      "type": "single",
+      "question": "月令在寅，日主甲木，通常称？",
+      "options": [
+        {
+          "id": "A",
+          "text": "得令",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "失令",
+          "explain": "寅月木旺。"
+        },
+        {
+          "id": "C",
+          "text": "旬空",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "月破",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "得令。",
+      "chapter": "月令与月支",
+      "difficulty": "medium",
+      "stageId": "s8"
+    }
+  ]
+}

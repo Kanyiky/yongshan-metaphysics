@@ -1,0 +1,1077 @@
+{
+  "id": "exam-s2",
+  "stageId": "s2",
+  "title": "第二阶段考试 · 八卦与六十四卦",
+  "drawCount": 25,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s2-q01",
+      "type": "single",
+      "question": "八卦是几画卦？",
+      "options": [
+        {
+          "id": "A",
+          "text": "三",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "二",
+          "explain": "四象。"
+        },
+        {
+          "id": "C",
+          "text": "六",
+          "explain": "重卦。"
+        },
+        {
+          "id": "D",
+          "text": "一",
+          "explain": "两仪。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "三画。",
+      "chapter": "八卦的形成",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q02",
+      "type": "single",
+      "question": "阴爻画法是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "断开",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "相连",
+          "explain": "阳爻。"
+        },
+        {
+          "id": "C",
+          "text": "圆形",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "竖画",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "辨爻。",
+      "chapter": "阴爻与阳爻",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q03",
+      "type": "single",
+      "question": "乾的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "天",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "地",
+          "explain": "坤。"
+        },
+        {
+          "id": "C",
+          "text": "水",
+          "explain": "坎。"
+        },
+        {
+          "id": "D",
+          "text": "火",
+          "explain": "离。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乾天。",
+      "chapter": "乾卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q04",
+      "type": "single",
+      "question": "坤的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "地",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "天",
+          "explain": "乾。"
+        },
+        {
+          "id": "C",
+          "text": "雷",
+          "explain": "震。"
+        },
+        {
+          "id": "D",
+          "text": "风",
+          "explain": "巽。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "坤地。",
+      "chapter": "坤卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q05",
+      "type": "single",
+      "question": "震的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "雷",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "山",
+          "explain": "艮。"
+        },
+        {
+          "id": "C",
+          "text": "泽",
+          "explain": "兑。"
+        },
+        {
+          "id": "D",
+          "text": "风",
+          "explain": "巽。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "震雷。",
+      "chapter": "震卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q06",
+      "type": "single",
+      "question": "巽的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "风",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "雷",
+          "explain": "震。"
+        },
+        {
+          "id": "C",
+          "text": "山",
+          "explain": "艮。"
+        },
+        {
+          "id": "D",
+          "text": "泽",
+          "explain": "兑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "巽风。",
+      "chapter": "巽卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q07",
+      "type": "single",
+      "question": "坎的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "离。"
+        },
+        {
+          "id": "C",
+          "text": "天",
+          "explain": "乾。"
+        },
+        {
+          "id": "D",
+          "text": "地",
+          "explain": "坤。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "坎水。",
+      "chapter": "坎卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q08",
+      "type": "single",
+      "question": "离的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "火",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "水",
+          "explain": "坎。"
+        },
+        {
+          "id": "C",
+          "text": "山",
+          "explain": "艮。"
+        },
+        {
+          "id": "D",
+          "text": "泽",
+          "explain": "兑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "离火。",
+      "chapter": "离卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q09",
+      "type": "single",
+      "question": "艮的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "山",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "泽",
+          "explain": "兑。"
+        },
+        {
+          "id": "C",
+          "text": "雷",
+          "explain": "震。"
+        },
+        {
+          "id": "D",
+          "text": "风",
+          "explain": "巽。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "艮山。",
+      "chapter": "艮卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q10",
+      "type": "single",
+      "question": "兑的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "泽",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "山",
+          "explain": "艮。"
+        },
+        {
+          "id": "C",
+          "text": "火",
+          "explain": "离。"
+        },
+        {
+          "id": "D",
+          "text": "水",
+          "explain": "坎。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "兑泽。",
+      "chapter": "兑卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q11",
+      "type": "judge",
+      "question": "先天八卦通行方位是乾南坤北。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "先天。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是乾南坤北。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先天方位。",
+      "chapter": "先天八卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q12",
+      "type": "judge",
+      "question": "后天八卦通行方位是离南坎北。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "后天。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是离南坎北。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "后天方位。",
+      "chapter": "后天八卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q13",
+      "type": "single",
+      "question": "先天数中乾为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "一",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "八",
+          "explain": "坤八。"
+        },
+        {
+          "id": "C",
+          "text": "三",
+          "explain": "离三。"
+        },
+        {
+          "id": "D",
+          "text": "六",
+          "explain": "坎六。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乾一。",
+      "chapter": "先天八卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q14",
+      "type": "single",
+      "question": "兑的五行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "金",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "木",
+          "explain": "震巽。"
+        },
+        {
+          "id": "C",
+          "text": "水",
+          "explain": "坎。"
+        },
+        {
+          "id": "D",
+          "text": "火",
+          "explain": "离。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "兑金。",
+      "chapter": "八卦的方位与五行",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q15",
+      "type": "single",
+      "question": "上坤下乾是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "泰",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "否",
+          "explain": "否是上乾下坤。"
+        },
+        {
+          "id": "C",
+          "text": "既济",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "未济",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "地天泰。",
+      "chapter": "六十四卦的形成",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q16",
+      "type": "single",
+      "question": "“天行健，君子以自强不息”属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "象传",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "卦辞",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "爻辞",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "洪范",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "象传。",
+      "chapter": "卦辞、爻辞与象辞",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q17",
+      "type": "multiple",
+      "question": "震卦结构哪些正确？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "一阳在下",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "上两爻为阴",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "一阳在上",
+          "explain": "那是艮。"
+        },
+        {
+          "id": "D",
+          "text": "基本象为雷",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "震的结构。",
+      "chapter": "震卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q18",
+      "type": "single",
+      "question": "坎卦中爻是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "阳爻",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "阴爻",
+          "explain": "离中阴。"
+        },
+        {
+          "id": "C",
+          "text": "没有中爻",
+          "explain": "三画有中爻。"
+        },
+        {
+          "id": "D",
+          "text": "用九",
+          "explain": "用九不是坎。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "坎中满。",
+      "chapter": "坎卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q19",
+      "type": "single",
+      "question": "后天西方的卦是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "兑",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "坎",
+          "explain": "先天坎西。"
+        },
+        {
+          "id": "C",
+          "text": "震",
+          "explain": "震东。"
+        },
+        {
+          "id": "D",
+          "text": "离",
+          "explain": "离南。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "兑西。",
+      "chapter": "后天八卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q20",
+      "type": "judge",
+      "question": "六十四卦上下颠倒后卦名一定不变。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "通常会变。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "上下有别。",
+      "chapter": "六十四卦的形成",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q21",
+      "type": "single",
+      "question": "艮坤的五行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "土",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "金",
+          "explain": "乾兑。"
+        },
+        {
+          "id": "C",
+          "text": "木",
+          "explain": "震巽。"
+        },
+        {
+          "id": "D",
+          "text": "水",
+          "explain": "坎。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "艮坤土。",
+      "chapter": "八卦的方位与五行",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q22",
+      "type": "single",
+      "question": "九五表示？",
+      "options": [
+        {
+          "id": "A",
+          "text": "第五爻为阳",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "第五爻为阴",
+          "explain": "阴称六。"
+        },
+        {
+          "id": "C",
+          "text": "初爻",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "卦辞",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "爻题。",
+      "chapter": "阴爻与阳爻",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q23",
+      "type": "multiple",
+      "question": "后天四隅包括？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "巽东南",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "乾西北",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "离南",
+          "explain": "离是四正。"
+        },
+        {
+          "id": "D",
+          "text": "艮东北",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "四隅。",
+      "chapter": "后天八卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q24",
+      "type": "single",
+      "question": "离卦中爻是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "阴爻",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "阳爻",
+          "explain": "坎中阳。"
+        },
+        {
+          "id": "C",
+          "text": "用六",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "无中爻",
+          "explain": "有。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "离中虚。",
+      "chapter": "离卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q25",
+      "type": "judge",
+      "question": "阅读时应把象传与卦辞分开。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "层次。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "必须分开。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "经传。",
+      "chapter": "卦辞、爻辞与象辞",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q26",
+      "type": "single",
+      "question": "巽的五行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "木",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "金",
+          "explain": "乾兑。"
+        },
+        {
+          "id": "C",
+          "text": "土",
+          "explain": "艮坤。"
+        },
+        {
+          "id": "D",
+          "text": "水",
+          "explain": "坎。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "巽木。",
+      "chapter": "八卦的方位与五行",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q27",
+      "type": "single",
+      "question": "上离下坎是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "未济",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "既济",
+          "explain": "既济上坎下离。"
+        },
+        {
+          "id": "C",
+          "text": "泰",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "否",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "火水未济。",
+      "chapter": "六十四卦的形成",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q28",
+      "type": "multiple",
+      "question": "下列哪些属于第二阶段重点？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "八卦卦画与取象",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "先天后天方位",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "六爻纳甲装卦",
+          "explain": "第六阶段。"
+        },
+        {
+          "id": "D",
+          "text": "六十四卦上下结构",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "阶段边界。",
+      "chapter": "六十四卦的形成",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q29",
+      "type": "single",
+      "question": "坤先天方位是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "北",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "南",
+          "explain": "乾南。"
+        },
+        {
+          "id": "C",
+          "text": "东",
+          "explain": "离东。"
+        },
+        {
+          "id": "D",
+          "text": "西",
+          "explain": "坎西。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "坤北。",
+      "chapter": "先天八卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q30",
+      "type": "judge",
+      "question": "谈八卦方位时必须先声明先天还是后天。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "否则容易混。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "必须声明。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "系统先行。",
+      "chapter": "八卦的方位与五行",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q31",
+      "type": "single",
+      "question": "乾卦卦辞是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "元亨利贞",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "潜龙勿用",
+          "explain": "爻辞。"
+        },
+        {
+          "id": "C",
+          "text": "天行健",
+          "explain": "象传。"
+        },
+        {
+          "id": "D",
+          "text": "帝出乎震",
+          "explain": "说卦。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "卦辞。",
+      "chapter": "卦辞、爻辞与象辞",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q32",
+      "type": "single",
+      "question": "震巽的五行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "木",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "金",
+          "explain": "乾兑。"
+        },
+        {
+          "id": "C",
+          "text": "土",
+          "explain": "艮坤。"
+        },
+        {
+          "id": "D",
+          "text": "火",
+          "explain": "离。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "震巽木。",
+      "chapter": "八卦的方位与五行",
+      "difficulty": "medium",
+      "stageId": "s2"
+    },
+    {
+      "id": "exam-s2-q33",
+      "type": "judge",
+      "question": "三画乾与六画乾名称都可称乾，但画数不同，阅读时要说明。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "经卦与别卦。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "需要区分画数。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "画数。",
+      "chapter": "乾卦",
+      "difficulty": "medium",
+      "stageId": "s2"
+    }
+  ]
+}

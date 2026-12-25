@@ -1,0 +1,175 @@
+{
+  "quotes": [],
+  "notes": [
+    "本课内容用于学习传统概念与方法，不把传统术数判断说成现代科学定论。"
+  ],
+  "id": "s3-l06",
+  "stageId": "s3",
+  "title": "十二地支的五行属性",
+  "objectives": [
+    "熟记十二支五行。",
+    "知道寅卯木、巳午火、申酉金、亥子水、辰戌丑未土。",
+    "理解四季土的位置。"
+  ],
+  "background": [
+    "地支五行通行配法：寅卯属木，巳午属火，申酉属金，亥子属水，辰戌丑未属土。",
+    "土支分布在四季之末，所以又称四季土。"
+  ],
+  "concepts": [
+    {
+      "term": "四季土",
+      "definition": "辰、戌、丑、未四个土支。"
+    },
+    {
+      "term": "月令五行",
+      "definition": "以月支五行观察季节之气，八字中尤其重要。"
+    }
+  ],
+  "theory": [
+    "木：寅卯；火：巳午；金：申酉；水：亥子；土：辰戌丑未。注意巳属火，不是水。",
+    "方位上寅卯东方木、巳午南方火、申酉西方金、亥子北方水，辰戌丑未分居四隅并属土。这是通行配法。",
+    "地支五行与天干五行要分开记，再在干支组合中一起使用。"
+  ],
+  "logic": [
+    "先记四正，再记四土。",
+    "后面月令、旺衰都建立在地支五行上。"
+  ],
+  "examples": [
+    "问：申属什么？答：金。",
+    "问：未属什么？答：土。"
+  ],
+  "mistakes": [
+    "巳记成水。",
+    "子记成土。",
+    "忘记四个土支。"
+  ],
+  "summary": [
+    "寅卯木，巳午火，申酉金，亥子水，辰戌丑未土。"
+  ],
+  "exercises": [
+    {
+      "id": "s3-l06-e1",
+      "type": "single",
+      "question": "巳午的五行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "火",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "水",
+          "explain": "亥子水。"
+        },
+        {
+          "id": "C",
+          "text": "木",
+          "explain": "寅卯。"
+        },
+        {
+          "id": "D",
+          "text": "金",
+          "explain": "申酉。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "巳午火。",
+      "chapter": "十二地支的五行属性",
+      "difficulty": "easy"
+    },
+    {
+      "id": "s3-l06-e2",
+      "type": "judge",
+      "question": "辰戌丑未属土。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "四季土。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是土。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "土支。",
+      "chapter": "十二地支的五行属性",
+      "difficulty": "easy"
+    },
+    {
+      "id": "s3-l06-e3",
+      "type": "multiple",
+      "question": "下列哪些正确？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "寅卯木",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "申酉金",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "亥子火",
+          "explain": "错误，亥子水。"
+        },
+        {
+          "id": "D",
+          "text": "未为土",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "支的五行。",
+      "chapter": "十二地支的五行属性",
+      "difficulty": "medium"
+    },
+    {
+      "id": "s3-l06-e4",
+      "type": "single",
+      "question": "子的五行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "土",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "金",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "子水。",
+      "chapter": "十二地支的五行属性",
+      "difficulty": "easy"
+    }
+  ]
+}

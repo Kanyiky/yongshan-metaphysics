@@ -1,0 +1,430 @@
+/* 周易研习课：延续内页视觉，阅读优先，避免横向溢出 */
+
+.inner-page.zhouyi-page,
+.zhouyi-page {
+  overflow-x: hidden;
+  overflow-y: visible;
+  min-height: 100svh;
+  color: #e9e0d2;
+}
+
+.zhouyi-page *,
+.zhouyi-page *::before,
+.zhouyi-page *::after {
+  box-sizing: border-box;
+}
+
+.zhouyi-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(196, 174, 139, 0.12);
+}
+
+.zhouyi-subnav a {
+  color: rgba(222, 210, 191, 0.68);
+  font: 13px/1.6 var(--serif);
+  letter-spacing: 0.06em;
+  padding: 8px 0;
+  min-height: 40px;
+}
+
+.zhouyi-subnav a:hover,
+.zhouyi-subnav a.is-current {
+  color: #e2c99e;
+}
+
+.zhouyi-subnav-home {
+  margin-right: 8px;
+  color: rgba(190, 169, 133, 0.7) !important;
+}
+
+.zhouyi-wrap {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+
+.zhouyi-hero h1 {
+  margin: 0;
+  font: 400 clamp(32px, 5vw, 48px) / 1.35 var(--serif);
+  letter-spacing: 0.12em;
+  color: #eee5d7;
+}
+
+.zhouyi-kicker {
+  margin: 0 0 12px;
+  color: rgba(194, 176, 147, 0.62);
+  font: 12px var(--serif);
+  letter-spacing: 0.16em;
+}
+
+.zhouyi-lead {
+  max-width: 720px;
+  margin: 16px 0 0;
+  color: rgba(221, 210, 194, 0.72);
+  font: 15px/2 var(--serif);
+}
+
+.zhouyi-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.zhouyi-stat {
+  padding: 16px 14px;
+  border: 1px solid rgba(196, 174, 139, 0.16);
+  background: rgba(190, 169, 133, 0.04);
+}
+
+.zhouyi-stat span {
+  display: block;
+  color: rgba(190, 169, 133, 0.62);
+  font: 12px var(--serif);
+}
+
+.zhouyi-stat strong {
+  display: block;
+  margin-top: 8px;
+  color: #eadcc4;
+  font: 400 22px var(--serif);
+}
+
+.zhouyi-progress-track {
+  height: 4px;
+  margin-top: 10px;
+  background: rgba(190, 169, 133, 0.16);
+}
+
+.zhouyi-progress-track > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #bba27d;
+}
+
+.zhouyi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+
+.zhouyi-btn,
+.zhouyi-page button.zhouyi-btn,
+.zhouyi-page a.zhouyi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid rgba(190, 169, 133, 0.32);
+  background: transparent;
+  color: #d9c6a3;
+  font: 14px var(--serif);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.zhouyi-btn:hover {
+  border-color: rgba(215, 190, 147, 0.62);
+  background: rgba(190, 169, 133, 0.06);
+}
+
+.zhouyi-btn[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.zhouyi-section-title {
+  margin: 36px 0 14px;
+  color: #e8dfd0;
+  font: 400 24px var(--serif);
+  letter-spacing: 0.1em;
+}
+
+.zhouyi-stage-list,
+.zhouyi-lesson-list,
+.zhouyi-plain-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(196, 174, 139, 0.14);
+}
+
+.zhouyi-stage-card,
+.zhouyi-lesson-row,
+.zhouyi-plain-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 72px;
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(196, 174, 139, 0.1);
+  color: inherit;
+}
+
+.zhouyi-stage-card:hover,
+.zhouyi-lesson-row:hover,
+.zhouyi-plain-row:hover {
+  background: linear-gradient(90deg, rgba(190, 169, 133, 0.05), transparent 85%);
+}
+
+.zhouyi-index {
+  color: rgba(190, 169, 133, 0.55);
+  font: 13px var(--latin);
+}
+
+.zhouyi-stage-card strong,
+.zhouyi-lesson-row strong,
+.zhouyi-plain-row strong {
+  display: block;
+  color: #eadfce;
+  font: 400 17px/1.5 var(--serif);
+}
+
+.zhouyi-stage-card small,
+.zhouyi-lesson-row small,
+.zhouyi-plain-row small,
+.zhouyi-meta {
+  display: block;
+  margin-top: 4px;
+  color: rgba(207, 196, 179, 0.58);
+  font: 13px/1.7 var(--serif);
+}
+
+.zhouyi-side {
+  color: rgba(190, 169, 133, 0.7);
+  font: 13px var(--serif);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.zhouyi-note {
+  margin-top: 28px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(196, 174, 139, 0.12);
+  color: rgba(207, 196, 179, 0.62);
+  font: 13px/1.9 var(--serif);
+}
+
+.zhouyi-article {
+  width: min(760px, 100%);
+}
+
+.zhouyi-article h1 {
+  margin: 10px 0 0;
+  font: 400 clamp(28px, 4vw, 40px) / 1.45 var(--serif);
+  letter-spacing: 0.08em;
+}
+
+.zhouyi-article h2 {
+  margin: 32px 0 12px;
+  color: #dfc99f;
+  font: 400 20px/1.6 var(--serif);
+  letter-spacing: 0.06em;
+}
+
+.zhouyi-article p,
+.zhouyi-article li {
+  color: rgba(228, 219, 204, 0.86);
+  font: 16px/2.05 var(--serif);
+}
+
+.zhouyi-article p {
+  margin: 0 0 14px;
+}
+
+.zhouyi-article ul,
+.zhouyi-article ol {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+}
+
+.zhouyi-quote {
+  margin: 18px 0;
+  padding: 10px 0 10px 16px;
+  border-left: 1px solid rgba(190, 169, 133, 0.4);
+}
+
+.zhouyi-quote p {
+  color: rgba(211, 194, 164, 0.86);
+}
+
+.zhouyi-quote small {
+  display: block;
+  margin-top: 6px;
+  color: rgba(190, 169, 133, 0.7);
+  font: 13px/1.7 var(--serif);
+}
+
+.zhouyi-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.zhouyi-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 14px/1.8 var(--serif);
+}
+
+.zhouyi-article th,
+.zhouyi-article td {
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(196, 174, 139, 0.14);
+  text-align: left;
+  vertical-align: top;
+}
+
+.zhouyi-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.zhouyi-exercise,
+.zhouyi-exam-card,
+.zhouyi-result-item {
+  margin: 16px 0;
+  padding: 16px 0;
+  border-top: 1px solid rgba(196, 174, 139, 0.12);
+}
+
+.zhouyi-option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 48px;
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid rgba(196, 174, 139, 0.16);
+  background: rgba(190, 169, 133, 0.03);
+  color: #e9e0d2;
+  text-align: left;
+  cursor: pointer;
+  font: 15px/1.7 var(--serif);
+}
+
+.zhouyi-option input {
+  margin-top: 5px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.zhouyi-option.is-correct {
+  border-color: rgba(151, 173, 137, 0.5);
+}
+
+.zhouyi-option.is-wrong {
+  border-color: rgba(184, 120, 110, 0.5);
+}
+
+.zhouyi-explain {
+  margin-top: 10px;
+  color: rgba(214, 203, 184, 0.78);
+  font: 14px/1.9 var(--serif);
+}
+
+.zhouyi-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.zhouyi-filter select,
+.zhouyi-page textarea {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid rgba(196, 174, 139, 0.22);
+  background: #101321;
+  color: #e9e0d2;
+  font: 14px var(--serif);
+}
+
+.zhouyi-page textarea {
+  width: 100%;
+  min-height: 180px;
+  line-height: 1.8;
+}
+
+.zhouyi-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 18px 0 28px;
+  border-top: 1px solid rgba(196, 174, 139, 0.1);
+  color: rgba(184, 171, 153, 0.5);
+  font: 12px/1.7 var(--serif);
+}
+
+.zhouyi-empty {
+  padding: 24px 0;
+  color: rgba(207, 196, 179, 0.62);
+  font: 15px/1.9 var(--serif);
+}
+
+.zhouyi-branch {
+  margin: 22px 0 8px;
+  color: #d9c6a3;
+  font: 400 18px var(--serif);
+}
+
+@media (max-width: 760px) {
+  .zhouyi-subnav,
+  .zhouyi-wrap,
+  .zhouyi-footer {
+    width: calc(100% - 32px);
+  }
+
+  .zhouyi-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zhouyi-stage-card,
+  .zhouyi-lesson-row,
+  .zhouyi-plain-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .zhouyi-side {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .zhouyi-article p,
+  .zhouyi-article li {
+    font-size: 16px;
+  }
+
+  .inner-nav {
+    gap: 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  .zhouyi-hero h1 {
+    letter-spacing: 0.06em;
+    font-size: 28px;
+  }
+
+  .zhouyi-subnav a {
+    font-size: 12px;
+  }
+}

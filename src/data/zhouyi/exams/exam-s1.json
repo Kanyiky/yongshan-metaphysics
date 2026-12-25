@@ -1,0 +1,899 @@
+{
+  "id": "exam-s1",
+  "stageId": "s1",
+  "title": "第一阶段考试 · 易学入门",
+  "drawCount": 20,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s1-q01",
+      "type": "single",
+      "question": "《周易》阅读中，卦辞与《彖传》的关系是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "二者是同一句原文",
+          "explain": "彖传是解释卦辞的传文。"
+        },
+        {
+          "id": "B",
+          "text": "卦辞属经，彖传属传",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "彖传比卦辞更早且可替代卦辞",
+          "explain": "不能这样说。"
+        },
+        {
+          "id": "D",
+          "text": "二者都是六爻纳甲口诀",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "经传必须分开。",
+      "chapter": "《周易》的基本结构",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q02",
+      "type": "judge",
+      "question": "爻的顺序是自下而上，初爻在最下。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "这是基本规则。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "不能从上往下数。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "初爻在下。",
+      "chapter": "《周易》的基本结构",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q03",
+      "type": "single",
+      "question": "“一阴一阳之谓道”出自？",
+      "options": [
+        {
+          "id": "A",
+          "text": "《系辞上》",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "乾卦用九",
+          "explain": "用九是见群龙无首。"
+        },
+        {
+          "id": "C",
+          "text": "《洪范》",
+          "explain": "洪范讲五行。"
+        },
+        {
+          "id": "D",
+          "text": "洛书九宫歌",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "核对篇章。",
+      "chapter": "阴阳的基本概念",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q04",
+      "type": "multiple",
+      "question": "关于阴阳，哪些说法正确？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "阴阳是相对关系",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "阳必吉阴必凶",
+          "explain": "错误。"
+        },
+        {
+          "id": "C",
+          "text": "判断阴阳需说明参照",
+          "explain": "正确。"
+        },
+        {
+          "id": "D",
+          "text": "阴阳可以消长",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "C",
+        "D"
+      ],
+      "explanation": "排除吉凶标签化。",
+      "chapter": "阴阳的基本概念",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q05",
+      "type": "single",
+      "question": "两仪通常指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "阴阳",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "六十四卦",
+          "explain": "层次不对。"
+        },
+        {
+          "id": "C",
+          "text": "十天干",
+          "explain": "后面阶段内容。"
+        },
+        {
+          "id": "D",
+          "text": "二十四节气",
+          "explain": "后面阶段内容。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "太极生两仪。",
+      "chapter": "太极与两仪",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q06",
+      "type": "single",
+      "question": "画卦序列中，四象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "一画",
+          "explain": "两仪。"
+        },
+        {
+          "id": "B",
+          "text": "两画的四种组合",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "三画八卦",
+          "explain": "下一步。"
+        },
+        {
+          "id": "D",
+          "text": "六画重卦",
+          "explain": "再下一步。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "四象两画。",
+      "chapter": "四象的形成",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q07",
+      "type": "judge",
+      "question": "《洪范》用润下、炎上、曲直、从革、稼穑描述五行属性。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "原文如此。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "这正是洪范用语。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先记属性。",
+      "chapter": "五行的基本属性",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q08",
+      "type": "single",
+      "question": "木生？",
+      "options": [
+        {
+          "id": "A",
+          "text": "火",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "土",
+          "explain": "木克土。"
+        },
+        {
+          "id": "C",
+          "text": "金",
+          "explain": "金克木。"
+        },
+        {
+          "id": "D",
+          "text": "水",
+          "explain": "水生木。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "相生环。",
+      "chapter": "五行相生",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q09",
+      "type": "single",
+      "question": "金克？",
+      "options": [
+        {
+          "id": "A",
+          "text": "木",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "水",
+          "explain": "金生水。"
+        },
+        {
+          "id": "C",
+          "text": "火",
+          "explain": "火克金。"
+        },
+        {
+          "id": "D",
+          "text": "土",
+          "explain": "土生金。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "相克环。",
+      "chapter": "五行相克",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q10",
+      "type": "single",
+      "question": "相乘是指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "相克太过",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "反向克制",
+          "explain": "那是相侮。"
+        },
+        {
+          "id": "C",
+          "text": "相生不及",
+          "explain": "不是本课定义。"
+        },
+        {
+          "id": "D",
+          "text": "阴阳互根",
+          "explain": "另一概念。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乘与侮不同。",
+      "chapter": "五行相乘与相侮",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q11",
+      "type": "single",
+      "question": "相侮是指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "反克",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "相克太过且方向不变",
+          "explain": "那是相乘。"
+        },
+        {
+          "id": "C",
+          "text": "只生不克",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "取消五行",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "侮是反克。",
+      "chapter": "五行相乘与相侮",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q12",
+      "type": "judge",
+      "question": "通行河图中一六配水。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "常见配数。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "一六为水。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "河图配数。",
+      "chapter": "河图与洛书",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q13",
+      "type": "single",
+      "question": "洛书中宫通行数字是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "五",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "十",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "一",
+          "explain": "一在下方。"
+        },
+        {
+          "id": "D",
+          "text": "九",
+          "explain": "九在上方。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "中五。",
+      "chapter": "河图与洛书",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q14",
+      "type": "multiple",
+      "question": "学习《周易》起源时，哪些态度正确？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "记录传统作者说法",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "承认学术上仍有讨论",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "把未决问题写成考古定论",
+          "explain": "错误。"
+        },
+        {
+          "id": "D",
+          "text": "分清经传与后世术数",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "文献层次。",
+      "chapter": "《周易》的起源与发展",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q15",
+      "type": "single",
+      "question": "乾卦卦辞是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乾：元亨利贞",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "潜龙勿用",
+          "explain": "这是初九爻辞。"
+        },
+        {
+          "id": "C",
+          "text": "一阴一阳之谓道",
+          "explain": "系辞。"
+        },
+        {
+          "id": "D",
+          "text": "水曰润下",
+          "explain": "洪范。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "卦辞与爻辞分开。",
+      "chapter": "《周易》的基本结构",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q16",
+      "type": "judge",
+      "question": "五行相生相克可以直接等同于科学定律。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "本课明确反对。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "传统模型不是科学定论。",
+      "chapter": "五行相生",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q17",
+      "type": "single",
+      "question": "以水为“我”，我生者是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "木",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "金",
+          "explain": "金生水。"
+        },
+        {
+          "id": "C",
+          "text": "火",
+          "explain": "水克火。"
+        },
+        {
+          "id": "D",
+          "text": "土",
+          "explain": "土克水。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "水生木。",
+      "chapter": "五行相生",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q18",
+      "type": "single",
+      "question": "土克？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "金",
+          "explain": "土生金。"
+        },
+        {
+          "id": "C",
+          "text": "火",
+          "explain": "火生土。"
+        },
+        {
+          "id": "D",
+          "text": "木",
+          "explain": "木克土。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "土克水。",
+      "chapter": "五行相克",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q19",
+      "type": "multiple",
+      "question": "关于河图洛书，哪些说法稳妥？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "存在传统传说",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "常见图式与后世流传有关",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "可以不经说明就写成已无争议的出土原图",
+          "explain": "错误。"
+        },
+        {
+          "id": "D",
+          "text": "学习目的首先是理解象数概念",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "分层表述。",
+      "chapter": "河图与洛书",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q20",
+      "type": "judge",
+      "question": "太极图是后世广泛使用的图像，不宜直接说成《系辞》原文插图。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "符合文献层次。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "不能冒充原文插图。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "图像与传文分开。",
+      "chapter": "太极与两仪",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q21",
+      "type": "single",
+      "question": "坤卦之外，哪一卦有用九？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乾卦",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "屯卦",
+          "explain": "没有。"
+        },
+        {
+          "id": "C",
+          "text": "既济",
+          "explain": "没有。"
+        },
+        {
+          "id": "D",
+          "text": "未济",
+          "explain": "没有。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用九在乾，用六在坤。",
+      "chapter": "《周易》的基本结构",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q22",
+      "type": "single",
+      "question": "火克？",
+      "options": [
+        {
+          "id": "A",
+          "text": "金",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "木",
+          "explain": "木生火。"
+        },
+        {
+          "id": "C",
+          "text": "水",
+          "explain": "水克火。"
+        },
+        {
+          "id": "D",
+          "text": "土",
+          "explain": "火生土。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "火克金。",
+      "chapter": "五行相克",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q23",
+      "type": "judge",
+      "question": "阴阳相互依存意味着阴阳完全没有差别。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "依存不是等同。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "依存与等同不同。",
+      "chapter": "阴阳的相互依存",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q24",
+      "type": "single",
+      "question": "《洪范》中土的属性用语是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "稼穑",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "从革",
+          "explain": "金。"
+        },
+        {
+          "id": "C",
+          "text": "曲直",
+          "explain": "木。"
+        },
+        {
+          "id": "D",
+          "text": "炎上",
+          "explain": "火。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "土爰稼穑。",
+      "chapter": "五行的基本属性",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q25",
+      "type": "multiple",
+      "question": "下列哪些属于第一阶段应掌握的内容？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "阴阳相对性",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "五行生克方向",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "六爻纳甲装卦细则",
+          "explain": "这是第六阶段内容。"
+        },
+        {
+          "id": "D",
+          "text": "河洛通行配数",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "阶段边界要清楚。",
+      "chapter": "河图与洛书",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q26",
+      "type": "single",
+      "question": "少阴少阳的画法若教材不同，初学应？",
+      "options": [
+        {
+          "id": "A",
+          "text": "先固定一种约定并注明",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "同时混用且不说明",
+          "explain": "容易混乱。"
+        },
+        {
+          "id": "C",
+          "text": "放弃四象",
+          "explain": "不必。"
+        },
+        {
+          "id": "D",
+          "text": "改学自动排盘",
+          "explain": "本课程不做自动排盘。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "约定要一致。",
+      "chapter": "四象的形成",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q27",
+      "type": "judge",
+      "question": "木旺土弱时，木克土太过，可称为木乘土。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "符合相乘定义。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "这正是相乘。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乘是克之太过。",
+      "chapter": "五行相乘与相侮",
+      "difficulty": "medium",
+      "stageId": "s1"
+    },
+    {
+      "id": "exam-s1-q28",
+      "type": "single",
+      "question": "本课程对传统术数判断的基本立场是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "把它当作现代科学定论",
+          "explain": "错误。"
+        },
+        {
+          "id": "B",
+          "text": "作为传统概念与方法来学习，并说明其非科学定论性质",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "完全禁止阅读古籍",
+          "explain": "错误。"
+        },
+        {
+          "id": "D",
+          "text": "用考试成绩锁课",
+          "explain": "本课程不锁课。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "定位要清楚。",
+      "chapter": "《周易》的起源与发展",
+      "difficulty": "medium",
+      "stageId": "s1"
+    }
+  ]
+}

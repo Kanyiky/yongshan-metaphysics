@@ -1,0 +1,44 @@
+---
+import ZhouyiLayout from "../../../layouts/ZhouyiLayout.astro";
+import { stages, COURSE_TITLE, COURSE_SUBTITLE, lessonCount, PASS_SCORE } from "../../../data/zhouyi/catalog.js";
+
+const total = lessonCount();
+---
+<ZhouyiLayout title={`${COURSE_TITLE} · 庸善文化`} current="home">
+  <section class="zhouyi-wrap" data-zhouyi-page="home" data-total={total}>
+    <p class="zhouyi-kicker">诸术研修 · 文字课程</p>
+    <div class="zhouyi-hero">
+      <h1>{COURSE_TITLE}</h1>
+      <p class="zhouyi-lead">{COURSE_SUBTITLE}。八个阶段全部开放，可按顺序学习，也可直接进入任一课时。阶段考试以 {PASS_SCORE} 分为学习评价参考线，成绩不影响课程阅读。</p>
+    </div>
+
+    <div class="zhouyi-stats" id="zhouyi-home-stats">
+      <div class="zhouyi-stat"><span>整体学习进度</span><strong id="stat-percent">0%</strong><div class="zhouyi-progress-track"><i id="stat-bar"></i></div></div>
+      <div class="zhouyi-stat"><span>已完成课程</span><strong id="stat-done">0</strong></div>
+      <div class="zhouyi-stat"><span>总课程数量</span><strong>{total}</strong></div>
+      <div class="zhouyi-stat"><span>最近学习课程</span><strong id="stat-recent">尚未开始</strong></div>
+    </div>
+
+    <div class="zhouyi-actions">
+      <a class="zhouyi-btn" href="/study/zhouyi/catalog/">进入八阶段目录</a>
+      <a class="zhouyi-btn" href="/study/zhouyi/exams/">进入考试中心</a>
+      <a class="zhouyi-btn" id="stat-continue" href="/study/zhouyi/catalog/" hidden>继续最近课程</a>
+    </div>
+
+    <h2 class="zhouyi-section-title">八阶段课程</h2>
+    <div class="zhouyi-stage-list">
+      {stages.map((stage) => (
+        <a class="zhouyi-stage-card" href={`/study/zhouyi/stage/${stage.id}/`} data-stage-id={stage.id} data-lesson-count={stage.lessons.length}>
+          <span class="zhouyi-index">{stage.number}</span>
+          <span>
+            <strong>{stage.title}</strong>
+            <small>{stage.goal}</small>
+          </span>
+          <span class="zhouyi-side" data-stage-progress>0 / {stage.lessons.length}</span>
+        </a>
+      ))}
+    </div>
+
+    <p class="zhouyi-note">本课程以传统文献与通行术数规则为学习对象，用于理解概念、方法和流派差异。传统术数判断不属于现代科学定论。原有研习院六节课程与阅读器保持不变，可从研习院首页继续阅读。</p>
+  </section>
+</ZhouyiLayout>

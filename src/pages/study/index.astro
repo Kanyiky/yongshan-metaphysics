@@ -98,6 +98,15 @@ const tiers = [
       <button type="button" data-resume>继续研修 <span>↗</span></button>
     </section>
 
+    <section class="zhouyi-entry" aria-label="周易研习课入口">
+      <div>
+        <p class="zhouyi-entry-kicker">NEW COURSE</p>
+        <h2>周易研习课</h2>
+        <p>从易学基础到传统术数综合研习。八阶段、一百二十四课时全部开放，含随堂练习、阶段考试、错题与学习记录。考试成绩只作评价，不限制阅读。</p>
+      </div>
+      <a href="/study/zhouyi/">进入课程 <span>↗</span></a>
+    </section>
+
     <section class="study-curriculum">
       <div class="curriculum-heading">
         <div>
@@ -629,6 +638,46 @@ button.study-course {
   font:10px/1.9 var(--serif);
 }
 
+.zhouyi-entry {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  width:min(1080px,82%);
+  margin:28px auto 0;
+  padding:22px 0;
+  border-top:1px solid rgba(196,174,139,.12);
+  border-bottom:1px solid rgba(196,174,139,.12);
+}
+.zhouyi-entry-kicker {
+  margin:0 0 8px;
+  color:rgba(190,169,133,.52);
+  font:8px var(--latin);
+  letter-spacing:.18em;
+}
+.zhouyi-entry h2 {
+  margin:0;
+  color:#e8dfd0;
+  font:400 24px var(--serif);
+  letter-spacing:.12em;
+}
+.zhouyi-entry p {
+  max-width:640px;
+  margin:10px 0 0;
+  color:rgba(213,202,184,.62);
+  font:12px/1.9 var(--serif);
+}
+.zhouyi-entry a {
+  flex:0 0 auto;
+  min-height:44px;
+  padding:10px 14px;
+  border:1px solid rgba(190,169,133,.28);
+  color:#d9c6a3;
+  font:12px var(--serif);
+  letter-spacing:.06em;
+}
+.zhouyi-entry a span { margin-left:8px; }
+
 .study-footer {
   display:flex;
   justify-content:space-between;
@@ -1037,6 +1086,16 @@ button.study-course {
     padding:8px 11px;
     font-size:10px;
   }
+
+  .zhouyi-entry {
+    display:block;
+    width:calc(100% - 44px);
+    margin-top:18px;
+    padding:18px 0;
+  }
+  .zhouyi-entry h2 { font-size:20px; }
+  .zhouyi-entry p { font-size:11px; }
+  .zhouyi-entry a { display:inline-flex; margin-top:14px; }
 
   .study-curriculum {
     width:calc(100% - 44px);
@@ -2894,6 +2953,10 @@ updateResume();
   }
 
   .study-page .study-resume {
+    width: calc(100% - 34px);
+  }
+
+  .study-page .zhouyi-entry {
     width: calc(100% - 34px);
   }
 }

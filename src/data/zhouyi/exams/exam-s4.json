@@ -1,0 +1,908 @@
+{
+  "id": "exam-s4",
+  "stageId": "s4",
+  "title": "第四阶段考试 · 传统术数体系",
+  "drawCount": 20,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s4-q01",
+      "type": "single",
+      "question": "《汉书·艺文志》数术略有几类？",
+      "options": [
+        {
+          "id": "A",
+          "text": "六",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "二",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "八",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "十",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "目录。",
+      "chapter": "传统术数的概念",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q02",
+      "type": "single",
+      "question": "八字的中心参照是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "日主",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "世爻",
+          "explain": "六爻。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "梅花。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "紫微。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "日主。",
+      "chapter": "四柱八字的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q03",
+      "type": "single",
+      "question": "六爻的关键步骤之一是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "装卦取用神",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "只排大运",
+          "explain": "八字。"
+        },
+        {
+          "id": "C",
+          "text": "只定体用",
+          "explain": "梅花。"
+        },
+        {
+          "id": "D",
+          "text": "只安星",
+          "explain": "紫微。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "六爻。",
+      "chapter": "六爻预测的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q04",
+      "type": "single",
+      "question": "梅花的关键结构是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体用",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "世应",
+          "explain": "六爻。"
+        },
+        {
+          "id": "C",
+          "text": "日主",
+          "explain": "八字。"
+        },
+        {
+          "id": "D",
+          "text": "十二宫",
+          "explain": "紫微。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "梅花。",
+      "chapter": "梅花易数的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q05",
+      "type": "single",
+      "question": "奇门常用框架是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "九宫",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "只四柱",
+          "explain": "不够。"
+        },
+        {
+          "id": "C",
+          "text": "只六亲",
+          "explain": "六爻。"
+        },
+        {
+          "id": "D",
+          "text": "只体用",
+          "explain": "梅花。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "奇门。",
+      "chapter": "奇门遁甲的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q06",
+      "type": "single",
+      "question": "紫微常用结构是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "星曜十二宫",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "只纳甲",
+          "explain": "六爻。"
+        },
+        {
+          "id": "C",
+          "text": "只体用",
+          "explain": "梅花。"
+        },
+        {
+          "id": "D",
+          "text": "只月令",
+          "explain": "八字重要但不是紫微盘。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "紫微。",
+      "chapter": "紫微斗数的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q07",
+      "type": "judge",
+      "question": "本阶段是通识课，不是选定一派后放弃其他。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "课程要求。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是通识。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "定位。",
+      "chapter": "传统术数的概念",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q08",
+      "type": "judge",
+      "question": "八字与六爻输入材料完全相同。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "不同。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "输入。",
+      "chapter": "各种术数的主要预测对象",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q09",
+      "type": "single",
+      "question": "《卜筮正宗》主要属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "六爻",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "紫微",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "奇门",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "八字唯一经典",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "来源。",
+      "chapter": "各种术数的理论来源",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q10",
+      "type": "single",
+      "question": "先天数乾为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "一",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "八",
+          "explain": "坤。"
+        },
+        {
+          "id": "C",
+          "text": "三",
+          "explain": "离。"
+        },
+        {
+          "id": "D",
+          "text": "六",
+          "explain": "坎。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先天数。",
+      "chapter": "梅花易数的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q11",
+      "type": "multiple",
+      "question": "八字步骤通常包括？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "排四柱",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "定日主",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "先定世应",
+          "explain": "不是八字。"
+        },
+        {
+          "id": "D",
+          "text": "看月令",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "步骤。",
+      "chapter": "不同术数的分析方法",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q12",
+      "type": "single",
+      "question": "三奇通常指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乙丙丁",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "甲乙丙",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "子丑寅",
+          "explain": "地支。"
+        },
+        {
+          "id": "D",
+          "text": "乾坤震",
+          "explain": "八卦。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "三奇。",
+      "chapter": "奇门遁甲的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q13",
+      "type": "judge",
+      "question": "共享五行意味着各术数规则完全相同。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "细则不同。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "边界。",
+      "chapter": "传统术数体系之间的关系与区别",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q14",
+      "type": "single",
+      "question": "命宫主要属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "紫微",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "六爻",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "梅花",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "河图",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "紫微。",
+      "chapter": "紫微斗数的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q15",
+      "type": "single",
+      "question": "用神在六爻中指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "所问事项的分析焦点",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "日干",
+          "explain": "日主。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "梅花。"
+        },
+        {
+          "id": "D",
+          "text": "年柱",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用神。",
+      "chapter": "六爻预测的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q16",
+      "type": "multiple",
+      "question": "下列哪些属于占筮而非命理？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "六爻",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "梅花",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "八字",
+          "explain": "命理。"
+        },
+        {
+          "id": "D",
+          "text": "紫微",
+          "explain": "命理。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "分类。",
+      "chapter": "各种术数的主要预测对象",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q17",
+      "type": "single",
+      "question": "综合学习应？",
+      "options": [
+        {
+          "id": "A",
+          "text": "基础相通细则分途",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "规则全部混合",
+          "explain": "错误。"
+        },
+        {
+          "id": "C",
+          "text": "取消文献",
+          "explain": "错误。"
+        },
+        {
+          "id": "D",
+          "text": "只学口诀",
+          "explain": "错误。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "综合。",
+      "chapter": "传统术数体系之间的关系与区别",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q18",
+      "type": "judge",
+      "question": "作者题署有争议时应如实说明。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "文献态度。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "必须说明。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题署。",
+      "chapter": "各种术数的理论来源",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q19",
+      "type": "single",
+      "question": "八字四柱不包括？",
+      "options": [
+        {
+          "id": "A",
+          "text": "世柱",
+          "explain": "正确，世爻才是六爻。"
+        },
+        {
+          "id": "B",
+          "text": "年柱",
+          "explain": "包括。"
+        },
+        {
+          "id": "C",
+          "text": "月柱",
+          "explain": "包括。"
+        },
+        {
+          "id": "D",
+          "text": "时柱",
+          "explain": "包括。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "四柱。",
+      "chapter": "四柱八字的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q20",
+      "type": "single",
+      "question": "梅花起卦后通常先？",
+      "options": [
+        {
+          "id": "A",
+          "text": "定体用",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "定日主",
+          "explain": "八字。"
+        },
+        {
+          "id": "C",
+          "text": "定世应",
+          "explain": "六爻。"
+        },
+        {
+          "id": "D",
+          "text": "定命宫",
+          "explain": "紫微。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体用。",
+      "chapter": "梅花易数的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q21",
+      "type": "multiple",
+      "question": "推演记录应有？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "方法",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "步骤",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "依据",
+          "explain": "正确。"
+        },
+        {
+          "id": "D",
+          "text": "只写吉凶二字",
+          "explain": "不够。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "记录。",
+      "chapter": "不同术数的分析方法",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q22",
+      "type": "judge",
+      "question": "本课程提供在线算命服务。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "明确不做。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "边界。",
+      "chapter": "传统术数的概念",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q23",
+      "type": "single",
+      "question": "《滴天髓》主要属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "命理",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "六爻装卦手册",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "梅花唯一经典",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "奇门盘式",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "来源。",
+      "chapter": "各种术数的理论来源",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q24",
+      "type": "single",
+      "question": "六仪通常指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "戊己庚辛壬癸",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "乙丙丁",
+          "explain": "三奇。"
+        },
+        {
+          "id": "C",
+          "text": "子丑寅",
+          "explain": "地支。"
+        },
+        {
+          "id": "D",
+          "text": "乾兑离",
+          "explain": "八卦。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "六仪。",
+      "chapter": "奇门遁甲的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q25",
+      "type": "judge",
+      "question": "八字月柱换月通常与节气有关。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "通行规则。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是如此。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "历法。",
+      "chapter": "四柱八字的基本原理",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q26",
+      "type": "single",
+      "question": "体卦用卦主要属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "梅花",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "八字",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "紫微",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "奇门九星",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "梅花。",
+      "chapter": "传统术数体系之间的关系与区别",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q27",
+      "type": "multiple",
+      "question": "通识阶段应掌握？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "各体系原理",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "各体系区别",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "把规则混成一套",
+          "explain": "错误。"
+        },
+        {
+          "id": "D",
+          "text": "各体系常见对象",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "目标。",
+      "chapter": "传统术数的概念",
+      "difficulty": "medium",
+      "stageId": "s4"
+    },
+    {
+      "id": "exam-s4-q28",
+      "type": "single",
+      "question": "本课程对术数判断的立场是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "传统方法学习，非科学定论",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "现代科学定律",
+          "explain": "错误。"
+        },
+        {
+          "id": "C",
+          "text": "可以替代医学法律",
+          "explain": "错误。"
+        },
+        {
+          "id": "D",
+          "text": "考试不及格就锁课",
+          "explain": "不锁课。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "立场。",
+      "chapter": "传统术数的概念",
+      "difficulty": "medium",
+      "stageId": "s4"
+    }
+  ]
+}

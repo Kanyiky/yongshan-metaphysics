@@ -1,0 +1,26 @@
+---
+import ZhouyiLayout from "../../../layouts/ZhouyiLayout.astro";
+import { stages, allLessons } from "../../../data/zhouyi/catalog.js";
+---
+<ZhouyiLayout title="错题集 · 周易研习课" current="wrong">
+  <section class="zhouyi-wrap" data-zhouyi-page="wrong">
+    <p class="zhouyi-kicker">WRONG QUESTIONS</p>
+    <h1 class="zhouyi-section-title" style="margin-top:0">错题集</h1>
+    <p class="zhouyi-lead">随堂练习与考试中的错题会自动收入此处，可按阶段和课程筛选。</p>
+    <div class="zhouyi-filter">
+      <label>阶段
+        <select id="wrong-stage">
+          <option value="">全部阶段</option>
+          {stages.map((stage) => <option value={stage.id}>{stage.number} {stage.title}</option>)}
+        </select>
+      </label>
+      <label>课程
+        <select id="wrong-lesson">
+          <option value="">全部课程</option>
+          {allLessons.map((lesson) => <option value={lesson.id} data-stage={lesson.stageId}>{lesson.title}</option>)}
+        </select>
+      </label>
+    </div>
+    <div id="wrong-list"></div>
+  </section>
+</ZhouyiLayout>

@@ -1,0 +1,54 @@
+---
+import ZhouyiLayout from "../../../../layouts/ZhouyiLayout.astro";
+import { exams, getExam, PASS_SCORE } from "../../../../data/zhouyi/catalog.js";
+import { loadExam } from "../../../../data/zhouyi/load.js";
+
+export function getStaticPaths() {
+  return exams.map((exam) => ({ params: { id: exam.id } }));
+}
+
+const meta = getExam(Astro.params.id);
+const exam = loadExam(meta.id);
+---
+<ZhouyiLayout title={`${meta.title} · 周易研习课`} current="exams">
+  <section
+    class="zhouyi-wrap"
+    data-zhouyi-page="exam"
+    data-exam-id={meta.id}
+    data-stage-id={meta.stageId}
+    data-exam-kind={meta.kind}
+    data-draw-count={meta.drawCount}
+    data-pass-score={PASS_SCORE}
+  >
+    <p class="zhouyi-kicker">考试答题</p>
+    <h1 class="zhouyi-section-title" style="margin-top:0">{meta.title}</h1>
+    <p class="zhouyi-lead">考试期间不显示正确答案。提交后给出成绩、正确答案与逐项解析。可无限次重考。成绩不影响课程阅读。</p>
+    <p class="zhouyi-meta" id="exam-history-line">读取考试记录…</p>
+
+    {!exam && <p class="zhouyi-empty">本题库尚未写入。</p>}
+
+    {exam && meta.kind === "objective" && (
+      <form id="exam-form">
+        <div id="exam-paper"></div>
+        <div class="zhouyi-actions">
+          <button class="zhouyi-btn" type="submit">提交试卷</button>
+          <button class="zhouyi-btn" type="button" id="exam-redraw">重新抽题</button>
+          <a class="zhouyi-btn" href="/study/zhouyi/exams/">返回考试中心</a>
+        </div>
+      </form>
+    )}
+
+    {exam && meta.kind === "subjective" && (
+      <form id="exam-essay-form">
+        <div id="exam-essay"></div>
+        <div class="zhouyi-actions">
+          <button class="zhouyi-btn" type="submit">提交推演</button>
+          <a class="zhouyi-btn" href="/study/zhouyi/exams/">返回考试中心</a>
+        </div>
+      </form>
+    )}
+
+    <div id="exam-result" hidden></div>
+    {exam && <script type="application/json" id="exam-data" set:html={JSON.stringify(exam)}></script>}
+  </section>
+</ZhouyiLayout>

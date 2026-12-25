@@ -1,0 +1,797 @@
+{
+  "id": "exam-s8-meihua",
+  "stageId": "s8",
+  "title": "第八阶段 · 梅花易数理论考试",
+  "drawCount": 20,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s8-meihua-q01",
+      "type": "single",
+      "question": "梅花分析的核心是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体用",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "世应",
+          "explain": "六爻。"
+        },
+        {
+          "id": "C",
+          "text": "日主",
+          "explain": "八字。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "紫微。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体用。",
+      "chapter": "体卦与用卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q02",
+      "type": "single",
+      "question": "先天数中乾为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "1",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "8",
+          "explain": "坤。"
+        },
+        {
+          "id": "C",
+          "text": "3",
+          "explain": "离。"
+        },
+        {
+          "id": "D",
+          "text": "6",
+          "explain": "坎。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先天数。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q03",
+      "type": "single",
+      "question": "先天数中坤为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "8",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "1",
+          "explain": "乾。"
+        },
+        {
+          "id": "C",
+          "text": "2",
+          "explain": "兑。"
+        },
+        {
+          "id": "D",
+          "text": "4",
+          "explain": "震。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先天数。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q04",
+      "type": "judge",
+      "question": "梅花通常不装六亲世应。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "体系如此。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正是如此。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "边界。",
+      "chapter": "梅花易数的起源与基本原理",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q05",
+      "type": "single",
+      "question": "有动爻的一方通常为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用卦",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "体卦",
+          "explain": "体是另一方。"
+        },
+        {
+          "id": "C",
+          "text": "世爻",
+          "explain": "六爻。"
+        },
+        {
+          "id": "D",
+          "text": "日主",
+          "explain": "八字。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体用。",
+      "chapter": "体卦与用卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q06",
+      "type": "single",
+      "question": "余数除八得零时，上卦下卦按？",
+      "options": [
+        {
+          "id": "A",
+          "text": "八",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "零",
+          "explain": "无此卦。"
+        },
+        {
+          "id": "C",
+          "text": "九",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "一",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "余零。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q07",
+      "type": "single",
+      "question": "动爻余数除以？",
+      "options": [
+        {
+          "id": "A",
+          "text": "六",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "八",
+          "explain": "那是取卦。"
+        },
+        {
+          "id": "C",
+          "text": "十",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "十二",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "动爻。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q08",
+      "type": "single",
+      "question": "用生体通常表示？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用对体有生扶",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "用克体",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "体克用",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "世克应",
+          "explain": "六爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "生克。",
+      "chapter": "五行生克",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q09",
+      "type": "judge",
+      "question": "起卦规则可以算完后再改。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "必须事先固定。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "规则。",
+      "chapter": "数字起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q10",
+      "type": "single",
+      "question": "互卦取本卦哪些爻？",
+      "options": [
+        {
+          "id": "A",
+          "text": "二三四与三四五",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "初二三",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "四五上",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "只取世应",
+          "explain": "六爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "互卦。",
+      "chapter": "互卦与变卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q11",
+      "type": "multiple",
+      "question": "梅花常见起卦包括？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "时间",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "数字",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "外应",
+          "explain": "正确。"
+        },
+        {
+          "id": "D",
+          "text": "只排大运",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "起卦。",
+      "chapter": "梅花易数的起源与基本原理",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q12",
+      "type": "single",
+      "question": "坎的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "离。"
+        },
+        {
+          "id": "C",
+          "text": "山",
+          "explain": "艮。"
+        },
+        {
+          "id": "D",
+          "text": "泽",
+          "explain": "兑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "取象。",
+      "chapter": "八卦取象",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q13",
+      "type": "single",
+      "question": "离的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "火",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "水",
+          "explain": "坎。"
+        },
+        {
+          "id": "C",
+          "text": "雷",
+          "explain": "震。"
+        },
+        {
+          "id": "D",
+          "text": "风",
+          "explain": "巽。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "取象。",
+      "chapter": "八卦取象",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q14",
+      "type": "judge",
+      "question": "外应记录可以事后改写原始见闻。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "不可改写。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "正确。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "外应。",
+      "chapter": "外应起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q15",
+      "type": "single",
+      "question": "体生用通常表示？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体泄于用",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "用生体",
+          "explain": "方向相反。"
+        },
+        {
+          "id": "C",
+          "text": "比和",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "世应相冲",
+          "explain": "六爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "生克。",
+      "chapter": "五行生克",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q16",
+      "type": "single",
+      "question": "比和是指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体用五行相同",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "世应相同",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "日主相同",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "年柱相同",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "比和。",
+      "chapter": "五行生克",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q17",
+      "type": "judge",
+      "question": "应期推断必须声明所用规则，且不能说成必然日期。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "课程要求。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "必须如此。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "应期。",
+      "chapter": "应期推断",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q18",
+      "type": "single",
+      "question": "变卦由什么产生？",
+      "options": [
+        {
+          "id": "A",
+          "text": "动爻阴阳改变",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "日主改变",
+          "explain": "不是。"
+        },
+        {
+          "id": "C",
+          "text": "命宫改变",
+          "explain": "不是。"
+        },
+        {
+          "id": "D",
+          "text": "年柱改变",
+          "explain": "不是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "变卦。",
+      "chapter": "互卦与变卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q19",
+      "type": "multiple",
+      "question": "梅花综合分析应包括？请选择全部正确选项。",
+      "options": [
+        {
+          "id": "A",
+          "text": "体用",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "生克",
+          "explain": "正确。"
+        },
+        {
+          "id": "C",
+          "text": "卦象",
+          "explain": "正确。"
+        },
+        {
+          "id": "D",
+          "text": "先装六亲",
+          "explain": "不是梅花步骤。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "综合。",
+      "chapter": "梅花易数体用与卦象综合分析",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q20",
+      "type": "single",
+      "question": "震的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "雷",
+          "explain": "正确。"
+        },
+        {
+          "id": "B",
+          "text": "风",
+          "explain": "巽。"
+        },
+        {
+          "id": "C",
+          "text": "山",
+          "explain": "艮。"
+        },
+        {
+          "id": "D",
+          "text": "泽",
+          "explain": "兑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "取象。",
+      "chapter": "八卦取象",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q21",
+      "type": "judge",
+      "question": "判断：梅花分析的核心是。 正确答案是「体用」。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "与原题标准答案一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "该判断与标准答案相符，不能判错。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体用。",
+      "chapter": "体卦与用卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q22",
+      "type": "judge",
+      "question": "判断：先天数中乾为。 正确答案是「1」。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "与原题标准答案一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "该判断与标准答案相符，不能判错。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先天数。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q23",
+      "type": "judge",
+      "question": "判断：先天数中坤为。 正确答案是「8」。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "与原题标准答案一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "该判断与标准答案相符，不能判错。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先天数。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q24",
+      "type": "judge",
+      "question": "判断：梅花通常不装六亲世应。 正确答案是「正确」。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "与原题标准答案一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "该判断与标准答案相符，不能判错。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "边界。",
+      "chapter": "梅花易数的起源与基本原理",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q25",
+      "type": "judge",
+      "question": "判断：有动爻的一方通常为。 正确答案是「用卦」。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "与原题标准答案一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "该判断与标准答案相符，不能判错。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体用。",
+      "chapter": "体卦与用卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    },
+    {
+      "id": "exam-s8-meihua-q26",
+      "type": "judge",
+      "question": "判断：余数除八得零时，上卦下卦按。 正确答案是「八」。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "与原题标准答案一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "该判断与标准答案相符，不能判错。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "余零。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s8"
+    }
+  ]
+}
