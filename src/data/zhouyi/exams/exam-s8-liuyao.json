@@ -8,601 +8,506 @@
     {
       "id": "exam-s8-liuyao-q01",
       "type": "single",
-      "question": "六爻分析的焦点通常是？",
+      "question": "问工作进展的教学卦，综合判断的中心是？",
       "options": [
         {
           "id": "A",
-          "text": "用神",
-          "explain": "正确。"
+          "text": "用神官鬼",
+          "explain": "问工作通行可取官鬼为用神。"
         },
         {
           "id": "B",
           "text": "日主",
-          "explain": "八字。"
+          "explain": "日主属于八字。"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "梅花。"
+          "explain": "体卦属于梅花。"
         },
         {
           "id": "D",
           "text": "命宫",
-          "explain": "紫微。"
+          "explain": "命宫属于紫微。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "用神。",
-      "chapter": "六爻预测的基本原理",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "六爻以用神为中心。",
+      "chapter": "六爻用神与世应分析",
+      "lessonId": "s8-l09",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q02",
-      "type": "single",
-      "question": "铜钱起卦通常记录方向是？",
+      "type": "judge",
+      "question": "六爻综合占断可以把梅花体用写进同一张判断记录。",
       "options": [
         {
           "id": "A",
-          "text": "自下而上",
-          "explain": "正确。"
+          "text": "正确",
+          "explain": "六爻与梅花体系不同，记录不能混写。"
         },
         {
           "id": "B",
-          "text": "自上而下",
-          "explain": "错误。"
-        },
-        {
-          "id": "C",
-          "text": "从中间开始",
-          "explain": "错误。"
-        },
-        {
-          "id": "D",
-          "text": "随机不记顺序",
-          "explain": "错误。"
+          "text": "错误",
+          "explain": "综合占断只使用六爻自己的步骤。"
         }
       ],
       "answer": [
-        "A"
+        "B"
       ],
-      "explanation": "起卦。",
-      "chapter": "起卦方法",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "体系不能混用。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q03",
       "type": "single",
-      "question": "乾卦纳甲通行是？",
+      "question": "装卦缺少世应时应当怎样？",
       "options": [
         {
           "id": "A",
-          "text": "甲壬",
-          "explain": "正确。"
+          "text": "先补全装卦再判断",
+          "explain": "世应是装卦项目。"
         },
         {
           "id": "B",
-          "text": "乙癸",
-          "explain": "坤。"
+          "text": "直接写结论",
+          "explain": "缺项时不能判断。"
         },
         {
           "id": "C",
-          "text": "庚",
-          "explain": "震。"
+          "text": "改用日主",
+          "explain": "日主属于八字。"
         },
         {
           "id": "D",
-          "text": "辛",
-          "explain": "巽。"
+          "text": "改用体卦",
+          "explain": "体卦属于梅花。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "纳甲。",
-      "chapter": "纳甲基础",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "先补装卦。",
+      "chapter": "六爻完整起卦与装卦",
+      "lessonId": "s8-l08",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q04",
-      "type": "single",
-      "question": "六亲中生我者为？",
+      "type": "multiple",
+      "question": "六爻综合占断通常要写下哪些条件？",
       "options": [
         {
           "id": "A",
-          "text": "父母",
-          "explain": "正确。"
+          "text": "月建",
+          "explain": "月建影响旺衰。"
         },
         {
           "id": "B",
-          "text": "子孙",
-          "explain": "我生。"
+          "text": "日辰",
+          "explain": "日辰影响旺衰。"
         },
         {
           "id": "C",
-          "text": "官鬼",
-          "explain": "克我。"
+          "text": "动爻与变爻",
+          "explain": "动变影响用神。"
         },
         {
           "id": "D",
-          "text": "妻财",
-          "explain": "我克。"
+          "text": "八字大运",
+          "explain": "大运属于八字，不是六爻占断步骤。"
         }
       ],
       "answer": [
-        "A"
+        "A",
+        "B",
+        "C"
       ],
-      "explanation": "六亲。",
-      "chapter": "六亲体系",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "六爻综合看月日和动变。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q05",
-      "type": "single",
-      "question": "世爻通常代表？",
-      "options": [
-        {
-          "id": "A",
-          "text": "自己或问卦主体",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "日主",
-          "explain": "八字。"
-        },
-        {
-          "id": "C",
-          "text": "体卦",
-          "explain": "梅花。"
-        },
-        {
-          "id": "D",
-          "text": "年柱",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "世爻。",
-      "chapter": "世爻与应爻",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q06",
       "type": "judge",
-      "question": "月破是月建所冲之爻。",
+      "question": "世应可以代替用神，作为问工作的唯一焦点。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "定义。"
+          "explain": "世应为辅，用神才是所问之事的焦点。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "正是如此。"
+          "explain": "问工作仍以用神为主。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "用神为主，世应为辅。",
+      "chapter": "六爻用神与世应分析",
+      "lessonId": "s8-l09",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-liuyao-q06",
+      "type": "single",
+      "question": "起卦记录为什么必须保留？",
+      "options": [
+        {
+          "id": "A",
+          "text": "否则无法复核卦是怎样得到的",
+          "explain": "记录是复核的前提。"
+        },
+        {
+          "id": "B",
+          "text": "因为要改写成八字",
+          "explain": "六爻记录不改写成八字。"
+        },
+        {
+          "id": "C",
+          "text": "因为要先定体用",
+          "explain": "体用属于梅花。"
+        },
+        {
+          "id": "D",
+          "text": "因为可以事后改爻",
+          "explain": "事后改爻就不能复核。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "月破。",
-      "chapter": "旬空与月破",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "保留起卦记录。",
+      "chapter": "六爻完整起卦与装卦",
+      "lessonId": "s8-l08",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q07",
       "type": "single",
-      "question": "旬空主要依据？",
+      "question": "用神发动后，还要看什么？",
       "options": [
         {
           "id": "A",
-          "text": "日柱所在之旬",
-          "explain": "正确。"
+          "text": "变爻以及月日旺衰",
+          "explain": "动变和月日都要写入判断。"
         },
         {
           "id": "B",
-          "text": "年柱 alone",
-          "explain": "不够。"
+          "text": "只看日主强弱",
+          "explain": "日主属于八字。"
         },
         {
           "id": "C",
-          "text": "体卦",
-          "explain": "梅花。"
-        },
-        {
-          "id": "D",
-          "text": "命宫",
-          "explain": "紫微。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "旬空。",
-      "chapter": "旬空与月破",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q08",
-      "type": "single",
-      "question": "动爻是指？",
-      "options": [
-        {
-          "id": "A",
-          "text": "发动并可变之爻",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "日主",
-          "explain": "不是。"
-        },
-        {
-          "id": "C",
-          "text": "月令",
-          "explain": "不是。"
-        },
-        {
-          "id": "D",
-          "text": "命宫",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "动爻。",
-      "chapter": "动爻与变爻",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q09",
-      "type": "judge",
-      "question": "六神可以单独决定用神旺衰。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "六神是辅助。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "正确。"
-        }
-      ],
-      "answer": [
-        "B"
-      ],
-      "explanation": "六神。",
-      "chapter": "六神体系",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q10",
-      "type": "single",
-      "question": "装卦不包括？",
-      "options": [
-        {
-          "id": "A",
-          "text": "改用梅花体用替换六亲",
-          "explain": "正确，这不是装卦步骤。"
-        },
-        {
-          "id": "B",
-          "text": "纳甲",
-          "explain": "包括。"
-        },
-        {
-          "id": "C",
-          "text": "世应",
-          "explain": "包括。"
-        },
-        {
-          "id": "D",
-          "text": "六亲",
-          "explain": "包括。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "装卦。",
-      "chapter": "装卦方法",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q11",
-      "type": "multiple",
-      "question": "六爻综合判断应检查？请选择全部正确选项。",
-      "options": [
-        {
-          "id": "A",
-          "text": "用神",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "月日",
-          "explain": "正确。"
-        },
-        {
-          "id": "C",
-          "text": "动变",
-          "explain": "正确。"
+          "text": "只看体用生克",
+          "explain": "体用属于梅花。"
         },
         {
           "id": "D",
           "text": "只看生肖",
-          "explain": "错误。"
+          "explain": "生肖不是六爻判断中心。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "动爻要连同变爻和月日一起看。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-liuyao-q08",
+      "type": "judge",
+      "question": "月建为申时，寅爻可以记为月破。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "寅与申相冲，月建申则寅为月破。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "月破正是月建所冲之爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "月破是月建所冲。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-liuyao-q09",
+      "type": "single",
+      "question": "教学示范中，问工作取官鬼为用神，这是因为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用神依所问事项选取",
+          "explain": "功名、职位一类问题通行取官鬼。"
+        },
+        {
+          "id": "B",
+          "text": "因为日主是官",
+          "explain": "日主不属于六爻。"
+        },
+        {
+          "id": "C",
+          "text": "因为体卦是官",
+          "explain": "体卦不属于六爻。"
+        },
+        {
+          "id": "D",
+          "text": "因为可以随意指定",
+          "explain": "用神不能随意指定。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用神依问题而定。",
+      "chapter": "六爻用神与世应分析",
+      "lessonId": "s8-l09",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-liuyao-q10",
+      "type": "multiple",
+      "question": "下列哪些步骤属于六爻，而不属于梅花？",
+      "options": [
+        {
+          "id": "A",
+          "text": "装六亲",
+          "explain": "六亲是六爻装卦内容。"
+        },
+        {
+          "id": "B",
+          "text": "定世应",
+          "explain": "世应是六爻结构。"
+        },
+        {
+          "id": "C",
+          "text": "定体用",
+          "explain": "体用属于梅花。"
+        },
+        {
+          "id": "D",
+          "text": "看月建日辰对用神的作用",
+          "explain": "这是六爻判断内容。"
         }
       ],
       "answer": [
         "A",
         "B",
-        "C"
+        "D"
       ],
-      "explanation": "综合。",
-      "chapter": "六爻综合判断",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "六爻与梅花步骤不同。",
+      "chapter": "六爻完整起卦与装卦",
+      "lessonId": "s8-l08",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s8-liuyao-q12",
-      "type": "single",
-      "question": "我克者为？",
-      "options": [
-        {
-          "id": "A",
-          "text": "妻财",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "官鬼",
-          "explain": "克我。"
-        },
-        {
-          "id": "C",
-          "text": "父母",
-          "explain": "生我。"
-        },
-        {
-          "id": "D",
-          "text": "子孙",
-          "explain": "我生。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "六亲。",
-      "chapter": "六亲体系",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q13",
-      "type": "single",
-      "question": "克我者为？",
-      "options": [
-        {
-          "id": "A",
-          "text": "官鬼",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "妻财",
-          "explain": "我克。"
-        },
-        {
-          "id": "C",
-          "text": "兄弟",
-          "explain": "同我。"
-        },
-        {
-          "id": "D",
-          "text": "父母",
-          "explain": "生我。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "六亲。",
-      "chapter": "六亲体系",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q14",
+      "id": "exam-s8-liuyao-q11",
       "type": "judge",
-      "question": "六爻与梅花可以共用世应和体用而不加区分。",
+      "question": "教学卦可以写成《增删卜易》中的原例。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "必须区分。"
+          "explain": "教学卦必须标明是示范，不能冒充古籍原例。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "正确。"
+          "explain": "没有可靠原文就不能写成古籍案例。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "边界。",
-      "chapter": "六爻预测的基本原理",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "教学卦不是古籍原例。",
+      "chapter": "六爻完整起卦与装卦",
+      "lessonId": "s8-l08",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s8-liuyao-q15",
+      "id": "exam-s8-liuyao-q12",
       "type": "single",
-      "question": "月建是？",
+      "question": "六爻判断中，旬空主要依据什么？",
       "options": [
         {
           "id": "A",
-          "text": "当月地支",
-          "explain": "正确。"
+          "text": "日柱所在之旬",
+          "explain": "旬空按占日所属之旬查找。"
         },
         {
           "id": "B",
           "text": "日主",
-          "explain": "不是。"
+          "explain": "日主属于八字。"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "不是。"
+          "explain": "体卦属于梅花。"
         },
         {
           "id": "D",
-          "text": "命宫",
-          "explain": "不是。"
+          "text": "年柱单独决定",
+          "explain": "旬空不由年柱单独决定。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "月建。",
-      "chapter": "月建与日辰",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "旬空依日柱之旬。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s8-liuyao-q16",
+      "id": "exam-s8-liuyao-q13",
       "type": "single",
-      "question": "坤卦纳甲通行是？",
+      "question": "动爻对用神的作用，与变爻回头作用，应当怎样记录？",
       "options": [
         {
           "id": "A",
-          "text": "乙癸",
-          "explain": "正确。"
+          "text": "分成两步分别写",
+          "explain": "两步对象不同，不能并成一句。"
         },
         {
           "id": "B",
-          "text": "甲壬",
-          "explain": "乾。"
+          "text": "只写最后吉凶",
+          "explain": "「只写最后吉凶」需要对照本题标准答案判断是否成立，不能只看字面。"
         },
         {
           "id": "C",
-          "text": "丙",
-          "explain": "艮。"
+          "text": "改用八字十神",
+          "explain": "十神不属于六爻。"
         },
         {
           "id": "D",
-          "text": "丁",
-          "explain": "兑。"
+          "text": "改用梅花比和",
+          "explain": "比和属于梅花。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "纳甲。",
-      "chapter": "纳甲基础",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "动变要分步记录。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s8-liuyao-q17",
+      "id": "exam-s8-liuyao-q14",
       "type": "judge",
-      "question": "用神选择必须先明确所问之事。",
+      "question": "六爻综合占断可以不记月建，只看卦辞。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "一问一用。"
+          "explain": "月建影响旺衰，综合判断必须记录。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "必须先明确。"
+          "explain": "没有月日就很难论旺衰。"
         }
       ],
       "answer": [
-        "A"
+        "B"
       ],
-      "explanation": "用神。",
-      "chapter": "用神选择",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "必须记录月建。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s8-liuyao-q18",
+      "id": "exam-s8-liuyao-q15",
       "type": "single",
-      "question": "变爻由什么产生？",
+      "question": "世爻为兄弟、用神为官鬼时，判断应以谁为主？",
       "options": [
         {
           "id": "A",
-          "text": "动爻变化",
-          "explain": "正确。"
+          "text": "用神官鬼",
+          "explain": "世应是辅助，用神是所问焦点。"
         },
         {
           "id": "B",
-          "text": "日主变化",
-          "explain": "不是。"
+          "text": "只看世爻兄弟",
+          "explain": "世爻不代替用神。"
         },
         {
           "id": "C",
-          "text": "命宫变化",
-          "explain": "不是。"
+          "text": "改看日主",
+          "explain": "日主属于八字。"
         },
         {
           "id": "D",
-          "text": "年柱变化",
-          "explain": "不是。"
+          "text": "改看体卦",
+          "explain": "体卦属于梅花。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "变爻。",
-      "chapter": "动爻与变爻",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "用神为主。",
+      "chapter": "六爻用神与世应分析",
+      "lessonId": "s8-l09",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s8-liuyao-q19",
+      "id": "exam-s8-liuyao-q16",
       "type": "multiple",
-      "question": "起卦记录应包括？请选择全部正确选项。",
+      "question": "六爻案例记录应当包括哪些？",
       "options": [
         {
           "id": "A",
-          "text": "每次结果",
-          "explain": "正确。"
+          "text": "所问之事",
+          "explain": "问题决定用神。"
         },
         {
           "id": "B",
-          "text": "爻的顺序",
-          "explain": "正确。"
+          "text": "装卦结果",
+          "explain": "没有装卦就不能判断。"
         },
         {
           "id": "C",
-          "text": "动爻标记",
-          "explain": "正确。"
+          "text": "月日",
+          "explain": "月日决定旺衰。"
         },
         {
           "id": "D",
-          "text": "事后随意改卦",
-          "explain": "错误。"
+          "text": "梅花起卦算式",
+          "explain": "梅花算式不属于六爻记录。"
         }
       ],
       "answer": [
@@ -610,188 +515,201 @@
         "B",
         "C"
       ],
-      "explanation": "记录。",
-      "chapter": "起卦方法",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "六爻记录包括问题、装卦和月日。",
+      "chapter": "六爻完整起卦与装卦",
+      "lessonId": "s8-l08",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-liuyao-q17",
+      "type": "single",
+      "question": "六爻综合结论应当怎样表述？",
+      "options": [
+        {
+          "id": "A",
+          "text": "写成有条件的归纳",
+          "explain": "传统占筮不是科学定论。"
+        },
+        {
+          "id": "B",
+          "text": "写成必然结果",
+          "explain": "不能把传统判断说成必然。"
+        },
+        {
+          "id": "C",
+          "text": "只写一个卦名",
+          "explain": "缺少分析过程。"
+        },
+        {
+          "id": "D",
+          "text": "改用八字格局名称",
+          "explain": "格局属于八字。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "结论保持条件性。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-liuyao-q18",
+      "type": "judge",
+      "question": "官鬼在六爻中只能解释为凶祸，不能作为问工作的用神。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "问功名、职位时，官鬼可以是用神。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "用神意义随所问而变。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "官鬼可以作用神。",
+      "chapter": "六爻用神与世应分析",
+      "lessonId": "s8-l09",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-liuyao-q19",
+      "type": "single",
+      "question": "本卦与变卦在记录中应当怎样处理？",
+      "options": [
+        {
+          "id": "A",
+          "text": "分开写出",
+          "explain": "本卦和变卦不能混成一张未标注的图。"
+        },
+        {
+          "id": "B",
+          "text": "只保留变卦",
+          "explain": "本卦仍要保留。"
+        },
+        {
+          "id": "C",
+          "text": "改写成四柱",
+          "explain": "四柱属于八字。"
+        },
+        {
+          "id": "D",
+          "text": "改写成体用",
+          "explain": "体用属于梅花。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "本卦变卦分开。",
+      "chapter": "六爻完整起卦与装卦",
+      "lessonId": "s8-l08",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q20",
       "type": "single",
-      "question": "同我者为？",
+      "question": "六爻综合判断的合理顺序是？",
       "options": [
         {
           "id": "A",
-          "text": "兄弟",
-          "explain": "正确。"
+          "text": "问题、装卦、用神、月日、动变",
+          "explain": "这是本阶段综合课的顺序。"
         },
         {
           "id": "B",
-          "text": "父母",
-          "explain": "生我。"
+          "text": "先写吉凶再补问题",
+          "explain": "「先写吉凶再补问题」需要对照本题标准答案判断是否成立，不能只看字面。"
         },
         {
           "id": "C",
-          "text": "子孙",
-          "explain": "我生。"
+          "text": "先定日主再定用神",
+          "explain": "日主不属于六爻。"
         },
         {
           "id": "D",
-          "text": "官鬼",
-          "explain": "克我。"
+          "text": "先定体用再定世应",
+          "explain": "体用属于梅花。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "六亲。",
-      "chapter": "六亲体系",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "按六爻自己的顺序判断。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q21",
       "type": "judge",
-      "question": "判断：六爻分析的焦点通常是。 正确答案是「用神」。",
+      "question": "日辰为午时，仍然必须把日辰写入判断记录。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "explain": "日辰影响旺衰和冲合，必须记录。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "explain": "日辰是六爻判断的必要记录。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "用神。",
-      "chapter": "六爻预测的基本原理",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "日辰必须记录。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-liuyao-q22",
-      "type": "judge",
-      "question": "判断：铜钱起卦通常记录方向是。 正确答案是「自下而上」。",
+      "type": "single",
+      "question": "下列哪一项不是六爻综合占断的依据？",
       "options": [
         {
           "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "text": "梅花体用生克",
+          "explain": "体用属于梅花，不是六爻依据。"
         },
         {
           "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "text": "用神旺衰",
+          "explain": "用神旺衰是六爻依据。"
+        },
+        {
+          "id": "C",
+          "text": "动爻变爻",
+          "explain": "动变是六爻依据。"
+        },
+        {
+          "id": "D",
+          "text": "月建日辰",
+          "explain": "月日是六爻依据。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "起卦。",
-      "chapter": "起卦方法",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q23",
-      "type": "judge",
-      "question": "判断：乾卦纳甲通行是。 正确答案是「甲壬」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "纳甲。",
-      "chapter": "纳甲基础",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q24",
-      "type": "judge",
-      "question": "判断：六亲中生我者为。 正确答案是「父母」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "六亲。",
-      "chapter": "六亲体系",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q25",
-      "type": "judge",
-      "question": "判断：世爻通常代表。 正确答案是「自己或问卦主体」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "世爻。",
-      "chapter": "世爻与应爻",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-liuyao-q26",
-      "type": "judge",
-      "question": "判断：月破是月建所冲之爻。 正确答案是「正确」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "月破。",
-      "chapter": "旬空与月破",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "六爻不采用梅花体用作为判断依据。",
+      "chapter": "六爻综合占断",
+      "lessonId": "s8-l10",
+      "stageId": "s8",
+      "difficulty": "medium"
     }
   ]
 }

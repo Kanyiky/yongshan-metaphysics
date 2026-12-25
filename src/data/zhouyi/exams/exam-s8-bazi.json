@@ -8,795 +8,122 @@
     {
       "id": "exam-s8-bazi-q01",
       "type": "single",
-      "question": "日主是？",
+      "question": "教学盘日柱戊辰，综合分析的第一步应确认什么？",
       "options": [
         {
           "id": "A",
-          "text": "日柱天干",
-          "explain": "正确。"
+          "text": "日主是戊土",
+          "explain": "综合分析先定日主，日柱戊辰的日主是戊。"
         },
         {
           "id": "B",
-          "text": "年柱天干",
-          "explain": "不是。"
+          "text": "世爻是哪一爻",
+          "explain": "世爻属于六爻，不是八字第一步。"
         },
         {
           "id": "C",
-          "text": "世爻",
-          "explain": "六爻。"
+          "text": "体卦是哪一卦",
+          "explain": "体卦属于梅花。"
         },
         {
           "id": "D",
-          "text": "体卦",
-          "explain": "梅花。"
+          "text": "先写最终吉凶",
+          "explain": "应先核对结构，再谈结论。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "日主。",
-      "chapter": "日主的概念",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "先定日主。",
+      "chapter": "日主与十神综合判断",
+      "lessonId": "s8-l03",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-bazi-q02",
-      "type": "single",
-      "question": "甲日见辛，十神为？",
+      "type": "judge",
+      "question": "综合分析八字时，可以跳过排盘检查直接定格局。",
       "options": [
         {
           "id": "A",
-          "text": "正官",
-          "explain": "正确。"
+          "text": "正确",
+          "explain": "排盘错误会连带月令错误，必须先检查。"
         },
         {
           "id": "B",
-          "text": "七杀",
-          "explain": "七杀是庚。"
-        },
-        {
-          "id": "C",
-          "text": "正财",
-          "explain": "正财是己。"
-        },
-        {
-          "id": "D",
-          "text": "食神",
-          "explain": "食神是丙。"
+          "text": "错误",
+          "explain": "应先检查四柱，再定格局。"
         }
       ],
       "answer": [
-        "A"
+        "B"
       ],
-      "explanation": "正官。",
-      "chapter": "正官与七杀",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "先检查排盘。",
+      "chapter": "八字排盘检查",
+      "lessonId": "s8-l02",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-bazi-q03",
       "type": "single",
-      "question": "甲日见庚，十神为？",
+      "question": "戊土日主生于寅月，月令关系首先应怎样写？",
       "options": [
         {
           "id": "A",
-          "text": "七杀",
-          "explain": "正确。"
+          "text": "寅属木，木克土，戊土不当令",
+          "explain": "先写月支五行，再写与日主的生克。"
         },
         {
           "id": "B",
-          "text": "正官",
-          "explain": "正官是辛。"
+          "text": "寅属火，戊土得令",
+          "explain": "寅属木，不属火。"
         },
         {
           "id": "C",
-          "text": "偏财",
-          "explain": "偏财是戊。"
+          "text": "不必看月令",
+          "explain": "旺衰必须看月令。"
         },
         {
           "id": "D",
-          "text": "伤官",
-          "explain": "伤官是丁。"
+          "text": "改用世爻判断月令",
+          "explain": "世爻不属于八字。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "七杀。",
-      "chapter": "正官与七杀",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "寅月木克土。",
+      "chapter": "五行旺衰综合分析",
+      "lessonId": "s8-l04",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
       "id": "exam-s8-bazi-q04",
-      "type": "judge",
-      "question": "八字月柱通常按节气换月。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "通行规则。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "正是如此。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "换月。",
-      "chapter": "年柱、月柱、日柱、时柱",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q05",
-      "type": "single",
-      "question": "寅月的月令五行偏于？",
-      "options": [
-        {
-          "id": "A",
-          "text": "木",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "金",
-          "explain": "申酉。"
-        },
-        {
-          "id": "C",
-          "text": "水",
-          "explain": "亥子。"
-        },
-        {
-          "id": "D",
-          "text": "火",
-          "explain": "巳午。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "月令。",
-      "chapter": "月令与月支",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q06",
-      "type": "single",
-      "question": "甲日见乙，十神为？",
-      "options": [
-        {
-          "id": "A",
-          "text": "劫财",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "比肩",
-          "explain": "比肩是甲。"
-        },
-        {
-          "id": "C",
-          "text": "正印",
-          "explain": "正印是癸。"
-        },
-        {
-          "id": "D",
-          "text": "食神",
-          "explain": "食神是丙。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "劫财。",
-      "chapter": "比肩与劫财",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q07",
-      "type": "single",
-      "question": "甲日见丙，十神为？",
-      "options": [
-        {
-          "id": "A",
-          "text": "食神",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "伤官",
-          "explain": "伤官是丁。"
-        },
-        {
-          "id": "C",
-          "text": "正官",
-          "explain": "不是。"
-        },
-        {
-          "id": "D",
-          "text": "偏印",
-          "explain": "偏印是壬。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "食神。",
-      "chapter": "食神与伤官",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q08",
-      "type": "single",
-      "question": "甲日见己，十神为？",
-      "options": [
-        {
-          "id": "A",
-          "text": "正财",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "偏财",
-          "explain": "偏财是戊。"
-        },
-        {
-          "id": "C",
-          "text": "正官",
-          "explain": "正官是辛。"
-        },
-        {
-          "id": "D",
-          "text": "比肩",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "正财。",
-      "chapter": "正财与偏财",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q09",
-      "type": "single",
-      "question": "甲日见癸，十神为？",
-      "options": [
-        {
-          "id": "A",
-          "text": "正印",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "偏印",
-          "explain": "偏印是壬。"
-        },
-        {
-          "id": "C",
-          "text": "伤官",
-          "explain": "不是。"
-        },
-        {
-          "id": "D",
-          "text": "七杀",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "正印。",
-      "chapter": "正印与偏印",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q10",
-      "type": "judge",
-      "question": "判断旺衰可以只数五行个数，不必看月令。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "必须看月令等。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "正确。"
-        }
-      ],
-      "answer": [
-        "B"
-      ],
-      "explanation": "旺衰。",
-      "chapter": "五行旺衰",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q11",
-      "type": "single",
-      "question": "得令主要指？",
-      "options": [
-        {
-          "id": "A",
-          "text": "月令支持日主",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "时柱有财",
-          "explain": "不是。"
-        },
-        {
-          "id": "C",
-          "text": "年柱有冲",
-          "explain": "不是。"
-        },
-        {
-          "id": "D",
-          "text": "只看生肖",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "得令。",
-      "chapter": "得令、得地与得势",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q12",
-      "type": "single",
-      "question": "格局常从何处取？",
-      "options": [
-        {
-          "id": "A",
-          "text": "月令",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "只看时柱",
-          "explain": "不够。"
-        },
-        {
-          "id": "C",
-          "text": "世爻",
-          "explain": "六爻。"
-        },
-        {
-          "id": "D",
-          "text": "体卦",
-          "explain": "梅花。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "格局。",
-      "chapter": "八字格局",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q13",
-      "type": "judge",
-      "question": "用神是命局平衡的关键，喜神辅助用神。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "定义。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "正是如此。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "用神。",
-      "chapter": "用神与喜神",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q14",
-      "type": "single",
-      "question": "忌神是？",
-      "options": [
-        {
-          "id": "A",
-          "text": "妨害用神或加剧失衡的力量",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "日主别名",
-          "explain": "不是。"
-        },
-        {
-          "id": "C",
-          "text": "世爻别名",
-          "explain": "不是。"
-        },
-        {
-          "id": "D",
-          "text": "体卦别名",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "忌神。",
-      "chapter": "忌神与闲神",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q15",
-      "type": "single",
-      "question": "大运通常表示？",
-      "options": [
-        {
-          "id": "A",
-          "text": "十年阶段",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "一个时辰",
-          "explain": "不是。"
-        },
-        {
-          "id": "C",
-          "text": "一爻",
-          "explain": "不是。"
-        },
-        {
-          "id": "D",
-          "text": "一宫",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "大运。",
-      "chapter": "大运与流年",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q16",
       "type": "multiple",
-      "question": "八字分析流程包括？请选择全部正确选项。",
+      "question": "八字综合流程应当包含哪些步骤？",
       "options": [
         {
           "id": "A",
-          "text": "定日主",
-          "explain": "正确。"
+          "text": "核对四柱",
+          "explain": "排盘是前提。"
         },
         {
           "id": "B",
-          "text": "看月令",
-          "explain": "正确。"
+          "text": "列出十神",
+          "explain": "十神是关系名称。"
         },
         {
           "id": "C",
-          "text": "先定世应",
-          "explain": "不是。"
+          "text": "声明取用思路",
+          "explain": "用神思路必须声明。"
         },
         {
           "id": "D",
-          "text": "取用神",
-          "explain": "正确。"
-        }
-      ],
-      "answer": [
-        "A",
-        "B",
-        "D"
-      ],
-      "explanation": "流程。",
-      "chapter": "八字综合命局分析",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q17",
-      "type": "single",
-      "question": "年柱通常以何为界？",
-      "options": [
-        {
-          "id": "A",
-          "text": "立春",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "公历元旦",
-          "explain": "不是八字通行。"
-        },
-        {
-          "id": "C",
-          "text": "冬至 alone",
-          "explain": "不是年柱主规则。"
-        },
-        {
-          "id": "D",
-          "text": "农历初一",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "立春。",
-      "chapter": "年柱、月柱、日柱、时柱",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q18",
-      "type": "judge",
-      "question": "排盘错误时可以继续分析格局。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "应先改正。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "正确。"
-        }
-      ],
-      "answer": [
-        "B"
-      ],
-      "explanation": "排盘。",
-      "chapter": "八字排盘基础",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q19",
-      "type": "single",
-      "question": "比肩的定义是？",
-      "options": [
-        {
-          "id": "A",
-          "text": "同我且同阴阳",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "克我且同阴阳",
-          "explain": "七杀。"
-        },
-        {
-          "id": "C",
-          "text": "我生且同阴阳",
-          "explain": "食神。"
-        },
-        {
-          "id": "D",
-          "text": "生我且异阴阳",
-          "explain": "正印。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "比肩。",
-      "chapter": "比肩与劫财",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q20",
-      "type": "single",
-      "question": "伤官的定义是？",
-      "options": [
-        {
-          "id": "A",
-          "text": "我生且异阴阳",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "我生且同阴阳",
-          "explain": "食神。"
-        },
-        {
-          "id": "C",
-          "text": "同我",
-          "explain": "比劫。"
-        },
-        {
-          "id": "D",
-          "text": "克我",
-          "explain": "官杀。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "伤官。",
-      "chapter": "食神与伤官",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q21",
-      "type": "single",
-      "question": "偏财的定义是？",
-      "options": [
-        {
-          "id": "A",
-          "text": "我克且同阴阳",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "我克且异阴阳",
-          "explain": "正财。"
-        },
-        {
-          "id": "C",
-          "text": "生我",
-          "explain": "印。"
-        },
-        {
-          "id": "D",
-          "text": "克我",
-          "explain": "官杀。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "偏财。",
-      "chapter": "正财与偏财",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q22",
-      "type": "single",
-      "question": "偏印的定义是？",
-      "options": [
-        {
-          "id": "A",
-          "text": "生我且同阴阳",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "生我且异阴阳",
-          "explain": "正印。"
-        },
-        {
-          "id": "C",
-          "text": "我生",
-          "explain": "食伤。"
-        },
-        {
-          "id": "D",
-          "text": "同我",
-          "explain": "比劫。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "偏印。",
-      "chapter": "正印与偏印",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q23",
-      "type": "judge",
-      "question": "得地通常指地支通根。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "定义。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "正是通根。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "得地。",
-      "chapter": "得令、得地与得势",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q24",
-      "type": "single",
-      "question": "流年是？",
-      "options": [
-        {
-          "id": "A",
-          "text": "当年干支",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "日主",
-          "explain": "不是。"
-        },
-        {
-          "id": "C",
-          "text": "世爻",
-          "explain": "不是。"
-        },
-        {
-          "id": "D",
-          "text": "体卦",
-          "explain": "不是。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "流年。",
-      "chapter": "大运与流年",
-      "difficulty": "medium",
-      "stageId": "s8"
-    },
-    {
-      "id": "exam-s8-bazi-q25",
-      "type": "multiple",
-      "question": "十神推导需要？请选择全部正确选项。",
-      "options": [
-        {
-          "id": "A",
-          "text": "日主",
-          "explain": "正确。"
-        },
-        {
-          "id": "B",
-          "text": "五行生克",
-          "explain": "正确。"
-        },
-        {
-          "id": "C",
-          "text": "阴阳同异",
-          "explain": "正确。"
-        },
-        {
-          "id": "D",
-          "text": "先定世爻",
-          "explain": "不是。"
+          "text": "先定梅花体用",
+          "explain": "体用属于梅花，不进入八字流程。"
         }
       ],
       "answer": [
@@ -804,44 +131,643 @@
         "B",
         "C"
       ],
-      "explanation": "十神。",
-      "chapter": "十神的形成",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "八字流程不包含梅花体用。",
+      "chapter": "建立完整的八字分析流程",
+      "lessonId": "s8-l01",
+      "stageId": "s8",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s8-bazi-q26",
+      "id": "exam-s8-bazi-q05",
       "type": "single",
-      "question": "月令在寅，日主甲木，通常称？",
+      "question": "看大运之前，应当先看清什么？",
       "options": [
         {
           "id": "A",
-          "text": "得令",
-          "explain": "正确。"
+          "text": "原局和用神",
+          "explain": "岁运要放回原局中看。"
         },
         {
           "id": "B",
-          "text": "失令",
-          "explain": "寅月木旺。"
+          "text": "只看流日",
+          "explain": "流日是更细的层次，不能代替原局。"
         },
         {
           "id": "C",
-          "text": "旬空",
-          "explain": "不是。"
+          "text": "先定世应",
+          "explain": "世应属于六爻。"
         },
         {
           "id": "D",
-          "text": "月破",
-          "explain": "不是。"
+          "text": "先定体用",
+          "explain": "体用属于梅花。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "得令。",
-      "chapter": "月令与月支",
-      "difficulty": "medium",
-      "stageId": "s8"
+      "explanation": "先原局，后岁运。",
+      "chapter": "大运与流年分析",
+      "lessonId": "s8-l06",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q06",
+      "type": "judge",
+      "question": "教学示范四柱可以写成真实名人的命盘。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "教学示范必须标明是假设，不能冒充真实命盘。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "案例课要求标明教学示范。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "案例须标明示范性质。",
+      "chapter": "八字真实案例研读",
+      "lessonId": "s8-l07",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q07",
+      "type": "single",
+      "question": "日主戊土见到丙火，二者都属阳，通行十神是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "偏印",
+          "explain": "火生土，且阴阳相同，为偏印。"
+        },
+        {
+          "id": "B",
+          "text": "正印",
+          "explain": "正印要求阴阳不同。戊见丁才是正印。"
+        },
+        {
+          "id": "C",
+          "text": "食神",
+          "explain": "食神是日主所生。戊所生的是金。"
+        },
+        {
+          "id": "D",
+          "text": "正官",
+          "explain": "正官是克日主的木，且阴阳不同。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "戊见丙为偏印。",
+      "chapter": "日主与十神综合判断",
+      "lessonId": "s8-l03",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q08",
+      "type": "single",
+      "question": "取用神时为什么要先声明思路？",
+      "options": [
+        {
+          "id": "A",
+          "text": "扶抑与调候的关注点不同",
+          "explain": "不声明思路，读者无法复核。"
+        },
+        {
+          "id": "B",
+          "text": "因为要先摇卦",
+          "explain": "八字不摇卦。"
+        },
+        {
+          "id": "C",
+          "text": "因为要先定体用",
+          "explain": "体用属于梅花。"
+        },
+        {
+          "id": "D",
+          "text": "因为考试会锁课",
+          "explain": "本课程不锁课。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "取用思路必须声明。",
+      "chapter": "格局与用神分析",
+      "lessonId": "s8-l05",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q09",
+      "type": "judge",
+      "question": "流日判断可以替代原局判断。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "流日只是更细的时间层，不能替代原局。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "层次应当从原局看起。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "流日不替代原局。",
+      "chapter": "大运与流年分析",
+      "lessonId": "s8-l06",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q10",
+      "type": "single",
+      "question": "教学盘月柱丙寅，月令通常指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "寅",
+          "explain": "月令通常指月支。"
+        },
+        {
+          "id": "B",
+          "text": "丙",
+          "explain": "「丙」需要对照本题标准答案判断是否成立，不能只看字面。"
+        },
+        {
+          "id": "C",
+          "text": "戊",
+          "explain": "「戊」需要对照本题标准答案判断是否成立，不能只看字面。"
+        },
+        {
+          "id": "D",
+          "text": "申",
+          "explain": "「申」需要对照本题标准答案判断是否成立，不能只看字面。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "月令看月支。",
+      "chapter": "五行旺衰综合分析",
+      "lessonId": "s8-l04",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q11",
+      "type": "multiple",
+      "question": "研读八字案例时应当做到哪些？",
+      "options": [
+        {
+          "id": "A",
+          "text": "标明是否为教学示范",
+          "explain": "避免冒充真实命盘。"
+        },
+        {
+          "id": "B",
+          "text": "按步骤写出依据",
+          "explain": "过程可以复核。"
+        },
+        {
+          "id": "C",
+          "text": "把结论写成绝对命运",
+          "explain": "结论应保持条件性。"
+        },
+        {
+          "id": "D",
+          "text": "引入六爻世爻替换日主",
+          "explain": "八字案例不使用世爻。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "案例要标明性质并写出依据。",
+      "chapter": "八字真实案例研读",
+      "lessonId": "s8-l07",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q12",
+      "type": "single",
+      "question": "八字排盘检查发现月柱错误，下一步是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "先改正月柱再分析",
+          "explain": "月令依赖月柱。"
+        },
+        {
+          "id": "B",
+          "text": "继续定格局",
+          "explain": "错盘上的格局不可靠。"
+        },
+        {
+          "id": "C",
+          "text": "改用梅花起卦",
+          "explain": "不能用梅花替换八字排盘。"
+        },
+        {
+          "id": "D",
+          "text": "删除日主",
+          "explain": "日主仍要保留，但须先改错。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "先改正排盘。",
+      "chapter": "八字排盘检查",
+      "lessonId": "s8-l02",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q13",
+      "type": "judge",
+      "question": "格局与用神可以互相取消，只保留其中一个名称。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "格局与用神应当互相参照。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "二者关注点不同，不能互相取消。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "格局与用神互相参照。",
+      "chapter": "格局与用神分析",
+      "lessonId": "s8-l05",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q14",
+      "type": "single",
+      "question": "综合分析的结论应当怎样写？",
+      "options": [
+        {
+          "id": "A",
+          "text": "写成有条件的归纳，并说明非科学定论",
+          "explain": "传统命理判断不是科学定论。"
+        },
+        {
+          "id": "B",
+          "text": "写成不可讨论的科学结论",
+          "explain": "本课程不这样定性。"
+        },
+        {
+          "id": "C",
+          "text": "只写一个吉字",
+          "explain": "「只写一个吉字」需要对照本题标准答案判断是否成立，不能只看字面。"
+        },
+        {
+          "id": "D",
+          "text": "改用卦辞代替全部步骤",
+          "explain": "八字分析不靠卦辞完成。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "结论保持条件性。",
+      "chapter": "建立完整的八字分析流程",
+      "lessonId": "s8-l01",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q15",
+      "type": "single",
+      "question": "日支辰对日主戊土的意义，首先是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "辰中藏土，可讨论日主有根",
+          "explain": "日支不是日主，但可看通根。"
+        },
+        {
+          "id": "B",
+          "text": "辰就是日主",
+          "explain": "日主是戊，不是辰。"
+        },
+        {
+          "id": "C",
+          "text": "辰是世爻",
+          "explain": "世爻属于六爻。"
+        },
+        {
+          "id": "D",
+          "text": "辰是体卦",
+          "explain": "体卦属于梅花。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "日支可看根气。",
+      "chapter": "五行旺衰综合分析",
+      "lessonId": "s8-l04",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q16",
+      "type": "judge",
+      "question": "年干甲木在戊土日主的盘中，可以改称为日主。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "日主只是日柱天干，年干不能改称日主。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "甲是年干，对戊而言是七杀。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "日主不能改成年干。",
+      "chapter": "日主与十神综合判断",
+      "lessonId": "s8-l03",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q17",
+      "type": "single",
+      "question": "岁运分析主要看岁运对什么的作用？",
+      "options": [
+        {
+          "id": "A",
+          "text": "原局用神",
+          "explain": "岁运要看对用神的生克冲合。"
+        },
+        {
+          "id": "B",
+          "text": "世爻",
+          "explain": "世爻属于六爻。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦属于梅花。"
+        },
+        {
+          "id": "D",
+          "text": "只看生肖",
+          "explain": "生肖不是岁运分析的中心。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "岁运看用神。",
+      "chapter": "大运与流年分析",
+      "lessonId": "s8-l06",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q18",
+      "type": "multiple",
+      "question": "下列哪些不属于八字综合分析的步骤？",
+      "options": [
+        {
+          "id": "A",
+          "text": "定世应",
+          "explain": "世应属于六爻。"
+        },
+        {
+          "id": "B",
+          "text": "定体用",
+          "explain": "体用属于梅花。"
+        },
+        {
+          "id": "C",
+          "text": "核对四柱",
+          "explain": "这是八字步骤。"
+        },
+        {
+          "id": "D",
+          "text": "列出十神",
+          "explain": "这是八字步骤。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ],
+      "explanation": "八字综合分析不走世应和体用。",
+      "chapter": "建立完整的八字分析流程",
+      "lessonId": "s8-l01",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q19",
+      "type": "single",
+      "question": "戊土日主，时干庚金，庚对戊是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "食神",
+          "explain": "土生金，戊阳庚阳，为食神。"
+        },
+        {
+          "id": "B",
+          "text": "伤官",
+          "explain": "伤官要求阴阳不同。"
+        },
+        {
+          "id": "C",
+          "text": "正官",
+          "explain": "正官是克日主的木。"
+        },
+        {
+          "id": "D",
+          "text": "偏财",
+          "explain": "偏财是日主所克的水。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "戊见庚为食神。",
+      "chapter": "日主与十神综合判断",
+      "lessonId": "s8-l03",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q20",
+      "type": "judge",
+      "question": "八字综合分析可以把六爻月破术语直接当作月令。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "月破是六爻术语，月令是八字月支，二者不同。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "不能把六爻术语替换八字月令。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "月令与月破不是同一个概念。",
+      "chapter": "五行旺衰综合分析",
+      "lessonId": "s8-l04",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q21",
+      "type": "single",
+      "question": "教学盘年柱甲子、日主戊土，甲对戊是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "七杀",
+          "explain": "木克土，甲阳戊阳，为七杀。"
+        },
+        {
+          "id": "B",
+          "text": "正官",
+          "explain": "正官要求阴阳不同。"
+        },
+        {
+          "id": "C",
+          "text": "食神",
+          "explain": "食神是日主所生。"
+        },
+        {
+          "id": "D",
+          "text": "比肩",
+          "explain": "比肩与日主同类。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "戊见甲为七杀。",
+      "chapter": "日主与十神综合判断",
+      "lessonId": "s8-l03",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q22",
+      "type": "single",
+      "question": "排盘检查中，年柱通常先核对哪一个界限？",
+      "options": [
+        {
+          "id": "A",
+          "text": "立春",
+          "explain": "通行年柱以立春为界。"
+        },
+        {
+          "id": "B",
+          "text": "公历元旦",
+          "explain": "公历元旦不是通行八字换年点。"
+        },
+        {
+          "id": "C",
+          "text": "只看农历初一",
+          "explain": "农历初一不是八字换年的通行规则。"
+        },
+        {
+          "id": "D",
+          "text": "先看世爻",
+          "explain": "世爻不属于八字排盘。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "年柱看立春。",
+      "chapter": "八字排盘检查",
+      "lessonId": "s8-l02",
+      "stageId": "s8",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s8-bazi-q23",
+      "type": "judge",
+      "question": "教学盘日柱为戊辰时，日主是戊土。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "日主取日柱天干，日柱戊辰的日主是戊，五行属土。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "日主确实是日柱天干戊，这一判断成立。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "日主是日柱天干，戊辰日的日主为戊土。",
+      "chapter": "日主与十神综合判断",
+      "lessonId": "s8-l03",
+      "stageId": "s8",
+      "difficulty": "easy"
+    },
+    {
+      "id": "exam-s8-bazi-q24",
+      "type": "judge",
+      "question": "月令通常指月柱的地支。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "通行教学中，月令通常指月支，例如寅月以寅为月令。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "月令看的是月支，不是月干，所以这一判断成立。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "月令通常指月支。",
+      "chapter": "五行旺衰综合分析",
+      "lessonId": "s8-l04",
+      "stageId": "s8",
+      "difficulty": "easy"
     }
   ]
 }

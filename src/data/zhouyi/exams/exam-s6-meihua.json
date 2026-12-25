@@ -13,31 +13,32 @@
         {
           "id": "A",
           "text": "体用",
-          "explain": "正确。"
+          "explain": "「体用」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "世应",
-          "explain": "六爻。"
+          "explain": "「世应」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "日主",
-          "explain": "八字。"
+          "explain": "「日主」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "命宫",
-          "explain": "紫微。"
+          "explain": "「命宫」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体用。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "体卦与用卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l06"
     },
     {
       "id": "exam-s6-meihua-q02",
@@ -47,31 +48,32 @@
         {
           "id": "A",
           "text": "1",
-          "explain": "正确。"
+          "explain": "「1」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "8",
-          "explain": "坤。"
+          "explain": "「8」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "3",
-          "explain": "离。"
+          "explain": "「3」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "6",
-          "explain": "坎。"
+          "explain": "「6」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "时间起卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
     },
     {
       "id": "exam-s6-meihua-q03",
@@ -81,31 +83,32 @@
         {
           "id": "A",
           "text": "8",
-          "explain": "正确。"
+          "explain": "「8」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "1",
-          "explain": "乾。"
+          "explain": "「1」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "2",
-          "explain": "兑。"
+          "explain": "「2」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "4",
-          "explain": "震。"
+          "explain": "「4」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "时间起卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
     },
     {
       "id": "exam-s6-meihua-q04",
@@ -115,21 +118,22 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "体系如此。"
+          "explain": "「正确」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "正是如此。"
+          "explain": "「错误」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "边界。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "梅花易数的起源与基本原理",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l01"
     },
     {
       "id": "exam-s6-meihua-q05",
@@ -139,31 +143,32 @@
         {
           "id": "A",
           "text": "用卦",
-          "explain": "正确。"
+          "explain": "「用卦」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "体卦",
-          "explain": "体是另一方。"
+          "explain": "「体卦」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "世爻",
-          "explain": "六爻。"
+          "explain": "「世爻」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "日主",
-          "explain": "八字。"
+          "explain": "「日主」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体用。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "体卦与用卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l06"
     },
     {
       "id": "exam-s6-meihua-q06",
@@ -173,31 +178,32 @@
         {
           "id": "A",
           "text": "八",
-          "explain": "正确。"
+          "explain": "「八」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "零",
-          "explain": "无此卦。"
+          "explain": "「零」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "九",
-          "explain": "不是。"
+          "explain": "「九」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "一",
-          "explain": "不是。"
+          "explain": "「一」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "余零。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "时间起卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
     },
     {
       "id": "exam-s6-meihua-q07",
@@ -207,31 +213,32 @@
         {
           "id": "A",
           "text": "六",
-          "explain": "正确。"
+          "explain": "「六」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "八",
-          "explain": "那是取卦。"
+          "explain": "「八」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "十",
-          "explain": "不是。"
+          "explain": "「十」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "十二",
-          "explain": "不是。"
+          "explain": "「十二」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "动爻。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "时间起卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
     },
     {
       "id": "exam-s6-meihua-q08",
@@ -241,31 +248,32 @@
         {
           "id": "A",
           "text": "用对体有生扶",
-          "explain": "正确。"
+          "explain": "「用对体有生扶」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "用克体",
-          "explain": "不是。"
+          "explain": "「用克体」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "体克用",
-          "explain": "不是。"
+          "explain": "「体克用」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "世克应",
-          "explain": "六爻。"
+          "explain": "「世克应」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "生克。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "五行生克",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l08"
     },
     {
       "id": "exam-s6-meihua-q09",
@@ -275,21 +283,22 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "必须事先固定。"
+          "explain": "「正确」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "正确。"
+          "explain": "「错误」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "规则。",
+      "explanation": "本题标准答案是B。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "数字起卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l04"
     },
     {
       "id": "exam-s6-meihua-q10",
@@ -299,56 +308,57 @@
         {
           "id": "A",
           "text": "二三四与三四五",
-          "explain": "正确。"
+          "explain": "「二三四与三四五」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "初二三",
-          "explain": "不是。"
+          "explain": "「初二三」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "四五上",
-          "explain": "不是。"
+          "explain": "「四五上」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "只取世应",
-          "explain": "六爻。"
+          "explain": "「只取世应」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "互卦。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "互卦与变卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l07"
     },
     {
       "id": "exam-s6-meihua-q11",
       "type": "multiple",
-      "question": "梅花常见起卦包括？请选择全部正确选项。",
+      "question": "梅花常见起卦包括？",
       "options": [
         {
           "id": "A",
           "text": "时间",
-          "explain": "正确。"
+          "explain": "「时间」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "数字",
-          "explain": "正确。"
+          "explain": "「数字」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "C",
           "text": "外应",
-          "explain": "正确。"
+          "explain": "「外应」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "D",
           "text": "只排大运",
-          "explain": "不是。"
+          "explain": "「只排大运」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
@@ -356,10 +366,11 @@
         "B",
         "C"
       ],
-      "explanation": "起卦。",
+      "explanation": "本题标准答案是A、B、C。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "梅花易数的起源与基本原理",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l01"
     },
     {
       "id": "exam-s6-meihua-q12",
@@ -369,31 +380,32 @@
         {
           "id": "A",
           "text": "水",
-          "explain": "正确。"
+          "explain": "「水」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "火",
-          "explain": "离。"
+          "explain": "「火」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "艮。"
+          "explain": "「山」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "兑。"
+          "explain": "「泽」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "取象。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "八卦取象",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l02"
     },
     {
       "id": "exam-s6-meihua-q13",
@@ -403,31 +415,32 @@
         {
           "id": "A",
           "text": "火",
-          "explain": "正确。"
+          "explain": "「火」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "水",
-          "explain": "坎。"
+          "explain": "「水」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "雷",
-          "explain": "震。"
+          "explain": "「雷」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "风",
-          "explain": "巽。"
+          "explain": "「风」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "取象。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "八卦取象",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l02"
     },
     {
       "id": "exam-s6-meihua-q14",
@@ -437,21 +450,22 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "不可改写。"
+          "explain": "「正确」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "正确。"
+          "explain": "「错误」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "外应。",
+      "explanation": "本题标准答案是B。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "外应起卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l05"
     },
     {
       "id": "exam-s6-meihua-q15",
@@ -461,31 +475,32 @@
         {
           "id": "A",
           "text": "体泄于用",
-          "explain": "正确。"
+          "explain": "「体泄于用」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "用生体",
-          "explain": "方向相反。"
+          "explain": "「用生体」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "比和",
-          "explain": "不是。"
+          "explain": "「比和」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "世应相冲",
-          "explain": "六爻。"
+          "explain": "「世应相冲」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "生克。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "五行生克",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l08"
     },
     {
       "id": "exam-s6-meihua-q16",
@@ -495,31 +510,32 @@
         {
           "id": "A",
           "text": "体用五行相同",
-          "explain": "正确。"
+          "explain": "「体用五行相同」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "世应相同",
-          "explain": "不是。"
+          "explain": "「世应相同」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "日主相同",
-          "explain": "不是。"
+          "explain": "「日主相同」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "年柱相同",
-          "explain": "不是。"
+          "explain": "「年柱相同」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "比和。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "五行生克",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l08"
     },
     {
       "id": "exam-s6-meihua-q17",
@@ -529,21 +545,22 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "课程要求。"
+          "explain": "「正确」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "必须如此。"
+          "explain": "「错误」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "应期。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "应期推断",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l11"
     },
     {
       "id": "exam-s6-meihua-q18",
@@ -553,56 +570,57 @@
         {
           "id": "A",
           "text": "动爻阴阳改变",
-          "explain": "正确。"
+          "explain": "「动爻阴阳改变」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "日主改变",
-          "explain": "不是。"
+          "explain": "「日主改变」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "命宫改变",
-          "explain": "不是。"
+          "explain": "「命宫改变」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "年柱改变",
-          "explain": "不是。"
+          "explain": "「年柱改变」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "变卦。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "互卦与变卦",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l07"
     },
     {
       "id": "exam-s6-meihua-q19",
       "type": "multiple",
-      "question": "梅花综合分析应包括？请选择全部正确选项。",
+      "question": "梅花综合分析应包括？",
       "options": [
         {
           "id": "A",
           "text": "体用",
-          "explain": "正确。"
+          "explain": "「体用」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "生克",
-          "explain": "正确。"
+          "explain": "「生克」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "C",
           "text": "卦象",
-          "explain": "正确。"
+          "explain": "「卦象」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "D",
           "text": "先装六亲",
-          "explain": "不是梅花步骤。"
+          "explain": "「先装六亲」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
@@ -610,10 +628,11 @@
         "B",
         "C"
       ],
-      "explanation": "综合。",
+      "explanation": "本题标准答案是A、B、C。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "梅花易数体用与卦象综合分析",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s8-l12"
     },
     {
       "id": "exam-s6-meihua-q20",
@@ -623,406 +642,379 @@
         {
           "id": "A",
           "text": "雷",
-          "explain": "正确。"
+          "explain": "「雷」符合本题所考查的通行规则，因此是正确选项。判断依据见题目解析。"
         },
         {
           "id": "B",
           "text": "风",
-          "explain": "巽。"
+          "explain": "「风」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "艮。"
+          "explain": "「山」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "兑。"
+          "explain": "「泽」不符合本题所考查的通行规则，因此不是正确选项。不要把它与标准答案混为一谈。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "取象。",
+      "explanation": "本题标准答案是A。请对照各选项解析，回到本阶段课程中的通行规则。",
       "chapter": "八卦取象",
       "difficulty": "medium",
-      "stageId": "s6"
+      "stageId": "s6",
+      "lessonId": "s6b-l02"
     },
     {
-      "id": "exam-s6-meihua-q21",
-      "type": "judge",
-      "question": "判断：梅花分析的核心是。 正确答案是「体用」。",
+      "id": "exam-s6-meihua-n21",
+      "type": "single",
+      "question": "梅花易数的分析中心是什么？",
       "options": [
         {
           "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "text": "体卦与用卦",
+          "explain": "梅花以体用为中心。"
         },
         {
           "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "text": "日主",
+          "explain": "日主属于八字。"
+        },
+        {
+          "id": "C",
+          "text": "世爻与应爻",
+          "explain": "世应属于六爻。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫属于紫微。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体用。",
+      "explanation": "梅花看体用。",
       "chapter": "体卦与用卦",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l06",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q22",
+      "id": "exam-s6-meihua-n22",
       "type": "judge",
-      "question": "判断：先天数中乾为。 正确答案是「1」。",
+      "question": "梅花易数通常要先装六亲，再定体用。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "explain": "梅花通常不装六亲，而是先定体用。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "explain": "六亲属于六爻，梅花先定体用。"
         }
       ],
       "answer": [
-        "A"
+        "B"
       ],
-      "explanation": "先天数。",
-      "chapter": "时间起卦",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q23",
-      "type": "judge",
-      "question": "判断：先天数中坤为。 正确答案是「8」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "先天数。",
-      "chapter": "时间起卦",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q24",
-      "type": "judge",
-      "question": "判断：梅花通常不装六亲世应。 正确答案是「正确」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "边界。",
+      "explanation": "梅花不走六亲装卦。",
       "chapter": "梅花易数的起源与基本原理",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l01",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q25",
-      "type": "judge",
-      "question": "判断：有动爻的一方通常为。 正确答案是「用卦」。",
+      "id": "exam-s6-meihua-n23",
+      "type": "single",
+      "question": "先天数中，离卦为几？",
       "options": [
         {
           "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "text": "三",
+          "explain": "通行先天数离为三。"
         },
         {
           "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "text": "一",
+          "explain": "「一」需要对照本题标准答案判断是否成立，不能只看字面。"
+        },
+        {
+          "id": "C",
+          "text": "六",
+          "explain": "「六」需要对照本题标准答案判断是否成立，不能只看字面。"
+        },
+        {
+          "id": "D",
+          "text": "八",
+          "explain": "「八」需要对照本题标准答案判断是否成立，不能只看字面。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体用。",
-      "chapter": "体卦与用卦",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q26",
-      "type": "judge",
-      "question": "判断：余数除八得零时，上卦下卦按。 正确答案是「八」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "余零。",
+      "explanation": "离三。",
       "chapter": "时间起卦",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l03",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q27",
-      "type": "judge",
-      "question": "判断：动爻余数除以。 正确答案是「六」。",
+      "id": "exam-s6-meihua-n24",
+      "type": "single",
+      "question": "除八取卦时，余数为零应当按几计？",
       "options": [
         {
           "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "text": "八",
+          "explain": "余零按八计，对应坤。"
         },
         {
           "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "text": "零",
+          "explain": "没有零对应的卦。"
+        },
+        {
+          "id": "C",
+          "text": "九",
+          "explain": "九不是八卦取数。"
+        },
+        {
+          "id": "D",
+          "text": "一",
+          "explain": "余零不是按一计。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "动爻。",
+      "explanation": "余零作八。",
       "chapter": "时间起卦",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l03",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q28",
+      "id": "exam-s6-meihua-n25",
       "type": "judge",
-      "question": "判断：用生体通常表示。 正确答案是「用对体有生扶」。",
+      "question": "起卦规则可以在算出结果以后再改。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "explain": "规则必须事先约定，不能事后改。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "explain": "事后改规则就无法复核。"
         }
       ],
       "answer": [
-        "A"
+        "B"
       ],
-      "explanation": "生克。",
-      "chapter": "五行生克",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q29",
-      "type": "judge",
-      "question": "判断：起卦规则可以算完后再改。 正确答案是「错误」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "规则。",
+      "explanation": "规则事先固定。",
       "chapter": "数字起卦",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l04",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q30",
-      "type": "judge",
-      "question": "判断：互卦取本卦哪些爻。 正确答案是「二三四与三四五」。",
+      "id": "exam-s6-meihua-n26",
+      "type": "single",
+      "question": "有动爻的经卦通常定为？",
       "options": [
         {
           "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "text": "用卦",
+          "explain": "动爻所在的经卦为用。"
         },
         {
           "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "text": "体卦",
+          "explain": "体卦是无动爻的一方。"
+        },
+        {
+          "id": "C",
+          "text": "世爻",
+          "explain": "世爻是六爻概念。"
+        },
+        {
+          "id": "D",
+          "text": "日主",
+          "explain": "日主是八字概念。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "互卦。",
-      "chapter": "互卦与变卦",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "explanation": "动则为用。",
+      "chapter": "体卦与用卦",
+      "lessonId": "s6b-l06",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q31",
-      "type": "judge",
-      "question": "判断：梅花常见起卦包括。请选择全部正确选项。 正确答案是「时间」。",
+      "id": "exam-s6-meihua-n27",
+      "type": "single",
+      "question": "体为离火、用为坎水，关系是？",
       "options": [
         {
           "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "text": "用克体",
+          "explain": "水克火，用克体。"
         },
         {
           "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "text": "用生体",
+          "explain": "「用生体」需要对照本题标准答案判断是否成立，不能只看字面。"
+        },
+        {
+          "id": "C",
+          "text": "比和",
+          "explain": "水与火五行不同。"
+        },
+        {
+          "id": "D",
+          "text": "体克用",
+          "explain": "「体克用」需要对照本题标准答案判断是否成立，不能只看字面。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "起卦。",
-      "chapter": "梅花易数的起源与基本原理",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q32",
-      "type": "judge",
-      "question": "判断：坎的基本象是。 正确答案是「水」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "取象。",
-      "chapter": "八卦取象",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q33",
-      "type": "judge",
-      "question": "判断：离的基本象是。 正确答案是「火」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "取象。",
-      "chapter": "八卦取象",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q34",
-      "type": "judge",
-      "question": "判断：外应记录可以事后改写原始见闻。 正确答案是「错误」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "外应。",
-      "chapter": "外应起卦",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q35",
-      "type": "judge",
-      "question": "判断：体生用通常表示。 正确答案是「体泄于用」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "生克。",
+      "explanation": "用克体。",
       "chapter": "五行生克",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l08",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q36",
+      "id": "exam-s6-meihua-n28",
+      "type": "multiple",
+      "question": "梅花常见起卦方式包括哪些？",
+      "options": [
+        {
+          "id": "A",
+          "text": "时间起卦",
+          "explain": "时间是常见方式。"
+        },
+        {
+          "id": "B",
+          "text": "数字起卦",
+          "explain": "数字是常见方式。"
+        },
+        {
+          "id": "C",
+          "text": "外应起卦",
+          "explain": "外应也是常见方式。"
+        },
+        {
+          "id": "D",
+          "text": "只排八字大运",
+          "explain": "大运属于八字，不是梅花起卦。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "梅花可用时间、数字或外应起卦。",
+      "chapter": "梅花易数的起源与基本原理",
+      "lessonId": "s6b-l01",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n29",
       "type": "judge",
-      "question": "判断：比和是指。 正确答案是「体用五行相同」。",
+      "question": "外应记录可以在看到结果后改写原始见闻。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "explain": "外应必须当场记录，不能事后改写。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "explain": "事后改写就无法复核。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "外应须当场记录。",
+      "chapter": "外应起卦",
+      "lessonId": "s6b-l05",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n30",
+      "type": "single",
+      "question": "互卦主要取本卦哪些爻？",
+      "options": [
+        {
+          "id": "A",
+          "text": "二三四爻与三四五爻",
+          "explain": "这是通行互卦取法。"
+        },
+        {
+          "id": "B",
+          "text": "初爻到三爻",
+          "explain": "那是下卦，不是互卦。"
+        },
+        {
+          "id": "C",
+          "text": "四爻到上爻",
+          "explain": "那是上卦，不是互卦。"
+        },
+        {
+          "id": "D",
+          "text": "只取世应",
+          "explain": "世应属于六爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "互卦取中间四爻。",
+      "chapter": "互卦与变卦",
+      "lessonId": "s6b-l07",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n31",
+      "type": "single",
+      "question": "体用五行相同，称为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "比和",
+          "explain": "五行相同为比和。"
+        },
+        {
+          "id": "B",
+          "text": "用克体",
+          "explain": "比和不是相克。"
+        },
+        {
+          "id": "C",
+          "text": "体生用",
+          "explain": "比和不是相生。"
+        },
+        {
+          "id": "D",
+          "text": "月破",
+          "explain": "月破是六爻术语。"
         }
       ],
       "answer": [
@@ -1030,56 +1022,34 @@
       ],
       "explanation": "比和。",
       "chapter": "五行生克",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l08",
+      "stageId": "s6",
+      "difficulty": "medium"
     },
     {
-      "id": "exam-s6-meihua-q37",
+      "id": "exam-s6-meihua-n32",
       "type": "judge",
-      "question": "判断：应期推断必须声明所用规则，且不能说成必然日期。 正确答案是「正确」。",
+      "question": "应期可以说成必然发生的日期。",
       "options": [
         {
           "id": "A",
           "text": "正确",
-          "explain": "与原题标准答案一致。"
+          "explain": "应期只是传统推断方法，不能说成必然日期。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
+          "explain": "应期必须声明规则，并且保持条件性。"
         }
       ],
       "answer": [
-        "A"
+        "B"
       ],
-      "explanation": "应期。",
+      "explanation": "应期不是必然日期。",
       "chapter": "应期推断",
-      "difficulty": "medium",
-      "stageId": "s6"
-    },
-    {
-      "id": "exam-s6-meihua-q38",
-      "type": "judge",
-      "question": "判断：变卦由什么产生。 正确答案是「动爻阴阳改变」。",
-      "options": [
-        {
-          "id": "A",
-          "text": "正确",
-          "explain": "与原题标准答案一致。"
-        },
-        {
-          "id": "B",
-          "text": "错误",
-          "explain": "该判断与标准答案相符，不能判错。"
-        }
-      ],
-      "answer": [
-        "A"
-      ],
-      "explanation": "变卦。",
-      "chapter": "互卦与变卦",
-      "difficulty": "medium",
-      "stageId": "s6"
+      "lessonId": "s6b-l11",
+      "stageId": "s6",
+      "difficulty": "medium"
     }
   ]
 }

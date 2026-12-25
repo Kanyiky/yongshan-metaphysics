@@ -22,6 +22,31 @@
     return map;
   }
 
+  function formatBeijing(iso) {
+    if (!iso) return "";
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return String(iso);
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(date);
+    const get = (type) => (parts.find((part) => part.type === type) || {}).value || "";
+    return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}`;
+  }
+
+  function examHistoryText(rec) {
+    if (!rec) return "尚无考试记录，可直接开始。";
+    const count = (rec.history || []).length;
+    const subjective = (rec.history || []).some((item) => item.kind === "subjective") || rec.latestScore == null;
+    if (subjective && rec.latestScore == null) return `已提交推演 · 共 ${count} 次`;
+    return `最高成绩 ${rec.bestScore} · 最近成绩 ${rec.latestScore} · 已考 ${count} 次`;
+  }
+
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, (ch) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -97,8 +122,9 @@
     }
     root.querySelectorAll("[data-exam-id]").forEach((box) => {
       const rec = state.examRecords[box.getAttribute("data-exam-id")];
-      box.querySelector("[data-exam-best]").textContent = rec && rec.bestScore != null ? "最高 " + rec.bestScore : "最高 —";
-      box.querySelector("[data-exam-latest]").textContent = rec && rec.latestScore != null ? "最近 " + rec.latestScore : "最近 —";
+      const subjective = rec && rec.latestScore == null;
+      box.querySelector("[data-exam-best]").textContent = subjective ? "已提交推演" : (rec && rec.bestScore != null ? "最高 " + rec.bestScore : "最高 —");
+      box.querySelector("[data-exam-latest]").textContent = subjective ? "共 " + ((rec.history || []).length) + " 次" : (rec && rec.latestScore != null ? "最近 " + rec.latestScore : "最近 —");
     });
     renderFlags();
   }
@@ -113,9 +139,7 @@
       const rec = state.examRecords[row.getAttribute("data-exam-id")];
       const side = row.querySelector("[data-exam-score]");
       if (!side) return;
-      side.textContent = rec && rec.latestScore != null
-        ? "最高 " + rec.bestScore + " · 最近 " + rec.latestScore
-        : "尚未考试";
+      side.textContent = rec ? examHistoryText(rec).replace("尚无考试记录，可直接开始。", "尚未考试") : "尚未考试";
     });
   }
 
@@ -249,9 +273,7 @@
     const S = store();
     const rec = S.read().examRecords[examId];
     const line = document.getElementById("exam-history-line");
-    line.textContent = rec
-      ? `最高成绩 ${rec.bestScore} · 最近成绩 ${rec.latestScore} · 已考 ${(rec.history || []).length} 次`
-      : "尚无考试记录，可直接开始。";
+    line.textContent = examHistoryText(rec);
 
     if (kind === "subjective") {
       const box = document.getElementById("exam-essay");
@@ -367,10 +389,7 @@
         kind: "objective"
       });
       form.querySelector("button[type=submit]").disabled = true;
-      const latest = S.read().examRecords[examId];
-      line.textContent = latest
-        ? `最高成绩 ${latest.bestScore} · 最近成绩 ${latest.latestScore} · 已考 ${(latest.history || []).length} 次`
-        : line.textContent;
+      line.textContent = examHistoryText(S.read().examRecords[examId]);
       result.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
@@ -462,7 +481,10 @@
       ? exams.map((item) => {
           const info = examMeta[item.examId] || { title: item.examId };
           const latest = (item.history && item.history[0]) || {};
-          return `<p>${escapeHtml(info.title)} · 最高 ${item.bestScore == null ? "—" : item.bestScore} · 最近 ${item.latestScore == null ? "已提交推演" : item.latestScore} · ${escapeHtml(latest.takenAt || "")}</p>`;
+          const scoreText = item.latestScore == null
+            ? `已提交推演 · 共 ${(item.history || []).length} 次`
+            : `最高 ${item.bestScore} · 最近 ${item.latestScore}`;
+          return `<p>${escapeHtml(info.title)} · ${scoreText} · ${escapeHtml(formatBeijing(latest.takenAt))}</p>`;
         }).join("")
       : `<p class="zhouyi-empty">尚无考试记录。</p>`;
   }

@@ -55,12 +55,14 @@ function paras(value) {
 
         {lesson.quotes && lesson.quotes.length > 0 && (
           <>
-            <h2>原文与白话</h2>
+            <h2>原文、白话与注解</h2>
             {lesson.quotes.map((quote) => (
               <blockquote class="zhouyi-quote">
-                <p>{quote.kind === "commentary" ? "【后世注解】" : "【原文】"}{quote.text}</p>
-                <small>{quote.source}</small>
-                {quote.vernacular && <p>白话：{quote.vernacular}</p>}
+                <p><strong>{quote.kind === "commentary" ? "后世注解" : "原文"}</strong></p>
+                <p>{quote.text}</p>
+                <small>出处：{quote.source}</small>
+                {quote.vernacular && <p><strong>白话解释</strong>：{quote.vernacular}</p>}
+                {quote.studyNote && <p><strong>学习说明</strong>：{quote.studyNote}</p>}
               </blockquote>
             ))}
           </>
