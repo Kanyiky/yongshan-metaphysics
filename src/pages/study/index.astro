@@ -1,0 +1,3063 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const tiers = [
+  {
+    id: "foundation",
+    number: "01",
+    label: "THE FOUNDATION",
+    title: "术数通识",
+    description: "认识传统术数的文献源流、基本概念与方法结构。",
+    courses: [
+      { id: "shu-shu-intro", title: "术数概论", description: "术数的历史分类、理论基础与研习方法。", count: "6 节", status: "available" },
+      { id: "yin-yang-wuxing", title: "阴阳与五行", description: "阴阳关系、五行属性及生克制化。", count: "待编写", status: "pending" },
+      { id: "ganzhi", title: "天干与地支", description: "干支结构、阴阳属性与六十甲子。", count: "待编写", status: "pending" },
+      { id: "xiang-shu", title: "象数思维", description: "象、数、理及其在不同术数体系中的运用。", count: "待编写", status: "pending" }
+    ]
+  },
+  {
+    id: "yixue",
+    number: "02",
+    label: "THE I CHING",
+    title: "易学基础",
+    description: "从《周易》的文本结构与卦象体系，建立易学基础。",
+    courses: [
+      { id: "zhouyi", title: "《周易》入门", description: "经、传结构与《周易》的基本阅读方法。", count: "待编写", status: "pending" },
+      { id: "bagua", title: "八卦与卦象", description: "八卦符号、卦象结构及取象规则。", count: "待编写", status: "pending" },
+      { id: "liushisi", title: "六十四卦", description: "上下卦组合、卦序与卦体结构。", count: "待编写", status: "pending" },
+      { id: "guaci", title: "卦辞与爻辞", description: "原文释读、爻位关系与文本理解。", count: "待编写", status: "pending" }
+    ]
+  },
+  {
+    id: "branches",
+    number: "03",
+    label: "SPECIALIZED STUDIES",
+    title: "分支研修",
+    description: "在共同基础之上，分别进入不同术数门类。",
+    courses: [
+      { id: "meihua", title: "梅花易数", description: "起卦、体用、卦象与传统推演方法。", count: "待编写", status: "pending" },
+      { id: "liuyao", title: "六爻卜筮", description: "纳甲、装卦、六亲、世应与卦例。", count: "待编写", status: "pending" },
+      { id: "bazi", title: "四柱命理", description: "四柱结构、十神、格局与运程体系。", count: "待编写", status: "pending" },
+      { id: "fengshui", title: "传统堪舆", description: "峦头、理气、方位与相关文献。", count: "待编写", status: "pending" }
+    ]
+  }
+];
+---
+
+<SiteLayout
+  title="诸术研修 · 庸善文化"
+  description="从术数通识、易学基础到分支研修，系统学习传统术数知识。"
+>
+  <main class="inner-page study-page">
+    <header class="inner-topbar study-topbar">
+      <a class="inner-brand" href="/">庸善文化</a>
+      <nav class="inner-nav" aria-label="主导航">
+        <a class="active" href="/study/">诸术研修</a>
+        <a href="/divination/">卦象推演</a>
+        <a href="/library/">术数典籍</a>
+      </nav>
+    </header>
+
+    <section class="study-intro">
+      <div>
+        <p class="study-eyebrow">YONGSHAN CULTURE <i></i> STUDY</p>
+        <h1>诸术研修</h1>
+        <p class="study-intro-sub">由理入术 · 循序研习</p>
+        <p class="study-intro-desc">
+          从基础理论到具体术数体系。<br />
+          以文献为据，以概念为纲，逐层深入。
+        </p>
+      </div>
+      <div class="study-intro-aside">
+        <span>THE STUDY PATH</span>
+        <strong>三阶</strong>
+        <i></i>
+        <small>通识 · 易学 · 分支</small>
+      </div>
+    </section>
+
+    <nav class="study-stage-nav" aria-label="研修层级">
+      <a href="#study-foundation"><span>01</span>术数通识</a>
+      <i></i>
+      <a href="#study-yixue"><span>02</span>易学基础</a>
+      <i></i>
+      <a href="#study-branches"><span>03</span>分支研修</a>
+    </nav>
+
+    <section class="study-resume" id="study-resume" hidden aria-live="polite">
+      <div class="resume-symbol">续</div>
+      <div class="resume-information">
+        <span>CONTINUE READING</span>
+        <h2 id="resume-course">术数概论</h2>
+        <p id="resume-chapter">第一节</p>
+      </div>
+      <div class="resume-progress">
+        <div><span id="resume-progress-text">学习进度 0%</span><span id="resume-progress-count">0 / 6</span></div>
+        <div class="resume-track"><span id="resume-progress-bar"></span></div>
+      </div>
+      <button type="button" data-resume>继续研修 <span>↗</span></button>
+    </section>
+
+    <section class="study-curriculum">
+      <div class="curriculum-heading">
+        <div>
+          <p class="study-eyebrow">CURRICULUM</p>
+          <h2>研修体系</h2>
+        </div>
+        <p>从基础到专项<br />逐层建立知识结构</p>
+      </div>
+
+      {tiers.map((tier) => (
+        <section class="study-tier" id={`study-${tier.id}`}>
+          <div class="tier-heading">
+            <span class="tier-number">{tier.number}</span>
+            <div>
+              <span class="tier-label">{tier.label}</span>
+              <h3>{tier.title}</h3>
+              <p>{tier.description}</p>
+            </div>
+          </div>
+
+          <div class="tier-course-list">
+            {tier.courses.map((course, index) => (
+              course.status === "available" ? (
+                <button class="study-course course-available" type="button" data-course={course.id}>
+                  <span class="course-order">{String(index + 1).padStart(2, "0")}</span>
+                  <span class="course-information">
+                    <strong>{course.title}</strong>
+                    <small>{course.description}</small>
+                  </span>
+                  <span class="course-count">{course.count}</span>
+                  <span class="course-enter" aria-hidden="true">↗</span>
+                </button>
+              ) : (
+                <div class="study-course course-pending" aria-disabled="true">
+                  <span class="course-order">{String(index + 1).padStart(2, "0")}</span>
+                  <span class="course-information">
+                    <strong>{course.title}</strong>
+                    <small>{course.description}</small>
+                  </span>
+                  <span class="course-count">{course.count}</span>
+                  <span class="course-enter" aria-hidden="true">—</span>
+                </div>
+              )
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <section class="study-note">
+      <span>研</span>
+      <div>
+        <strong>研习原则</strong>
+        <p>原文有据，概念有别，方法有序。不同文献与流派的观点分别呈现，不以单一解释代替全部传统。</p>
+      </div>
+    </section>
+
+    <footer class="study-footer">
+      <span>YONGSHAN CULTURE</span>
+      <span>知其理 · 察其变 · 行其道</span>
+      <span>学习记录保存在当前浏览器</span>
+    </footer>
+
+    <!-- 沉浸式课程阅读 -->
+    <section
+      class="study-reader"
+      id="study-reader"
+      hidden
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="课程阅读"
+    >
+      <header class="reader-header">
+        <button class="reader-back" type="button" data-close-reader>← <span>返回研修</span></button>
+        <div class="reader-course-heading">
+          <strong id="reader-course-title">术数概论</strong>
+          <span id="reader-course-subtitle">术数通识</span>
+        </div>
+        <button class="reader-toc-button" type="button" data-toc-toggle aria-expanded="false">
+          章节目录 <span>☰</span>
+        </button>
+      </header>
+
+      <div class="reader-layout" id="reader-layout">
+        <aside class="reader-sidebar" id="reader-sidebar">
+          <div class="sidebar-heading">
+            <span>COURSE CONTENTS</span>
+            <strong>课程目录</strong>
+          </div>
+          <div class="sidebar-course-name">术数概论</div>
+          <nav id="reader-chapter-list" aria-label="课程章节"></nav>
+          <div class="sidebar-save-note">进度自动保存在当前设备</div>
+        </aside>
+        <button class="reader-backdrop" type="button" data-toc-close aria-label="关闭目录"></button>
+
+        <main class="reader-main" id="reader-main">
+          <article class="reader-article">
+            <div class="reader-breadcrumb">诸术研修 <i>/</i> 术数通识 <i>/</i> 术数概论</div>
+            <div class="reader-chapter-meta">
+              <span id="reader-chapter-number">第一节</span>
+              <span id="reader-chapter-kicker">基础认知</span>
+            </div>
+            <h1 id="reader-chapter-title">术数的范围与历史分类</h1>
+            <p class="reader-lead" id="reader-chapter-lead"></p>
+
+            <div class="reader-objectives" id="reader-objectives">
+              <span>本节学习目标</span>
+              <ul id="reader-objective-list"></ul>
+            </div>
+
+            <div class="reader-content" id="reader-content"></div>
+
+            <section class="reader-review" id="reader-review">
+              <span>KEY POINTS</span>
+              <h2>本节要点</h2>
+              <ul id="reader-key-points"></ul>
+            </section>
+
+            <section class="reader-sources" id="reader-sources">
+              <span>SOURCES & REFERENCES</span>
+              <h2>文献依据</h2>
+              <div id="reader-source-list"></div>
+            </section>
+
+            <div class="reader-end">— 本节完 —</div>
+          </article>
+        </main>
+      </div>
+
+      <footer class="reader-footer">
+        <button type="button" data-prev-chapter>← 上一节</button>
+        <div class="reader-footer-progress">
+          <span id="reader-count">01 / 06</span>
+          <div><span id="reader-progress-bar"></span></div>
+        </div>
+        <button type="button" class="reader-mark-done" data-complete-chapter>标记本节完成</button>
+        <button type="button" data-next-chapter>下一节 →</button>
+      </footer>
+    </section>
+  </main>
+</SiteLayout>
+
+<style is:global>
+/* =====================================================
+   诸术研修 · 编辑式学习空间
+   沿用网站全局背景与字体，不修改全站视觉
+   ===================================================== */
+
+.study-page {
+  min-height:100svh;
+  overflow:visible !important;
+  padding-bottom:1px;
+  color:#e9e0d2;
+}
+.study-page [hidden] { display:none !important; }
+
+.study-page .study-topbar {
+  width:min(1200px,calc(100% - 12vw));
+  margin:0 auto;
+  padding:0;
+}
+
+.study-intro {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:min(1080px,82%);
+  min-height:285px;
+  margin:0 auto;
+  padding:64px 0 47px;
+  border-bottom:1px solid rgba(196,174,139,.13);
+}
+
+.study-eyebrow {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
+  color:rgba(194,176,147,.58);
+  font:8px var(--latin);
+  letter-spacing:.2em;
+}
+
+.study-eyebrow i {
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#bba27d;
+}
+
+.study-intro h1 {
+  margin:0;
+  color:#eee5d7;
+  font:400 clamp(43px,5vw,65px)/1.3 var(--serif);
+  letter-spacing:.15em;
+}
+
+.study-intro-sub {
+  margin:15px 0 0;
+  color:#c8b28d;
+  font:14px var(--serif);
+  letter-spacing:.18em;
+}
+
+.study-intro-desc {
+  margin:17px 0 0;
+  color:rgba(221,210,194,.59);
+  font:12px/2.1 var(--serif);
+  letter-spacing:.045em;
+}
+
+.study-intro-aside {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:180px;
+  min-height:160px;
+  margin-right:5%;
+  color:rgba(190,169,133,.56);
+}
+
+.study-intro-aside > span {
+  font:8px var(--latin);
+  letter-spacing:.18em;
+}
+
+.study-intro-aside strong {
+  margin:12px 0;
+  color:rgba(204,179,139,.8);
+  font:400 48px var(--serif);
+}
+
+.study-intro-aside i {
+  width:48px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#bba27d,transparent);
+}
+
+.study-intro-aside small {
+  margin-top:12px;
+  color:rgba(190,169,133,.47);
+  font:9px var(--serif);
+  letter-spacing:.12em;
+}
+
+.study-stage-nav {
+  display:flex;
+  align-items:center;
+  gap:17px;
+  width:min(1080px,82%);
+  margin:0 auto;
+  padding:21px 0;
+  border-bottom:1px solid rgba(196,174,139,.1);
+}
+
+.study-stage-nav a {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:rgba(222,210,191,.64);
+  font:12px var(--serif);
+  letter-spacing:.07em;
+  transition:color .25s ease;
+}
+
+.study-stage-nav a:hover { color:#e2c99e; }
+
+.study-stage-nav a span {
+  color:rgba(190,169,133,.48);
+  font:9px var(--latin);
+}
+
+.study-stage-nav > i {
+  width:20px;
+  height:1px;
+  background:rgba(190,169,133,.22);
+}
+
+.study-resume {
+  display:grid;
+  grid-template-columns:42px minmax(180px,1fr) minmax(140px,230px) auto;
+  align-items:center;
+  gap:20px;
+  width:min(1080px,82%);
+  margin:27px auto 0;
+  padding:17px 0;
+  border-bottom:1px solid rgba(196,174,139,.12);
+}
+
+.resume-symbol {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border:1px solid rgba(190,169,133,.34);
+  border-radius:50%;
+  color:#c9b38d;
+  font:16px var(--serif);
+}
+
+.resume-information > span {
+  color:rgba(190,169,133,.52);
+  font:7px var(--latin);
+  letter-spacing:.18em;
+}
+
+.resume-information h2 {
+  margin:5px 0 3px;
+  color:#e6dccb;
+  font:16px var(--serif);
+  letter-spacing:.08em;
+}
+
+.resume-information p {
+  margin:0;
+  color:rgba(213,202,184,.55);
+  font:10px var(--serif);
+}
+
+.resume-progress > div:first-child {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+  color:rgba(190,169,133,.53);
+  font:8px var(--latin);
+}
+
+.resume-track {
+  height:2px;
+  background:rgba(190,169,133,.15);
+}
+.resume-track span {
+  display:block;
+  width:0;
+  height:100%;
+  background:#bba27d;
+  transition:width .3s ease;
+}
+
+.study-resume > button {
+  padding:10px 13px;
+  border:1px solid rgba(190,169,133,.28);
+  background:transparent;
+  color:#d9c6a3;
+  font:11px var(--serif);
+  letter-spacing:.06em;
+  cursor:pointer;
+  transition:background .3s ease,border-color .3s ease;
+}
+.study-resume > button:hover {
+  border-color:rgba(215,190,147,.6);
+  background:rgba(190,169,133,.06);
+}
+.study-resume > button span { margin-left:8px; }
+
+.study-curriculum {
+  width:min(1080px,82%);
+  margin:0 auto;
+  padding:65px 0 40px;
+}
+
+.curriculum-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:24px;
+}
+
+.curriculum-heading .study-eyebrow { margin-bottom:10px; }
+
+.curriculum-heading h2 {
+  margin:0;
+  color:#e8dfd0;
+  font:400 27px var(--serif);
+  letter-spacing:.13em;
+}
+
+.curriculum-heading > p {
+  margin:0 0 3px;
+  color:rgba(190,176,153,.45);
+  font:9px/1.9 var(--serif);
+  text-align:right;
+}
+
+.study-tier {
+  display:grid;
+  grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);
+  gap:clamp(25px,4vw,62px);
+  padding:31px 0 35px;
+  border-top:1px solid rgba(196,174,139,.14);
+  scroll-margin-top:30px;
+}
+
+.tier-heading {
+  display:flex;
+  align-items:flex-start;
+  gap:20px;
+}
+
+.tier-number {
+  padding-top:1px;
+  color:rgba(190,169,133,.48);
+  font:italic 18px var(--latin);
+}
+
+.tier-label {
+  color:rgba(190,169,133,.52);
+  font:7px var(--latin);
+  letter-spacing:.17em;
+}
+
+.tier-heading h3 {
+  margin:10px 0 11px;
+  color:#e9dfd0;
+  font:400 23px var(--serif);
+  letter-spacing:.13em;
+}
+
+.tier-heading p {
+  max-width:285px;
+  margin:0;
+  color:rgba(218,207,190,.57);
+  font:11px/2 var(--serif);
+}
+
+.tier-course-list {
+  display:flex;
+  flex-direction:column;
+}
+
+.study-course {
+  display:grid;
+  grid-template-columns:29px minmax(0,1fr) auto 15px;
+  align-items:center;
+  gap:12px;
+  min-height:69px;
+  padding:9px 5px;
+  border:0;
+  border-bottom:1px solid rgba(196,174,139,.08);
+  border-radius:0;
+  background:transparent;
+  text-align:left;
+}
+
+button.study-course {
+  width:100%;
+  cursor:pointer;
+}
+
+.course-available {
+  transition:padding .3s ease,background .3s ease;
+}
+
+.course-available:hover {
+  padding-left:11px;
+  background:linear-gradient(90deg,rgba(190,169,133,.05),transparent 85%);
+}
+
+.course-order {
+  color:rgba(190,169,133,.43);
+  font:9px var(--latin);
+}
+
+.course-information {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+.course-information strong {
+  color:rgba(231,221,205,.9);
+  font:400 15px var(--serif);
+  letter-spacing:.075em;
+  transition:color .3s ease;
+}
+.course-available:hover .course-information strong { color:#e4c99c; }
+
+.course-information small {
+  overflow:hidden;
+  color:rgba(207,196,179,.48);
+  font:9px/1.65 var(--serif);
+  text-overflow:ellipsis;
+}
+
+.course-count {
+  color:rgba(190,169,133,.48);
+  font:8px var(--latin);
+  white-space:nowrap;
+}
+
+.course-enter {
+  color:rgba(200,175,134,.58);
+  font-size:15px;
+  transition:transform .3s ease;
+}
+
+.course-available:hover .course-enter { transform:translate(2px,-2px); }
+.course-pending { opacity:.56; }
+
+.study-note {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  width:min(900px,76%);
+  margin:28px auto 76px;
+  padding:22px 0;
+  border-top:1px solid rgba(196,174,139,.12);
+  border-bottom:1px solid rgba(196,174,139,.12);
+}
+
+.study-note > span {
+  color:rgba(190,169,133,.58);
+  font:30px var(--serif);
+}
+
+.study-note strong {
+  color:#d9c8aa;
+  font:13px var(--serif);
+  letter-spacing:.1em;
+}
+
+.study-note p {
+  margin:8px 0 0;
+  color:rgba(207,196,179,.52);
+  font:10px/1.9 var(--serif);
+}
+
+.study-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:min(1200px,calc(100% - 12vw));
+  min-height:50px;
+  margin:0 auto;
+  border-top:1px solid rgba(196,174,139,.1);
+  color:rgba(184,171,153,.39);
+  font:7px var(--latin);
+  letter-spacing:.14em;
+}
+
+/* =====================================================
+   沉浸式阅读
+   ===================================================== */
+
+.study-reader {
+  position:fixed;
+  z-index:1000;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 52% 6%,rgba(75,67,91,.10),transparent 38%),
+    #090c17;
+  color:#e9e0d2;
+}
+
+.reader-header {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  min-height:62px;
+  padding:0 clamp(18px,4vw,55px);
+  border-bottom:1px solid rgba(196,174,139,.12);
+}
+
+.reader-back,
+.reader-toc-button {
+  border:0;
+  background:transparent;
+  color:rgba(221,210,194,.67);
+  font:10px var(--serif);
+  letter-spacing:.07em;
+  cursor:pointer;
+}
+.reader-back:hover,.reader-toc-button:hover { color:#e7c99b; }
+.reader-course-heading {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.reader-course-heading strong {
+  color:#e4dac8;
+  font:12px var(--serif);
+  letter-spacing:.1em;
+}
+.reader-course-heading span {
+  color:rgba(190,169,133,.5);
+  font:7px var(--latin);
+  letter-spacing:.13em;
+}
+.reader-toc-button { justify-self:end; }
+.reader-toc-button span { margin-left:8px; }
+
+.reader-layout {
+  position:relative;
+  display:grid;
+  grid-template-columns:235px minmax(0,1fr);
+  flex:1;
+  min-height:0;
+}
+
+.reader-sidebar {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow-y:auto;
+  padding:37px 20px 26px clamp(20px,4vw,48px);
+  border-right:1px solid rgba(196,174,139,.1);
+}
+
+.sidebar-heading {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:25px;
+}
+.sidebar-heading span {
+  color:rgba(190,169,133,.46);
+  font:7px var(--latin);
+  letter-spacing:.16em;
+}
+.sidebar-heading strong {
+  color:#e4d9c7;
+  font:400 17px var(--serif);
+  letter-spacing:.12em;
+}
+.sidebar-course-name {
+  margin-bottom:12px;
+  color:rgba(190,169,133,.65);
+  font:10px var(--serif);
+  letter-spacing:.08em;
+}
+
+.reader-chapter-link {
+  display:grid;
+  grid-template-columns:24px 1fr;
+  gap:8px;
+  width:100%;
+  padding:12px 2px;
+  border:0;
+  border-bottom:1px solid rgba(196,174,139,.07);
+  background:transparent;
+  color:rgba(213,202,184,.53);
+  font:10px var(--serif);
+  text-align:left;
+  cursor:pointer;
+}
+.reader-chapter-link span:first-child {
+  color:rgba(190,169,133,.42);
+  font:8px var(--latin);
+}
+.reader-chapter-link.is-current { color:#e5d2ad; }
+.reader-chapter-link.is-current span:first-child { color:#c7ad7f; }
+.reader-chapter-link.is-done span:first-child::after { content:" ✓"; }
+
+.sidebar-save-note {
+  margin-top:auto;
+  padding-top:22px;
+  color:rgba(190,169,133,.4);
+  font:8px var(--serif);
+  letter-spacing:.04em;
+}
+
+.reader-backdrop { display:none; }
+
+.reader-main {
+  min-width:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:clamp(35px,5vh,65px) 28px 75px;
+  scrollbar-color:rgba(190,169,133,.25) transparent;
+}
+
+.reader-article {
+  width:min(700px,100%);
+  margin:0 auto;
+}
+
+.reader-breadcrumb {
+  color:rgba(190,169,133,.49);
+  font:9px var(--serif);
+  letter-spacing:.06em;
+}
+.reader-breadcrumb i {
+  padding:0 7px;
+  color:rgba(190,169,133,.27);
+  font-style:normal;
+}
+
+.reader-chapter-meta {
+  display:flex;
+  gap:13px;
+  margin-top:57px;
+  color:rgba(190,169,133,.56);
+  font:8px var(--latin);
+  letter-spacing:.15em;
+}
+
+.reader-article > h1 {
+  margin:13px 0 0;
+  color:#eee4d4;
+  font:400 clamp(32px,3.6vw,44px)/1.45 var(--serif);
+  letter-spacing:.1em;
+}
+
+.reader-lead {
+  max-width:620px;
+  margin:15px 0 0;
+  color:rgba(222,210,191,.65);
+  font:13px/2.05 var(--serif);
+  letter-spacing:.025em;
+}
+
+.reader-objectives {
+  margin:31px 0 40px;
+  padding:15px 18px;
+  border-left:1px solid rgba(190,169,133,.38);
+  background:rgba(190,169,133,.035);
+}
+.reader-objectives > span {
+  color:#cbb58e;
+  font:9px var(--serif);
+  letter-spacing:.08em;
+}
+.reader-objectives ul {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 25px;
+  margin:11px 0 0;
+  padding-left:15px;
+  color:rgba(218,207,190,.64);
+  font:10px/1.8 var(--serif);
+}
+
+.reader-content {
+  color:rgba(228,219,204,.84);
+  font:14px/2.2 var(--serif);
+  letter-spacing:.025em;
+}
+.reader-content section { margin:0 0 37px; }
+.reader-content h2 {
+  margin:0 0 15px;
+  color:#dfc99f;
+  font:400 18px/1.7 var(--serif);
+  letter-spacing:.085em;
+}
+.reader-content p { margin:0 0 14px; }
+
+.reader-content blockquote {
+  margin:19px 0;
+  padding:8px 0 8px 17px;
+  border-left:1px solid rgba(190,169,133,.4);
+  color:rgba(211,194,164,.76);
+  font-size:13px;
+  line-height:2.1;
+}
+
+.reader-content table {
+  width:100%;
+  margin:21px 0;
+  border-collapse:collapse;
+  font-size:11px;
+  line-height:1.8;
+}
+.reader-content th {
+  padding:10px 9px;
+  border-bottom:1px solid rgba(196,174,139,.28);
+  color:#cdb990;
+  font-weight:400;
+  text-align:left;
+}
+.reader-content td {
+  padding:10px 9px;
+  border-bottom:1px solid rgba(196,174,139,.1);
+  color:rgba(222,210,191,.72);
+  vertical-align:top;
+}
+.reader-content .content-aside {
+  margin-top:18px;
+  padding:13px 16px;
+  border-left:1px solid rgba(190,169,133,.25);
+  background:rgba(190,169,133,.035);
+  color:rgba(207,196,179,.61);
+  font-size:11px;
+  line-height:2;
+}
+.reader-content .content-list {
+  margin:12px 0;
+  padding-left:20px;
+}
+.reader-content .content-list li { margin:6px 0; }
+
+.reader-review,.reader-sources {
+  margin-top:39px;
+  padding-top:22px;
+  border-top:1px solid rgba(196,174,139,.13);
+}
+.reader-review > span,.reader-sources > span {
+  color:rgba(190,169,133,.48);
+  font:8px var(--latin);
+  letter-spacing:.16em;
+}
+.reader-review h2,.reader-sources h2 {
+  margin:10px 0 13px;
+  color:#dfc99f;
+  font:400 17px var(--serif);
+}
+.reader-review ul {
+  margin:0;
+  padding-left:18px;
+  color:rgba(220,209,191,.72);
+  font:12px/2.1 var(--serif);
+}
+.reader-sources a {
+  display:inline-block;
+  margin:3px 14px 6px 0;
+  color:rgba(203,181,143,.72);
+  font:10px/1.8 var(--serif);
+  text-decoration:underline;
+  text-decoration-color:rgba(203,181,143,.25);
+  text-underline-offset:4px;
+}
+.reader-end {
+  margin:45px 0 12px;
+  color:rgba(190,169,133,.4);
+  font:10px var(--serif);
+  letter-spacing:.2em;
+  text-align:center;
+}
+
+.reader-footer {
+  display:grid;
+  grid-template-columns:1fr 140px auto 1fr;
+  align-items:center;
+  gap:15px;
+  min-height:62px;
+  padding:0 clamp(18px,4vw,55px);
+  border-top:1px solid rgba(196,174,139,.12);
+}
+.reader-footer button {
+  border:0;
+  background:transparent;
+  color:rgba(217,204,183,.68);
+  font:10px var(--serif);
+  cursor:pointer;
+}
+.reader-footer button:disabled { opacity:.25; cursor:default; }
+.reader-footer [data-prev-chapter] { justify-self:start; }
+.reader-footer [data-next-chapter] { justify-self:end; }
+.reader-footer-progress {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  color:rgba(190,169,133,.54);
+  font:8px var(--latin);
+  text-align:center;
+}
+.reader-footer-progress > div {
+  height:2px;
+  background:rgba(190,169,133,.14);
+}
+.reader-footer-progress > div span {
+  display:block;
+  width:0;
+  height:100%;
+  background:#bba27d;
+  transition:width .3s ease;
+}
+.reader-footer .reader-mark-done {
+  padding:8px 12px;
+  border:1px solid rgba(190,169,133,.26);
+  color:#d9c6a3;
+}
+.reader-footer .reader-mark-done.is-done {
+  border-color:rgba(151,173,137,.35);
+  color:#bdc6a9;
+}
+
+/* 平板 */
+@media (max-width:900px) {
+  .study-intro,.study-curriculum,.study-resume,.study-stage-nav { width:88%; }
+  .study-tier { grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr); gap:25px; }
+}
+
+/* 手机 */
+@media (max-width:680px) {
+  .study-page .study-topbar {
+    width:calc(100% - 38px);
+    height:66px;
+    padding:0;
+  }
+  .study-page .inner-brand { font-size:14px; }
+  .study-page .inner-nav { gap:12px; font-size:10px; }
+
+  .study-intro {
+    display:block;
+    width:calc(100% - 44px);
+    min-height:0;
+    padding:49px 0 33px;
+  }
+  .study-intro h1 { font-size:43px; }
+  .study-intro-sub { margin-top:12px; font-size:12px; }
+  .study-intro-desc { margin-top:14px; font-size:10px; }
+  .study-intro-aside { display:none; }
+
+  .study-stage-nav {
+    width:calc(100% - 44px);
+    gap:9px;
+    padding:16px 0;
+  }
+  .study-stage-nav a { gap:5px; font-size:10px; white-space:nowrap; }
+  .study-stage-nav a span { font-size:8px; }
+  .study-stage-nav > i { flex:1; min-width:5px; }
+
+  .study-resume {
+    grid-template-columns:34px minmax(0,1fr);
+    width:calc(100% - 44px);
+    gap:10px;
+    margin-top:17px;
+    padding:15px 0;
+  }
+  .resume-symbol { width:31px; height:31px; font-size:14px; }
+  .resume-information h2 { font-size:14px; }
+  .resume-progress {
+    grid-column:2;
+    width:100%;
+  }
+  .study-resume > button {
+    grid-column:2;
+    justify-self:start;
+    padding:8px 11px;
+    font-size:10px;
+  }
+
+  .study-curriculum {
+    width:calc(100% - 44px);
+    padding:48px 0 27px;
+  }
+  .curriculum-heading { margin-bottom:19px; }
+  .curriculum-heading h2 { font-size:23px; }
+  .curriculum-heading > p { font-size:8px; }
+
+  .study-tier {
+    display:block;
+    padding:24px 0 26px;
+  }
+  .tier-heading { gap:14px; }
+  .tier-number { font-size:15px; }
+  .tier-label { font-size:7px; }
+  .tier-heading h3 { margin:7px 0 8px; font-size:21px; }
+  .tier-heading p { font-size:10px; }
+  .tier-course-list { margin-top:15px; }
+
+  .study-course {
+    grid-template-columns:22px minmax(0,1fr) auto 12px;
+    gap:7px;
+    min-height:64px;
+    padding:8px 1px;
+  }
+  .course-information { gap:4px; }
+  .course-information strong { font-size:13px; }
+  .course-information small {
+    display:-webkit-box;
+    overflow:hidden;
+    font-size:8px;
+    line-height:1.55;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+  }
+  .course-count { font-size:7px; }
+  .course-enter { font-size:12px; }
+
+  .study-note {
+    width:calc(100% - 52px);
+    gap:13px;
+    margin:20px auto 47px;
+    padding:19px 0;
+  }
+  .study-note > span { font-size:25px; }
+  .study-note strong { font-size:12px; }
+  .study-note p { font-size:9px; }
+
+  .study-footer {
+    flex-wrap:wrap;
+    gap:8px 14px;
+    width:calc(100% - 38px);
+    padding:14px 0;
+    font-size:6px;
+    letter-spacing:.05em;
+  }
+
+  /* 阅读器手机布局 */
+  .reader-header {
+    grid-template-columns:1fr auto;
+    min-height:55px;
+    padding:0 13px;
+  }
+  .reader-course-heading { display:none; }
+  .reader-back { font-size:10px; }
+  .reader-toc-button { font-size:10px; }
+
+  .reader-layout { display:block; }
+
+  .reader-sidebar {
+    position:fixed;
+    z-index:5;
+    top:55px;
+    bottom:0;
+    left:0;
+    width:min(82vw,305px);
+    padding:27px 22px;
+    background:#101321;
+    border-right:1px solid rgba(196,174,139,.18);
+    transform:translateX(-105%);
+    transition:transform .28s ease;
+  }
+  .reader-layout.toc-open .reader-sidebar { transform:translateX(0); }
+  .reader-backdrop {
+    position:fixed;
+    z-index:4;
+    inset:55px 0 0;
+    border:0;
+    background:rgba(0,0,0,.48);
+  }
+  .reader-layout.toc-open .reader-backdrop { display:block; }
+
+  .reader-main {
+    height:100%;
+    padding:29px 21px 50px;
+  }
+  .reader-chapter-meta { margin-top:39px; }
+  .reader-article > h1 { font-size:30px; }
+  .reader-lead { font-size:11px; }
+  .reader-objectives { margin:23px 0 30px; padding:12px 13px; }
+  .reader-objectives ul { display:block; font-size:9px; }
+  .reader-content { font-size:13px; line-height:2.12; }
+  .reader-content h2 { font-size:16px; }
+  .reader-content table { font-size:9px; }
+  .reader-content th,.reader-content td { padding:7px 5px; }
+  .reader-content .content-aside { font-size:10px; }
+  .reader-review ul { font-size:11px; }
+
+  .reader-footer {
+    grid-template-columns:auto 1fr auto;
+    gap:6px;
+    min-height:58px;
+    padding:0 9px;
+  }
+  .reader-footer-progress { display:none; }
+  .reader-footer button { font-size:9px; }
+  .reader-footer .reader-mark-done { padding:7px 8px; font-size:8px; }
+  .reader-footer [data-prev-chapter] { justify-self:start; }
+  .reader-footer [data-next-chapter] { justify-self:end; }
+}
+
+@media (max-width:380px) {
+  .study-page .inner-nav { gap:8px; font-size:9px; }
+  .study-intro h1 { font-size:39px; }
+  .study-stage-nav { gap:6px; }
+  .study-stage-nav a { font-size:9px; }
+  .reader-back span { display:none; }
+  .reader-footer { padding:0 6px; }
+}
+
+/* 尊重系统减少动态效果设置 */
+@media (prefers-reduced-motion:reduce) {
+  .study-page *,
+  .study-reader *,
+  .study-page *::before,
+  .study-reader *::before {
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
+  }
+}
+</style>
+
+<script>
+const STORAGE_KEY = "yongshan-study-progress-v1";
+
+const courseData = {
+  "shu-shu-intro": {
+    title: "术数概论",
+    tier: "术数通识",
+    chapters: [
+      {
+        title: "术数的范围与历史分类",
+        kicker: "第一节 · 文献源流",
+        lead: "理解术数，首先要确认它在历史文献中的含义。古代目录学提供了重要入口，但不同时期的分类并不完全相同。",
+        objectives: [
+          "了解《汉书·艺文志》中的数术分类",
+          "区分历史分类与现代课程分类",
+          "能说明不同门类的基本研究对象"
+        ],
+        sections: [
+          {
+            heading: "一、《汉书·艺文志》中的数术略",
+            paragraphs: [
+              "《汉书·艺文志》承接刘向、刘歆校书与目录整理的学术传统，在“六艺略”之外另列诸子、诗赋、兵书、数术、方技等门类。“数术略”是研究古代相关知识与文献分类的重要材料。",
+              "该篇将数术分为六类：天文、历谱、五行、蓍龟、杂占、形法。这是汉代目录学对当时相关知识的整理，不应直接视为所有时代、所有流派都共同遵循的固定分类。"
+            ],
+            table: {
+              headers: ["类别", "文献所关注的内容"],
+              rows: [
+                ["天文", "日月、五星、星宿及天象观察"],
+                ["历谱", "四时、节气、历法与日月运行"],
+                ["五行", "五行观念及其相关解释体系"],
+                ["蓍龟", "以蓍草、龟卜为代表的传统卜筮"],
+                ["杂占", "梦占、物候及其他不同类型的占候"],
+                ["形法", "地形、建筑形势及形体相关的传统方法"]
+              ]
+            },
+            aside: "注意：这里呈现的是《汉书·艺文志》的历史目录框架。今天常见的命理、堪舆、卜筮等分类，经过了后世发展，不能直接与汉代六类逐项等同。"
+          },
+          {
+            heading: "二、为什么要从文献分类开始",
+            paragraphs: [
+              "术数相关内容横跨天象观测、历法、阴阳五行、占筮和形势观察。如果只凭今天常见的网络分类理解古代术数，容易把不同历史层次的概念混在一起。",
+              "文献分类的价值在于提供研究线索：一项方法在什么时代被记录、被归入哪类知识、与哪些文献并列。它不能自动证明该方法的实际效果，也不能代替对具体文本的阅读。",
+              "例如，研究蓍龟应进一步查看卜筮文献；研究历谱则要区分历法知识与后来附加的占候解释。研究对象不同，使用的材料和判断标准也应不同。"
+            ]
+          },
+          {
+            heading: "三、历史名称与今天的课程名称",
+            paragraphs: [
+              "“数术”与“术数”在后世使用中常有交替，但具体语境需要看原文。目录中的“数术略”是一个历史文献类别，今天课程中使用“术数通识”则是为了组织学习内容的教学名称。",
+              "本网站采用三级课程结构：术数通识、易学基础、分支研修。这是现代教学编排，不是对《汉书·艺文志》原有目录的复刻。"
+            ],
+            aside: "阅读历史文献时，先记录原文使用的名称，再说明现代研究者如何称呼它。不要把现代分类倒置为古代人的原始分类。"
+          }
+        ],
+        keyPoints: [
+          "《汉书·艺文志·数术略》将数术分为天文、历谱、五行、蓍龟、杂占、形法六类。",
+          "这套分类属于汉代目录学材料，不是所有时代的统一标准。",
+          "现代课程分类是教学组织方式，不能冒充古代原始分类。"
+        ],
+        sources: [
+          {
+            title: "《汉书·艺文志·数术略》",
+            detail: "识典古籍所载数术各类相关原文。",
+            url: "https://www.shidianguji.com/book/GJTS21/chapter/1lpfq8fqgm977"
+          }
+        ]
+      },
+      {
+        title: "阴阳与五行的基本框架",
+        kicker: "第二节 · 基础理论",
+        lead: "阴阳与五行是许多传统术数体系使用的基础概念。本节先从经典文本认识它们的基本表述，再区分五行属性与后世关系体系。",
+        objectives: [
+          "理解阴阳作为关系范畴的基本特点",
+          "认识《洪范》对五行及其属性的记载",
+          "区分五行属性、配属与生克关系"
+        ],
+        sections: [
+          {
+            heading: "一、阴阳：关系性的分类方式",
+            paragraphs: [
+              "阴阳不是两个互不相干的物质名称，也不宜简单理解为善与恶、好与坏。它用于描述事物之间相对、对待、互根与消长等关系。",
+              "判断阴阳必须有参照对象。例如昼与夜、寒与暑、动与静，在不同语境中可以呈现相对关系。离开具体对象，只背诵某个事物“必属阴”或“必属阳”，容易忽略判断条件。",
+              "在传统术数中，阴阳会与方位、时间、卦爻、干支等概念发生联系，但各体系的具体规则仍需分别学习。"
+            ]
+          },
+          {
+            heading: "二、《尚书·洪范》对五行的表述",
+            paragraphs: [
+              "《尚书·洪范》把五行列为九畴之首，并记载五行的名称与基本特性。这段文本是认识早期五行观念的重要材料。",
+              "原文依次列出水、火、木、金、土，并分别用“润下、炎上、曲直、从革、稼穑”描述其性质。这里描述的是传统观念中的属性，不应直接等同于现代化学元素或物质分类。"
+            ],
+            quote: "一曰水，二曰火，三曰木，四曰金，五曰土。水曰润下，火曰炎上，木曰曲直，金曰从革，土爰稼穑。",
+            quoteSource: "《尚书·洪范》",
+            table: {
+              headers: ["五行", "原文关键词", "基本释义"],
+              rows: [
+                ["水", "润下", "滋润、向下"],
+                ["火", "炎上", "燃烧、向上"],
+                ["木", "曲直", "可曲可直，具有生长之象"],
+                ["金", "从革", "可改变形态、具有变革之义"],
+                ["土", "稼穑", "与耕种、收获相关"]
+              ]
+            }
+          },
+          {
+            heading: "三、属性描述不等于生克顺序",
+            paragraphs: [
+              "《洪范》这段原文先列出五行名称和属性，并没有在这一段中逐项说明后来常见的相生、相克次序。阅读时需要把原文直接说了什么，与后世理论发展出的关系体系区分开。",
+              "在后世常见的五行关系说明中，相生为木生火、火生土、土生金、金生水、水生木；相克为木克土、土克水、水克火、火克金、金克木。这些关系构成了许多传统术数解释体系的重要部分，但运用时仍要核对具体流派的规则。",
+              "学习五行不能只背五个名称。还要理解某个体系如何确定五行归属、如何使用生克关系，以及它是否另有旺衰、季节、位置等条件。"
+            ],
+            aside: "辨析重点：《洪范》的五行原文、后世五行生克理论、具体术数中的五行用法，是三个相关但不同的知识层次。"
+          }
+        ],
+        keyPoints: [
+          "阴阳用于说明相对关系与变化，不能简单等同于好坏。",
+          "《洪范》以润下、炎上、曲直、从革、稼穑说明五行属性。",
+          "五行属性描述与后世相生相克体系不能混为同一段原文。"
+        ],
+        sources: [
+          {
+            title: "《尚书·洪范》",
+            detail: "五行名称及“润下、炎上、曲直、从革、稼穑”的原文。",
+            url: "https://www.chinakongzi.org/kzsf/lsjd/shangshu/200711/t20071127_28547.htm"
+          }
+        ]
+      },
+      {
+        title: "天干、地支与六十甲子",
+        kicker: "第三节 · 时间结构",
+        lead: "干支是传统纪时系统的重要组成部分。学习时应先掌握十干、十二支和干支配对规则，再进入不同术数体系中的具体用法。",
+        objectives: [
+          "准确辨认十天干与十二地支",
+          "理解干支配对与六十循环",
+          "区分纪时基础与不同术数的应用规则"
+        ],
+        sections: [
+          {
+            heading: "一、十天干与十二地支",
+            paragraphs: [
+              "十天干依次为：甲、乙、丙、丁、戊、己、庚、辛、壬、癸。十二地支依次为：子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥。",
+              "干支系统不仅用于传统历法纪年，也用于纪月、纪日、纪时。不同术数体系会在干支基础上建立各自的排盘或推演规则，因此不能把某一门类的用法直接套用到另一门类。"
+            ],
+            table: {
+              headers: ["天干", "顺序", "地支", "顺序"],
+              rows: [
+                ["甲、乙", "一、二", "子、丑", "一、二"],
+                ["丙、丁", "三、四", "寅、卯", "三、四"],
+                ["戊、己", "五、六", "辰、巳", "五、六"],
+                ["庚、辛", "七、八", "午、未", "七、八"],
+                ["壬、癸", "九、十", "申、酉", "九、十"],
+                ["", "", "戌、亥", "十一、十二"]
+              ]
+            }
+          },
+          {
+            heading: "二、干支如何组成六十甲子",
+            paragraphs: [
+              "干支纪序不是任意将十个天干与十二个地支交叉组合。实际配对时，天干和地支各自同时向前推进一位：甲配子，乙配丑，丙配寅，依此类推。",
+              "由于天干有十位、地支有十二位，两组序列同步推进，经过六十次配对后同时回到起点。因此形成六十个干支组合，称为六十甲子。"
+            ],
+            table: {
+              headers: ["序次", "干支", "序次", "干支", "序次", "干支"],
+              rows: [
+                ["01", "甲子", "02", "乙丑", "03", "丙寅"],
+                ["04", "丁卯", "05", "戊辰", "06", "己巳"],
+                ["07", "庚午", "08", "辛未", "09", "壬申"],
+                ["10", "癸酉", "11", "甲戌", "12", "乙亥"]
+              ]
+            },
+            aside: "上表展示前十二组配对。六十甲子完整序列应按干支同时递进的规则生成，不是把 10 个天干与 12 个地支任意组合成 120 种。"
+          },
+          {
+            heading: "三、相同的干支，不同的使用体系",
+            paragraphs: [
+              "四柱命理会把年、月、日、时分别表示为干支；历法用干支记录时间；部分卜筮方法也会使用干支作为排盘和判断条件。",
+              "虽然都使用干支，但它们对月令、日辰、时辰、五行旺衰和其他规则的处理并不完全相同。学习某一门类时，应以该门类的文献和规则为准。"
+            ]
+          }
+        ],
+        keyPoints: [
+          "十天干：甲乙丙丁戊己庚辛壬癸。",
+          "十二地支：子丑寅卯辰巳午未申酉戌亥。",
+          "干支两组序列同步推进，六十次配对后循环。",
+          "不同术数使用干支的规则并不完全相同。"
+        ],
+        sources: []
+      },
+      {
+        title: "象、数与解释体系",
+        kicker: "第四节 · 认识方法",
+        lead: "象与数是理解许多传统术数材料的重要入口。但不同体系对术语的定义、取象规则和数的使用方式各有边界。",
+        objectives: [
+          "区分象与数的基本含义",
+          "理解取象与取数需要依据规则",
+          "避免把个人联想当成体系内的推演"
+        ],
+        sections: [
+          {
+            heading: "一、象：按规则建立的对应关系",
+            paragraphs: [
+              "在易学及相关术数中，“象”常用于表达某种形态、特征或关系。卦象、爻象以及后世形成的取象体系，都以特定符号和对应规则组织解释。",
+              "取象不是任意联想。一个解释是否属于某一体系，需要检查它是否有相应文本、规则或传承依据。不能仅因两个事物看起来相似，就认为它们必然具有固定对应关系。"
+            ]
+          },
+          {
+            heading: "二、数：序次、数量与计算规则",
+            paragraphs: [
+              "“数”在不同材料中可能指数量、序次、配属或计算方法。例如干支有固定的序列，卦象也可能与特定数理规则发生联系。",
+              "学习数的运用，要说明数字的来源、计算步骤和解释方式。若只记住某个数字代表什么，却不知道它如何得来，就无法复核推演过程。"
+            ]
+          },
+          {
+            heading: "三、理：体系内部的解释原则",
+            paragraphs: [
+              "“理”可以用来概括某个体系解释关系和变化时采用的原则。例如在五行理论中，生克关系为解释不同属性之间的关系提供了一套框架。",
+              "理论原则必须结合具体体系使用。相同的象或数，放在不同流派中，可能具有不同解释条件，不能随意互相套用。"
+            ]
+          },
+          {
+            heading: "四、把解释过程拆开记录",
+            paragraphs: [
+              "研习案例时，可按以下次序记录：使用了什么材料、依据什么规则、得到什么象或数、采用何种解释原则、最终如何形成判断。",
+              "这样做的目的不是把所有术数统一成一个公式，而是让每一门方法的具体过程可以被说明、复核和讨论。"
+            ],
+            aside: "本节的“象、数、理”是教学中便于整理材料的观察角度，不代表所有历史文献都把它们规定为一套统一、固定的分类。"
+          }
+        ],
+        keyPoints: [
+          "取象应有具体规则或文献依据，不是任意联想。",
+          "数字必须交代来源与计算步骤。",
+          "解释原则要放回具体术数体系中理解。"
+        ],
+        sources: []
+      },
+      {
+        title: "占筮方法的基本结构",
+        kicker: "第五节 · 方法结构",
+        lead: "不同占筮方法的起卦和判断规则有明显差异。本节不把它们合并成统一术法，而是学习如何拆解一套方法的操作结构。",
+        objectives: [
+          "区分提问、起卦、取用与解释",
+          "知道为什么必须先确定具体方法",
+          "能够记录一套占筮方法的步骤"
+        ],
+        sections: [
+          {
+            heading: "一、先明确所学的方法",
+            paragraphs: [
+              "梅花易数、六爻卜筮等方法虽然都可能涉及卦象，但它们的起卦方式、取用规则和判断结构并不相同。",
+              "学习任何一种方法之前，必须先确定所依据的文献或流派。否则容易把一种方法的起卦方式与另一种方法的判断规则混合，形成没有明确出处的操作流程。"
+            ]
+          },
+          {
+            heading: "二、把操作步骤逐项列出",
+            paragraphs: [
+              "可以用以下问题检查一套占筮方法的结构：问题如何界定？使用何种方式起卦？需要经过哪些计算或排布？依据什么规则取用？如何解释变化？最终判断如何表达？",
+              "这是一种学习记录框架，而不是所有占筮方法都必须遵循的统一程序。具体步骤必须以对应体系为准。"
+            ],
+            table: {
+              headers: ["检查项目", "需要弄清的问题"],
+              rows: [
+                ["问题", "研究对象与提问范围是什么？"],
+                ["起卦", "使用时间、数字、蓍草或其他什么方法？"],
+                ["排布", "起卦后需要形成哪些符号或结构？"],
+                ["取用", "依照什么条件确定分析重点？"],
+                ["解释", "使用哪些术语、关系和判断规则？"],
+                ["复核", "是否能够依据同一规则重新推演？"]
+              ]
+            }
+          },
+          {
+            heading: "三、案例记录不能只保留结果",
+            paragraphs: [
+              "一个可供学习的案例，至少需要保留问题背景、所用方法、起卦或排盘过程、采用的判断规则和解释结果。",
+              "如果只记录最后一句判断，就无法分辨结论来自哪一步，也无法判断分析过程中是否混用了不同规则。"
+            ],
+            aside: "本课程介绍的是学习方法的记录框架，不把传统占筮结果视为经过现代科学验证的确定性预测。"
+          }
+        ],
+        keyPoints: [
+          "不同占筮方法必须分别学习，不能任意拼接步骤。",
+          "记录完整过程，不能只保存最终判断。",
+          "起卦、排布、取用和解释都应有对应规则。"
+        ],
+        sources: []
+      },
+      {
+        title: "如何阅读术数文献",
+        kicker: "第六节 · 文献研习",
+        lead: "学习术数不能只依靠转述和摘录。辨明原文、注释、后世汇编与现代解释，是减少误读的基本功。",
+        objectives: [
+          "区分原典、注本、汇编和现代研究",
+          "掌握基本的文献核对方法",
+          "建立可追溯的学习笔记"
+        ],
+        sections: [
+          {
+            heading: "一、先确认材料属于哪一层",
+            paragraphs: [
+              "原典是研究某一传统思想或方法时的重要文本依据；注本是在原文基础上作解释；汇编或类书可能摘录、重组不同材料；现代研究则会结合历史、版本和学术方法进行分析。",
+              "这些材料各有用途，但不能把注家的解释直接当作原文，也不能把现代作者的归纳说成古代作者的原意。"
+            ],
+            table: {
+              headers: ["材料类型", "主要用途", "阅读时注意"],
+              rows: [
+                ["原典", "核对原文与术语", "确认篇章、版本及文字"],
+                ["注本", "了解历代解释", "标明注者与解释立场"],
+                ["汇编", "查找相关材料", "追溯摘录的原始出处"],
+                ["现代研究", "了解研究史与分析", "区分研究结论和传统观点"]
+              ]
+            }
+          },
+          {
+            heading: "二、建立可以复核的笔记",
+            paragraphs: [
+              "每条重要笔记建议记录：原文摘录、书名、篇章、版本或整理者、注释者、自己的理解，以及尚待核实的问题。",
+              "如果不同注本对同一术语有不同解释，应分别记录各自观点，而不是为了得到一个整齐答案而删除分歧。"
+            ]
+          },
+          {
+            heading: "三、遇到说法时如何核查",
+            paragraphs: [
+              "第一，寻找原文，确认说法是否真的出自所称的书籍。第二，核对上下文，防止断章取义。第三，检查引用者是否区分原文与注释。第四，若存在不同版本或解释，记录其差异。",
+              "对于网络文章中没有篇名、卷次或版本信息的引文，不能仅凭反复转载就认定其准确。"
+            ],
+            aside: "本课程后续会把具体文献阅读方法应用到《周易》、梅花易数、六爻及其他分支课程中。"
+          }
+        ],
+        keyPoints: [
+          "原文、注释、汇编和现代研究应分别标注。",
+          "引用必须尽量保留书名、篇章及版本信息。",
+          "遇到不同观点时分别呈现，不擅自合并为唯一结论。"
+        ],
+        sources: []
+      }
+    ]
+  }
+};
+
+const reader = document.querySelector("#study-reader");
+const readerMain = document.querySelector("#reader-main");
+const chapterList = document.querySelector("#reader-chapter-list");
+let activeCourseId = "shu-shu-intro";
+let activeChapter = 0;
+let saveTimer = null;
+
+function readProgress() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (data && data.version === 1 && data.courses && typeof data.courses === "object") return data;
+  } catch (_) {}
+  return { version: 1, lastCourse: null, lastChapter: 0, courses: {} };
+}
+
+function getCourseProgress(state, id) {
+  if (!state.courses[id]) {
+    state.courses[id] = {
+      currentChapter: 0,
+      completed: [],
+      scrollTop: 0,
+      updatedAt: null
+    };
+  }
+  return state.courses[id];
+}
+
+function storeProgress(scrollTop) {
+  const state = readProgress();
+  const item = getCourseProgress(state, activeCourseId);
+  item.currentChapter = activeChapter;
+  if (typeof scrollTop === "number") item.scrollTop = scrollTop;
+  item.updatedAt = new Date().toISOString();
+  state.lastCourse = activeCourseId;
+  state.lastChapter = activeChapter;
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {}
+
+  updateResume();
+  updateReaderProgress();
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function renderSection(section) {
+  let html = `<section><h2>${escapeHtml(section.heading)}</h2>`;
+  if (section.paragraphs) {
+    html += section.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+  }
+  if (section.quote) {
+    html += `<blockquote>${escapeHtml(section.quote)}<br><small>${escapeHtml(section.quoteSource || "")}</small></blockquote>`;
+  }
+  if (section.table) {
+    html += `<table><thead><tr>${section.table.headers.map(x => `<th>${escapeHtml(x)}</th>`).join("")}</tr></thead><tbody>`;
+    html += section.table.rows.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("");
+    html += `</tbody></table>`;
+  }
+  if (section.items) {
+    html += `<ul class="content-list">${section.items.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
+  }
+  if (section.aside) {
+    html += `<div class="content-aside">${escapeHtml(section.aside)}</div>`;
+  }
+  html += `</section>`;
+  return html;
+}
+
+function updateResume() {
+  const panel = document.querySelector("#study-resume");
+  const state = readProgress();
+  const id = state.lastCourse;
+  const data = id && courseData[id];
+  const item = id && state.courses[id];
+
+  if (!panel || !data || !item) {
+    if (panel) panel.hidden = true;
+    return;
+  }
+
+  const count = data.chapters.length;
+  const index = Math.min(Math.max(item.currentChapter || 0, 0), count - 1);
+  const completed = new Set(item.completed || []);
+  const percent = Math.round(completed.size / count * 100);
+
+  document.querySelector("#resume-course").textContent = data.title;
+  document.querySelector("#resume-chapter").textContent =
+    `第 ${index + 1} 节 · ${data.chapters[index].title}`;
+  document.querySelector("#resume-progress-text").textContent = `学习进度 ${percent}%`;
+  document.querySelector("#resume-progress-count").textContent = `${completed.size} / ${count}`;
+  document.querySelector("#resume-progress-bar").style.width = `${percent}%`;
+  panel.hidden = false;
+}
+
+function updateReaderProgress() {
+  const data = courseData[activeCourseId];
+  if (!data) return;
+
+  const state = readProgress();
+  const item = state.courses[activeCourseId] || { completed: [] };
+  const completed = new Set(item.completed || []);
+  const percent = Math.round(completed.size / data.chapters.length * 100);
+
+  document.querySelector("#reader-course-subtitle").textContent = `${data.tier} · ${percent}% 已完成`;
+  document.querySelector("#reader-count").textContent =
+    `${String(activeChapter + 1).padStart(2, "0")} / ${String(data.chapters.length).padStart(2, "0")}`;
+  document.querySelector("#reader-progress-bar").style.width = `${percent}%`;
+
+  const doneButton = document.querySelector("[data-complete-chapter]");
+  const isDone = completed.has(activeChapter);
+  doneButton.textContent = isDone ? "本节已完成 ✓" : "标记本节完成";
+  doneButton.classList.toggle("is-done", isDone);
+
+  document.querySelector("[data-prev-chapter]").disabled = activeChapter === 0;
+  document.querySelector("[data-next-chapter]").disabled = activeChapter === data.chapters.length - 1;
+}
+
+function renderChapter(index, savedScroll = 0) {
+  const data = courseData[activeCourseId];
+  if (!data || index < 0 || index >= data.chapters.length) return;
+
+  activeChapter = index;
+  const chapter = data.chapters[index];
+
+  document.querySelector("#reader-course-title").textContent = data.title;
+  document.querySelector("#reader-chapter-number").textContent =
+    `第 ${String(index + 1).padStart(2, "0")} 节`;
+  document.querySelector("#reader-chapter-kicker").textContent = chapter.kicker;
+  document.querySelector("#reader-chapter-title").textContent = chapter.title;
+  document.querySelector("#reader-chapter-lead").textContent = chapter.lead;
+
+  document.querySelector("#reader-objective-list").innerHTML =
+    chapter.objectives.map(x => `<li>${escapeHtml(x)}</li>`).join("");
+
+  document.querySelector("#reader-content").innerHTML =
+    chapter.sections.map(renderSection).join("");
+
+  document.querySelector("#reader-key-points").innerHTML =
+    chapter.keyPoints.map(x => `<li>${escapeHtml(x)}</li>`).join("");
+
+  const sourceList = document.querySelector("#reader-source-list");
+  if (chapter.sources.length) {
+    sourceList.innerHTML = chapter.sources.map(source =>
+      `<div><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a><small>${escapeHtml(source.detail)}</small></div>`
+    ).join("");
+    document.querySelector("#reader-sources").hidden = false;
+  } else {
+    sourceList.innerHTML = `<p>本节以基础概念梳理为主，暂未列入独立古籍引文。</p>`;
+    document.querySelector("#reader-sources").hidden = false;
+  }
+
+  const state = readProgress();
+  const item = getCourseProgress(state, activeCourseId);
+  const completed = new Set(item.completed || []);
+
+  chapterList.innerHTML = data.chapters.map((entry, i) => `
+    <button type="button"
+      class="reader-chapter-link ${i === index ? "is-current" : ""} ${completed.has(i) ? "is-done" : ""}"
+      data-chapter-index="${i}" ${i === index ? 'aria-current="step"' : ""}>
+      <span>${String(i + 1).padStart(2, "0")}</span>
+      <span>${escapeHtml(entry.title)}</span>
+    </button>
+  `).join("");
+
+  updateReaderProgress();
+
+  requestAnimationFrame(() => {
+    readerMain.scrollTop = savedScroll;
+    storeProgress(savedScroll);
+  });
+}
+
+function openCourse(id, resume = true) {
+  const data = courseData[id];
+  if (!data) return;
+
+  const state = readProgress();
+  const item = state.courses[id];
+  const index = resume && item
+    ? Math.min(Math.max(item.currentChapter || 0, 0), data.chapters.length - 1)
+    : 0;
+  const scroll = resume && item ? item.scrollTop || 0 : 0;
+
+  activeCourseId = id;
+  reader.hidden = false;
+  reader.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  document.querySelector("#reader-layout").classList.remove("toc-open");
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", "false");
+
+  renderChapter(index, scroll);
+}
+
+function closeReader() {
+  if (reader.hidden) return;
+  storeProgress(readerMain.scrollTop);
+  reader.hidden = true;
+  reader.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  document.querySelector("#reader-layout").classList.remove("toc-open");
+}
+
+document.querySelectorAll("[data-course]").forEach(button => {
+  button.addEventListener("click", () => openCourse(button.dataset.course, true));
+});
+
+document.querySelector("[data-resume]").addEventListener("click", () => {
+  const state = readProgress();
+  if (state.lastCourse && courseData[state.lastCourse]) openCourse(state.lastCourse, true);
+});
+
+document.querySelector("[data-close-reader]").addEventListener("click", closeReader);
+
+document.querySelector("[data-toc-toggle]").addEventListener("click", () => {
+  const layout = document.querySelector("#reader-layout");
+  const open = layout.classList.toggle("toc-open");
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", String(open));
+});
+
+document.querySelector("[data-toc-close]").addEventListener("click", () => {
+  document.querySelector("#reader-layout").classList.remove("toc-open");
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", "false");
+});
+
+chapterList.addEventListener("click", event => {
+  const button = event.target.closest("[data-chapter-index]");
+  if (!button) return;
+  renderChapter(Number(button.dataset.chapterIndex));
+  document.querySelector("#reader-layout").classList.remove("toc-open");
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", "false");
+});
+
+document.querySelector("[data-prev-chapter]").addEventListener("click", () => {
+  if (activeChapter > 0) renderChapter(activeChapter - 1);
+});
+
+document.querySelector("[data-next-chapter]").addEventListener("click", () => {
+  const data = courseData[activeCourseId];
+  if (data && activeChapter < data.chapters.length - 1) renderChapter(activeChapter + 1);
+});
+
+document.querySelector("[data-complete-chapter]").addEventListener("click", () => {
+  const state = readProgress();
+  const item = getCourseProgress(state, activeCourseId);
+  const completed = new Set(item.completed || []);
+  completed.add(activeChapter);
+  item.completed = [...completed].sort((a, b) => a - b);
+  state.courses[activeCourseId] = item;
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {}
+
+  renderChapter(activeChapter, readerMain.scrollTop);
+  updateResume();
+});
+
+readerMain.addEventListener("scroll", () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => storeProgress(readerMain.scrollTop), 300);
+}, { passive: true });
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !reader.hidden) closeReader();
+});
+
+updateResume();
+</script>
+
+<script>
+/* 《术数概论》：以知识点、规则、实例和文献为主体 */
+(() => {
+  const lessons = {
+    "术数的范围与历史分类": {
+      lead: "本节解决三个问题：术数一词的历史范围、古代目录如何分类、现代课程分类不能与古代分类混为一谈。",
+      objectives: [
+        "掌握《汉书·艺文志·数术略》的六类分类。",
+        "区分天文、历谱、五行、蓍龟、杂占、形法的研究对象。",
+        "理解古代目录分类与现代术数门类之间的差异。"
+      ],
+      content: `
+        <h2>一、术数是什么</h2>
+        <p>术数是中国古代用来描述天象、历法、数理、占筮、吉凶判断及形势观察等知识与方法的历史性总称。它不是一套从古至今完全统一的理论，也不是所有门类都共用同一套规则。</p>
+        <p>研究术数，首先要区分三个层次：<strong>历史上的知识分类、具体术数方法、后世形成的流派体系。</strong>这三个层次不能直接画等号。</p>
+
+        <h2>二、《汉书·艺文志》的六类分类</h2>
+        <p>《汉书·艺文志·数术略》将相关知识分为六类。这是研究早期术数分类的重要文献依据。</p>
+        <table>
+          <thead><tr><th>分类</th><th>主要对象</th><th>识别重点</th></tr></thead>
+          <tbody>
+            <tr><td>天文</td><td>日月星辰及天象</td><td>观察天体运行与天象变化</td></tr>
+            <tr><td>历谱</td><td>历法、节气与时间次序</td><td>推算年月日时及周期</td></tr>
+            <tr><td>五行</td><td>五行分类与相互关系</td><td>以木火土金水建立对应关系</td></tr>
+            <tr><td>蓍龟</td><td>蓍草占筮与龟卜</td><td>通过特定程序取得占筮结果</td></tr>
+            <tr><td>杂占</td><td>多种占验方法</td><td>不同对象、征兆与判断方法</td></tr>
+            <tr><td>形法</td><td>地形、形势及形体观察</td><td>从形态、位置与格局判断</td></tr>
+          </tbody>
+        </table>
+
+        <h2>三、不能把古代分类直接套进现代目录</h2>
+        <p>梅花易数、六爻、四柱命理、传统堪舆等，是在不同历史阶段形成和发展的具体体系。不能简单地声称《汉书·艺文志》已经按照今天的课程名称划分了这些门类。</p>
+        <p>正确的研究方法是：先核对古代文献中的分类和概念，再追踪具体方法的历史来源，最后说明后世流派如何发展。</p>
+
+        <h2>四、实际阅读时的判断方法</h2>
+        <ol>
+          <li>先看文献属于哪一时期，不把后世著作当作先秦原始材料。</li>
+          <li>再看它讨论的是天文、历法、占筮、形势还是其他对象。</li>
+          <li>确认使用的技术规则，不因书名中有“易”字就认定属于同一种方法。</li>
+          <li>区分原文、注释、后世发挥与现代解释。</li>
+        </ol>
+      `,
+      points: [
+        "《汉书·艺文志·数术略》列有天文、历谱、五行、蓍龟、杂占、形法六类。",
+        "古代知识目录不等同于现代术数课程目录。",
+        "研究具体门类必须追踪其文献来源和规则形成过程。"
+      ],
+      sources: `
+        <ul>
+          <li>班固：《汉书·艺文志·数术略》——早期数术分类的重要文献。</li>
+          <li>《四库全书总目》相关术数类提要——可用于考察后世文献分类与评价。</li>
+        </ul>
+      `
+    },
+
+    "阴阳与五行的基本框架": {
+      lead: "本节掌握阴阳的相对关系、五行的五种分类，以及相生相克的完整次序。重点是理解规则，而不是背诵空泛的象征描述。",
+      objectives: [
+        "区分阴阳的相对性与绝对善恶判断。",
+        "准确记忆五行相生、相克次序。",
+        "理解五行是传统分类模型，不是现代化学元素。"
+      ],
+      content: `
+        <h2>一、阴阳：关系模型</h2>
+        <p>阴阳不是两种固定物质，而是描述事物相对属性、状态与变化关系的概念。判断阴阳必须说明比较对象和具体条件。</p>
+        <table>
+          <thead><tr><th>观察维度</th><th>偏阳</th><th>偏阴</th></tr></thead>
+          <tbody>
+            <tr><td>空间方位</td><td>外、上</td><td>内、下</td></tr>
+            <tr><td>运动状态</td><td>动、升、显</td><td>静、降、藏</td></tr>
+            <tr><td>时间感受</td><td>昼、明</td><td>夜、暗</td></tr>
+            <tr><td>变化趋势</td><td>外放、扩张</td><td>收敛、内守</td></tr>
+          </tbody>
+        </table>
+        <p>以上是传统概念的常见说明，不代表所有事物都可以不加条件地归入固定一侧。阴阳还强调相互依存、相互转化和动态消长。</p>
+
+        <h2>二、五行的基本次序</h2>
+        <p>五行指<strong>木、火、土、金、水</strong>。在传统理论中，它们用于描述属性归类、变化关系和系统之间的联系，不等同于现代科学中的五种物质或化学元素。</p>
+        <table>
+          <thead><tr><th>五行</th><th>相生对象</th><th>相克对象</th></tr></thead>
+          <tbody>
+            <tr><td>木</td><td>生火</td><td>克土</td></tr>
+            <tr><td>火</td><td>生土</td><td>克金</td></tr>
+            <tr><td>土</td><td>生金</td><td>克水</td></tr>
+            <tr><td>金</td><td>生水</td><td>克木</td></tr>
+            <tr><td>水</td><td>生木</td><td>克火</td></tr>
+          </tbody>
+        </table>
+
+        <h2>三、相生与相克的完整关系</h2>
+        <h3>相生顺序</h3>
+        <p><strong>木 → 火 → 土 → 金 → 水 → 木</strong></p>
+        <p>木生火、火生土、土生金、金生水、水生木。</p>
+        <h3>相克顺序</h3>
+        <p><strong>木 → 土 → 水 → 火 → 金 → 木</strong></p>
+        <p>木克土、土克水、水克火、火克金、金克木。</p>
+
+        <h2>四、如何正确使用五行关系</h2>
+        <ol>
+          <li>先确定采用的术数体系，不同体系的取象规则不能随意拼接。</li>
+          <li>再确定分析对象及其五行归属，归属依据必须明确。</li>
+          <li>判断对象之间是相生、相克，还是其他关系。</li>
+          <li>结合具体体系中的位置、旺衰、时令等规则作进一步判断。</li>
+        </ol>
+        <blockquote>注意：只知道“木生火”并不能直接推出某件事吉或凶。还需要明确分析体系、对象、条件和判断规则。</blockquote>
+      `,
+      points: [
+        "阴阳是相对关系，不是善恶标签。",
+        "五行相生：木火土金水循环相生。",
+        "五行相克：木土水火金循环相克。",
+        "五行归类及判断必须说明所采用的体系和条件。"
+      ],
+      sources: `
+        <ul>
+          <li>《尚书·洪范》——五行概念的重要早期文献。</li>
+          <li>《周易·系辞传》——阴阳变化思想的重要文献。</li>
+          <li>《春秋繁露》——可用于考察汉代阴阳五行理论的发展。</li>
+        </ul>
+      `
+    },
+
+    "天干、地支与六十甲子": {
+      lead: "本节掌握十天干、十二地支的排列规则，以及六十甲子的生成方式。重点是序列计算，不把干支只当作年份标签。",
+      objectives: [
+        "熟记十天干和十二地支的顺序。",
+        "理解干支同步递进形成六十组合的原理。",
+        "区分干支纪年、纪月、纪日、纪时的不同用法。"
+      ],
+      content: `
+        <h2>一、十天干</h2>
+        <p>天干共有十个，顺序为：</p>
+        <p><strong>甲、乙、丙、丁、戊、己、庚、辛、壬、癸。</strong></p>
+        <p>传统阴阳分类中，甲丙戊庚壬为阳干；乙丁己辛癸为阴干。</p>
+
+        <h2>二、十二地支</h2>
+        <p>地支共有十二个，顺序为：</p>
+        <p><strong>子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥。</strong></p>
+        <p>传统阴阳分类中，子寅辰午申戌为阳支；丑卯巳未酉亥为阴支。</p>
+
+        <h2>三、六十甲子如何产生</h2>
+        <p>天干与地支各自按顺序循环，每次同时向后移动一位：</p>
+        <ol>
+          <li>第一组：甲子。</li>
+          <li>第二组：乙丑。</li>
+          <li>第三组：丙寅。</li>
+          <li>继续依次递进，直到第六十组癸亥。</li>
+          <li>之后重新回到甲子。</li>
+        </ol>
+        <p>十与十二的最小公倍数是六十，因此两个序列同步推进时，经过六十步才同时回到起点，形成六十个组合，而不是十乘十二得到的一百二十个组合。</p>
+
+        <h2>四、干支在实际术数中的用途</h2>
+        <table>
+          <thead><tr><th>用途</th><th>基本含义</th><th>需要注意</th></tr></thead>
+          <tbody>
+            <tr><td>纪年</td><td>以干支标记年份</td><td>换年界限须依所用历法规则</td></tr>
+            <tr><td>纪月</td><td>以干支标记月份</td><td>命理体系常涉及节气换月</td></tr>
+            <tr><td>纪日</td><td>以干支标记日期</td><td>需依连续干支日序推算</td></tr>
+            <tr><td>纪时</td><td>以地支划分时段，并配合天干</td><td>具体时辰边界须依体系规定</td></tr>
+          </tbody>
+        </table>
+
+        <h2>五、学习干支时最常见的错误</h2>
+        <ul>
+          <li>把十二地支与十二生肖完全等同。生肖是地支对应关系的一种通俗表达，不是地支全部含义。</li>
+          <li>把公历元旦直接当成所有术数体系的换年点。</li>
+          <li>不区分农历月份与以节气划分的命理月令。</li>
+          <li>只背五行属性，却忽略干支组合、位置和具体规则。</li>
+        </ul>
+      `,
+      points: [
+        "十天干：甲乙丙丁戊己庚辛壬癸。",
+        "十二地支：子丑寅卯辰巳午未申酉戌亥。",
+        "干支同步递进，六十组后循环，形成六十甲子。",
+        "纪年、纪月、纪日、纪时的边界规则不能混用。"
+      ],
+      sources: `
+        <ul>
+          <li>《史记·历书》——古代历法与时间制度的重要史料。</li>
+          <li>《汉书·律历志》——历法、干支及相关制度的重要文献。</li>
+          <li>《协纪辨方书》——可用于考察后世历日选择与相关规则。</li>
+        </ul>
+      `
+    },
+
+    "象、数与解释体系": {
+      lead: "本节分析术数中的象、数和解释规则，理解符号如何组成体系，以及为什么不能脱离上下文随意取象。",
+      objectives: [
+        "区分象、数、解释三个层次。",
+        "掌握八卦与六十四卦的基本构成。",
+        "理解同一符号必须结合具体体系和上下文解释。"
+      ],
+      content: `
+        <h2>一、象、数、解释分别是什么</h2>
+        <table>
+          <thead><tr><th>概念</th><th>含义</th><th>学习时要问的问题</th></tr></thead>
+          <tbody>
+            <tr><td>象</td><td>卦象、爻象及由符号表达的形态与关系</td><td>使用了什么符号？</td></tr>
+            <tr><td>数</td><td>序数、位置、数量及特定数理关系</td><td>数字从何而来？</td></tr>
+            <tr><td>解释</td><td>依据经典、规则和情境赋予符号含义</td><td>依据哪一条规则得出结论？</td></tr>
+          </tbody>
+        </table>
+        <p>象是表达形式，数是结构关系，解释是从符号和规则推导含义。三者相关，但不能互相替代。</p>
+
+        <h2>二、八卦的基本结构</h2>
+        <p>八卦由三爻组成。阳爻为连续横线，阴爻为中断横线。三爻每爻有阴阳两种状态，因此共有 2³ = 8 种组合。</p>
+        <table>
+          <thead><tr><th>卦名</th><th>常见自然取象</th></tr></thead>
+          <tbody>
+            <tr><td>乾</td><td>天</td></tr>
+            <tr><td>坤</td><td>地</td></tr>
+            <tr><td>震</td><td>雷</td></tr>
+            <tr><td>巽</td><td>风</td></tr>
+            <tr><td>坎</td><td>水</td></tr>
+            <tr><td>离</td><td>火</td></tr>
+            <tr><td>艮</td><td>山</td></tr>
+            <tr><td>兑</td><td>泽</td></tr>
+          </tbody>
+        </table>
+
+        <h2>三、六十四卦的构成</h2>
+        <p>六十四卦由两个三爻卦上下相重构成。上卦和下卦各有八种可能，因此总数为 8 × 8 = 64。</p>
+        <p>六爻卦从下往上排列。每一爻的位置、阴阳状态以及是否发生变化，都可能参与具体体系的解释。</p>
+
+        <h2>四、从符号到判断的正确路径</h2>
+        <ol>
+          <li><strong>识别符号：</strong>确认卦名、爻位、阴阳状态和上下卦。</li>
+          <li><strong>确认规则：</strong>查明使用的是经文、象数规则还是某一流派的解释方式。</li>
+          <li><strong>结合上下文：</strong>不能脱离问题、位置及其他符号单独解释。</li>
+          <li><strong>形成判断：</strong>明确写出采用的依据，不能只给结果而不说明推导过程。</li>
+        </ol>
+
+        <h2>五、避免任意取象</h2>
+        <p>同一卦象在不同方法中可能承担不同作用。不能因为某个象义看起来符合现实，就事后选择它作为依据。应先确定规则，再解释结果。</p>
+      `,
+      points: [
+        "象是符号表达，数是结构关系，解释依赖具体规则。",
+        "八卦由三爻组成，六十四卦由上下两个八卦组合而成。",
+        "六爻从下往上排列。",
+        "取象必须有规则来源，不能以结果倒推解释。"
+      ],
+      sources: `
+        <ul>
+          <li>《周易》经文——卦辞、爻辞及卦爻结构的核心文献。</li>
+          <li>《周易·系辞传》——讨论象、数、卦爻与变化的重要传文。</li>
+          <li>孔颖达等：《周易正义》——考察经典解释传统的重要注疏。</li>
+        </ul>
+      `
+    },
+
+    "占筮方法的基本结构": {
+      lead: "本节不把不同术数方法混为一谈，而是拆解它们的输入、取数、排布、解释和验证过程。",
+      objectives: [
+        "理解一套占筮方法必须具备明确的输入和规则。",
+        "区分梅花易数、六爻等方法的基本结构。",
+        "建立可复查的推演记录，减少事后附会。"
+      ],
+      content: `
+        <h2>一、方法必须具备的五个环节</h2>
+        <table>
+          <thead><tr><th>环节</th><th>具体任务</th><th>必须记录的内容</th></tr></thead>
+          <tbody>
+            <tr><td>输入</td><td>明确问题与起卦条件</td><td>问题、时间、所用起卦方式</td></tr>
+            <tr><td>取数</td><td>依据方法取得数据</td><td>数字、蓍策、钱币结果等</td></tr>
+            <tr><td>排布</td><td>生成卦象或其他分析结构</td><td>卦、爻、位置及变化</td></tr>
+            <tr><td>解释</td><td>按照指定规则分析</td><td>使用的规则、判断依据</td></tr>
+            <tr><td>验证</td><td>对照实际结果</td><td>原始判断、结果、偏差</td></tr>
+          </tbody>
+        </table>
+
+        <h2>二、不同方法的结构差别</h2>
+        <h3>梅花易数</h3>
+        <p>以取数、起卦、定动爻及卦象分析为基本环节。使用时间或数字起卦时，必须明确采用的取数规则和计算方式，不能临时更换算法。</p>
+        <h3>六爻</h3>
+        <p>通常以六次成爻过程形成卦象，再依据动爻、卦变及六亲、世应等规则进行分析。起卦方式、装卦规则和判断体系必须保持一致。</p>
+        <h3>四柱命理</h3>
+        <p>以出生时间对应的年、月、日、时干支为基础，建立四柱结构，再依所采用的命理体系分析干支关系。出生时间换算、节气界限和排盘规则是前置条件。</p>
+        <h3>传统堪舆</h3>
+        <p>以空间环境、形势、方位及具体流派的理气规则为研究对象。现场条件、测量方式和流派规则必须明确，不能将不同体系的口诀随意拼在一起。</p>
+
+        <h2>三、推演记录的标准格式</h2>
+        <ol>
+          <li>原始问题：记录当时提出的问题，不事后修改。</li>
+          <li>起始条件：记录时间、地点或其他必要输入。</li>
+          <li>方法名称：明确采用的体系和版本。</li>
+          <li>计算过程：保留取数、排布及关键步骤。</li>
+          <li>判断依据：写出使用的规则及对应位置。</li>
+          <li>实际结果：记录可观察、可核对的结果。</li>
+        </ol>
+
+        <h2>四、需要避免的三类错误</h2>
+        <ul>
+          <li>混用流派：前半部分使用一种方法，后半部分改用另一套规则。</li>
+          <li>事后解释：结果出现后才修改原问题或挑选有利象义。</li>
+          <li>缺少验证：只记录成功案例，不记录失败和不确定判断。</li>
+        </ul>
+      `,
+      points: [
+        "一套方法必须明确输入、取数、排布、解释和验证。",
+        "梅花易数、六爻、四柱和堪舆不能被当成同一种算法。",
+        "推演过程必须保留原始条件和计算依据。",
+        "失败案例同样需要记录，避免只保留符合预期的结果。"
+      ],
+      sources: `
+        <ul>
+          <li>《周易》经文及相关传文——研究卦爻结构和占筮思想的基础材料。</li>
+          <li>《周易本义》——考察朱熹对《周易》及占筮方法的解释。</li>
+          <li>各具体门类的古籍应按版本和流派分别核验，不能用单一文献代替全部方法的来源。</li>
+        </ul>
+      `
+    },
+
+    "如何阅读术数文献": {
+      lead: "本节提供一套可实际使用的古籍阅读方法，重点解决版本、原文、注释、术语与规则出处的核验问题。",
+      objectives: [
+        "区分原典、注疏、后世著作和现代研究。",
+        "学会核对版本、作者和成书年代。",
+        "建立可以复查的术语和规则出处记录。"
+      ],
+      content: `
+        <h2>一、先确认正在阅读哪一类文本</h2>
+        <table>
+          <thead><tr><th>文本层次</th><th>主要内容</th><th>阅读要求</th></tr></thead>
+          <tbody>
+            <tr><td>原典</td><td>核心经文或早期材料</td><td>确认篇章、版本与文字</td></tr>
+            <tr><td>注释</td><td>对原文的解释</td><td>明确注释者和注释时代</td></tr>
+            <tr><td>后世著作</td><td>后续理论、方法与流派发展</td><td>不能冒充早期原始材料</td></tr>
+            <tr><td>现代研究</td><td>校勘、历史考证和学术解释</td><td>核对研究依据和学术观点</td></tr>
+          </tbody>
+        </table>
+
+        <h2>二、阅读古籍的五步流程</h2>
+        <ol>
+          <li><strong>核版本：</strong>记录书名、作者或编者、版本信息、卷次和篇章。</li>
+          <li><strong>读原文：</strong>先确定原文内容，不要直接把注释者的解释当成原文。</li>
+          <li><strong>查注释：</strong>比较不同注家的解释，记录分歧之处。</li>
+          <li><strong>拆术语：</strong>为关键词记录定义、出现语境和相关出处。</li>
+          <li><strong>核方法：</strong>把理论描述与实际操作步骤分开，寻找具体规则和案例。</li>
+        </ol>
+
+        <h2>三、如何判断一句话的来源</h2>
+        <p>阅读时应当把每个重要观点标记为以下类型：</p>
+        <ul>
+          <li><strong>原文：</strong>能够在指定古籍版本中找到对应文字。</li>
+          <li><strong>注家解释：</strong>出自某位注释者，需要标注注释者姓名。</li>
+          <li><strong>流派观点：</strong>属于某一传承或著作中的解释规则。</li>
+          <li><strong>现代研究：</strong>由现代学者根据历史材料提出。</li>
+          <li><strong>个人推论：</strong>由阅读者自己推导，不能冒充古籍结论。</li>
+        </ul>
+
+        <h2>四、推荐使用的文献记录格式</h2>
+        <table>
+          <thead><tr><th>字段</th><th>记录内容</th></tr></thead>
+          <tbody>
+            <tr><td>书名</td><td>完整书名</td></tr>
+            <tr><td>作者或编者</td><td>注明传统归属与考证情况</td></tr>
+            <tr><td>版本</td><td>出版社、刊本或影印本信息</td></tr>
+            <tr><td>位置</td><td>卷、篇、章或页码</td></tr>
+            <tr><td>原文</td><td>保留准确引文</td></tr>
+            <tr><td>解释</td><td>分别记录注家、流派和现代研究观点</td></tr>
+            <tr><td>用途</td><td>说明该材料支持什么具体结论</td></tr>
+          </tbody>
+        </table>
+
+        <h2>五、文献阅读的底线</h2>
+        <ul>
+          <li>没有核对原文，不把网络转述当成古籍原句。</li>
+          <li>作者和年代存在争议时，明确说明争议，不随意断定。</li>
+          <li>后世流派规则不能自动上推为先秦或汉代已有。</li>
+          <li>不能仅凭一本现代入门书就认定某种解释是唯一正统。</li>
+        </ul>
+      `,
+      points: [
+        "阅读古籍必须区分原典、注释、后世著作和现代研究。",
+        "重要结论应能追溯到具体卷次、篇章或版本。",
+        "作者、年代有争议时，应保留学术不确定性。",
+        "个人推论不能冒充原典原文。"
+      ],
+      sources: `
+        <ul>
+          <li>班固：《汉书·艺文志》——古代典籍分类与学术史材料。</li>
+          <li>《四库全书总目》——考察传统文献源流与目录评价的参考材料。</li>
+          <li>所读具体古籍的校勘本、影印本及相关学术研究，应逐条列入引用记录。</li>
+        </ul>
+      `
+    }
+  };
+
+  const normalize = value =>
+    (value || "").replace(/\\s/g, "").replace(/[：:，,。]/g, "");
+
+  const findLesson = title => {
+    const target = normalize(title);
+    const key = Object.keys(lessons).find(name => {
+      const normalized = normalize(name);
+      return normalized === target ||
+        target.includes(normalized) ||
+        normalized.includes(target);
+    });
+    return key ? lessons[key] : null;
+  };
+
+  const writeList = (element, items) => {
+    if (!element) return;
+    const html = items.map(item => `<li>${item}</li>`).join("");
+    if (element.innerHTML !== html) element.innerHTML = html;
+  };
+
+  const applyLesson = () => {
+    const title = document.querySelector("#reader-chapter-title");
+    const content = document.querySelector("#reader-content");
+
+    if (!title || !content) return;
+
+    const lesson = findLesson(title.textContent.trim());
+    if (!lesson) return;
+
+    const lead = document.querySelector("#reader-chapter-lead");
+    const objectives = document.querySelector("#reader-objective-list");
+    const points = document.querySelector("#reader-key-points");
+    const sources = document.querySelector("#reader-source-list");
+
+    if (lead && lead.textContent !== lesson.lead) {
+      lead.textContent = lesson.lead;
+    }
+
+    if (content.innerHTML !== lesson.content) {
+      content.innerHTML = lesson.content;
+    }
+
+    writeList(objectives, lesson.objectives);
+    writeList(points, lesson.points);
+
+    if (sources && sources.innerHTML !== lesson.sources) {
+      sources.innerHTML = lesson.sources;
+    }
+  };
+
+  const start = () => {
+    applyLesson();
+
+    const reader = document.querySelector("#study-reader");
+    if (!reader) return;
+
+    const observer = new MutationObserver(() => applyLesson());
+    observer.observe(reader, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+<style is:global>
+/* STUDY_MYSTIC_V13 */
+
+/* 字体系统：中文标题、中文正文、数字分别指定 */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap');
+
+.study-page,
+.study-page *,
+.study-page *::before,
+.study-page *::after {
+  box-sizing: border-box;
+}
+
+.study-page {
+  --m13-paper: #e9e0d2;
+  --m13-gold: #c2a77d;
+  --m13-purple: #a092b6;
+  --m13-muted: rgba(226,216,199,.63);
+  color: var(--m13-paper);
+  font-family: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif !important;
+  background:
+    radial-gradient(ellipse at 50% 3%, rgba(104,81,135,.18), transparent 43%),
+    radial-gradient(ellipse at 11% 47%, rgba(74,66,112,.10), transparent 38%),
+    radial-gradient(ellipse at 89% 57%, rgba(95,67,113,.07), transparent 37%);
+}
+
+.study-page *,
+.study-page button,
+.study-page a,
+.study-page input,
+.study-page select,
+.study-page textarea {
+  font-family: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif !important;
+}
+
+.study-page h1,
+.study-page h2,
+.study-page h3,
+.study-page h4,
+.study-page .m13-stage-name,
+.study-page .m13-stage-title,
+.study-page .course-copy strong {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif !important;
+  font-weight: 400 !important;
+}
+
+/* 清除旧版视觉结构 */
+.study-page .study-intro,
+.study-page .study-stage-nav,
+.study-page .study-section-heading {
+  display: none !important;
+}
+
+/* 顶部：墨色月晕围绕标题，不使用硬质几何图标 */
+.study-page .m13-hero {
+  position: relative;
+  width: min(1100px, calc(100% - 44px));
+  height: 250px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+
+.study-page .m13-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  width: 430px;
+  height: 180px;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse, rgba(152,125,166,.16), rgba(76,68,106,.06) 45%, transparent 72%);
+  filter: blur(21px);
+}
+
+.study-page .m13-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%,-50%);
+  border: 1px solid rgba(194,167,125,.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 17px rgba(194,167,125,.018),
+    0 0 0 35px rgba(160,146,182,.018);
+}
+
+.study-page .m13-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 18px 35px;
+}
+
+.study-page .m13-hero h1 {
+  margin: 0;
+  color: #eee3d0;
+  font-size: clamp(49px, 5.5vw, 68px);
+  line-height: 1.35;
+  letter-spacing: .18em;
+  text-indent: .18em;
+  text-shadow: 0 5px 35px rgba(195,167,123,.16);
+}
+
+.study-page .m13-hero p {
+  margin: 12px 0 0;
+  color: rgba(213,190,155,.82);
+  font: 12px "Noto Serif SC", "Source Han Serif SC", serif !important;
+  letter-spacing: .3em;
+}
+
+.study-page .m13-hero-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.study-page .m13-hero-ornament::before,
+.study-page .m13-hero-ornament::after {
+  content: "";
+  width: 38px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194,167,125,.58));
+}
+
+.study-page .m13-hero-ornament::after {
+  transform: rotate(180deg);
+}
+
+.study-page .m13-hero-ornament span {
+  width: 5px;
+  height: 5px;
+  border: 1px solid #c2a77d;
+  transform: rotate(45deg);
+}
+
+/* 阶段入口：三种独立图形，不再是三个相同文字按钮 */
+.study-page .m13-stage-nav {
+  position: relative;
+  width: min(920px, calc(100% - 70px));
+  min-height: 185px;
+  margin: 0 auto 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  align-items: stretch;
+  gap: 25px;
+}
+
+.study-page .m13-stage-nav::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194,167,125,.24), rgba(160,146,182,.3), rgba(194,167,125,.24), transparent);
+}
+
+.study-page .m13-stage-button {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 8px 5px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(226,216,199,.57);
+  cursor: pointer;
+  transition: color .3s ease, transform .35s ease;
+}
+
+.study-page .m13-stage-art {
+  position: relative;
+  width: 110px;
+  height: 90px;
+  display: block;
+  background: radial-gradient(ellipse at 50% 68%, rgba(136,111,158,.10), transparent 70%);
+  transition: filter .35s ease, transform .35s ease;
+}
+
+/* 第一阶段：层叠山峦 */
+.study-page .m13-stage-art--mountain::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 12px;
+  height: 56px;
+  background: linear-gradient(145deg, rgba(201,181,148,.8), rgba(123,105,146,.45));
+  clip-path: polygon(0 91%, 20% 49%, 34% 70%, 57% 13%, 77% 57%, 89% 37%, 100% 86%, 100% 100%, 0 100%);
+  opacity: .72;
+}
+
+.study-page .m13-stage-art--mountain::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 17px;
+  bottom: 8px;
+  height: 32px;
+  border-bottom: 1px solid rgba(204,180,142,.8);
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  box-shadow: 0 8px 0 -7px rgba(160,146,182,.8);
+}
+
+/* 第二阶段：阴阳爻线 */
+.study-page .m13-stage-art--trigram::before {
+  content: "";
+  position: absolute;
+  width: 54px;
+  height: 50px;
+  left: 28px;
+  top: 18px;
+  background:
+    linear-gradient(90deg, rgba(198,173,135,.9) 0 40%, transparent 40% 60%, rgba(198,173,135,.9) 60% 100%) 0 0 / 54px 2px,
+    linear-gradient(90deg, rgba(198,173,135,.9) 0 100%) 0 15px / 54px 2px,
+    linear-gradient(90deg, rgba(198,173,135,.9) 0 40%, transparent 40% 60%, rgba(198,173,135,.9) 60% 100%) 0 30px / 54px 2px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 6px rgba(194,167,125,.15));
+}
+
+.study-page .m13-stage-art--trigram::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 12px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(160,146,182,.4);
+  border-radius: 50%;
+  box-shadow: inset 0 0 20px rgba(160,146,182,.06);
+}
+
+/* 第三阶段：传统罗盘意象 */
+.study-page .m13-stage-art--compass::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: 9px;
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(194,167,125,.75);
+  border-radius: 50%;
+  background:
+    linear-gradient(0deg, transparent 49.5%, rgba(194,167,125,.5) 50%, transparent 50.7%),
+    linear-gradient(90deg, transparent 49.5%, rgba(194,167,125,.5) 50%, transparent 50.7%);
+  box-shadow: 0 0 24px rgba(160,146,182,.1);
+}
+
+.study-page .m13-stage-art--compass::after {
+  content: "";
+  position: absolute;
+  left: 42px;
+  top: 26px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(160,146,182,.8);
+  transform: rotate(45deg);
+  background: rgba(112,92,133,.08);
+}
+
+.study-page .m13-stage-number {
+  color: rgba(194,167,125,.8);
+  font: 16px "Noto Serif SC", "Source Han Serif SC", serif !important;
+  line-height: 1.5;
+}
+
+.study-page .m13-stage-name {
+  color: inherit;
+  font: 17px "Noto Serif SC", "Source Han Serif SC", serif !important;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.study-page .m13-stage-button:hover {
+  color: #f0dfc4;
+  transform: translateY(-4px);
+}
+
+.study-page .m13-stage-button:hover .m13-stage-art {
+  filter: drop-shadow(0 0 13px rgba(194,167,125,.18));
+  transform: scale(1.04);
+}
+
+.study-page .m13-stage-button[aria-current="step"] {
+  color: #f0dfc4;
+}
+
+.study-page .m13-stage-button[aria-current="step"] .m13-stage-name {
+  color: #f0dcb9;
+}
+
+.study-page .m13-stage-button[aria-current="step"] .m13-stage-art {
+  filter: drop-shadow(0 0 16px rgba(194,167,125,.22));
+}
+
+/* 课程面板：古籍目录的阅读秩序 */
+.study-page .study-curriculum {
+  width: min(850px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.study-page .study-curriculum .study-tier[hidden] {
+  display: none !important;
+}
+
+.study-page .study-tier {
+  position: relative;
+  display: block !important;
+  margin: 0 !important;
+  padding: 23px 0 42px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: radial-gradient(ellipse at 50% 0%, rgba(100,78,130,.065), transparent 66%) !important;
+  box-shadow: none !important;
+  animation: m13-panel-in .4s ease both;
+}
+
+.study-page .study-tier::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 105px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(194,167,125,.6), transparent);
+}
+
+/* 下方仅展示真实分类标题，不带序号和英文 */
+.study-page .m13-panel-heading {
+  margin: 0 0 24px;
+  padding: 0 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(194,167,125,.14);
+  text-align: center;
+}
+
+.study-page .m13-panel-symbol {
+  position: relative;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(194,167,125,.48);
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.study-page .m13-panel-symbol::before,
+.study-page .m13-panel-symbol::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(160,146,182,.56);
+  border-radius: 50%;
+}
+
+.study-page .m13-panel-symbol::after {
+  inset: 13px;
+  background: rgba(194,167,125,.65);
+}
+
+.study-page .m13-panel-copy {
+  text-align: left;
+}
+
+.study-page .m13-panel-heading h2 {
+  margin: 0;
+  color: #e8d9be;
+  font: 22px "Noto Serif SC", "Source Han Serif SC", serif !important;
+  letter-spacing: .13em;
+}
+
+.study-page .m13-panel-heading p {
+  margin: 5px 0 0;
+  color: rgba(226,216,199,.56);
+  font: 11px/1.8 "Noto Sans SC", sans-serif !important;
+}
+
+/* 单列课程目录：不再使用普通后台双列网格 */
+.study-page .tier-course-list,
+.study-page .tier-courses {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr);
+  row-gap: 0;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.study-page .tier-course-list > *,
+.study-page .tier-course-list button,
+.study-page .tier-course-list a,
+.study-page .tier-courses > *,
+.study-page .tier-courses button,
+.study-page .tier-courses a,
+.study-page .study-course {
+  position: relative;
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 14px !important;
+  display: grid !important;
+  grid-template-columns: 34px minmax(0,1fr) auto 18px;
+  align-items: center;
+  gap: 13px;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(194,167,125,.11) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left;
+  transition: background .3s ease, transform .3s ease;
+}
+
+.study-page .tier-course-list > *::before,
+.study-page .tier-course-list button::before,
+.study-page .tier-course-list a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(194,167,125,.6), transparent);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.study-page .tier-course-list > *:hover,
+.study-page .tier-course-list button:hover,
+.study-page .tier-course-list a:hover,
+.study-page .tier-courses > *:hover {
+  transform: translateX(4px);
+  background: linear-gradient(90deg, rgba(194,167,125,.06), transparent 80%) !important;
+}
+
+.study-page .tier-course-list > *:hover::before,
+.study-page .tier-course-list button:hover::before,
+.study-page .tier-course-list a:hover::before {
+  opacity: 1;
+}
+
+.study-page .course-number {
+  color: rgba(194,167,125,.82);
+  font: 16px "Cormorant Garamond", "Noto Serif SC", serif !important;
+}
+
+.study-page .course-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.study-page .course-copy strong {
+  color: #eee3d1;
+  font: 17px "Noto Serif SC", "Source Han Serif SC", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: .055em;
+  line-height: 1.6;
+}
+
+.study-page .course-copy small {
+  color: rgba(226,216,199,.62);
+  font: 11px/1.7 "Noto Sans SC", sans-serif !important;
+}
+
+.study-page .course-meta {
+  color: rgba(194,167,125,.7);
+  font: 11px "Noto Serif SC", serif !important;
+  white-space: nowrap;
+}
+
+.study-page .course-arrow {
+  color: #d0b58a;
+  opacity: .48;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.study-page .tier-course-list > *:hover .course-arrow,
+.study-page .tier-course-list button:hover .course-arrow,
+.study-page .tier-course-list a:hover .course-arrow {
+  transform: translate(3px,-3px);
+  opacity: 1;
+}
+
+.study-page .is-pending {
+  opacity: .45;
+  cursor: default !important;
+}
+
+.study-page button:focus-visible,
+.study-page a:focus-visible {
+  outline: 1px solid rgba(194,167,125,.75) !important;
+  outline-offset: 4px;
+}
+
+@keyframes m13-panel-in {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 手机 */
+@media (max-width: 700px) {
+  .study-page .m13-hero {
+    width: calc(100% - 20px);
+    height: 185px;
+  }
+
+  .study-page .m13-hero::after {
+    width: 145px;
+    height: 145px;
+  }
+
+  .study-page .m13-hero h1 {
+    font-size: 45px;
+    letter-spacing: .12em;
+    text-indent: .12em;
+  }
+
+  .study-page .m13-hero p {
+    font-size: 10px;
+  }
+
+  .study-page .m13-stage-nav {
+    width: calc(100% - 22px);
+    min-height: 155px;
+    margin-bottom: 13px;
+    gap: 2px;
+  }
+
+  .study-page .m13-stage-nav::before {
+    top: 56px;
+    left: 10%;
+    right: 10%;
+  }
+
+  .study-page .m13-stage-art {
+    width: 83px;
+    height: 72px;
+  }
+
+  .study-page .m13-stage-art--mountain::before {
+    height: 45px;
+  }
+
+  .study-page .m13-stage-art--trigram::before {
+    left: 18px;
+    top: 14px;
+    transform: scale(.82);
+    transform-origin: top left;
+  }
+
+  .study-page .m13-stage-art--trigram::after {
+    left: 16px;
+    top: 8px;
+    transform: scale(.82);
+    transform-origin: top left;
+  }
+
+  .study-page .m13-stage-art--compass::before {
+    left: 15px;
+    top: 4px;
+    transform: scale(.82);
+    transform-origin: top left;
+  }
+
+  .study-page .m13-stage-art--compass::after {
+    left: 29px;
+    top: 18px;
+    transform: scale(.82) rotate(45deg);
+    transform-origin: top left;
+  }
+
+  .study-page .m13-stage-name {
+    font-size: 13px;
+    letter-spacing: .04em;
+  }
+
+  .study-page .m13-stage-number {
+    font-size: 13px;
+  }
+
+  .study-page .m13-stage-caption {
+    font-size: 8px;
+  }
+
+  .study-page .study-curriculum {
+    width: calc(100% - 34px);
+  }
+
+  .study-page .m13-panel-heading {
+    justify-content: flex-start;
+    margin-bottom: 13px;
+    padding-bottom: 12px;
+  }
+
+  .study-page .m13-panel-heading h2 {
+    font-size: 19px;
+  }
+
+  .study-page .tier-course-list > *,
+  .study-page .tier-course-list button,
+  .study-page .tier-course-list a,
+  .study-page .tier-courses > * {
+    min-height: 69px;
+    padding: 10px 5px !important;
+    grid-template-columns: 26px minmax(0,1fr) auto 14px;
+    gap: 8px;
+  }
+
+  .study-page .course-copy strong {
+    font-size: 15px;
+  }
+
+  .study-page .course-copy small {
+    font-size: 10px;
+  }
+
+  .study-page .study-resume {
+    width: calc(100% - 34px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-page *,
+  .study-page *::before,
+  .study-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+
+
+<script is:inline>
+(() => {
+  const initMysticStudyV13 = () => {
+    const page = document.querySelector(".study-page");
+    const curriculum = page?.querySelector(".study-curriculum");
+
+    if (!page || !curriculum || page.dataset.mysticV13 === "ready") return;
+
+    const tiers = [...curriculum.querySelectorAll(".study-tier")];
+    if (!tiers.length) return;
+
+    page.dataset.mysticV13 = "ready";
+
+    // 清除所有旧版首页标题和阶段入口。
+    page.querySelectorAll(
+      ".study-intro, .study-stage-nav, .study-section-heading, " +
+      ".study-heading-v8, .study-heading-v9, .study-heading-v11, " +
+      ".study-heading-v12, .study-stage-nav-v8, .study-stage-nav-v9, " +
+      ".study-stage-switch-v11, .study-stage-nav-v12, .study-path-v6"
+    ).forEach(el => el.remove());
+
+    const hero = document.createElement("header");
+    hero.className = "m13-hero";
+    hero.innerHTML = `
+      <div class="m13-hero-content">
+        <h1>诸术研修</h1>
+        <p>观象 · 明理 · 究法</p>
+        <div class="m13-hero-ornament"><span></span></div>
+      </div>
+    `;
+
+    const nav = document.createElement("nav");
+    nav.className = "m13-stage-nav";
+    nav.setAttribute("aria-label", "研修阶段");
+
+    const stageNames = ["基础认知", "经典义理", "术数实践"];
+    const stageNumbers = ["一", "二", "三"];
+    const stageCaptions = ["溯源 · 入门", "研经 · 明理", "辨法 · 实习"];
+    const artTypes = ["mountain", "trigram", "compass"];
+    const items = [];
+
+    const artHtml = type => {
+      const art = document.createElement("span");
+      art.className = `m13-stage-art m13-stage-art--${type}`;
+      art.setAttribute("aria-hidden", "true");
+      return art;
+    };
+
+    tiers.forEach((tier, index) => {
+      const intro = tier.querySelector(".tier-intro");
+      const titleNode = intro?.querySelector("h3");
+      const title = titleNode?.textContent.trim() || "研修课程";
+      const descriptionNode = intro?.querySelector(".tier-description");
+      const description = descriptionNode?.textContent.trim() || "";
+      const list = tier.querySelector(".tier-course-list, .tier-courses");
+
+      if (!list) {
+        console.warn(`第 ${index + 1} 个阶段缺少课程列表。`);
+        return;
+      }
+
+      // 重新建立下方阶段标题，只显示真实分类名称。
+      const panel = document.createElement("header");
+      panel.className = "m13-panel-heading";
+
+      const symbol = document.createElement("span");
+      symbol.className = "m13-panel-symbol";
+      symbol.setAttribute("aria-hidden", "true");
+
+      const copy = document.createElement("div");
+      copy.className = "m13-panel-copy";
+
+      const h2 = document.createElement("h2");
+      h2.textContent = title;
+
+      const desc = document.createElement("p");
+      desc.textContent = description;
+
+      copy.append(h2, desc);
+      panel.append(symbol, copy);
+
+      if (intro) intro.remove();
+
+      tier.querySelectorAll(
+        ".stage-panel-v8, .stage-panel-v9, .stage-panel-v11, .stage-panel-v12, .m13-panel-heading"
+      ).forEach(el => el.remove());
+
+      list.before(panel);
+
+      // 课程内容保持原样，不改变 data-course 和原始事件。
+      tier.hidden = true;
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "m13-stage-button";
+      button.setAttribute("aria-expanded", "false");
+
+      button.append(artHtml(artTypes[index] || "mountain"));
+
+      const number = document.createElement("span");
+      number.className = "m13-stage-number";
+      number.textContent = stageNumbers[index] || "";
+
+      const name = document.createElement("span");
+      name.className = "m13-stage-name";
+      name.textContent = stageNames[index] || title;
+
+      const caption = document.createElement("span");
+      caption.className = "m13-stage-caption";
+      caption.textContent = stageCaptions[index] || "循序研习";
+
+      button.append(number, name, caption);
+      nav.appendChild(button);
+      items.push({ tier, button });
+
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        setActive(open ? -1 : items.findIndex(item => item.button === button));
+      });
+    });
+
+    const topbar = page.querySelector(".study-topbar");
+    if (topbar) topbar.after(hero, nav);
+    else curriculum.before(hero, nav);
+
+    const resume = page.querySelector(".study-resume");
+    if (resume) nav.after(resume);
+
+    function setActive(index) {
+      items.forEach((item, i) => {
+        const active = i === index;
+        item.tier.hidden = !active;
+        item.button.setAttribute("aria-expanded", String(active));
+
+        if (active) item.button.setAttribute("aria-current", "step");
+        else item.button.removeAttribute("aria-current");
+      });
+    }
+
+    // 默认展开第一阶段；点击当前阶段再次收起。
+    setActive(0);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMysticStudyV13, { once: true });
+  } else {
+    initMysticStudyV13();
+  }
+})();
+</script>
+

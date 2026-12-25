@@ -1,0 +1,30 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const books = [
+  ["01", "周易", "易学经典", "卦爻辞、象传、系辞及相关注释。"],
+  ["02", "梅花易数", "占筮典籍", "起卦方法、体用理论与传统卦例。"],
+  ["03", "滴天髓", "命理典籍", "四柱命理理论与历代注解。"],
+  ["04", "三命通会", "命理典籍", "传统命理体系与相关文献。"],
+  ["05", "增删卜易", "六爻典籍", "六爻占筮方法与案例资料。"],
+  ["06", "卜筮正宗", "六爻典籍", "传统卜筮理论及相关典籍内容。"]
+];
+---
+<SiteLayout title="术数典籍 · 庸善文化">
+  <main class="inner-page">
+    <header class="inner-topbar">
+      <a class="inner-brand" href="/">庸善文化</a>
+      <nav class="inner-nav"><a href="/study/">诸术研修</a><a href="/divination/">卦象推演</a><a class="active" href="/library/">术数典籍</a></nav>
+    </header>
+    <section class="subpage-hero">
+      <p class="eyebrow">CLASSICAL TEXTS</p><h1>术数典籍</h1>
+      <p>回到原典，了解传统术数的思想源流、理论依据与不同注解。</p>
+      <span class="subpage-index">03 / CLASSICAL LIBRARY</span>
+    </section>
+    <section class="page-body">
+      <div class="content-heading"><span class="eyebrow">SELECTED COLLECTION</span><h2>传统术数经典</h2></div>
+      <div class="book-list">{books.map(book => (
+        <article class="book-row"><span class="path-index">{book[0]}</span><div class="path-info"><small>{book[2]}</small><h3>{book[1]}</h3><p>{book[3]}</p></div><span class="path-status">文献待整理</span></article>
+      ))}</div>
+    </section>
+  </main>
+</SiteLayout>

@@ -1,0 +1,413 @@
+========== 首页分类 HTML ==========
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout title="庸善文化 · 知命而行" description="探五术之理、寻万法之源">
+  <main class="home">
+    <div class="home-texture" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="庸善文化首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="16.5"/>
+            <circle cx="20" cy="20" r="11.5"/>
+            <path d="M20 4.5v31M4.5 20h31M9 9l22 22M31 9 9 31"/>
+            <circle cx="20" cy="20" r="3"/>
+          </svg>
+        </span>
+        <span class="brand-name">庸善文化</span>
+      </a>
+      <span class="top-note">东方术数 · 传统智慧</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>THE ART OF ORIENTAL WISDOM</span>
+        </div>
+        <h1>
+          <span class="headline-line headline-first">知命而行，</span>
+          <span class="headline-line headline-second">观式而为。</span>
+        </h1>
+        <p class="subtitle">探五术之理、寻万法之源</p>
+        <div class="copy-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="celestial-stage" aria-label="东方天象艺术主视觉">
+        <div class="celestial-image-wrap">
+          <img class="celestial-image" src="/images/hero-celestial-original.webp" alt="金色月轮、古铜色天体轨迹与水墨群山构成的东方天象图" fetchpriority="high" />
+        </div>
+        <div class="orbit-overlay orbit-one" aria-hidden="true"></div>
+        <div class="orbit-overlay orbit-two" aria-hidden="true"></div>
+        <div class="orbit-overlay orbit-three" aria-hidden="true"></div>
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="stage-caption"><span>天象 · 星纪</span><i></i><span>观象授时</span></div>
+      </div>
+
+      <nav class="portal-nav" aria-label="主要栏目">
+        <a class="portal portal-study" href="/study/">
+          <span class="portal-emblem emblem-study">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="emblem-ring" cx="50" cy="50" r="39"/>
+              <circle class="emblem-ring inner" cx="50" cy="50" r="29"/>
+              <path d="M50 12C61 25 70 36 70 50C70 64 61 75 50 88C39 75 30 64 30 50C30 36 39 25 50 12Z"/>
+              <path d="M50 23C58 32 63 40 63 50C63 60 58 68 50 77C42 68 37 60 37 50C37 40 42 32 50 23Z"/>
+              <path d="M50 30V70M30 50H70"/>
+              <circle cx="50" cy="50" r="5"/>
+              <path d="M50 5v7M50 88v7M5 50h7M88 50h7"/>
+            </svg>
+          </span>
+          <span class="portal-copy">
+            <span class="portal-title">系统研习</span>
+            <span class="portal-sub">循序入理 · 由浅及深</span>
+          </span>
+          <span class="portal-index">01</span>
+        </a>
+
+        <a class="portal portal-divination" href="/divination/">
+          <span class="portal-emblem emblem-divination">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="emblem-ring" cx="50" cy="50" r="39"/>
+              <circle class="emblem-ring inner" cx="50" cy="50" r="29"/>
+              <path d="M50 11C72 22 83 39 83 50C83 66 69 81 50 89C31 81 17 66 17 50C17 34 31 19 50 11Z"/>
+              <path d="M50 20C65 29 73 40 73 50C73 63 63 73 50 80C37 73 27 63 27 50C27 37 37 27 50 20Z"/>
+              <path d="M50 23C39 34 35 43 35 50C35 60 41 69 50 77"/>
+              <path d="M50 23C61 34 65 43 65 50C65 60 59 69 50 77"/>
+              <path d="M34 42H66M34 58H66"/>
+              <circle cx="50" cy="50" r="4"/>
+              <path d="M50 5v7M50 88v7M5 50h7M88 50h7"/>
+            </svg>
+          </span>
+          <span class="portal-copy">
+            <span class="portal-title">在线占卜</span>
+            <span class="portal-sub">观象取数 · 推演变化</span>
+          </span>
+          <span class="portal-index">02</span>
+        </a>
+
+        <a class="portal portal-library" href="/library/">
+          <span class="portal-emblem emblem-library">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="emblem-ring" cx="50" cy="50" r="39"/>
+              <circle class="emblem-ring inner" cx="50" cy="50" r="29"/>
+              <path d="M50 19C38 26 30 38 30 51C30 64 38 76 50 83C62 76 70 64 70 51C70 38 62 26 50 19Z"/>
+              <path d="M50 25C42 32 38 41 38 51C38 61 42 69 50 76C58 69 62 61 62 51C62 41 58 32 50 25Z"/>
+              <path d="M50 27V75M38 40C43 37 46 37 50 40C54 37 57 37 62 40M38 51C43 48 46 48 50 51C54 48 57 48 62 51M40 62C44 59 47 59 50 62C53 59 56 59 60 62"/>
+              <path d="M50 5v7M50 88v7M5 50h7M88 50h7"/>
+            </svg>
+          </span>
+          <span class="portal-copy">
+            <span class="portal-title">典籍文库</span>
+            <span class="portal-sub">溯源经典 · 研读原义</span>
+          </span>
+          <span class="portal-index">03</span>
+        </a>
+      </nav>
+    </section>
+
+    <footer class="home-footer">
+      <span>YONGSHAN CULTURE</span>
+      <span class="footer-center">知其理 · 察其变 · 行其道</span>
+      <span>EST. 东方智慧</span>
+    </footer>
+  </main>
+
+  <script>
+    const home = document.querySelector(".home");
+    const stage = document.querySelector(".celestial-stage");
+
+    if (home && stage && window.matchMedia("(pointer:fine)").matches) {
+      home.addEventListener("pointermove", (event) => {
+        const rect = home.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        stage.style.setProperty("--shift-x", `${x * 9}px`);
+        stage.style.setProperty("--shift-y", `${y * 7}px`);
+      });
+
+      home.addEventListener("pointerleave", () => {
+        stage.style.setProperty("--shift-x", "0px");
+        stage.style.setProperty("--shift-y", "0px");
+      });
+    }
+  </script>
+</SiteLayout>
+========== 分类与星盘 CSS ==========
+49:.hero {
+54:.hero-copy { position:relative; z-index:3; margin-top:-8px; padding-left:1.1vw; }
+60:.hero h1 {
+74:.celestial-stage {
+151:.orbit-overlay {
+156:.orbit-one {
+159:  transform:rotate(-28deg); animation:orbit-turn-one 92s linear infinite;
+161:.orbit-two {
+164:  transform:rotate(34deg); animation:orbit-turn-two 138s linear infinite;
+166:.orbit-three {
+170:  transform:rotate(72deg); animation:orbit-turn-three 165s linear infinite;
+179:.portal-nav {
+183:.portal {
+189:.portal:hover {
+193:.portal-emblem {
+198:.portal-emblem::before {
+203:.portal-emblem svg {
+208:.portal-emblem .emblem-ring { stroke:currentColor; stroke-opacity:.72; stroke-width:1; }
+209:.portal-emblem .inner { stroke-opacity:.42; stroke-dasharray:1 4; }
+210:.portal:hover .portal-emblem { color:#f0d7a9; filter:drop-shadow(0 0 12px rgba(211,184,140,.3)); }
+211:.portal:hover .portal-emblem::before { opacity:1; transform:scale(1.18); }
+212:.portal:hover .portal-emblem svg { transform:rotate(7deg); }
+215:.portal-copy { display:flex; flex-direction:column; gap:8px; min-width:0; }
+216:.portal-title {
+220:.portal-sub { font-family:var(--serif); font-size:10px; letter-spacing:.08em; color:rgba(221,210,194,.72); white-space:nowrap; }
+221:.portal-index { margin-left:auto; align-self:flex-start; padding-top:5px; color:rgba(207,185,147,.55); font:9px var(--latin); letter-spacing:.12em; }
+223:.home-footer {
+232:@keyframes orbit-turn-one { from { rotate:0deg; } to { rotate:360deg; } }
+233:@keyframes orbit-turn-two { from { rotate:0deg; } to { rotate:-360deg; } }
+234:@keyframes orbit-turn-three { from { rotate:0deg; } to { rotate:360deg; } }
+248:.subpage-hero { position:relative; padding:105px 12vw 78px; border-bottom:1px solid rgba(196,174,139,.1); }
+249:.subpage-hero .eyebrow { margin:0 0 22px; }
+250:.subpage-hero h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(42px,6vw,76px); letter-spacing:.12em; }
+269:@media (min-width:1500px) {
+270:  .hero { padding-left:7vw; padding-right:7vw; }
+272:@media (max-width:1250px) {
+273:  .hero { grid-template-columns:minmax(330px,.9fr) minmax(390px,1.1fr) minmax(215px,.62fr); padding-left:4vw; padding-right:4vw; gap:10px; }
+274:  .hero h1 { font-size:clamp(52px,5.7vw,72px); }
+275:  .portal { gap:10px; padding-left:5px; }
+276:  .portal-emblem { width:54px; height:54px; flex-basis:54px; }
+277:  .portal-title { font-size:18px; }
+278:  .portal-sub { font-size:9px; }
+279:  .portal-index { display:none; }
+281:@media (max-width:980px) and (min-width:761px) {
+282:  .hero { grid-template-columns:1fr 1fr; grid-template-rows:auto auto; min-height:calc(100svh - 140px); padding:15px 5vw 55px; }
+283:  .hero-copy { grid-column:1; grid-row:1; }
+284:  .celestial-stage { grid-column:2; grid-row:1; width:100%; }
+285:  .portal-nav { grid-column:1 / -1; grid-row:2; flex-direction:row; border-left:0; border-top:1px solid rgba(190,169,133,.18); padding:15px 0 0; gap:12px; }
+286:  .portal { min-height:76px; flex:1; }
+287:  .portal-emblem { width:48px; height:48px; flex-basis:48px; }
+288:  .portal-sub { display:none; }
+290:@media (max-width:760px) {
+296:  .hero {
+300:  .hero-copy { z-index:4; margin-top:clamp(28px,6vh,48px); padding:0; text-align:center; }
+303:  .hero h1 { font-size:clamp(39px,10vw,55px); line-height:1.48; letter-spacing:.025em; }
+308:  .celestial-stage {
+313:  .orbit-one { width:94%; height:43%; }
+314:  .orbit-two { width:82%; height:35%; }
+316:  .portal-nav {
+320:  .portal {
+325:  .portal:hover { transform:translateY(-3px); }
+326:  .portal-emblem { width:47px; height:47px; flex:0 0 47px; }
+327:  .portal-copy { align-items:center; gap:3px; }
+328:  .portal-title { font-size:13px; letter-spacing:.06em; }
+329:  .portal-sub { display:none; }
+330:  .portal-index { display:none; }
+331:  .home-footer { left:20px; right:20px; bottom:12px; font-size:6px; letter-spacing:.1em; }
+335:  .subpage-hero { padding:75px 25px 55px; }
+340:@media (max-width:380px) {
+342:  .hero h1 { font-size:37px; }
+343:  .celestial-stage { width:108vw; margin-top:-2px; }
+344:  .portal-emblem { width:42px; height:42px; flex-basis:42px; }
+345:  .portal-title { font-size:12px; }
+348:@media (prefers-reduced-motion:reduce) {
+========== 分类 CSS 详细内容 ==========
+    ),
+    linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0,0,0,.35) 5%,
+      #000 22%,
+      #000 72%,
+      rgba(0,0,0,.35) 91%,
+      transparent 100%
+    );
+
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right,
+      transparent 0%,
+      rgba(0,0,0,.35) 5%,
+      #000 22%,
+      #000 78%,
+      rgba(0,0,0,.35) 95%,
+      transparent 100%
+    ),
+    linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0,0,0,.35) 5%,
+      #000 22%,
+      #000 72%,
+      rgba(0,0,0,.35) 91%,
+      transparent 100%
+    );
+
+  mask-composite: intersect;
+
+  animation: artwork-float 18s ease-in-out infinite alternate;
+}
+
+.stage-glow {
+  position:absolute; z-index:1; inset:10%;
+  border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(207,181,143,.075),rgba(115,103,132,.035) 42%,transparent 72%);
+  filter:blur(30px); animation:glow-breathe 11s ease-in-out infinite;
+}
+/* 交互轨迹是独立 CSS 图层，不覆盖或重绘原始艺术图。 */
+.orbit-overlay {
+  position:absolute; z-index:2; left:50%; top:48%; border:1px solid rgba(205,179,137,.24);
+  border-radius:50%; pointer-events:none; transform-origin:center;
+  box-shadow:0 0 10px rgba(190,160,120,.035);
+}
+.orbit-one {
+  width:94%; height:43%; margin:-21.5% 0 0 -47%;
+  border-top-color:rgba(218,194,154,.48); border-bottom-color:rgba(218,194,154,.08);
+  transform:rotate(-28deg); animation:orbit-turn-one 92s linear infinite;
+}
+.orbit-two {
+  width:82%; height:35%; margin:-17.5% 0 0 -41%;
+  border-left-color:rgba(164,151,183,.08); border-right-color:rgba(164,151,183,.42);
+  transform:rotate(34deg); animation:orbit-turn-two 138s linear infinite;
+}
+.orbit-three {
+  width:72%; height:28%; margin:-14% 0 0 -36%;
+  border-top-color:rgba(205,179,137,.08); border-right-color:rgba(205,179,137,.3);
+  border-bottom-color:rgba(205,179,137,.08);
+  transform:rotate(72deg); animation:orbit-turn-three 165s linear infinite;
+}
+.stage-caption {
+  position:absolute; z-index:3; right:2%; bottom:7%; display:flex; align-items:center; gap:10px;
+  color:rgba(218,201,173,.72); font-family:var(--serif); font-size:10px; letter-spacing:.18em;
+  text-shadow:0 1px 8px #090c17;
+}
+.stage-caption i { width:3px; height:3px; border-radius:50%; background:var(--gold-light); box-shadow:0 0 8px rgba(214,195,162,.5); }
+
+.portal-nav {
+  position:relative; z-index:5; width:100%; display:flex; flex-direction:column; gap:13px;
+  padding:22px 0 22px 13px; border-left:1px solid rgba(190,169,133,.18);
+}
+.portal {
+  position:relative; display:flex; align-items:center; gap:14px; width:100%; min-height:92px;
+  padding:10px 12px 10px 8px; border:1px solid transparent; border-radius:3px;
+  background:linear-gradient(105deg,rgba(17,21,35,.88),rgba(17,21,35,.48));
+  transition:background .35s ease,border-color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.portal:hover {
+  transform:translateX(5px); border-color:rgba(198,174,133,.27);
+  background:linear-gradient(105deg,rgba(34,34,48,.94),rgba(22,25,39,.78));
+}
+.portal-emblem {
+  position:relative; width:64px; height:64px; flex:0 0 64px; display:grid; place-items:center;
+  color:#d1b98f; filter:drop-shadow(0 0 7px rgba(211,184,140,.12));
+  transition:color .4s ease,filter .4s ease,transform .5s ease;
+}
+.portal-emblem::before {
+  content:""; position:absolute; inset:5px; border-radius:50%;
+  background:radial-gradient(circle,rgba(184,159,126,.14),transparent 72%);
+  opacity:.85; transition:opacity .4s ease,transform .5s ease;
+}
+.portal-emblem svg {
+  position:relative; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor;
+  stroke-width:1.05; stroke-linecap:round; stroke-linejoin:round; opacity:1;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.portal-emblem .emblem-ring { stroke:currentColor; stroke-opacity:.72; stroke-width:1; }
+.portal-emblem .inner { stroke-opacity:.42; stroke-dasharray:1 4; }
+.portal:hover .portal-emblem { color:#f0d7a9; filter:drop-shadow(0 0 12px rgba(211,184,140,.3)); }
+.portal:hover .portal-emblem::before { opacity:1; transform:scale(1.18); }
+.portal:hover .portal-emblem svg { transform:rotate(7deg); }
+.emblem-divination { color:#b8accb; }
+.emblem-library { color:#d0b990; }
+.portal-copy { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.portal-title {
+  font-family:var(--serif); font-size:clamp(18px,1.45vw,22px); font-weight:400;
+  letter-spacing:.12em; color:#f0e7d9; white-space:nowrap;
+}
+.portal-sub { font-family:var(--serif); font-size:10px; letter-spacing:.08em; color:rgba(221,210,194,.72); white-space:nowrap; }
+.portal-index { margin-left:auto; align-self:flex-start; padding-top:5px; color:rgba(207,185,147,.55); font:9px var(--latin); letter-spacing:.12em; }
+
+.home-footer {
+  position:absolute; z-index:7; left:7.2vw; right:7.2vw; bottom:25px; display:flex;
+  justify-content:space-between; align-items:center; color:rgba(184,171,153,.48);
+  font-family:var(--latin); font-size:8px; letter-spacing:.22em;
+}
+.footer-center { font-family:var(--serif); font-size:10px; letter-spacing:.18em; }
+
+@keyframes artwork-float { from { transform:scale(1); } to { transform:scale(1.018); } }
+@keyframes glow-breathe { 0%,100% { opacity:.55; transform:scale(.96); } 50% { opacity:1; transform:scale(1.04); } }
+@keyframes orbit-turn-one { from { rotate:0deg; } to { rotate:360deg; } }
+@keyframes orbit-turn-two { from { rotate:0deg; } to { rotate:-360deg; } }
+@keyframes orbit-turn-three { from { rotate:0deg; } to { rotate:360deg; } }
+
+.inner-page {
+  min-height:100svh; position:relative; overflow:hidden;
+  background:radial-gradient(ellipse at 78% 5%,rgba(82,68,99,.18),transparent 35%),linear-gradient(145deg,#090c17,#111523 65%,#151526);
+}
+.inner-topbar {
+  height:88px; padding:0 7.2vw; display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid rgba(196,174,139,.1);
+}
+.inner-brand { font-family:var(--serif); font-size:17px; letter-spacing:.2em; color:#e5dac8; }
+.inner-nav { display:flex; gap:34px; align-items:center; color:rgba(210,198,179,.7); font-family:var(--serif); font-size:13px; letter-spacing:.1em; }
+.inner-nav a { transition:color .2s ease; }
+.inner-nav a:hover,.inner-nav a.active { color:var(--gold-light); }
+.subpage-hero { position:relative; padding:105px 12vw 78px; border-bottom:1px solid rgba(196,174,139,.1); }
+.subpage-hero .eyebrow { margin:0 0 22px; }
+.subpage-hero h1 { margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(42px,6vw,76px); letter-spacing:.12em; }
+.subpage-hero>p:not(.eyebrow) { max-width:620px; margin:22px 0 0; color:rgba(220,211,197,.72); font-family:var(--serif); font-size:15px; line-height:2; letter-spacing:.08em; }
+.subpage-index { display:block; margin-top:35px; color:rgba(190,169,133,.58); font:9px var(--latin); letter-spacing:.25em; }
+.page-body { width:min(1050px,76%); margin:0 auto; padding:66px 0 100px; }
+.content-heading { margin-bottom:32px; }
+.content-heading .eyebrow { margin:0 0 14px; }
+.content-heading h2 { margin:0; font-family:var(--serif); font-size:25px; font-weight:400; letter-spacing:.12em; }
+.path-list,.book-list { border-top:1px solid rgba(196,174,139,.18); }
+.path-row,.book-row {
+  display:grid; grid-template-columns:64px 1fr auto; gap:20px; align-items:center;
+  padding:27px 10px; border-bottom:1px solid rgba(196,174,139,.13); transition:background .25s ease;
+}
+.path-row:hover,.book-row:hover { background:rgba(214,195,162,.035); }
+.path-index { color:rgba(190,169,133,.72); font:12px var(--latin); letter-spacing:.12em; }
+.path-info small { color:rgba(190,169,133,.68); font:9px var(--latin); letter-spacing:.2em; }
+.path-info h3 { margin:8px 0 5px; font-family:var(--serif); font-size:21px; font-weight:400; letter-spacing:.1em; }
+.path-info p { margin:0; color:rgba(210,201,188,.68); font-size:12px; line-height:1.9; }
+.path-status { color:rgba(190,169,133,.65); font-family:var(--serif); font-size:11px; letter-spacing:.08em; white-space:nowrap; }
+
+@media (min-width:1500px) {
+  .hero { padding-left:7vw; padding-right:7vw; }
+}
+@media (max-width:1250px) {
+  .hero { grid-template-columns:minmax(330px,.9fr) minmax(390px,1.1fr) minmax(215px,.62fr); padding-left:4vw; padding-right:4vw; gap:10px; }
+  .hero h1 { font-size:clamp(52px,5.7vw,72px); }
+  .portal { gap:10px; padding-left:5px; }
+  .portal-emblem { width:54px; height:54px; flex-basis:54px; }
+  .portal-title { font-size:18px; }
+  .portal-sub { font-size:9px; }
+  .portal-index { display:none; }
+}
+@media (max-width:980px) and (min-width:761px) {
+  .hero { grid-template-columns:1fr 1fr; grid-template-rows:auto auto; min-height:calc(100svh - 140px); padding:15px 5vw 55px; }
+  .hero-copy { grid-column:1; grid-row:1; }
+  .celestial-stage { grid-column:2; grid-row:1; width:100%; }
+  .portal-nav { grid-column:1 / -1; grid-row:2; flex-direction:row; border-left:0; border-top:1px solid rgba(190,169,133,.18); padding:15px 0 0; gap:12px; }
+  .portal { min-height:76px; flex:1; }
+  .portal-emblem { width:48px; height:48px; flex-basis:48px; }
+  .portal-sub { display:none; }
+}
+@media (max-width:760px) {
+  .home { min-height:720px; }
+  .topbar { height:66px; padding:0 22px; }
+  .brand-mark { width:26px; height:26px; }
+  .brand-name { font-size:15px; }
+  .top-note { font-size:9px; letter-spacing:.1em; }
+  .hero {
+    display:flex; flex-direction:column; align-items:stretch; min-height:0;
+    padding:0 20px 86px; gap:0;
+  }
+  .hero-copy { z-index:4; margin-top:clamp(28px,6vh,48px); padding:0; text-align:center; }
+  .eyebrow { justify-content:center; margin:0 0 15px; font-size:7px; letter-spacing:.2em; }
+  .eyebrow-line { width:22px; }
+  .hero h1 { font-size:clamp(39px,10vw,55px); line-height:1.48; letter-spacing:.025em; }
+  .headline-first { margin-left:-10px; }
+  .headline-second { margin-left:25px; }
+  .subtitle { margin:13px 0 0 12px; font-size:11px; letter-spacing:.14em; }
+  .copy-decoration { justify-content:center; margin:18px 0 0 12px; }
+  .celestial-stage {
+    width:min(105vw,480px); max-width:none; margin:-8px auto -12px;
+    opacity:.94; flex:0 0 auto;

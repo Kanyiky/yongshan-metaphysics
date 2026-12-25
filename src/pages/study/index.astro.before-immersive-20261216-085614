@@ -1,0 +1,29 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const paths = [
+  ["01", "易经与易学", "THE I CHING", "从阴阳、五行、八卦到六十四卦，逐步建立易学基础。"],
+  ["02", "四柱八字", "FOUR PILLARS", "从天干地支、四柱结构到十神、大运与案例研习。"],
+  ["03", "占卜术数", "DIVINATION", "学习六爻、梅花易数及传统占筮方法。"],
+  ["04", "风水堪舆", "FENG SHUI", "认识峦头、理气、罗盘及传统风水理论。"]
+];
+---
+<SiteLayout title="诸术研修 · 庸善文化">
+  <main class="inner-page">
+    <header class="inner-topbar">
+      <a class="inner-brand" href="/">庸善文化</a>
+      <nav class="inner-nav"><a class="active" href="/study/">诸术研修</a><a href="/divination/">卦象推演</a><a href="/library/">术数典籍</a></nav>
+    </header>
+    <section class="subpage-hero">
+      <p class="eyebrow">SYSTEMATIC STUDY</p>
+      <h1>诸术研修</h1>
+      <p>不止于了解概念，而是从基础开始，循序渐进地建立知识体系。</p>
+      <span class="subpage-index">01 / KNOWLEDGE PATHS</span>
+    </section>
+    <section class="page-body">
+      <div class="content-heading"><span class="eyebrow">LEARNING PATHS</span><h2>选择你的研习方向</h2></div>
+      <div class="path-list">{paths.map(path => (
+        <article class="path-row"><span class="path-index">{path[0]}</span><div class="path-info"><small>{path[2]}</small><h3>{path[1]}</h3><p>{path[3]}</p></div><span class="path-status">课程体系规划中</span></article>
+      ))}</div>
+    </section>
+  </main>
+</SiteLayout>

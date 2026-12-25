@@ -1,0 +1,31 @@
+{
+  "name": "yongshan-metaphysics",
+  "version": "1.0.0",
+  "description": "庸善文化：传统玄学系统研习、在线占卜与典籍文库平台。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kanyiky/yongshan-metaphysics.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Kanyiky/yongshan-metaphysics/issues"
+  },
+  "homepage": "https://github.com/Kanyiky/yongshan-metaphysics#readme",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@fontsource/lxgw-wenkai": "^5.3.1",
+    "astro": "^7.5.1"
+  }
+}

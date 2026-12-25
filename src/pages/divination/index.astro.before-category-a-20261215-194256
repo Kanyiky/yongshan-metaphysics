@@ -1,0 +1,27 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+const methods = [
+  ["01", "周易六爻", "SIX YAO", "铜钱起卦、六爻排盘、本卦、变卦与爻辞。"],
+  ["02", "梅花易数", "MEI HUA", "时间起卦、数字起卦、体用关系与卦象分析。"],
+  ["03", "数字起卦", "NUMBER DIVINATION", "依据明确取数规则生成卦象，展示完整计算过程。"]
+];
+---
+<SiteLayout title="在线占卜 · 庸善文化">
+  <main class="inner-page">
+    <header class="inner-topbar">
+      <a class="inner-brand" href="/">庸善文化</a>
+      <nav class="inner-nav"><a href="/study/">系统研习</a><a class="active" href="/divination/">在线占卜</a><a href="/library/">典籍文库</a></nav>
+    </header>
+    <section class="subpage-hero">
+      <p class="eyebrow">TRADITIONAL DIVINATION</p><h1>在线占卜</h1>
+      <p>以传统方法为基础，呈现起卦规则、卦象结构与经典解释。</p>
+      <span class="subpage-index">02 / DIVINATION TOOLS</span>
+    </section>
+    <section class="page-body">
+      <div class="content-heading"><span class="eyebrow">DIVINATION METHODS</span><h2>选择起卦方式</h2></div>
+      <div class="path-list">{methods.map(method => (
+        <article class="path-row"><span class="path-index">{method[0]}</span><div class="path-info"><small>{method[2]}</small><h3>{method[1]}</h3><p>{method[3]}</p></div><span class="path-status">工具建设中</span></article>
+      ))}</div>
+    </section>
+  </main>
+</SiteLayout>

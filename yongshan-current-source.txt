@@ -1,0 +1,1081 @@
+
+========== FILE: package.json ==========
+{
+  "name": "yongshan-metaphysics",
+  "version": "1.0.0",
+  "description": "庸善文化：传统玄学系统研习、在线占卜与典籍文库平台。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kanyiky/yongshan-metaphysics.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Kanyiky/yongshan-metaphysics/issues"
+  },
+  "homepage": "https://github.com/Kanyiky/yongshan-metaphysics#readme",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@fontsource/lxgw-wenkai": "^5.3.1",
+    "astro": "^7.5.1"
+  }
+}
+
+========== FILE: src/layouts/SiteLayout.astro ==========
+---
+import "@fontsource-variable/noto-serif-sc";
+import "@fontsource-variable/noto-sans-sc";
+import "@fontsource-variable/manrope";
+import "../styles/global.css";
+
+const { title = "庸善文化", description = "东方玄学与传统术数数字平台" } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d19" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+========== FILE: src/pages/index.astro ==========
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+<SiteLayout title="庸善文化 · 知命而行" description="探五术之理，寻万法之源">
+  <main class="home">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="庸善文化首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="16.5"/>
+            <circle cx="20" cy="20" r="11.5"/>
+            <path d="M20 4.5v31M4.5 20h31M9 9l22 22M31 9 9 31"/>
+            <circle cx="20" cy="20" r="3"/>
+          </svg>
+        </span>
+        <span class="brand-name">庸善文化</span>
+      </a>
+      <span class="top-note">东方术数 · 传统智慧</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>THE ART OF ORIENTAL WISDOM</span>
+        </div>
+
+        <h1>
+          <span class="headline-line headline-first">知命而行，</span>
+          <span class="headline-line headline-second">观式而为。</span>
+        </h1>
+
+        <p class="subtitle">探五术之理、寻万法之源</p>
+
+        <div class="copy-decoration">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="celestial-stage" aria-hidden="true">
+        <div class="celestial-halo"></div>
+        <div class="celestial-aura"></div>
+
+        <svg class="celestial-art" viewBox="0 0 760 760" fill="none">
+          <defs>
+            <radialGradient id="moonFill" cx="38%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#e9dfc9" stop-opacity=".34"/>
+              <stop offset="48%" stop-color="#a99ab1" stop-opacity=".13"/>
+              <stop offset="100%" stop-color="#55506d" stop-opacity=".015"/>
+            </radialGradient>
+            <radialGradient id="moonLight" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e6d7bd" stop-opacity=".22"/>
+              <stop offset="65%" stop-color="#b9a2a0" stop-opacity=".06"/>
+              <stop offset="100%" stop-color="#b9a2a0" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="goldLine" x1="90" y1="120" x2="650" y2="650">
+              <stop stop-color="#e6d5b7" stop-opacity=".08"/>
+              <stop offset=".48" stop-color="#c5ad83" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#88769a" stop-opacity=".12"/>
+            </linearGradient>
+            <linearGradient id="violetLine" x1="130" y1="100" x2="630" y2="680">
+              <stop stop-color="#a89bb9" stop-opacity=".08"/>
+              <stop offset=".52" stop-color="#a99ab8" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#d4c1a0" stop-opacity=".08"/>
+            </linearGradient>
+            <linearGradient id="cloudStroke" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#d8c6a4" stop-opacity=".08"/>
+              <stop offset=".5" stop-color="#c9b18b" stop-opacity=".54"/>
+              <stop offset="1" stop-color="#9285a5" stop-opacity=".12"/>
+            </linearGradient>
+            <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+            <filter id="smallGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="2.2"/>
+            </filter>
+            <clipPath id="moonClip">
+              <circle cx="380" cy="365" r="173"/>
+            </clipPath>
+          </defs>
+
+          <!-- distant atmospheric rings -->
+          <circle cx="380" cy="365" r="318" stroke="#a99aaf" stroke-opacity=".10" stroke-width="1"/>
+          <circle cx="380" cy="365" r="294" stroke="#c5ad83" stroke-opacity=".17" stroke-width=".8" stroke-dasharray="1 8"/>
+          <circle cx="380" cy="365" r="270" stroke="#a99aaf" stroke-opacity=".12" stroke-width="1"/>
+          <circle cx="380" cy="365" r="248" stroke="#c5ad83" stroke-opacity=".16" stroke-width=".7" stroke-dasharray="2 11"/>
+
+          <!-- asymmetrical celestial paths -->
+          <path d="M88 375C116 194 258 80 416 92C565 103 682 231 674 385C666 545 532 673 374 665"
+                stroke="url(#goldLine)" stroke-width="1.2"/>
+          <path d="M154 622C55 485 85 284 216 169C348 53 544 87 646 223"
+                stroke="url(#violetLine)" stroke-width="1.1"/>
+          <path d="M119 252C238 115 472 103 603 247C716 371 650 555 532 628"
+                stroke="#c6b28e" stroke-opacity=".27" stroke-width=".8"/>
+          <path d="M190 655C302 565 463 567 572 659"
+                stroke="#a99ab1" stroke-opacity=".22" stroke-width=".9"/>
+
+          <!-- celestial meridian arcs -->
+          <ellipse cx="380" cy="365" rx="206" ry="286" transform="rotate(27 380 365)"
+                   stroke="#c6b18c" stroke-opacity=".28" stroke-width="1.1"/>
+          <ellipse cx="380" cy="365" rx="206" ry="286" transform="rotate(-31 380 365)"
+                   stroke="#a69ab4" stroke-opacity=".25" stroke-width="1.1"/>
+          <ellipse cx="380" cy="365" rx="278" ry="126" transform="rotate(-17 380 365)"
+                   stroke="#c7b18a" stroke-opacity=".25" stroke-width=".9"/>
+          <ellipse cx="380" cy="365" rx="278" ry="126" transform="rotate(43 380 365)"
+                   stroke="#9f92ad" stroke-opacity=".23" stroke-width=".9"/>
+
+          <!-- fine orbital markings -->
+          <g stroke="#d3c09d" stroke-opacity=".38" stroke-width="1">
+            <path d="M380 48v13M380 669v13M63 365h13M684 365h13"/>
+            <path d="m156 138 9 9M595 585l9 9M605 145l-9 9M155 585l-9 9"/>
+            <path d="M253 83l3 10M507 637l3 10M665 253l-10 3M95 477l-10 3"/>
+          </g>
+
+          <!-- moon atmosphere -->
+          <circle cx="380" cy="365" r="218" fill="url(#moonLight)"/>
+          <circle cx="380" cy="365" r="174" fill="url(#moonFill)" stroke="#d7c5a4" stroke-opacity=".35" stroke-width="1.2"/>
+          <circle cx="380" cy="365" r="164" stroke="#e2d2b5" stroke-opacity=".17" stroke-width=".8"/>
+
+          <!-- lunar surface, deliberately painterly -->
+          <g clip-path="url(#moonClip)" opacity=".6">
+            <path d="M202 333C243 286 270 300 300 278C328 258 356 270 382 246C414 217 450 240 472 264C496 290 530 286 558 321"
+                  stroke="#d6c5a7" stroke-opacity=".24" stroke-width="17" filter="url(#softGlow)"/>
+            <path d="M205 414C250 385 282 397 314 373C345 351 371 365 400 340C429 315 468 333 495 358C519 379 543 378 560 402"
+                  stroke="#b6a6b5" stroke-opacity=".24" stroke-width="12" filter="url(#softGlow)"/>
+            <path d="M235 467C278 437 313 451 347 426C375 406 414 420 444 401C474 383 505 405 535 429"
+                  stroke="#d7c4a2" stroke-opacity=".17" stroke-width="1.2"/>
+            <path d="M253 291C290 312 316 294 345 306M426 463C455 440 488 451 513 431"
+                  stroke="#e1d1b4" stroke-opacity=".25" stroke-width="1.1"/>
+            <circle cx="300" cy="348" r="20" stroke="#d4c3a7" stroke-opacity=".14"/>
+            <circle cx="300" cy="348" r="7" fill="#d4c3a7" fill-opacity=".08"/>
+            <circle cx="464" cy="308" r="13" stroke="#d4c3a7" stroke-opacity=".12"/>
+            <circle cx="464" cy="308" r="4" fill="#d4c3a7" fill-opacity=".08"/>
+            <circle cx="420" cy="431" r="27" stroke="#a99ab1" stroke-opacity=".12"/>
+          </g>
+
+          <!-- drifting cloud brushwork -->
+          <g stroke="url(#cloudStroke)" stroke-width="1.35" stroke-linecap="round">
+            <path d="M102 463C126 438 143 442 157 454C169 465 180 461 190 447C201 431 221 431 234 446C245 459 258 459 269 448"/>
+            <path d="M92 481C122 465 143 470 160 482C178 495 196 488 208 474C220 461 238 463 250 475"/>
+            <path d="M510 154C529 136 550 138 562 152C574 167 590 166 602 151C617 132 639 138 650 153"/>
+            <path d="M523 173C548 159 563 168 578 180C591 191 609 187 621 174C634 161 651 165 665 179"/>
+            <path d="M498 596C520 576 538 581 550 594C562 608 580 606 594 590C610 572 629 578 640 593"/>
+            <path d="M113 273C129 258 145 259 157 271C169 283 184 283 195 270"/>
+          </g>
+
+          <!-- distant mountain silhouettes -->
+          <g stroke="#a99ab1" stroke-opacity=".25" stroke-width="1" fill="#8f849f" fill-opacity=".035">
+            <path d="M110 548L170 492L204 516L247 463L292 526L326 493L365 546"/>
+            <path d="M440 548L480 497L514 521L553 470L602 524L641 488L681 548"/>
+            <path d="M110 548C203 534 268 556 365 546M440 548C531 537 602 553 681 548"/>
+          </g>
+
+          <!-- central seal-like celestial axis -->
+          <circle cx="380" cy="365" r="82" stroke="#cbb58d" stroke-opacity=".32" stroke-width="1"/>
+          <circle cx="380" cy="365" r="68" stroke="#d8c6a5" stroke-opacity=".23" stroke-width=".8" stroke-dasharray="1 6"/>
+          <path d="M380 291C410 315 428 340 428 365C428 390 410 415 380 439C350 415 332 390 332 365C332 340 350 315 380 291Z"
+                stroke="#cbb58d" stroke-opacity=".35" stroke-width="1"/>
+          <path d="M380 302V428M317 365H443" stroke="#cbb58d" stroke-opacity=".2" stroke-width=".8"/>
+          <circle cx="380" cy="365" r="23" stroke="#d8c6a5" stroke-opacity=".5" stroke-width="1"/>
+          <circle cx="380" cy="365" r="4" fill="#d8c6a5" fill-opacity=".55"/>
+          <path d="M380 342C391 351 397 358 397 365C397 372 391 379 380 388C369 379 363 372 363 365C363 358 369 351 380 342Z"
+                stroke="#d8c6a5" stroke-opacity=".45" stroke-width=".8"/>
+
+          <!-- scattered stars: points and halos, not western constellation lines -->
+          <g fill="#e5d6ba">
+            <circle cx="145" cy="212" r="2.4"/><circle cx="145" cy="212" r="8" opacity=".12" filter="url(#smallGlow)"/>
+            <circle cx="237" cy="105" r="1.7"/><circle cx="565" cy="114" r="2.2"/>
+            <circle cx="642" cy="303" r="2.5"/><circle cx="642" cy="303" r="9" opacity=".12" filter="url(#smallGlow)"/>
+            <circle cx="585" cy="518" r="1.8"/><circle cx="460" cy="665" r="2.1"/>
+            <circle cx="208" cy="598" r="2.3"/><circle cx="89" cy="375" r="1.6"/>
+            <circle cx="330" cy="77" r="1.5"/><circle cx="685" cy="438" r="1.5"/>
+            <circle cx="286" cy="649" r="1.4"/><circle cx="520" cy="230" r="1.3"/>
+            <circle cx="177" cy="360" r="1.4"/><circle cx="470" cy="160" r="1.6"/>
+          </g>
+          <g stroke="#d8c6a5" stroke-opacity=".5" stroke-width=".8">
+            <path d="M145 203v18M136 212h18M642 293v20M632 303h20M208 590v16M200 598h16"/>
+          </g>
+        </svg>
+
+        <div class="stage-caption">
+          <span>天象 · 星纪</span>
+          <span class="caption-dot"></span>
+          <span>观象授时</span>
+        </div>
+      </div>
+
+      <nav class="portal-nav" aria-label="主要栏目">
+        <a class="portal portal-study" href="/study/">
+          <span class="portal-emblem emblem-study">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="emblem-ring" cx="50" cy="50" r="39"/>
+              <circle class="emblem-ring inner" cx="50" cy="50" r="29"/>
+              <path d="M50 12C61 25 70 36 70 50C70 64 61 75 50 88C39 75 30 64 30 50C30 36 39 25 50 12Z"/>
+              <path d="M50 23C58 32 63 40 63 50C63 60 58 68 50 77C42 68 37 60 37 50C37 40 42 32 50 23Z"/>
+              <path d="M50 30V70M30 50H70"/>
+              <circle cx="50" cy="50" r="5"/>
+              <path d="M50 5v7M50 88v7M5 50h7M88 50h7"/>
+            </svg>
+          </span>
+          <span class="portal-copy">
+            <span class="portal-title">系统研习</span>
+            <span class="portal-sub">循序入理 · 由浅及深</span>
+          </span>
+        </a>
+
+        <a class="portal portal-divination" href="/divination/">
+          <span class="portal-emblem emblem-divination">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="emblem-ring" cx="50" cy="50" r="39"/>
+              <circle class="emblem-ring inner" cx="50" cy="50" r="29"/>
+              <path d="M50 11C72 22 83 39 83 50C83 66 69 81 50 89C31 81 17 66 17 50C17 34 31 19 50 11Z"/>
+              <path d="M50 20C65 29 73 40 73 50C73 63 63 73 50 80C37 73 27 63 27 50C27 37 37 27 50 20Z"/>
+              <path d="M50 23C39 34 35 43 35 50C35 60 41 69 50 77"/>
+              <path d="M50 23C61 34 65 43 65 50C65 60 59 69 50 77"/>
+              <path d="M34 42H66M34 58H66"/>
+              <circle cx="50" cy="50" r="4"/>
+              <path d="M50 5v7M50 88v7M5 50h7M88 50h7"/>
+            </svg>
+          </span>
+          <span class="portal-copy">
+            <span class="portal-title">在线占卜</span>
+            <span class="portal-sub">观象取数 · 推演变化</span>
+          </span>
+        </a>
+
+        <a class="portal portal-library" href="/library/">
+          <span class="portal-emblem emblem-library">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="emblem-ring" cx="50" cy="50" r="39"/>
+              <circle class="emblem-ring inner" cx="50" cy="50" r="29"/>
+              <path d="M50 19C38 26 30 38 30 51C30 64 38 76 50 83C62 76 70 64 70 51C70 38 62 26 50 19Z"/>
+              <path d="M50 25C42 32 38 41 38 51C38 61 42 69 50 76C58 69 62 61 62 51C62 41 58 32 50 25Z"/>
+              <path d="M50 27V75M38 40C43 37 46 37 50 40C54 37 57 37 62 40M38 51C43 48 46 48 50 51C54 48 57 48 62 51M40 62C44 59 47 59 50 62C53 59 56 59 60 62"/>
+              <path d="M50 5v7M50 88v7M5 50h7M88 50h7"/>
+            </svg>
+          </span>
+          <span class="portal-copy">
+            <span class="portal-title">典籍文库</span>
+            <span class="portal-sub">溯源经典 · 研读原义</span>
+          </span>
+        </a>
+      </nav>
+    </section>
+
+    <footer class="home-footer">
+      <span>YONGSHAN CULTURE</span>
+      <span class="footer-center">知其理 · 察其变 · 行其道</span>
+      <span>EST. 东方智慧</span>
+    </footer>
+  </main>
+
+  <script>
+    const home = document.querySelector(".home");
+    if (home && window.matchMedia("(pointer:fine)").matches) {
+      home.addEventListener("pointermove", (event) => {
+        const rect = home.getBoundingClientRect();
+        home.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+        home.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
+      });
+    }
+  </script>
+</SiteLayout>
+
+========== FILE: src/pages/study/index.astro ==========
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const paths = [
+  ["01", "易经与易学", "THE I CHING", "从阴阳、五行、八卦到六十四卦，逐步建立易学基础。"],
+  ["02", "四柱八字", "FOUR PILLARS", "从天干地支、四柱结构到十神、大运与案例研习。"],
+  ["03", "占卜术数", "DIVINATION", "学习六爻、梅花易数及传统占筮方法。"],
+  ["04", "风水堪舆", "FENG SHUI", "认识峦头、理气、罗盘及传统风水理论。"]
+];
+---
+
+<SiteLayout active="study" title="系统研习">
+  <section class="subpage-hero">
+    <p class="eyebrow">SYSTEMATIC STUDY</p>
+    <h1>系统研习</h1>
+    <p>不止于了解概念，而是从基础开始，循序渐进地建立知识体系。</p>
+    <span class="subpage-index">01 / KNOWLEDGE PATHS</span>
+  </section>
+
+  <section class="page-body">
+    <div class="content-heading">
+      <span class="eyebrow">LEARNING PATHS</span>
+      <h2>选择你的研习方向</h2>
+    </div>
+
+    <div class="path-list">
+      {paths.map(path => (
+        <article class="path-row">
+          <span class="path-index">{path[0]}</span>
+          <div class="path-info">
+            <small>{path[2]}</small>
+            <h3>{path[1]}</h3>
+            <p>{path[3]}</p>
+          </div>
+          <span class="path-status">课程体系规划中</span>
+        </article>
+      ))}
+    </div>
+  </section>
+</SiteLayout>
+
+========== FILE: src/pages/divination/index.astro ==========
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const methods = [
+  ["01", "周易六爻", "SIX YAO", "铜钱起卦、六爻排盘、本卦、变卦与爻辞。"],
+  ["02", "梅花易数", "MEI HUA", "时间起卦、数字起卦、体用关系与卦象分析。"],
+  ["03", "数字起卦", "NUMBER DIVINATION", "依据明确取数规则生成卦象，展示完整计算过程。"]
+];
+---
+
+<SiteLayout active="divination" title="在线占卜">
+  <section class="subpage-hero">
+    <p class="eyebrow">TRADITIONAL DIVINATION</p>
+    <h1>在线占卜</h1>
+    <p>以传统方法为基础，呈现起卦规则、卦象结构与经典解释。</p>
+    <span class="subpage-index">02 / DIVINATION TOOLS</span>
+  </section>
+
+  <section class="page-body">
+    <div class="content-heading">
+      <span class="eyebrow">DIVINATION METHODS</span>
+      <h2>选择起卦方式</h2>
+    </div>
+
+    <div class="path-list">
+      {methods.map(method => (
+        <article class="path-row">
+          <span class="path-index">{method[0]}</span>
+          <div class="path-info">
+            <small>{method[2]}</small>
+            <h3>{method[1]}</h3>
+            <p>{method[3]}</p>
+          </div>
+          <span class="path-status">工具建设中</span>
+        </article>
+      ))}
+    </div>
+  </section>
+</SiteLayout>
+
+========== FILE: src/pages/library/index.astro ==========
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const books = [
+  ["01", "周易", "易学经典", "卦爻辞、象传、系辞及相关注释。"],
+  ["02", "梅花易数", "占筮典籍", "起卦方法、体用理论与传统卦例。"],
+  ["03", "滴天髓", "命理典籍", "四柱命理理论与历代注解。"],
+  ["04", "三命通会", "命理典籍", "传统命理体系与相关文献。"],
+  ["05", "增删卜易", "六爻典籍", "六爻占筮方法与案例资料。"],
+  ["06", "卜筮正宗", "六爻典籍", "传统卜筮理论及相关典籍内容。"]
+];
+---
+
+<SiteLayout active="library" title="典籍文库">
+  <section class="subpage-hero">
+    <p class="eyebrow">CLASSICAL TEXTS</p>
+    <h1>典籍文库</h1>
+    <p>回到原典，了解传统术数的思想源流、理论依据与不同注解。</p>
+    <span class="subpage-index">03 / CLASSICAL LIBRARY</span>
+  </section>
+
+  <section class="page-body">
+    <div class="content-heading">
+      <span class="eyebrow">SELECTED COLLECTION</span>
+      <h2>传统术数经典</h2>
+    </div>
+
+    <div class="book-list">
+      {books.map(book => (
+        <article class="book-row">
+          <span class="path-index">{book[0]}</span>
+          <div class="path-info">
+            <small>{book[2]}</small>
+            <h3>{book[1]}</h3>
+            <p>{book[3]}</p>
+          </div>
+          <span class="path-status">文献待整理</span>
+        </article>
+      ))}
+    </div>
+  </section>
+</SiteLayout>
+
+========== FILE: src/styles/global.css ==========
+:root {
+  color-scheme: dark;
+  --night: #0b0d19;
+  --night-soft: #111322;
+  --violet: #29263d;
+  --ivory: #e9e0d2;
+  --ivory-dim: #bdb2a4;
+  --gold: #bba27d;
+  --gold-light: #d6c3a2;
+  --mist: #9287a9;
+  --serif: "Noto Serif SC Variable", "Songti SC", serif;
+  --sans: "Noto Sans SC Variable", sans-serif;
+  --latin: "Manrope Variable", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--night);
+}
+
+body {
+  color: var(--ivory);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.home {
+  --pointer-x: 50%;
+  --pointer-y: 48%;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 73% 46%, rgba(73, 62, 91, .28), transparent 39%),
+    radial-gradient(ellipse at 18% 83%, rgba(36, 39, 66, .26), transparent 38%),
+    linear-gradient(125deg, #0b0d19 0%, #111322 49%, #171629 100%);
+}
+
+.home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(460px circle at var(--pointer-x) var(--pointer-y), rgba(183, 158, 124, .065), transparent 72%);
+  transition: background .18s ease;
+}
+
+.home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    radial-gradient(1px 1px at 11% 22%, #e5d6bd 40%, transparent 100%),
+    radial-gradient(1px 1px at 82% 17%, #d7c6aa 40%, transparent 100%),
+    radial-gradient(1px 1px at 66% 78%, #c1b0c7 40%, transparent 100%),
+    radial-gradient(1px 1px at 34% 68%, #e5d6bd 40%, transparent 100%),
+    radial-gradient(1px 1px at 92% 61%, #e5d6bd 40%, transparent 100%);
+  background-size: 420px 420px;
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.ambient-one {
+  width: 380px;
+  height: 380px;
+  right: 11%;
+  top: 18%;
+  background: rgba(103, 83, 125, .12);
+}
+
+.ambient-two {
+  width: 300px;
+  height: 300px;
+  left: 10%;
+  bottom: -10%;
+  background: rgba(70, 82, 117, .10);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: .035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.topbar {
+  position: relative;
+  z-index: 5;
+  height: 94px;
+  padding: 0 7.2vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  display: block;
+  color: var(--gold);
+}
+
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .8;
+  opacity: .88;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  letter-spacing: .2em;
+  color: #e5dac8;
+}
+
+.top-note {
+  font-family: var(--serif);
+  color: rgba(204, 190, 169, .55);
+  font-size: 12px;
+  letter-spacing: .22em;
+}
+
+.hero {
+  position: relative;
+  width: min(1440px, 100%);
+  min-height: calc(100svh - 148px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.04fr .96fr;
+  align-items: center;
+  padding: 0 7.2vw 45px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  margin-top: -4px;
+  padding-left: 2.1vw;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 35px 8px;
+  color: rgba(194, 176, 147, .58);
+  font-family: var(--latin);
+  font-size: 9px;
+  letter-spacing: .31em;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(60px, 6.25vw, 91px);
+  line-height: 1.48;
+  letter-spacing: .045em;
+  color: #e9e0d2;
+  text-shadow: 0 8px 42px rgba(0, 0, 0, .18);
+}
+
+.headline-line { display: block; white-space: nowrap; }
+.headline-first { margin-left: 0; }
+.headline-second { margin-left: clamp(58px, 7.8vw, 116px); }
+
+.subtitle {
+  margin: 23px 0 0 clamp(58px, 7.8vw, 116px);
+  font-family: var(--serif);
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 400;
+  letter-spacing: .24em;
+  color: rgba(211, 197, 174, .73);
+}
+
+.copy-decoration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 42px 0 0 clamp(58px, 7.8vw, 116px);
+  opacity: .55;
+}
+
+.copy-decoration span {
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+.copy-decoration span:nth-child(2) {
+  width: 26px;
+  height: 1px;
+  border: 0;
+  transform: none;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.celestial-stage {
+  position: relative;
+  width: min(51vw, 690px);
+  aspect-ratio: 1;
+  justify-self: center;
+  margin: -10px -2.8vw 0 -2vw;
+  display: grid;
+  place-items: center;
+}
+
+.celestial-halo {
+  position: absolute;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(173, 151, 166, .13), rgba(105, 91, 129, .06) 43%, transparent 72%);
+  filter: blur(24px);
+}
+
+.celestial-aura {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 48% 42%, rgba(191, 164, 128, .045), transparent 65%);
+  animation: aura-breathe 12s ease-in-out infinite;
+}
+
+.celestial-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 24px rgba(169, 148, 171, .08));
+  animation: celestial-drift 38s ease-in-out infinite alternate;
+}
+
+.stage-caption {
+  position: absolute;
+  right: 2%;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(201, 184, 157, .58);
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+
+.caption-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(214, 195, 162, .5);
+}
+
+.portal-nav {
+  position: absolute;
+  z-index: 5;
+  right: 6.9vw;
+  top: 50%;
+  width: 220px;
+  transform: translateY(-43%);
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.portal {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: max-content;
+  min-width: 210px;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+
+.portal-study { transform: translateX(-10px); }
+.portal-divination { transform: translateX(17px); }
+.portal-library { transform: translateX(-1px); }
+
+.portal:hover { transform: translateX(8px); }
+
+.portal-emblem {
+  position: relative;
+  width: 67px;
+  height: 67px;
+  flex: 0 0 67px;
+  display: grid;
+  place-items: center;
+  color: rgba(198, 174, 133, .78);
+  transition: color .5s ease, filter .5s ease, transform .6s ease;
+}
+
+.portal-emblem::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 159, 126, .12), transparent 70%);
+  opacity: .55;
+  transition: opacity .5s ease, transform .6s ease;
+}
+
+.portal-emblem svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .86;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.portal-emblem .emblem-ring {
+  stroke: currentColor;
+  stroke-opacity: .55;
+  stroke-width: .8;
+}
+
+.portal-emblem .inner {
+  stroke-opacity: .27;
+  stroke-dasharray: 1 4;
+}
+
+.portal:hover .portal-emblem {
+  color: var(--gold-light);
+  filter: drop-shadow(0 0 12px rgba(211, 184, 140, .24));
+}
+
+.portal:hover .portal-emblem::before {
+  opacity: 1;
+  transform: scale(1.24);
+}
+
+.portal:hover .portal-emblem svg { transform: rotate(8deg); }
+
+.emblem-divination { color: rgba(167, 155, 190, .84); }
+.emblem-library { color: rgba(195, 176, 145, .74); }
+
+.portal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.portal-title {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: .14em;
+  color: rgba(232, 222, 207, .91);
+  transition: color .4s ease;
+}
+
+.portal:hover .portal-title { color: #f3e8d7; }
+
+.portal-sub {
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: .13em;
+  color: rgba(187, 176, 166, .48);
+  white-space: nowrap;
+}
+
+.home-footer {
+  position: absolute;
+  z-index: 5;
+  left: 7.2vw;
+  right: 7.2vw;
+  bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(184, 171, 153, .36);
+  font-family: var(--latin);
+  font-size: 8px;
+  letter-spacing: .22em;
+}
+
+.footer-center {
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: .18em;
+}
+
+@keyframes celestial-drift {
+  from { transform: rotate(-1.2deg) scale(.99); }
+  to { transform: rotate(1.2deg) scale(1.015); }
+}
+
+@keyframes aura-breathe {
+  0%, 100% { opacity: .55; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@media (min-width: 1500px) {
+  .portal-nav { right: 8.5vw; }
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr .9fr;
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+  .hero-copy { padding-left: 0; }
+  h1 { font-size: clamp(54px, 6.6vw, 76px); }
+  .celestial-stage { width: 54vw; margin-left: -4vw; }
+  .portal-nav { right: 4vw; width: 190px; }
+  .portal-emblem { width: 57px; height: 57px; flex-basis: 57px; }
+  .portal-title { font-size: 20px; }
+  .portal-sub { font-size: 9px; }
+}
+
+@media (max-width: 760px) {
+  .home {
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(74, 63, 93, .25), transparent 48%),
+      linear-gradient(155deg, #0b0d19 0%, #111322 58%, #171629 100%);
+  }
+
+  .topbar {
+    height: 65px;
+    padding: 0 23px;
+  }
+
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-name { font-size: 15px; }
+  .top-note { font-size: 9px; letter-spacing: .12em; }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    height: calc(100svh - 105px);
+    padding: 0 22px;
+  }
+
+  .hero-copy {
+    flex: 0 0 auto;
+    margin-top: clamp(27px, 7.5vh, 58px);
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+    margin: 0 0 18px;
+    font-size: 7px;
+    letter-spacing: .23em;
+  }
+
+  .eyebrow-line { width: 22px; }
+
+  h1 {
+    font-size: clamp(39px, 10.6vw, 57px);
+    line-height: 1.5;
+    letter-spacing: .035em;
+  }
+
+  .headline-first { margin-left: -12px; }
+  .headline-second { margin-left: 30px; }
+
+  .subtitle {
+    margin: 14px 0 0 18px;
+    font-size: 12px;
+    letter-spacing: .16em;
+  }
+
+  .copy-decoration {
+    justify-content: center;
+    margin: 20px 0 0 18px;
+  }
+
+  .celestial-stage {
+    position: absolute;
+    z-index: 0;
+    top: 31%;
+    left: 50%;
+    width: min(88vw, 440px);
+    margin: 0;
+    transform: translateX(-50%);
+    opacity: .68;
+    pointer-events: none;
+  }
+
+  .celestial-art {
+    animation-duration: 48s;
+  }
+
+  .stage-caption { display: none; }
+
+  .portal-nav {
+    position: relative;
+    z-index: 3;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin: auto 0 42px;
+    padding: 0 2px;
+    transform: none;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .portal {
+    min-width: 0;
+    width: 33.333%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transform: none;
+  }
+
+  .portal-study,
+  .portal-divination,
+  .portal-library { transform: none; }
+
+  .portal:hover { transform: translateY(-3px); }
+
+  .portal-emblem {
+    width: clamp(51px, 15vw, 66px);
+    height: clamp(51px, 15vw, 66px);
+    flex-basis: auto;
+  }
+
+  .portal-copy {
+    align-items: center;
+    gap: 0;
+  }
+
+  .portal-title {
+    font-size: clamp(13px, 3.8vw, 16px);
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+
+  .portal-sub { display: none; }
+
+  .home-footer {
+    left: 22px;
+    right: 22px;
+    bottom: 13px;
+    font-size: 6px;
+    letter-spacing: .12em;
+  }
+
+  .footer-center {
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-copy { margin-top: 24px; }
+  h1 { font-size: 38px; }
+  .celestial-stage { top: 32%; width: 94vw; }
+  .portal-nav { margin-bottom: 38px; }
+  .portal-emblem { width: 49px; height: 49px; }
+  .portal-title { font-size: 13px; }
+  .footer-center { display: none; }
+}
+
+@media (max-height: 680px) and (min-width: 761px) {
+  .topbar { height: 72px; }
+  .hero { min-height: calc(100svh - 110px); }
+  .celestial-stage { width: min(43vw, 570px); }
+  h1 { font-size: clamp(54px, 5.5vw, 76px); }
+  .portal-nav { gap: 22px; }
+  .home-footer { bottom: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

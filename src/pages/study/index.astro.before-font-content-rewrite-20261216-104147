@@ -1,0 +1,2604 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+const tiers = [
+  {
+    id: "foundation",
+    number: "01",
+    english: "THE FOUNDATION",
+    title: "术数通识",
+    description: "先理解术数的源流、概念与基本思维，建立进入不同体系之前的共同基础。",
+    note: "由源流入门，建立认知",
+    courses: [
+      { id: "shu-shu-intro", number: "01", title: "术数概论", description: "认识传统术数的基本范围、象数思维与学习方法。", lessons: "4 节", available: true },
+      { id: "yin-yang-wuxing", number: "02", title: "阴阳与五行", description: "理解阴阳关系、五行属性及生克制化的基本概念。", lessons: "内容整理中", available: false },
+      { id: "ganzhi-basics", number: "03", title: "天干与地支", description: "认识干支系统、阴阳属性、五行归属与组合关系。", lessons: "内容整理中", available: false },
+      { id: "xiang-shu-li", number: "04", title: "象、数与理", description: "从象征、数理和解释框架理解传统术数的思维方式。", lessons: "内容整理中", available: false }
+    ]
+  },
+  {
+    id: "yixue",
+    number: "02",
+    english: "THE I CHING",
+    title: "易学基础",
+    description: "从《周易》的基本结构出发，逐步理解卦象、卦爻辞与易学体系。",
+    note: "由卦象入门，理解易理",
+    courses: [
+      { id: "zhouyi-origin", number: "01", title: "《周易》与易学源流", description: "认识《周易》的基本构成、历史脉络与不同解释传统。", lessons: "内容整理中", available: false },
+      { id: "bagua", number: "02", title: "八卦与卦象", description: "认识八卦符号、基本卦象及其常见取象方式。", lessons: "内容整理中", available: false },
+      { id: "sixty-four", number: "03", title: "六十四卦", description: "理解上下卦组合、卦序与六十四卦的结构。", lessons: "内容整理中", available: false },
+      { id: "gua-yao-ci", number: "04", title: "卦辞与爻辞", description: "学习阅读卦辞、爻辞及相关传文的方法。", lessons: "内容整理中", available: false },
+      { id: "hetu-luoshu", number: "05", title: "河图与洛书", description: "了解河图洛书的传统图式、数理解释及相关观点。", lessons: "内容整理中", available: false }
+    ]
+  },
+  {
+    id: "branches",
+    number: "03",
+    english: "SPECIALIZED STUDIES",
+    title: "分支研修",
+    description: "在共同基础之上，进入不同术数门类，分别学习其理论、方法与流派。",
+    note: "进入专项，分别深入",
+    courses: [
+      { id: "meihua", number: "01", title: "梅花易数", description: "学习梅花易数的起卦、体用、卦象分析与传统解释。", lessons: "内容整理中", available: false },
+      { id: "liuyao", number: "02", title: "六爻卜筮", description: "认识纳甲、装卦、六亲、世应及传统断卦体系。", lessons: "内容整理中", available: false },
+      { id: "bazi", number: "03", title: "四柱命理", description: "从四柱结构、十神、格局与运程体系展开研习。", lessons: "内容整理中", available: false },
+      { id: "fengshui", number: "04", title: "传统堪舆", description: "认识峦头、理气、方位与传统堪舆的不同方法。", lessons: "内容整理中", available: false }
+    ]
+  }
+];
+---
+
+<SiteLayout title="诸术研修 · 庸善文化" description="从术数通识、易学基础到分支研修，循序建立传统术数知识体系。">
+  <main class="inner-page study-page">
+    <header class="inner-topbar study-topbar">
+      <a class="inner-brand" href="/">庸善文化</a>
+      <nav class="inner-nav" aria-label="主导航">
+        <a class="active" href="/study/">诸术研修</a>
+        <a href="/divination/">卦象推演</a>
+        <a href="/library/">术数典籍</a>
+      </nav>
+    </header>
+
+    <section class="study-opening">
+      <div class="study-opening-copy">
+        <p class="study-eyebrow"><span></span> YONGSHAN CULTURE · STUDY HALL</p>
+        <h1>诸术研修</h1>
+        <p class="study-opening-subtitle">由理入术 · 循序研习</p>
+        <p class="study-opening-description">
+          从基础认知到易学理论，再到不同术数体系。<br />
+          在经典与方法之间，建立自己的理解路径。
+        </p>
+        <div class="study-opening-foot">
+          <span>THOUGHT</span><i></i><span>METHOD</span><i></i><span>UNDERSTANDING</span>
+        </div>
+      </div>
+
+      <div class="study-seal" aria-hidden="true">
+        <div class="study-seal-orbit seal-orbit-one"></div>
+        <div class="study-seal-orbit seal-orbit-two"></div>
+        <div class="study-seal-ring"></div>
+        <div class="study-seal-glyph">研</div>
+        <span class="seal-star seal-star-one">✦</span>
+        <span class="seal-star seal-star-two">·</span>
+        <span class="seal-caption">知其源 · 明其理</span>
+      </div>
+    </section>
+
+    <section class="study-resume" id="study-resume" hidden aria-live="polite">
+      <div class="resume-mark" aria-hidden="true">续</div>
+      <div class="resume-main">
+        <span class="resume-kicker">CONTINUE YOUR STUDY</span>
+        <h2>继续上次研修</h2>
+        <p><span id="resume-course">术数概论</span><i>·</i><span id="resume-chapter">第一节</span></p>
+        <div class="resume-track"><span id="resume-bar"></span></div>
+        <small id="resume-progress">已完成 0 / 4 节</small>
+      </div>
+      <button class="resume-button" type="button" data-resume>
+        继续研修 <span aria-hidden="true">↗</span>
+      </button>
+      <button class="resume-clear" type="button" data-clear-progress aria-label="清除本地学习记录" title="清除本地学习记录">清除记录</button>
+    </section>
+
+    <section class="study-framework" aria-label="研修体系">
+      <div class="study-section-heading">
+        <div>
+          <p class="study-eyebrow"><span></span> THE LEARNING FRAMEWORK</p>
+          <h2>循序而进，<em>由浅入深</em></h2>
+        </div>
+        <p>三级研修体系<br />构建完整的学习脉络</p>
+      </div>
+
+      {tiers.map((tier) => (
+        <section class="study-tier" id={`study-${tier.id}`}>
+          <div class="tier-intro">
+            <div class="tier-number">{tier.number}</div>
+            <p class="tier-english">{tier.english}</p>
+            <h3>{tier.title}</h3>
+            <p class="tier-description">{tier.description}</p>
+            <span class="tier-note">{tier.note}</span>
+          </div>
+
+          <div class="tier-courses">
+            {tier.courses.map((course) => (
+              course.available ? (
+                <button class="study-course is-available" type="button" data-course={course.id}>
+                  <span class="course-number">{course.number}</span>
+                  <span class="course-copy">
+                    <strong>{course.title}</strong>
+                    <small>{course.description}</small>
+                  </span>
+                  <span class="course-meta">{course.lessons}</span>
+                  <span class="course-arrow" aria-hidden="true">↗</span>
+                </button>
+              ) : (
+                <div class="study-course is-pending" aria-disabled="true">
+                  <span class="course-number">{course.number}</span>
+                  <span class="course-copy">
+                    <strong>{course.title}</strong>
+                    <small>{course.description}</small>
+                  </span>
+                  <span class="course-meta">{course.lessons}</span>
+                  <span class="course-arrow pending-arrow" aria-hidden="true">—</span>
+                </div>
+              )
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <aside class="study-principle">
+      <span class="principle-symbol" aria-hidden="true">「</span>
+      <div>
+        <p>研习之道</p>
+        <h2>先明其理，再察其法；<br />知其所本，方知其所用。</h2>
+        <small>经典原文、注释与不同流派观点，将融入各课程相应章节，不另设独立学习层级。</small>
+      </div>
+    </aside>
+
+    <footer class="study-footer">
+      <span>YONGSHAN CULTURE</span>
+      <span>知其理 · 察其变 · 行其道</span>
+      <span>学习记录仅保存在当前浏览器</span>
+    </footer>
+
+    <!-- 沉浸式阅读层 -->
+    <section class="study-reader" id="study-reader" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="沉浸式课程阅读">
+      <header class="reader-topbar">
+        <div class="reader-top-left">
+          <button class="reader-back" type="button" data-close-reader>← <span>返回研修</span></button>
+          <span class="reader-top-divider"></span>
+          <span class="reader-brand">庸善文化 <i>/</i> 诸术研修</span>
+        </div>
+        <div class="reader-top-center">
+          <span id="reader-course-name">术数概论</span>
+          <span id="reader-course-progress">0% 已完成</span>
+        </div>
+        <button class="reader-toc-toggle" type="button" data-toc-toggle aria-expanded="false">章节目录 <span>☰</span></button>
+      </header>
+
+      <div class="reader-layout" id="reader-layout">
+        <aside class="reader-toc" id="reader-toc">
+          <div class="toc-heading">
+            <span>COURSE CONTENTS</span>
+            <strong>课程目录</strong>
+          </div>
+          <div class="toc-course-title">术数概论</div>
+          <nav id="reader-chapters" aria-label="章节目录"></nav>
+          <div class="toc-local-note"><span>◈</span> 学习进度自动保存在此设备</div>
+        </aside>
+        <button class="reader-toc-backdrop" type="button" data-toc-close aria-label="关闭章节目录"></button>
+
+        <main class="reader-main" id="reader-main">
+          <div class="reader-article-wrap">
+            <div class="reader-breadcrumb"><span>诸术通识</span><i>/</i><span>术数概论</span></div>
+            <p class="reader-chapter-kicker" id="reader-chapter-kicker">第一篇 · 基础认知</p>
+            <h1 id="reader-chapter-title">什么是术数</h1>
+            <p class="reader-lead" id="reader-chapter-lead"></p>
+            <div class="reader-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            <article class="reader-content" id="reader-content"></article>
+            <div class="reader-article-end"><span>END OF CHAPTER</span><i>✦</i></div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="reader-bottom">
+        <button class="reader-prev" type="button" data-prev-chapter>← 上一节</button>
+        <div class="reader-bottom-progress">
+          <span id="reader-bottom-count">01 / 04</span>
+          <div><span id="reader-bottom-bar"></span></div>
+        </div>
+        <button class="reader-complete" type="button" data-complete-chapter>标记本节完成</button>
+        <button class="reader-next" type="button" data-next-chapter>下一节 →</button>
+      </footer>
+    </section>
+  </main>
+</SiteLayout>
+
+<style is:global>
+/* =====================================================
+   诸术研修 · 沉浸式数字书院
+   不修改网站全局背景、字体和其他栏目
+   ===================================================== */
+
+.study-page {
+  min-height:100svh;
+  overflow:visible !important;
+  padding-bottom:1px;
+  color:#e9e0d2;
+}
+
+.study-page [hidden] { display:none !important; }
+
+.study-page .study-topbar {
+  width:min(1240px,calc(100% - 12vw));
+  margin:0 auto;
+  padding:0;
+}
+
+.study-page .inner-nav a {
+  transition:color .3s ease;
+}
+
+.study-opening {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);
+  align-items:center;
+  width:min(1120px,82%);
+  min-height:390px;
+  margin:0 auto;
+  padding:76px 0 72px;
+  border-bottom:1px solid rgba(196,174,139,.12);
+}
+
+.study-opening-copy {
+  position:relative;
+  z-index:2;
+}
+
+.study-eyebrow {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0 0 20px;
+  color:rgba(194,176,147,.64);
+  font:9px var(--latin);
+  letter-spacing:.24em;
+}
+
+.study-eyebrow > span {
+  display:block;
+  width:25px;
+  height:1px;
+  background:linear-gradient(90deg,#bba27d,transparent);
+}
+
+.study-opening h1 {
+  margin:0;
+  color:#eee5d7;
+  font:400 clamp(52px,6vw,78px)/1.25 var(--serif);
+  letter-spacing:.15em;
+}
+
+.study-opening-subtitle {
+  margin:20px 0 0 5px;
+  color:#c8b28d;
+  font:15px var(--serif);
+  letter-spacing:.2em;
+}
+
+.study-opening-description {
+  margin:22px 0 0 5px;
+  color:rgba(221,210,194,.62);
+  font:13px/2.2 var(--serif);
+  letter-spacing:.06em;
+}
+
+.study-opening-foot {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:30px 0 0 5px;
+  color:rgba(191,174,147,.37);
+  font:8px var(--latin);
+  letter-spacing:.18em;
+}
+
+.study-opening-foot i {
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:rgba(190,169,133,.55);
+}
+
+.study-seal {
+  position:relative;
+  justify-self:center;
+  display:grid;
+  place-items:center;
+  width:min(290px,22vw);
+  aspect-ratio:1;
+  color:#c4aa7f;
+  opacity:.75;
+}
+
+.study-seal-ring {
+  position:absolute;
+  inset:18%;
+  border:1px solid rgba(194,169,126,.38);
+  border-radius:50%;
+  box-shadow:0 0 50px rgba(175,147,111,.05),inset 0 0 35px rgba(175,147,111,.04);
+}
+
+.study-seal-ring::before,
+.study-seal-ring::after {
+  content:"";
+  position:absolute;
+  inset:9%;
+  border:1px solid rgba(194,169,126,.22);
+  border-radius:50%;
+}
+
+.study-seal-ring::after {
+  inset:19%;
+  border-style:dotted;
+  opacity:.7;
+}
+
+.study-seal-orbit {
+  position:absolute;
+  width:98%;
+  height:35%;
+  border:1px solid rgba(194,169,126,.2);
+  border-radius:50%;
+}
+
+.seal-orbit-one { transform:rotate(-35deg); }
+.seal-orbit-two {
+  width:92%;
+  height:29%;
+  transform:rotate(47deg);
+  border-color:rgba(167,155,185,.2);
+}
+
+.study-seal-glyph {
+  position:relative;
+  z-index:2;
+  color:rgba(222,201,164,.82);
+  font:400 88px/1 var(--serif);
+  text-shadow:0 0 35px rgba(193,165,121,.22);
+}
+
+.seal-star {
+  position:absolute;
+  color:rgba(218,194,151,.8);
+  text-shadow:0 0 12px rgba(218,194,151,.35);
+}
+
+.seal-star-one { top:12%; right:23%; font-size:16px; }
+.seal-star-two { left:15%; bottom:24%; font-size:28px; }
+
+.seal-caption {
+  position:absolute;
+  bottom:2%;
+  color:rgba(195,174,140,.48);
+  font:8px var(--serif);
+  letter-spacing:.23em;
+}
+
+.study-resume {
+  position:relative;
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:18px;
+  width:min(1120px,82%);
+  margin:30px auto 0;
+  padding:20px 0;
+  border-bottom:1px solid rgba(196,174,139,.13);
+}
+
+.resume-mark {
+  display:grid;
+  place-items:center;
+  width:43px;
+  height:43px;
+  border:1px solid rgba(190,169,133,.3);
+  border-radius:50%;
+  color:#c9b38d;
+  font:19px var(--serif);
+}
+
+.resume-kicker {
+  color:rgba(190,169,133,.57);
+  font:8px var(--latin);
+  letter-spacing:.18em;
+}
+
+.resume-main h2 {
+  margin:5px 0 4px;
+  color:#e7ddcd;
+  font:17px var(--serif);
+  letter-spacing:.08em;
+}
+
+.resume-main p {
+  display:flex;
+  gap:9px;
+  margin:0;
+  color:rgba(215,202,180,.55);
+  font:11px var(--serif);
+}
+
+.resume-track {
+  width:min(300px,100%);
+  height:2px;
+  margin-top:11px;
+  background:rgba(190,169,133,.14);
+}
+
+.resume-track span {
+  display:block;
+  width:0;
+  height:100%;
+  background:#bba27d;
+  transition:width .4s ease;
+}
+
+.resume-main small {
+  display:block;
+  margin-top:6px;
+  color:rgba(190,169,133,.48);
+  font:9px var(--latin);
+}
+
+.resume-button {
+  padding:11px 17px;
+  border:1px solid rgba(190,169,133,.28);
+  background:transparent;
+  color:#d9c6a3;
+  font:12px var(--serif);
+  letter-spacing:.1em;
+  cursor:pointer;
+  transition:background .3s ease,border-color .3s ease;
+}
+
+.resume-button:hover {
+  border-color:rgba(215,190,147,.6);
+  background:rgba(190,169,133,.07);
+}
+
+.resume-button span { margin-left:12px; }
+
+.resume-clear {
+  padding:8px 0;
+  border:0;
+  background:transparent;
+  color:rgba(190,169,133,.4);
+  font:10px var(--serif);
+  cursor:pointer;
+}
+
+.resume-clear:hover { color:#d5bd96; }
+
+.study-framework {
+  width:min(1120px,82%);
+  margin:0 auto;
+  padding:93px 0 65px;
+}
+
+.study-section-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:52px;
+}
+
+.study-section-heading .study-eyebrow { margin-bottom:15px; }
+
+.study-section-heading h2 {
+  margin:0;
+  color:#e8dfd0;
+  font:400 clamp(26px,3vw,36px) var(--serif);
+  letter-spacing:.12em;
+}
+
+.study-section-heading h2 em {
+  color:#c5ad86;
+  font-style:normal;
+}
+
+.study-section-heading > p {
+  margin:0 0 4px;
+  color:rgba(190,176,153,.44);
+  font:10px/2 var(--serif);
+  letter-spacing:.08em;
+  text-align:right;
+}
+
+.study-tier {
+  display:grid;
+  grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);
+  gap:clamp(30px,5vw,78px);
+  padding:38px 0 43px;
+  border-top:1px solid rgba(196,174,139,.15);
+}
+
+.tier-intro {
+  position:relative;
+  padding-left:57px;
+}
+
+.tier-number {
+  position:absolute;
+  left:0;
+  top:1px;
+  color:rgba(190,169,133,.44);
+  font:italic 19px var(--latin);
+}
+
+.tier-english {
+  margin:2px 0 12px;
+  color:rgba(190,169,133,.52);
+  font:8px var(--latin);
+  letter-spacing:.2em;
+}
+
+.tier-intro h3 {
+  margin:0;
+  color:#e9dfd0;
+  font:400 26px var(--serif);
+  letter-spacing:.15em;
+}
+
+.tier-description {
+  max-width:300px;
+  margin:15px 0 0;
+  color:rgba(218,207,190,.58);
+  font:12px/2.1 var(--serif);
+  letter-spacing:.035em;
+}
+
+.tier-note {
+  display:inline-block;
+  margin-top:19px;
+  color:rgba(190,169,133,.58);
+  font:9px var(--serif);
+  letter-spacing:.1em;
+}
+
+.tier-courses {
+  display:flex;
+  flex-direction:column;
+}
+
+.study-course {
+  position:relative;
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) auto 18px;
+  align-items:center;
+  gap:13px;
+  min-height:77px;
+  padding:10px 7px;
+  border:0;
+  border-bottom:1px solid rgba(196,174,139,.085);
+  border-radius:0;
+  background:transparent;
+  text-align:left;
+}
+
+button.study-course {
+  width:100%;
+  cursor:pointer;
+}
+
+.study-course.is-available {
+  transition:padding .35s ease,background .35s ease;
+}
+
+.study-course.is-available:hover {
+  padding-left:13px;
+  background:linear-gradient(90deg,rgba(190,169,133,.055),transparent 85%);
+}
+
+.course-number {
+  color:rgba(190,169,133,.43);
+  font:10px var(--latin);
+}
+
+.course-copy {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+}
+
+.course-copy strong {
+  color:rgba(231,221,205,.88);
+  font:400 16px var(--serif);
+  letter-spacing:.08em;
+  transition:color .3s ease;
+}
+
+.is-available:hover .course-copy strong { color:#e4c99c; }
+
+.course-copy small {
+  overflow:hidden;
+  color:rgba(207,196,179,.46);
+  font:10px/1.7 var(--serif);
+  letter-spacing:.015em;
+  text-overflow:ellipsis;
+}
+
+.course-meta {
+  color:rgba(190,169,133,.51);
+  font:9px var(--serif);
+  white-space:nowrap;
+}
+
+.course-arrow {
+  color:rgba(200,175,134,.62);
+  font-size:17px;
+  transition:transform .3s ease,color .3s ease;
+}
+
+.is-available:hover .course-arrow {
+  color:#e1c698;
+  transform:translate(3px,-3px);
+}
+
+.is-pending { opacity:.62; }
+.pending-arrow { color:rgba(190,169,133,.25); }
+
+.study-principle {
+  display:flex;
+  align-items:flex-start;
+  gap:24px;
+  width:min(900px,76%);
+  margin:35px auto 95px;
+  padding:34px 0;
+  border-top:1px solid rgba(196,174,139,.13);
+  border-bottom:1px solid rgba(196,174,139,.13);
+}
+
+.principle-symbol {
+  color:rgba(190,169,133,.45);
+  font:60px/.8 var(--serif);
+}
+
+.study-principle p {
+  margin:0 0 13px;
+  color:rgba(190,169,133,.57);
+  font:9px var(--latin);
+  letter-spacing:.2em;
+}
+
+.study-principle h2 {
+  margin:0;
+  color:#e5d9c6;
+  font:400 21px/1.9 var(--serif);
+  letter-spacing:.08em;
+}
+
+.study-principle small {
+  display:block;
+  margin-top:13px;
+  color:rgba(207,196,179,.48);
+  font:10px/1.8 var(--serif);
+}
+
+.study-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:min(1240px,calc(100% - 12vw));
+  min-height:55px;
+  margin:0 auto;
+  border-top:1px solid rgba(196,174,139,.1);
+  color:rgba(184,171,153,.4);
+  font:8px var(--latin);
+  letter-spacing:.16em;
+}
+
+/* 沉浸式阅读层 */
+.study-reader {
+  position:fixed;
+  z-index:1000;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 54% 10%,rgba(75,67,91,.13),transparent 39%),
+    #090c17;
+  color:#e9e0d2;
+}
+
+.reader-topbar {
+  position:relative;
+  z-index:3;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  min-height:68px;
+  padding:0 clamp(20px,4vw,62px);
+  border-bottom:1px solid rgba(196,174,139,.13);
+}
+
+.reader-top-left {
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+
+.reader-back,
+.reader-toc-toggle {
+  border:0;
+  background:transparent;
+  color:rgba(221,210,194,.7);
+  font:11px var(--serif);
+  letter-spacing:.08em;
+  cursor:pointer;
+}
+
+.reader-back:hover,
+.reader-toc-toggle:hover { color:#e7c99b; }
+
+.reader-top-divider {
+  width:1px;
+  height:17px;
+  background:rgba(190,169,133,.22);
+}
+
+.reader-brand {
+  color:rgba(190,169,133,.5);
+  font:9px var(--serif);
+  letter-spacing:.1em;
+}
+
+.reader-brand i {
+  padding:0 5px;
+  color:rgba(190,169,133,.35);
+  font-style:normal;
+}
+
+.reader-top-center {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  color:#e4dac8;
+  font:11px var(--serif);
+  letter-spacing:.1em;
+}
+
+.reader-top-center span + span {
+  color:rgba(190,169,133,.55);
+  font:8px var(--latin);
+  letter-spacing:.1em;
+}
+
+.reader-toc-toggle {
+  justify-self:end;
+}
+
+.reader-toc-toggle span { margin-left:7px; }
+
+.reader-layout {
+  position:relative;
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  flex:1;
+  min-height:0;
+}
+
+.reader-toc {
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow-y:auto;
+  padding:42px 24px 30px clamp(22px,4vw,55px);
+  border-right:1px solid rgba(196,174,139,.1);
+}
+
+.toc-heading {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-bottom:28px;
+}
+
+.toc-heading span {
+  color:rgba(190,169,133,.46);
+  font:8px var(--latin);
+  letter-spacing:.17em;
+}
+
+.toc-heading strong {
+  color:#e4d9c7;
+  font:400 18px var(--serif);
+  letter-spacing:.12em;
+}
+
+.toc-course-title {
+  margin-bottom:14px;
+  color:rgba(190,169,133,.65);
+  font:11px var(--serif);
+  letter-spacing:.08em;
+}
+
+.reader-chapter-link {
+  position:relative;
+  display:grid;
+  grid-template-columns:25px 1fr;
+  gap:8px;
+  width:100%;
+  padding:13px 3px;
+  border:0;
+  border-bottom:1px solid rgba(196,174,139,.08);
+  background:transparent;
+  color:rgba(213,202,184,.55);
+  font:11px var(--serif);
+  text-align:left;
+  cursor:pointer;
+}
+
+.reader-chapter-link span:first-child {
+  color:rgba(190,169,133,.43);
+  font:9px var(--latin);
+}
+
+.reader-chapter-link.is-current {
+  color:#e5d2ad;
+}
+
+.reader-chapter-link.is-current::before {
+  content:"";
+  position:absolute;
+  left:-12px;
+  top:50%;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#c9ad7f;
+  box-shadow:0 0 8px rgba(201,173,127,.55);
+}
+
+.reader-chapter-link.is-done span:first-child { color:#bba27d; }
+
+.toc-local-note {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:auto;
+  padding-top:25px;
+  color:rgba(190,169,133,.4);
+  font:9px/1.7 var(--serif);
+}
+
+.toc-local-note span { color:#bba27d; }
+
+.reader-toc-backdrop { display:none; }
+
+.reader-main {
+  min-width:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:clamp(42px,6vh,74px) 30px 90px;
+  scrollbar-color:rgba(190,169,133,.28) transparent;
+}
+
+.reader-article-wrap {
+  width:min(720px,100%);
+  margin:0 auto;
+}
+
+.reader-breadcrumb {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  color:rgba(190,169,133,.53);
+  font:10px var(--serif);
+  letter-spacing:.07em;
+}
+
+.reader-breadcrumb i {
+  color:rgba(190,169,133,.28);
+  font-style:normal;
+}
+
+.reader-chapter-kicker {
+  margin:65px 0 15px;
+  color:rgba(190,169,133,.62);
+  font:9px var(--latin);
+  letter-spacing:.19em;
+}
+
+.reader-article-wrap > h1 {
+  margin:0;
+  color:#eee4d4;
+  font:400 clamp(34px,4vw,49px)/1.45 var(--serif);
+  letter-spacing:.12em;
+}
+
+.reader-lead {
+  max-width:620px;
+  margin:19px 0 0;
+  color:rgba(222,210,191,.65);
+  font:14px/2.1 var(--serif);
+  letter-spacing:.045em;
+}
+
+.reader-ornament {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:130px;
+  margin:37px 0 42px;
+  color:rgba(190,169,133,.55);
+}
+
+.reader-ornament span {
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(190,169,133,.38));
+}
+
+.reader-ornament span:last-child {
+  background:linear-gradient(90deg,rgba(190,169,133,.38),transparent);
+}
+
+.reader-ornament i { font-size:9px; font-style:normal; }
+
+.reader-content {
+  color:rgba(228,219,204,.82);
+  font:15px/2.25 var(--serif);
+  letter-spacing:.035em;
+}
+
+.reader-content section { margin:0 0 39px; }
+
+.reader-content h2 {
+  margin:0 0 17px;
+  color:#dfc99f;
+  font:400 19px/1.7 var(--serif);
+  letter-spacing:.09em;
+}
+
+.reader-content p { margin:0 0 15px; }
+
+.reader-content blockquote {
+  margin:24px 0;
+  padding:10px 0 10px 20px;
+  border-left:1px solid rgba(190,169,133,.42);
+  color:rgba(211,194,164,.72);
+  font-size:14px;
+  line-height:2.1;
+}
+
+.reader-content .reader-aside {
+  margin-top:20px;
+  padding:16px 19px;
+  border-left:1px solid rgba(190,169,133,.24);
+  background:rgba(190,169,133,.035);
+  color:rgba(207,196,179,.59);
+  font-size:12px;
+  line-height:2;
+}
+
+.reader-article-end {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:55px 0 20px;
+  color:rgba(190,169,133,.39);
+  font:8px var(--latin);
+  letter-spacing:.2em;
+}
+
+.reader-article-end i {
+  color:#bba27d;
+  font-size:9px;
+  font-style:normal;
+}
+
+.reader-bottom {
+  display:grid;
+  grid-template-columns:1fr minmax(100px,180px) auto 1fr;
+  align-items:center;
+  gap:20px;
+  min-height:66px;
+  padding:0 clamp(20px,4vw,62px);
+  border-top:1px solid rgba(196,174,139,.13);
+}
+
+.reader-bottom button {
+  border:0;
+  background:transparent;
+  color:rgba(217,204,183,.67);
+  font:11px var(--serif);
+  cursor:pointer;
+}
+
+.reader-bottom button:disabled {
+  opacity:.25;
+  cursor:default;
+}
+
+.reader-prev { justify-self:start; }
+.reader-next { justify-self:end; }
+
+.reader-bottom-progress {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  color:rgba(190,169,133,.55);
+  font:8px var(--latin);
+  letter-spacing:.1em;
+  text-align:center;
+}
+
+.reader-bottom-progress > div {
+  height:2px;
+  background:rgba(190,169,133,.15);
+}
+
+.reader-bottom-progress > div > span {
+  display:block;
+  width:0;
+  height:100%;
+  background:#bba27d;
+  transition:width .3s ease;
+}
+
+.reader-bottom .reader-complete {
+  padding:9px 13px;
+  border:1px solid rgba(190,169,133,.28);
+  color:#d9c6a3;
+  transition:background .3s ease;
+}
+
+.reader-bottom .reader-complete:hover { background:rgba(190,169,133,.08); }
+
+.reader-bottom .reader-complete.is-done {
+  border-color:rgba(151,173,137,.35);
+  color:#bdc6a9;
+}
+
+/* 平板 */
+@media (max-width:900px) {
+  .study-opening,.study-framework,.study-resume { width:88%; }
+  .study-tier { grid-template-columns:minmax(190px,.65fr) minmax(0,1.35fr); gap:28px; }
+  .study-seal { width:240px; }
+}
+
+/* 手机：独立纵向布局 */
+@media (max-width:680px) {
+  .study-page .study-topbar {
+    width:calc(100% - 38px);
+    height:68px;
+    padding:0;
+  }
+
+  .study-page .inner-brand { font-size:14px; }
+  .study-page .inner-nav { gap:13px; font-size:10px; }
+
+  .study-opening {
+    display:block;
+    width:calc(100% - 44px);
+    min-height:0;
+    padding:65px 0 36px;
+  }
+
+  .study-opening h1 {
+    font-size:48px;
+    letter-spacing:.13em;
+  }
+
+  .study-opening-subtitle { margin-top:14px; font-size:13px; }
+  .study-opening-description { margin-top:17px; font-size:11px; }
+
+  .study-opening-foot {
+    gap:8px;
+    margin-top:22px;
+    font-size:7px;
+    letter-spacing:.1em;
+  }
+
+  .study-seal {
+    position:absolute;
+    right:-20px;
+    top:37px;
+    width:140px;
+    opacity:.18;
+    pointer-events:none;
+  }
+
+  .study-seal-glyph { font-size:54px; }
+  .seal-caption { font-size:6px; }
+
+  .study-resume {
+    grid-template-columns:38px minmax(0,1fr);
+    width:calc(100% - 44px);
+    gap:11px;
+    margin-top:22px;
+    padding:18px 0;
+  }
+
+  .resume-mark { width:34px; height:34px; font-size:15px; }
+  .resume-main h2 { font-size:15px; }
+  .resume-main p { font-size:10px; }
+  .resume-track { width:100%; }
+  .resume-button {
+    grid-column:2;
+    justify-self:start;
+    padding:8px 12px;
+    font-size:11px;
+  }
+  .resume-clear {
+    grid-column:2;
+    justify-self:start;
+    padding:0;
+    font-size:9px;
+  }
+
+  .study-framework {
+    width:calc(100% - 44px);
+    padding:62px 0 35px;
+  }
+
+  .study-section-heading {
+    display:block;
+    margin-bottom:30px;
+  }
+
+  .study-section-heading h2 { font-size:25px; }
+  .study-section-heading > p {
+    margin-top:12px;
+    text-align:left;
+    font-size:9px;
+  }
+
+  .study-tier {
+    display:block;
+    padding:27px 0 29px;
+  }
+
+  .tier-intro { padding-left:43px; }
+  .tier-number { font-size:16px; }
+  .tier-english { margin-bottom:8px; font-size:7px; }
+  .tier-intro h3 { font-size:22px; }
+  .tier-description { margin-top:9px; font-size:11px; }
+  .tier-note { margin-top:9px; font-size:8px; }
+
+  .tier-courses { margin-top:19px; }
+
+  .study-course {
+    grid-template-columns:24px minmax(0,1fr) auto 13px;
+    gap:8px;
+    min-height:69px;
+    padding:9px 1px;
+  }
+
+  .course-copy { gap:4px; }
+  .course-copy strong { font-size:14px; }
+  .course-copy small {
+    display:-webkit-box;
+    overflow:hidden;
+    font-size:9px;
+    line-height:1.6;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+  }
+
+  .course-meta { font-size:8px; }
+  .course-arrow { font-size:14px; }
+
+  .study-principle {
+    width:calc(100% - 52px);
+    gap:13px;
+    margin:25px auto 60px;
+    padding:24px 0;
+  }
+
+  .principle-symbol { font-size:44px; }
+  .study-principle h2 { font-size:17px; }
+  .study-principle small { font-size:9px; }
+
+  .study-footer {
+    flex-wrap:wrap;
+    gap:8px 18px;
+    width:calc(100% - 38px);
+    padding:15px 0;
+    font-size:7px;
+    letter-spacing:.08em;
+  }
+
+  /* 手机阅读：目录改为抽屉，正文单列 */
+  .reader-topbar {
+    grid-template-columns:1fr auto;
+    min-height:58px;
+    padding:0 14px;
+  }
+
+  .reader-top-left { gap:9px; }
+  .reader-top-divider,.reader-brand { display:none; }
+  .reader-back { font-size:11px; }
+  .reader-top-center { display:none; }
+  .reader-toc-toggle { display:block; font-size:10px; }
+
+  .reader-layout { display:block; }
+
+  .reader-toc {
+    position:fixed;
+    z-index:5;
+    top:58px;
+    bottom:0;
+    left:0;
+    width:min(82vw,310px);
+    padding:30px 23px;
+    background:#101321;
+    border-right:1px solid rgba(196,174,139,.18);
+    transform:translateX(-105%);
+    transition:transform .3s ease;
+  }
+
+  .reader-layout.toc-open .reader-toc { transform:translateX(0); }
+
+  .reader-toc-backdrop {
+    position:fixed;
+    z-index:4;
+    inset:58px 0 0;
+    border:0;
+    background:rgba(0,0,0,.48);
+  }
+
+  .reader-layout.toc-open .reader-toc-backdrop { display:block; }
+
+  .reader-main {
+    height:100%;
+    padding:36px 23px 50px;
+  }
+
+  .reader-chapter-kicker { margin-top:43px; }
+  .reader-article-wrap > h1 { font-size:32px; letter-spacing:.09em; }
+  .reader-lead { font-size:12px; }
+  .reader-ornament { margin:29px 0 32px; }
+  .reader-content { font-size:14px; line-height:2.15; }
+  .reader-content h2 { font-size:17px; }
+
+  .reader-bottom {
+    grid-template-columns:auto 1fr auto;
+    gap:8px;
+    min-height:62px;
+    padding:0 12px;
+  }
+
+  .reader-bottom-progress { display:none; }
+  .reader-bottom button { font-size:10px; }
+  .reader-bottom .reader-complete {
+    padding:8px 9px;
+    font-size:9px;
+  }
+
+  .reader-prev { justify-self:start; }
+  .reader-next { justify-self:end; }
+}
+
+@media (max-width:380px) {
+  .study-page .inner-nav { gap:9px; font-size:9px; }
+  .study-opening h1 { font-size:43px; }
+  .study-opening-foot { letter-spacing:.04em; }
+  .reader-back span { display:none; }
+  .reader-bottom { gap:4px; padding:0 8px; }
+}
+
+/* 尊重减少动态效果偏好 */
+@media (prefers-reduced-motion:reduce) {
+  .study-page *,
+  .study-reader *,
+  .study-page *::before,
+  .study-reader *::before {
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
+  }
+}
+</style>
+
+<script>
+const STORAGE_KEY = "yongshan-study-progress-v1";
+
+const courseData = {
+  "shu-shu-intro": {
+    title: "术数概论",
+    tier: "术数通识",
+    chapters: [
+      {
+        title: "什么是术数",
+        kicker: "第一篇 · 基础认知",
+        lead: "在进入具体方法之前，先理解术数所指的范围，以及它在传统知识体系中的位置。",
+        sections: [
+          {
+            heading: "一、术数并非单一的方法",
+            paragraphs: [
+              "“术数”是对中国传统文化中若干类观察、推演与应用方法的统称，并不是一门从古至今边界完全固定的单一学科。不同历史时期、不同文献和不同学派，对术数的分类与称谓并不完全一致。",
+              "在今天常见的讨论中，易学、卜筮、命理、堪舆等内容经常被放在传统术数的范围内。它们有各自的理论来源、术语系统和操作方法，彼此之间存在联系，但不能简单地视为同一种技术。"
+            ]
+          },
+          {
+            heading: "二、先分清文化、理论与方法",
+            paragraphs: [
+              "学习术数时，可以先把内容分成三个层面：其一是历史与文化背景，帮助理解一种方法在何种语境中形成；其二是理论概念与解释体系，说明它如何组织和理解信息；其三是具体操作方法，包括起卦、排盘、取象或判断步骤。",
+              "这三个层面相互关联，却不能互相替代。知道某个术语的含义，不等于已经掌握整套方法；会按步骤操作，也不代表已经理解其理论来源。"
+            ]
+          },
+          {
+            heading: "三、不同流派需要分别理解",
+            paragraphs: [
+              "传统术数长期经历了文献传承、注释、实践和流派发展。相同术语在不同体系中可能有不同解释，同一种方法也可能存在不同传承版本。",
+              "因此，本课程不会把所有流派观点混为一谈。遇到存在分歧的内容，会尽量标明其文献出处、所属体系或解释立场。"
+            ],
+            aside: "学习提示：遇到一个术数概念，先问它出自哪一部文献、属于哪一种体系，再判断它在具体方法中如何使用。"
+          }
+        ]
+      },
+      {
+        title: "象、数、理与占",
+        kicker: "第二篇 · 认识思维",
+        lead: "象、数、理与占，可以作为理解传统术数材料的四个观察角度，但并非所有流派都使用完全相同的定义。",
+        sections: [
+          {
+            heading: "一、象：事物的形态与征象",
+            paragraphs: [
+              "“象”通常指可被观察、描述或借以表达意义的形态与征象。在易学和相关传统中，卦象、爻象以及各种取象方式，都承担着表达关系和变化的作用。",
+              "学习取象，重点不是任意联想，而是先了解具体体系规定了哪些象征关系，以及这些关系在何种条件下适用。"
+            ]
+          },
+          {
+            heading: "二、数：次序、数量与关系",
+            paragraphs: [
+              "“数”在传统术数中可能涉及数量、次序、配属、计算和规则。不同体系会采用不同的数理结构，不能看到数字就将它们理解为现代数学意义上的统计或测量。",
+              "学习数的运用，需要明确数字从何而来、按什么规则处理，以及它在整套方法中承担什么作用。"
+            ]
+          },
+          {
+            heading: "三、理：解释与组织关系",
+            paragraphs: [
+              "“理”可以理解为一套方法用来说明现象、关系和变化的解释原则。阴阳、五行、卦理等概念，常在不同体系中承担解释框架的角色。",
+              "理解理论时，要区分原典中的表述、后世注家的解释和现代研究者的归纳，不应把不同层次的观点混成一句无出处的定论。"
+            ]
+          },
+          {
+            heading: "四、占：具体推演与判断方法",
+            paragraphs: [
+              "“占”通常涉及依照某种体系和规则，对特定问题进行推演与解释。起卦方式、取用规则、判断顺序和结果表达，都应当在具体方法内部理解。",
+              "象、数、理、占可以帮助我们拆解学习材料，但它们之间不是一套适用于所有门类的固定公式。"
+            ],
+            aside: "研习时可以尝试记录：使用了什么象、依据什么数、采用哪种解释原则，以及最后按照什么规则得出判断。"
+          }
+        ]
+      },
+      {
+        title: "阴阳：关系与变化",
+        kicker: "第三篇 · 基础观念",
+        lead: "阴阳是中国传统思想中理解关系与变化的重要范畴。学习时，应先把握它的相对性与关联性。",
+        sections: [
+          {
+            heading: "一、阴阳不是固定的好坏标签",
+            paragraphs: [
+              "在传统思想中，阴阳常用于说明事物之间相互对待的关系。它们不是两种彼此隔绝的实体，也不能简单对应为好与坏、正与邪。",
+              "同一事物在不同参照关系下，可能呈现不同的阴阳属性。判断阴阳，需要说明比较的对象、观察的角度与具体语境。"
+            ]
+          },
+          {
+            heading: "二、相对、互根与消长",
+            paragraphs: [
+              "阴阳关系常通过相对、互根、消长和转化等概念加以说明。这些概念强调事物不是静止孤立的，而是在一定条件下呈现联系与变化。",
+              "例如昼夜交替可以帮助理解消长，但自然现象只是辅助说明，不能直接替代某个术数流派中的具体判断规则。"
+            ]
+          },
+          {
+            heading: "三、从概念走向具体体系",
+            paragraphs: [
+              "阴阳观念会出现在易学、五行理论以及多种传统术数的解释中，但各体系使用它的方式并不完全相同。",
+              "在后续学习中，需要进一步观察某一门类怎样定义阴阳、怎样建立对应关系，以及这些关系在实际步骤中如何发挥作用。"
+            ],
+            aside: "本节重点是理解阴阳作为传统思想范畴的基本含义。具体术数中的阴阳取法，应以对应文献和流派规则为准。"
+          }
+        ]
+      },
+      {
+        title: "怎样学习一门术数",
+        kicker: "第四篇 · 研习方法",
+        lead: "先明确体系，再理解术语；先弄清规则，再讨论应用。学习顺序比快速记忆结论更重要。",
+        sections: [
+          {
+            heading: "一、确认文献与体系",
+            paragraphs: [
+              "开始学习前，先确认主要依据的文献、版本和解释传统。相同名称的术数方法可能存在不同传承，资料来源不清，后续就难以判断某个说法属于哪里。",
+              "阅读时记录书名、作者或注者、版本信息和对应章节。遇到转述内容，应尽量回到原文核对。"
+            ]
+          },
+          {
+            heading: "二、建立术语表",
+            paragraphs: [
+              "每一门术数都有自己的术语系统。建议将术语、定义、出处和使用场景分开记录。一个词在不同流派中含义不一致时，应分别记录，不要强行合并。",
+              "遇到暂时无法确认的解释，可以标注为待核对，而不是凭直觉补齐。"
+            ]
+          },
+          {
+            heading: "三、把步骤与解释分开",
+            paragraphs: [
+              "学习具体方法时，先完整记录操作步骤，再研究每一步背后的解释。这样能够分辨哪些是该体系明确规定的程序，哪些是后人对规则的理解。",
+              "研究案例时，应保存问题背景、所用规则、推演过程和解释结论，避免只记最终判断而遗漏推演依据。"
+            ]
+          },
+          {
+            heading: "四、保持必要的边界意识",
+            paragraphs: [
+              "传统术数具有历史与文化研究价值，但不同方法的适用范围、解释标准和可验证程度并不相同。学习时应区分文化理解、传统理论和现实证据，不将术数推演当作科学定论或专业决策的替代。",
+              "真正扎实的研习，不是记住越多结论越好，而是能够说清楚一个结论依据什么体系、哪些条件成立，以及它的解释边界在哪里。"
+            ],
+            aside: "完成本课程后，建议继续学习阴阳五行、天干地支与易学基础，再选择具体分支深入研修。"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+const reader = document.querySelector("#study-reader");
+const readerMain = document.querySelector("#reader-main");
+const chapterTitle = document.querySelector("#reader-chapter-title");
+const chapterLead = document.querySelector("#reader-chapter-lead");
+const chapterKicker = document.querySelector("#reader-chapter-kicker");
+const chapterContent = document.querySelector("#reader-content");
+const chapterNav = document.querySelector("#reader-chapters");
+const readerLayout = document.querySelector("#reader-layout");
+
+
+let activeCourseId = "shu-shu-intro";
+let activeChapter = 0;
+let saveTimer = null;
+
+function loadState() {
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (value && value.version === 1 && value.courses) return value;
+  } catch (_) {}
+  return { version: 1, lastCourse: null, lastChapter: 0, courses: {} };
+}
+
+function courseState(state, id) {
+  if (!state.courses[id]) {
+    state.courses[id] = {
+      currentChapter: 0,
+      completed: [],
+      scrollTop: 0,
+      updatedAt: null
+    };
+  }
+  return state.courses[id];
+}
+
+function saveProgress(scrollTop) {
+  const state = loadState();
+  const item = courseState(state, activeCourseId);
+  item.currentChapter = activeChapter;
+  if (typeof scrollTop === "number") item.scrollTop = scrollTop;
+  item.updatedAt = new Date().toISOString();
+  state.lastCourse = activeCourseId;
+  state.lastChapter = activeChapter;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {}
+  syncHomeProgress();
+  syncReaderProgress();
+}
+
+function syncHomeProgress() {
+  const panel = document.querySelector("#study-resume");
+  if (!panel) return;
+
+  const state = loadState();
+  const id = state.lastCourse;
+  const item = id && state.courses[id];
+  const data = id && courseData[id];
+
+  if (!item || !data) {
+    panel.hidden = true;
+    return;
+  }
+
+  const index = Math.min(item.currentChapter || 0, data.chapters.length - 1);
+  const completed = new Set(item.completed || []);
+  const percent = Math.round(completed.size / data.chapters.length * 100);
+
+  document.querySelector("#resume-course").textContent = data.title;
+  document.querySelector("#resume-chapter").textContent =
+    `第 ${String(index + 1).padStart(2, "0")} 节 · ${data.chapters[index].title}`;
+  document.querySelector("#resume-bar").style.width = `${percent}%`;
+  document.querySelector("#resume-progress").textContent =
+    `已完成 ${completed.size} / ${data.chapters.length} 节 · ${percent}%`;
+
+  panel.hidden = false;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function renderChapter(index, restoreScroll = false, savedScroll = 0) {
+  const data = courseData[activeCourseId];
+  if (!data || index < 0 || index >= data.chapters.length) return;
+
+  activeChapter = index;
+  const chapter = data.chapters[index];
+  const state = loadState();
+  const item = courseState(state, activeCourseId);
+  const completed = new Set(item.completed || []);
+
+  chapterKicker.textContent = chapter.kicker;
+  chapterTitle.textContent = chapter.title;
+  chapterLead.textContent = chapter.lead;
+
+  chapterContent.innerHTML = chapter.sections.map((section) => `
+    <section>
+      <h2>${escapeHtml(section.heading)}</h2>
+      ${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
+      ${section.aside ? `<div class="reader-aside">${escapeHtml(section.aside)}</div>` : ""}
+    </section>
+  `).join("");
+
+  chapterNav.innerHTML = data.chapters.map((entry, i) => {
+    const isCurrent = i === index;
+    const isDone = completed.has(i);
+    return `
+      <button class="reader-chapter-link ${isCurrent ? "is-current" : ""} ${isDone ? "is-done" : ""}"
+        type="button" data-chapter-index="${i}" ${isCurrent ? 'aria-current="step"' : ""}>
+        <span>${String(i + 1).padStart(2, "0")}</span>
+        <span>${escapeHtml(entry.title)}${isDone ? " ✓" : ""}</span>
+      </button>
+    `;
+  }).join("");
+
+  document.querySelector("#reader-course-name").textContent = data.title;
+  document.querySelector("#reader-bottom-count").textContent =
+    `${String(index + 1).padStart(2, "0")} / ${String(data.chapters.length).padStart(2, "0")}`;
+
+  const doneButton = document.querySelector("[data-complete-chapter]");
+  doneButton.textContent = completed.has(index) ? "本节已完成 ✓" : "标记本节完成";
+  doneButton.classList.toggle("is-done", completed.has(index));
+
+  document.querySelector("[data-prev-chapter]").disabled = index === 0;
+  document.querySelector("[data-next-chapter]").disabled = index === data.chapters.length - 1;
+
+  requestAnimationFrame(() => {
+    readerMain.scrollTop = restoreScroll ? savedScroll : 0;
+  });
+
+  syncReaderProgress();
+  saveProgress(restoreScroll ? savedScroll : 0);
+}
+
+function syncReaderProgress() {
+  const data = courseData[activeCourseId];
+  if (!data) return;
+  const state = loadState();
+  const item = state.courses[activeCourseId] || { completed: [] };
+  const completed = new Set(item.completed || []);
+  const percent = Math.round(completed.size / data.chapters.length * 100);
+
+  document.querySelector("#reader-course-progress").textContent = `${percent}% 已完成`;
+  document.querySelector("#reader-bottom-bar").style.width = `${percent}%`;
+}
+
+function openCourse(id, resume = false) {
+  const data = courseData[id];
+  if (!data) return;
+
+  const state = loadState();
+  const item = courseState(state, id);
+  const index = resume ? Math.min(item.currentChapter || 0, data.chapters.length - 1) : 0;
+  const savedScroll = resume ? item.scrollTop || 0 : 0;
+
+  activeCourseId = id;
+  reader.hidden = false;
+  reader.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  readerLayout.classList.remove("toc-open");
+
+  renderChapter(index, resume, savedScroll);
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", "false");
+  document.querySelector("[data-close-reader]").focus();
+}
+
+function closeReader() {
+  if (reader.hidden) return;
+  saveProgress(readerMain.scrollTop);
+  reader.hidden = true;
+  reader.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  readerLayout.classList.remove("toc-open");
+}
+
+document.querySelectorAll("[data-course]").forEach((button) => {
+  button.addEventListener("click", () => openCourse(button.dataset.course, true));
+});
+
+document.querySelector("[data-resume]").addEventListener("click", () => {
+  const state = loadState();
+  if (state.lastCourse && courseData[state.lastCourse]) openCourse(state.lastCourse, true);
+});
+
+document.querySelectorAll("[data-close-reader]").forEach((button) => {
+  button.addEventListener("click", closeReader);
+});
+
+document.querySelector("[data-toc-toggle]").addEventListener("click", () => {
+  const open = readerLayout.classList.toggle("toc-open");
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", String(open));
+});
+
+document.querySelector("[data-toc-close]").addEventListener("click", () => {
+  readerLayout.classList.remove("toc-open");
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", "false");
+});
+
+chapterNav.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-chapter-index]");
+  if (!button) return;
+  renderChapter(Number(button.dataset.chapterIndex));
+  readerLayout.classList.remove("toc-open");
+  document.querySelector("[data-toc-toggle]").setAttribute("aria-expanded", "false");
+});
+
+document.querySelector("[data-prev-chapter]").addEventListener("click", () => {
+  if (activeChapter > 0) renderChapter(activeChapter - 1);
+});
+
+document.querySelector("[data-next-chapter]").addEventListener("click", () => {
+  const data = courseData[activeCourseId];
+  if (data && activeChapter < data.chapters.length - 1) renderChapter(activeChapter + 1);
+});
+
+document.querySelector("[data-complete-chapter]").addEventListener("click", () => {
+  const state = loadState();
+  const item = courseState(state, activeCourseId);
+  const completed = new Set(item.completed || []);
+  completed.add(activeChapter);
+  item.completed = [...completed].sort((a, b) => a - b);
+  state.courses[activeCourseId] = item;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (_) {}
+  renderChapter(activeChapter, true, readerMain.scrollTop);
+  syncHomeProgress();
+});
+
+document.querySelector("[data-clear-progress]").addEventListener("click", () => {
+  if (!window.confirm("确定清除这台设备上的全部研修记录吗？此操作无法恢复。")) return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (_) {}
+  syncHomeProgress();
+});
+
+readerMain.addEventListener("scroll", () => {
+  window.clearTimeout(saveTimer);
+  saveTimer = window.setTimeout(() => saveProgress(readerMain.scrollTop), 350);
+}, { passive: true });
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !reader.hidden) closeReader();
+});
+
+syncHomeProgress();
+</script>
+
+
+
+<style is:global>
+/* STUDY_LAYOUT_REDESIGN_V1
+   诸术研修：编辑式知识空间布局重构
+   只调整视觉布局，不修改课程数据和交互脚本
+*/
+
+.study-page {
+  --study-gold: #c4a77b;
+  --study-muted: rgba(226, 216, 199, .58);
+  --study-line: rgba(196, 167, 123, .19);
+  --study-panel: rgba(20, 22, 37, .48);
+  color: #e9e0d2;
+  overflow-x: clip;
+}
+
+/* 顶部导航 */
+.study-page .study-topbar {
+  width: min(1200px, calc(100% - 96px));
+  min-height: 78px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--study-line);
+}
+
+.study-page .inner-brand {
+  font-size: 15px;
+  letter-spacing: .2em;
+  white-space: nowrap;
+}
+
+.study-page .inner-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 4vw, 54px);
+}
+
+.study-page .inner-nav a {
+  position: relative;
+  padding: 29px 0 25px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  transition: color .25s ease;
+}
+
+.study-page .inner-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 15px;
+  width: 0;
+  height: 1px;
+  background: var(--study-gold);
+  transition: width .3s ease, left .3s ease;
+}
+
+.study-page .inner-nav a:hover::after,
+.study-page .inner-nav a.active::after {
+  width: 100%;
+  left: 0;
+}
+
+/* 首屏：左侧文字，右侧印章 */
+.study-page .study-opening {
+  width: min(1200px, calc(100% - 96px));
+  min-height: 570px;
+  margin: 34px auto 0;
+  padding: 66px clamp(20px, 4vw, 58px) 74px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 80px);
+  position: relative;
+  border-top: 1px solid rgba(196, 167, 123, .13);
+  border-bottom: 1px solid rgba(196, 167, 123, .13);
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(88, 75, 112, .19), transparent 42%),
+    radial-gradient(ellipse at 12% 12%, rgba(152, 117, 76, .08), transparent 38%);
+}
+
+.study-page .study-opening-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.study-page .study-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--study-gold);
+  font-size: 10px;
+  letter-spacing: .24em;
+  line-height: 1.8;
+}
+
+.study-page .study-eyebrow > span {
+  display: inline-block;
+  width: 27px;
+  height: 1px;
+  background: var(--study-gold);
+}
+
+.study-page .study-opening h1 {
+  margin: 34px 0 18px;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
+  font-size: clamp(68px, 8.2vw, 112px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: .13em;
+  white-space: nowrap;
+  text-shadow: 0 8px 35px rgba(0, 0, 0, .25);
+}
+
+.study-page .study-opening-subtitle {
+  margin: 0;
+  color: #d4c09f;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(15px, 1.6vw, 19px);
+  letter-spacing: .28em;
+}
+
+.study-page .study-opening-description {
+  max-width: 440px;
+  margin-top: 28px;
+  color: rgba(233, 224, 210, .68);
+  font-size: 13px;
+  line-height: 2.4;
+  letter-spacing: .08em;
+}
+
+.study-page .study-opening-foot {
+  margin-top: 42px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: rgba(196, 167, 123, .62);
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+
+.study-page .study-opening-foot i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--study-gold);
+}
+
+/* 右侧视觉主体 */
+.study-page .study-seal {
+  width: min(100%, 430px);
+  aspect-ratio: 1;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.study-page .study-seal::before,
+.study-page .study-seal::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(196, 167, 123, .17);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.study-page .study-seal::after {
+  inset: 22%;
+  border-style: dashed;
+  opacity: .5;
+  animation: study-orbit-spin 70s linear infinite;
+}
+
+.study-page .study-seal-ring {
+  position: absolute;
+  width: 57%;
+  height: 57%;
+  border: 1px solid rgba(204, 177, 132, .55);
+  border-radius: 50%;
+  box-shadow:
+    0 0 45px rgba(164, 130, 91, .08),
+    inset 0 0 35px rgba(164, 130, 91, .06);
+}
+
+.study-page .study-seal-orbit {
+  position: absolute;
+  width: 82%;
+  height: 35%;
+  border: 1px solid rgba(176, 157, 194, .3);
+  border-radius: 50%;
+  transform: rotate(-35deg);
+}
+
+.study-page .seal-orbit-two {
+  width: 82%;
+  height: 35%;
+  transform: rotate(55deg);
+  border-color: rgba(196, 167, 123, .28);
+}
+
+.study-page .study-seal-glyph {
+  position: relative;
+  z-index: 2;
+  color: #d9c39e;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(66px, 8vw, 100px);
+  font-weight: 400;
+  text-shadow: 0 0 35px rgba(196, 167, 123, .2);
+}
+
+.study-page .seal-star {
+  position: absolute;
+  z-index: 3;
+  color: #d7bd91;
+}
+
+.study-page .seal-star-one {
+  top: 17%;
+  right: 18%;
+  font-size: 15px;
+}
+
+.study-page .seal-star-two {
+  left: 14%;
+  bottom: 26%;
+  font-size: 25px;
+}
+
+.study-page .seal-caption {
+  position: absolute;
+  bottom: 7%;
+  color: rgba(196, 167, 123, .66);
+  font-size: 10px;
+  letter-spacing: .3em;
+}
+
+@keyframes study-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 最近学习：压缩为横向信息带 */
+.study-page .study-resume {
+  width: min(1100px, calc(100% - 120px));
+  margin: 30px auto 0;
+  padding: 22px 28px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 22px;
+  border: 1px solid var(--study-line);
+  background: linear-gradient(110deg, rgba(196, 167, 123, .075), rgba(20, 22, 37, .25));
+}
+
+.study-page .resume-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(196, 167, 123, .4);
+  color: var(--study-gold);
+  font-family: "Noto Serif SC", serif;
+  font-size: 19px;
+}
+
+.study-page .resume-main h2 {
+  margin: 3px 0 5px;
+  font-family: "Noto Serif SC", serif;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.study-page .resume-main p,
+.study-page .resume-main small {
+  color: var(--study-muted);
+  font-size: 11px;
+}
+
+.study-page .resume-track {
+  max-width: 300px;
+  height: 2px;
+  margin: 11px 0 5px;
+  background: rgba(255,255,255,.1);
+}
+
+.study-page .resume-track span {
+  display: block;
+  height: 100%;
+  background: var(--study-gold);
+}
+
+.study-page .resume-button {
+  padding: 12px 21px;
+  border: 1px solid rgba(196, 167, 123, .5);
+  background: transparent;
+  color: #e9dfcd;
+  font-size: 11px;
+  letter-spacing: .08em;
+  transition: background .25s ease, color .25s ease;
+}
+
+.study-page .resume-button:hover {
+  background: var(--study-gold);
+  color: #171722;
+}
+
+.study-page .resume-clear {
+  color: rgba(233, 224, 210, .42);
+  font-size: 10px;
+}
+
+/* 研修体系：采用分层目录，不做密集卡片 */
+.study-page .study-framework {
+  width: min(1200px, calc(100% - 96px));
+  margin: 112px auto 0;
+}
+
+.study-page .study-section-heading {
+  margin-bottom: 44px;
+  padding-bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  border-bottom: 1px solid var(--study-line);
+}
+
+.study-page .study-section-heading h2 {
+  margin: 17px 0 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(29px, 3.3vw, 43px);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: .12em;
+}
+
+.study-page .study-section-heading h2 em {
+  color: var(--study-gold);
+  font-style: normal;
+}
+
+.study-page .study-section-heading > p {
+  margin: 0 0 7px;
+  color: var(--study-muted);
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: .1em;
+  text-align: right;
+}
+
+/* 每个层级是一个完整的横向章节 */
+.study-page .study-tier {
+  display: grid;
+  grid-template-columns: minmax(220px, .68fr) minmax(0, 1.32fr);
+  gap: clamp(30px, 5vw, 76px);
+  padding: 39px 28px 42px;
+  margin: 0;
+  border-top: 1px solid rgba(196, 167, 123, .2);
+  background: linear-gradient(105deg, rgba(196, 167, 123, .035), transparent 58%);
+  transition: background .35s ease;
+}
+
+.study-page .study-tier:hover {
+  background: linear-gradient(105deg, rgba(196, 167, 123, .075), rgba(27, 27, 44, .12) 68%, transparent);
+}
+
+.study-page .tier-intro {
+  position: relative;
+  padding-left: 58px;
+  align-self: start;
+}
+
+.study-page .tier-number {
+  position: absolute;
+  left: 0;
+  top: -5px;
+  color: rgba(196, 167, 123, .5);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.study-page .tier-english {
+  margin: 0 0 13px;
+  color: rgba(196, 167, 123, .65);
+  font-size: 9px;
+  letter-spacing: .17em;
+}
+
+.study-page .tier-intro h3 {
+  margin: 0;
+  color: #e9e0d2;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: .13em;
+}
+
+.study-page .tier-description {
+  max-width: 260px;
+  margin: 16px 0 13px;
+  color: rgba(233, 224, 210, .62);
+  font-size: 11px;
+  line-height: 2.1;
+}
+
+.study-page .tier-note {
+  color: rgba(196, 167, 123, .7);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+/* 课程入口两列排列，采用目录式横线 */
+.study-page .tier-courses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  column-gap: 24px;
+}
+
+.study-page .study-course {
+  width: 100%;
+  min-width: 0;
+  min-height: 88px;
+  padding: 15px 5px;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto 15px;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  border-bottom: 1px solid rgba(196, 167, 123, .16);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transition: padding .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.study-page button.study-course:hover {
+  padding-left: 12px;
+  background: rgba(196, 167, 123, .055);
+  border-bottom-color: rgba(196, 167, 123, .48);
+}
+
+.study-page .course-number {
+  color: rgba(196, 167, 123, .58);
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.study-page .course-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.study-page .course-copy strong {
+  color: #e7dece;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: .04em;
+}
+
+.study-page .course-copy small {
+  color: rgba(233, 224, 210, .48);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.study-page .course-meta {
+  color: rgba(196, 167, 123, .65);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.study-page .course-arrow {
+  color: var(--study-gold);
+  font-size: 15px;
+  opacity: .65;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.study-page button.study-course:hover .course-arrow {
+  transform: translate(3px, -3px);
+  opacity: 1;
+}
+
+.study-page .study-course.is-pending {
+  opacity: .42;
+  cursor: default;
+}
+
+.study-page .study-course.is-pending .course-arrow {
+  color: rgba(233, 224, 210, .4);
+}
+
+/* 研习原则 */
+.study-page .study-principle {
+  width: min(1050px, calc(100% - 120px));
+  margin: 100px auto 90px;
+  padding: 40px 52px;
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  border-top: 1px solid var(--study-line);
+  border-bottom: 1px solid var(--study-line);
+  background: radial-gradient(ellipse at 10% 50%, rgba(196, 167, 123, .06), transparent 70%);
+}
+
+.study-page .principle-symbol {
+  color: rgba(196, 167, 123, .55);
+  font-family: Georgia, serif;
+  font-size: 68px;
+  line-height: 1;
+}
+
+.study-page .study-principle p {
+  margin: 0 0 14px;
+  color: var(--study-gold);
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+
+.study-page .study-principle h2 {
+  margin: 0;
+  color: #e9e0d2;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(19px, 2.2vw, 25px);
+  line-height: 1.9;
+  font-weight: 400;
+  letter-spacing: .1em;
+}
+
+.study-page .study-principle small {
+  display: block;
+  margin-top: 17px;
+  color: rgba(233, 224, 210, .47);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.study-page .study-footer {
+  width: min(1200px, calc(100% - 96px));
+  min-height: 65px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--study-line);
+  color: rgba(233, 224, 210, .38);
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+
+/* 阅读器：提高正文宽度与阅读舒适度 */
+.study-page .study-reader {
+  z-index: 1000;
+}
+
+.study-page .reader-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.study-page .reader-toc {
+  width: auto;
+  min-width: 0;
+}
+
+.study-page .reader-main {
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.study-page .reader-article-wrap {
+  width: min(780px, calc(100% - 88px));
+  margin: 0 auto;
+  padding: 62px 0 90px;
+}
+
+.study-page .reader-article {
+  width: min(780px, calc(100% - 88px));
+  margin: 0 auto;
+  padding: 62px 0 90px;
+}
+
+.study-page .reader-content {
+  font-size: 15px;
+  line-height: 2.15;
+}
+
+.study-page .reader-content p {
+  margin: 0 0 1.5em;
+}
+
+/* 平板 */
+@media (max-width: 900px) {
+  .study-page .study-topbar,
+  .study-page .study-opening,
+  .study-page .study-framework,
+  .study-page .study-footer {
+    width: calc(100% - 56px);
+  }
+
+  .study-page .study-opening {
+    min-height: 500px;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .8fr);
+    gap: 20px;
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .study-page .study-opening h1 {
+    font-size: clamp(54px, 8vw, 78px);
+  }
+
+  .study-page .study-tier {
+    grid-template-columns: minmax(185px, .62fr) minmax(0, 1.38fr);
+    gap: 25px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .study-page .tier-courses {
+    grid-template-columns: 1fr;
+  }
+
+  .study-page .study-resume,
+  .study-page .study-principle {
+    width: calc(100% - 80px);
+  }
+}
+
+/* 手机：重新安排为竖向探索流程 */
+@media (max-width: 680px) {
+  .study-page .study-topbar {
+    width: calc(100% - 36px);
+    min-height: 64px;
+  }
+
+  .study-page .inner-brand {
+    font-size: 12px;
+    letter-spacing: .12em;
+  }
+
+  .study-page .inner-nav {
+    gap: 15px;
+  }
+
+  .study-page .inner-nav a {
+    padding: 24px 0 21px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .study-page .inner-nav a::after {
+    bottom: 12px;
+  }
+
+  .study-page .study-opening {
+    width: calc(100% - 28px);
+    min-height: auto;
+    margin-top: 15px;
+    padding: 58px 22px 35px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .study-page .study-opening-copy {
+    max-width: none;
+  }
+
+  .study-page .study-opening h1 {
+    margin-top: 26px;
+    font-size: clamp(49px, 12vw, 68px);
+    letter-spacing: .12em;
+  }
+
+  .study-page .study-opening-subtitle {
+    font-size: 13px;
+    letter-spacing: .2em;
+  }
+
+  .study-page .study-opening-description {
+    max-width: 330px;
+    margin-top: 20px;
+    font-size: 11px;
+    line-height: 2.2;
+  }
+
+  .study-page .study-opening-foot {
+    margin-top: 27px;
+    gap: 9px;
+    font-size: 8px;
+  }
+
+  .study-page .study-seal {
+    width: min(68vw, 265px);
+    margin: 22px auto 0;
+  }
+
+  .study-page .study-seal-glyph {
+    font-size: 68px;
+  }
+
+  .study-page .study-resume {
+    width: calc(100% - 36px);
+    margin-top: 20px;
+    padding: 17px;
+    grid-template-columns: 35px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .study-page .resume-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .study-page .resume-main h2 {
+    font-size: 15px;
+  }
+
+  .study-page .resume-button {
+    grid-column: 2;
+    justify-self: start;
+    padding: 10px 17px;
+  }
+
+  .study-page .resume-clear {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .study-page .study-framework {
+    width: calc(100% - 36px);
+    margin-top: 72px;
+  }
+
+  .study-page .study-section-heading {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .study-page .study-section-heading h2 {
+    margin-top: 12px;
+    font-size: 27px;
+    letter-spacing: .06em;
+  }
+
+  .study-page .study-section-heading > p {
+    text-align: left;
+    font-size: 10px;
+  }
+
+  .study-page .study-tier {
+    display: block;
+    padding: 27px 5px 30px;
+    margin: 0;
+  }
+
+  .study-page .tier-intro {
+    padding-left: 45px;
+    margin-bottom: 20px;
+  }
+
+  .study-page .tier-number {
+    font-size: 25px;
+  }
+
+  .study-page .tier-english {
+    margin-bottom: 8px;
+    font-size: 8px;
+  }
+
+  .study-page .tier-intro h3 {
+    font-size: 21px;
+  }
+
+  .study-page .tier-description {
+    max-width: 100%;
+    margin: 10px 0 7px;
+    font-size: 10px;
+  }
+
+  .study-page .tier-courses {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .study-page .study-course {
+    min-height: 75px;
+    padding: 12px 2px;
+    grid-template-columns: 25px minmax(0, 1fr) auto 13px;
+    gap: 8px;
+  }
+
+  .study-page .course-copy strong {
+    font-size: 13px;
+  }
+
+  .study-page .course-copy small {
+    font-size: 9px;
+  }
+
+  .study-page .course-meta {
+    font-size: 8px;
+  }
+
+  .study-page .study-principle {
+    width: calc(100% - 40px);
+    margin: 65px auto 55px;
+    padding: 27px 15px;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .study-page .principle-symbol {
+    font-size: 43px;
+  }
+
+  .study-page .study-principle h2 {
+    font-size: 17px;
+  }
+
+  .study-page .study-principle small {
+    font-size: 9px;
+  }
+
+  .study-page .study-footer {
+    width: calc(100% - 36px);
+    min-height: 75px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 5px 16px;
+    padding: 15px 0;
+    font-size: 8px;
+  }
+
+  /* 手机阅读器 */
+  .study-page .reader-layout {
+    display: block;
+  }
+
+  .study-page .reader-article-wrap,
+  .study-page .reader-article {
+    width: calc(100% - 40px);
+    padding: 35px 0 65px;
+  }
+
+  .study-page .reader-content {
+    font-size: 14px;
+    line-height: 2;
+  }
+}
+
+/* 小屏手机 */
+@media (max-width: 380px) {
+  .study-page .inner-nav {
+    gap: 9px;
+  }
+
+  .study-page .inner-nav a {
+    font-size: 9px;
+  }
+
+  .study-page .study-opening h1 {
+    font-size: 45px;
+  }
+
+  .study-page .study-opening-foot {
+    letter-spacing: 0;
+    gap: 7px;
+  }
+}
+
+/* 尊重系统减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  .study-page *,
+  .study-page *::before,
+  .study-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+
