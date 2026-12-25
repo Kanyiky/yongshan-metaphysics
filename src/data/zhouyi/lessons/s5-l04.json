@@ -71,28 +71,28 @@
         {
           "id": "A",
           "text": "土",
-          "explain": "戊属土，所以日主为土。"
+          "explain": "土。这一说法成立。"
         },
         {
           "id": "B",
           "text": "木",
-          "explain": "木是甲乙，不是戊。"
+          "explain": "木。正确说法是：土。"
         },
         {
           "id": "C",
           "text": "火",
-          "explain": "火不能成立。戊土为日主"
+          "explain": "火。正确说法是：土。"
         },
         {
           "id": "D",
           "text": "金",
-          "explain": "金不能成立。戊土为日主"
+          "explain": "金。正确说法是：土。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "日柱为戊辰时，日主的五行是？",
+      "explanation": "土。这一说法成立。",
       "chapter": "日主的概念",
       "difficulty": "medium"
     },

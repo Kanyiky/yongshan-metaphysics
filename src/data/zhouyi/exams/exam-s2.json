@@ -13,28 +13,28 @@
         {
           "id": "A",
           "text": "三",
-          "explain": "三。八卦是几画卦？"
+          "explain": "三。这一说法成立。"
         },
         {
           "id": "B",
           "text": "二",
-          "explain": "二不能成立。八卦是几画卦？"
+          "explain": "二。正确说法是：三。"
         },
         {
           "id": "C",
           "text": "六",
-          "explain": "六不能成立。八卦是几画卦？"
+          "explain": "六。正确说法是：三。"
         },
         {
           "id": "D",
           "text": "一",
-          "explain": "一不能成立。八卦是几画卦？"
+          "explain": "一。正确说法是：三。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "八卦是几画卦？",
+      "explanation": "三。这一说法成立。",
       "chapter": "八卦的形成",
       "difficulty": "medium",
       "stageId": "s2",
@@ -48,28 +48,28 @@
         {
           "id": "A",
           "text": "断开",
-          "explain": "断开。阴爻画法是？"
+          "explain": "断开。这一说法成立。"
         },
         {
           "id": "B",
           "text": "相连",
-          "explain": "相连不能成立。阴爻画法是？"
+          "explain": "相连。正确说法是：断开。"
         },
         {
           "id": "C",
           "text": "圆形",
-          "explain": "圆形不能成立。阴爻画法是？"
+          "explain": "圆形。正确说法是：断开。"
         },
         {
           "id": "D",
           "text": "竖画",
-          "explain": "竖画不能成立。阴爻画法是？"
+          "explain": "竖画。正确说法是：断开。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "阴爻画法是？",
+      "explanation": "断开。这一说法成立。",
       "chapter": "阴爻与阳爻",
       "difficulty": "medium",
       "stageId": "s2",
@@ -83,28 +83,28 @@
         {
           "id": "A",
           "text": "天",
-          "explain": "天。乾的基本象是？"
+          "explain": "天。这一说法成立。"
         },
         {
           "id": "B",
           "text": "地",
-          "explain": "地不能成立。乾的基本象是？"
+          "explain": "地。正确说法是：天。"
         },
         {
           "id": "C",
           "text": "水",
-          "explain": "水不能成立。乾的基本象是？"
+          "explain": "水。正确说法是：天。"
         },
         {
           "id": "D",
           "text": "火",
-          "explain": "火不能成立。乾的基本象是？"
+          "explain": "火。正确说法是：天。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "乾的基本象是？",
+      "explanation": "天。这一说法成立。",
       "chapter": "乾卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -118,28 +118,28 @@
         {
           "id": "A",
           "text": "地",
-          "explain": "地。坤的基本象是？"
+          "explain": "地。这一说法成立。"
         },
         {
           "id": "B",
           "text": "天",
-          "explain": "天不能成立。坤的基本象是？"
+          "explain": "天。正确说法是：地。"
         },
         {
           "id": "C",
           "text": "雷",
-          "explain": "雷不能成立。坤的基本象是？"
+          "explain": "雷。正确说法是：地。"
         },
         {
           "id": "D",
           "text": "风",
-          "explain": "风不能成立。坤的基本象是？"
+          "explain": "风。正确说法是：地。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坤的基本象是？",
+      "explanation": "地。这一说法成立。",
       "chapter": "坤卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -153,28 +153,28 @@
         {
           "id": "A",
           "text": "雷",
-          "explain": "雷。震的基本象是？"
+          "explain": "雷。这一说法成立。"
         },
         {
           "id": "B",
           "text": "山",
-          "explain": "山不能成立。震的基本象是？"
+          "explain": "山。正确说法是：雷。"
         },
         {
           "id": "C",
           "text": "泽",
-          "explain": "泽不能成立。震的基本象是？"
+          "explain": "泽。正确说法是：雷。"
         },
         {
           "id": "D",
           "text": "风",
-          "explain": "风不能成立。震的基本象是？"
+          "explain": "风。正确说法是：雷。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "震的基本象是？",
+      "explanation": "雷。这一说法成立。",
       "chapter": "震卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -188,28 +188,28 @@
         {
           "id": "A",
           "text": "风",
-          "explain": "风。巽的基本象是？"
+          "explain": "风。这一说法成立。"
         },
         {
           "id": "B",
           "text": "雷",
-          "explain": "雷不能成立。巽的基本象是？"
+          "explain": "雷。正确说法是：风。"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "山不能成立。巽的基本象是？"
+          "explain": "山。正确说法是：风。"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "泽不能成立。巽的基本象是？"
+          "explain": "泽。正确说法是：风。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "巽的基本象是？",
+      "explanation": "风。这一说法成立。",
       "chapter": "巽卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -223,28 +223,28 @@
         {
           "id": "A",
           "text": "水",
-          "explain": "水。坎的基本象是？"
+          "explain": "水。这一说法成立。"
         },
         {
           "id": "B",
           "text": "火",
-          "explain": "火不能成立。坎的基本象是？"
+          "explain": "火。正确说法是：水。"
         },
         {
           "id": "C",
           "text": "天",
-          "explain": "天不能成立。坎的基本象是？"
+          "explain": "天。正确说法是：水。"
         },
         {
           "id": "D",
           "text": "地",
-          "explain": "地不能成立。坎的基本象是？"
+          "explain": "地。正确说法是：水。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坎的基本象是？",
+      "explanation": "水。这一说法成立。",
       "chapter": "坎卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -258,28 +258,28 @@
         {
           "id": "A",
           "text": "火",
-          "explain": "火。离的基本象是？"
+          "explain": "火。这一说法成立。"
         },
         {
           "id": "B",
           "text": "水",
-          "explain": "水不能成立。离的基本象是？"
+          "explain": "水。正确说法是：火。"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "山不能成立。离的基本象是？"
+          "explain": "山。正确说法是：火。"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "泽不能成立。离的基本象是？"
+          "explain": "泽。正确说法是：火。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "离的基本象是？",
+      "explanation": "火。这一说法成立。",
       "chapter": "离卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -293,28 +293,28 @@
         {
           "id": "A",
           "text": "山",
-          "explain": "山。艮的基本象是？"
+          "explain": "山。这一说法成立。"
         },
         {
           "id": "B",
           "text": "泽",
-          "explain": "泽不能成立。艮的基本象是？"
+          "explain": "泽。正确说法是：山。"
         },
         {
           "id": "C",
           "text": "雷",
-          "explain": "雷不能成立。艮的基本象是？"
+          "explain": "雷。正确说法是：山。"
         },
         {
           "id": "D",
           "text": "风",
-          "explain": "风不能成立。艮的基本象是？"
+          "explain": "风。正确说法是：山。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "艮的基本象是？",
+      "explanation": "山。这一说法成立。",
       "chapter": "艮卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -328,28 +328,28 @@
         {
           "id": "A",
           "text": "泽",
-          "explain": "泽。兑的基本象是？"
+          "explain": "泽。这一说法成立。"
         },
         {
           "id": "B",
           "text": "山",
-          "explain": "山不能成立。兑的基本象是？"
+          "explain": "山。正确说法是：泽。"
         },
         {
           "id": "C",
           "text": "火",
-          "explain": "火不能成立。兑的基本象是？"
+          "explain": "火。正确说法是：泽。"
         },
         {
           "id": "D",
           "text": "水",
-          "explain": "水不能成立。兑的基本象是？"
+          "explain": "水。正确说法是：泽。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "兑的基本象是？",
+      "explanation": "泽。这一说法成立。",
       "chapter": "兑卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -363,18 +363,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。先天八卦通行方位是乾南坤北。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。先天八卦通行方位是乾南坤北。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天八卦通行方位是乾南坤北。",
+      "explanation": "题中的说法成立。",
       "chapter": "先天八卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -388,18 +388,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。后天八卦通行方位是离南坎北。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。后天八卦通行方位是离南坎北。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "后天八卦通行方位是离南坎北。",
+      "explanation": "题中的说法成立。",
       "chapter": "后天八卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -413,28 +413,28 @@
         {
           "id": "A",
           "text": "一",
-          "explain": "一。先天数中乾为？"
+          "explain": "一。这一说法成立。"
         },
         {
           "id": "B",
           "text": "八",
-          "explain": "八不能成立。先天数中乾为？"
+          "explain": "八。正确说法是：一。"
         },
         {
           "id": "C",
           "text": "三",
-          "explain": "三不能成立。先天数中乾为？"
+          "explain": "三。正确说法是：一。"
         },
         {
           "id": "D",
           "text": "六",
-          "explain": "六不能成立。先天数中乾为？"
+          "explain": "六。正确说法是：一。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数中乾为？",
+      "explanation": "一。这一说法成立。",
       "chapter": "先天八卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -448,28 +448,28 @@
         {
           "id": "A",
           "text": "金",
-          "explain": "金。兑的五行是？"
+          "explain": "金。这一说法成立。"
         },
         {
           "id": "B",
           "text": "木",
-          "explain": "木不能成立。兑的五行是？"
+          "explain": "木。正确说法是：金。"
         },
         {
           "id": "C",
           "text": "水",
-          "explain": "水不能成立。兑的五行是？"
+          "explain": "水。正确说法是：金。"
         },
         {
           "id": "D",
           "text": "火",
-          "explain": "火不能成立。兑的五行是？"
+          "explain": "火。正确说法是：金。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "兑的五行是？",
+      "explanation": "金。这一说法成立。",
       "chapter": "八卦的方位与五行",
       "difficulty": "medium",
       "stageId": "s2",
@@ -483,28 +483,28 @@
         {
           "id": "A",
           "text": "泰",
-          "explain": "泰。上坤下乾是？"
+          "explain": "泰。这一说法成立。"
         },
         {
           "id": "B",
           "text": "否",
-          "explain": "否不能成立。上坤下乾是？"
+          "explain": "否。正确说法是：泰。"
         },
         {
           "id": "C",
           "text": "既济",
-          "explain": "既济不能成立。上坤下乾是？"
+          "explain": "既济。正确说法是：泰。"
         },
         {
           "id": "D",
           "text": "未济",
-          "explain": "未济不能成立。上坤下乾是？"
+          "explain": "未济。正确说法是：泰。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "上坤下乾是？",
+      "explanation": "泰。这一说法成立。",
       "chapter": "六十四卦的形成",
       "difficulty": "medium",
       "stageId": "s2",
@@ -518,28 +518,28 @@
         {
           "id": "A",
           "text": "象传",
-          "explain": "象传。“天行健，君子以自强不息”属于？"
+          "explain": "象传。这一说法成立。"
         },
         {
           "id": "B",
           "text": "卦辞",
-          "explain": "卦辞不能成立。“天行健，君子以自强不息”属于？"
+          "explain": "卦辞。正确说法是：象传。"
         },
         {
           "id": "C",
           "text": "爻辞",
-          "explain": "爻辞不能成立。“天行健，君子以自强不息”属于？"
+          "explain": "爻辞。正确说法是：象传。"
         },
         {
           "id": "D",
           "text": "洪范",
-          "explain": "洪范不能成立。“天行健，君子以自强不息”属于？"
+          "explain": "洪范。正确说法是：象传。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "“天行健，君子以自强不息”属于？",
+      "explanation": "象传。这一说法成立。",
       "chapter": "卦辞、爻辞与象辞",
       "difficulty": "medium",
       "stageId": "s2",
@@ -553,22 +553,22 @@
         {
           "id": "A",
           "text": "一阳在下",
-          "explain": "一阳在下。A、B、D"
+          "explain": "一阳在下。这一说法成立。"
         },
         {
           "id": "B",
           "text": "上两爻为阴",
-          "explain": "上两爻为阴。A、B、D"
+          "explain": "上两爻为阴。这一说法成立。"
         },
         {
           "id": "C",
           "text": "一阳在上",
-          "explain": "一阳在上不能成立。震卦结构哪些正确？"
+          "explain": "一阳在上。正确说法是：一阳在下、上两爻为阴、基本象为雷。"
         },
         {
           "id": "D",
           "text": "基本象为雷",
-          "explain": "基本象为雷。A、B、D"
+          "explain": "基本象为雷。这一说法成立。"
         }
       ],
       "answer": [
@@ -576,7 +576,7 @@
         "B",
         "D"
       ],
-      "explanation": "震卦结构哪些正确？",
+      "explanation": "应同时选取：一阳在下、上两爻为阴、基本象为雷。",
       "chapter": "震卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -590,28 +590,28 @@
         {
           "id": "A",
           "text": "阳爻",
-          "explain": "阳爻。坎卦中爻是？"
+          "explain": "阳爻。这一说法成立。"
         },
         {
           "id": "B",
           "text": "阴爻",
-          "explain": "阴爻不能成立。坎卦中爻是？"
+          "explain": "阴爻。正确说法是：阳爻。"
         },
         {
           "id": "C",
           "text": "没有中爻",
-          "explain": "没有中爻不能成立。坎卦中爻是？"
+          "explain": "没有中爻。正确说法是：阳爻。"
         },
         {
           "id": "D",
           "text": "用九",
-          "explain": "用九不能成立。坎卦中爻是？"
+          "explain": "用九。正确说法是：阳爻。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坎卦中爻是？",
+      "explanation": "阳爻。这一说法成立。",
       "chapter": "坎卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -625,28 +625,28 @@
         {
           "id": "A",
           "text": "兑",
-          "explain": "兑。后天西方的卦是？"
+          "explain": "兑。这一说法成立。"
         },
         {
           "id": "B",
           "text": "坎",
-          "explain": "坎不能成立。后天西方的卦是？"
+          "explain": "坎。正确说法是：兑。"
         },
         {
           "id": "C",
           "text": "震",
-          "explain": "震不能成立。后天西方的卦是？"
+          "explain": "震。正确说法是：兑。"
         },
         {
           "id": "D",
           "text": "离",
-          "explain": "离不能成立。后天西方的卦是？"
+          "explain": "离。正确说法是：兑。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "后天西方的卦是？",
+      "explanation": "兑。这一说法成立。",
       "chapter": "后天八卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -660,18 +660,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。六十四卦上下颠倒后卦名一定不变。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。六十四卦上下颠倒后卦名一定不变。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "六十四卦上下颠倒后卦名一定不变。",
+      "explanation": "题中的说法不成立。",
       "chapter": "六十四卦的形成",
       "difficulty": "medium",
       "stageId": "s2",
@@ -685,28 +685,28 @@
         {
           "id": "A",
           "text": "土",
-          "explain": "土。艮坤的五行是？"
+          "explain": "土。这一说法成立。"
         },
         {
           "id": "B",
           "text": "金",
-          "explain": "金不能成立。艮坤的五行是？"
+          "explain": "金。正确说法是：土。"
         },
         {
           "id": "C",
           "text": "木",
-          "explain": "木不能成立。艮坤的五行是？"
+          "explain": "木。正确说法是：土。"
         },
         {
           "id": "D",
           "text": "水",
-          "explain": "水不能成立。艮坤的五行是？"
+          "explain": "水。正确说法是：土。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "艮坤的五行是？",
+      "explanation": "土。这一说法成立。",
       "chapter": "八卦的方位与五行",
       "difficulty": "medium",
       "stageId": "s2",
@@ -720,28 +720,28 @@
         {
           "id": "A",
           "text": "第五爻为阳",
-          "explain": "第五爻为阳。九五表示？"
+          "explain": "第五爻为阳。这一说法成立。"
         },
         {
           "id": "B",
           "text": "第五爻为阴",
-          "explain": "第五爻为阴不能成立。九五表示？"
+          "explain": "第五爻为阴。正确说法是：第五爻为阳。"
         },
         {
           "id": "C",
           "text": "初爻",
-          "explain": "初爻不能成立。九五表示？"
+          "explain": "初爻。正确说法是：第五爻为阳。"
         },
         {
           "id": "D",
           "text": "卦辞",
-          "explain": "卦辞不能成立。九五表示？"
+          "explain": "卦辞。正确说法是：第五爻为阳。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "九五表示？",
+      "explanation": "第五爻为阳。这一说法成立。",
       "chapter": "阴爻与阳爻",
       "difficulty": "medium",
       "stageId": "s2",
@@ -755,22 +755,22 @@
         {
           "id": "A",
           "text": "巽东南",
-          "explain": "巽东南。A、B、D"
+          "explain": "巽东南。这一说法成立。"
         },
         {
           "id": "B",
           "text": "乾西北",
-          "explain": "乾西北。A、B、D"
+          "explain": "乾西北。这一说法成立。"
         },
         {
           "id": "C",
           "text": "离南",
-          "explain": "离南不能成立。后天四隅包括？"
+          "explain": "离南。正确说法是：巽东南、乾西北、艮东北。"
         },
         {
           "id": "D",
           "text": "艮东北",
-          "explain": "艮东北。A、B、D"
+          "explain": "艮东北。这一说法成立。"
         }
       ],
       "answer": [
@@ -778,7 +778,7 @@
         "B",
         "D"
       ],
-      "explanation": "后天四隅包括？",
+      "explanation": "应同时选取：巽东南、乾西北、艮东北。",
       "chapter": "后天八卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -792,28 +792,28 @@
         {
           "id": "A",
           "text": "阴爻",
-          "explain": "阴爻。离卦中爻是？"
+          "explain": "阴爻。这一说法成立。"
         },
         {
           "id": "B",
           "text": "阳爻",
-          "explain": "阳爻不能成立。离卦中爻是？"
+          "explain": "阳爻。正确说法是：阴爻。"
         },
         {
           "id": "C",
           "text": "用六",
-          "explain": "用六不能成立。离卦中爻是？"
+          "explain": "用六。正确说法是：阴爻。"
         },
         {
           "id": "D",
           "text": "无中爻",
-          "explain": "无中爻不能成立。离卦中爻是？"
+          "explain": "无中爻。正确说法是：阴爻。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "离卦中爻是？",
+      "explanation": "阴爻。这一说法成立。",
       "chapter": "离卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -827,18 +827,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。阅读时应把象传与卦辞分开。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。阅读时应把象传与卦辞分开。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "阅读时应把象传与卦辞分开。",
+      "explanation": "题中的说法成立。",
       "chapter": "卦辞、爻辞与象辞",
       "difficulty": "medium",
       "stageId": "s2",
@@ -852,28 +852,28 @@
         {
           "id": "A",
           "text": "木",
-          "explain": "木。巽的五行是？"
+          "explain": "木。这一说法成立。"
         },
         {
           "id": "B",
           "text": "金",
-          "explain": "金不能成立。巽的五行是？"
+          "explain": "金。正确说法是：木。"
         },
         {
           "id": "C",
           "text": "土",
-          "explain": "土不能成立。巽的五行是？"
+          "explain": "土。正确说法是：木。"
         },
         {
           "id": "D",
           "text": "水",
-          "explain": "水不能成立。巽的五行是？"
+          "explain": "水。正确说法是：木。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "巽的五行是？",
+      "explanation": "木。这一说法成立。",
       "chapter": "八卦的方位与五行",
       "difficulty": "medium",
       "stageId": "s2",
@@ -887,28 +887,28 @@
         {
           "id": "A",
           "text": "未济",
-          "explain": "未济。上离下坎是？"
+          "explain": "未济。这一说法成立。"
         },
         {
           "id": "B",
           "text": "既济",
-          "explain": "既济不能成立。上离下坎是？"
+          "explain": "既济。正确说法是：未济。"
         },
         {
           "id": "C",
           "text": "泰",
-          "explain": "泰不能成立。上离下坎是？"
+          "explain": "泰。正确说法是：未济。"
         },
         {
           "id": "D",
           "text": "否",
-          "explain": "否不能成立。上离下坎是？"
+          "explain": "否。正确说法是：未济。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "上离下坎是？",
+      "explanation": "未济。这一说法成立。",
       "chapter": "六十四卦的形成",
       "difficulty": "medium",
       "stageId": "s2",
@@ -922,22 +922,22 @@
         {
           "id": "A",
           "text": "八卦卦画与取象",
-          "explain": "八卦卦画与取象。A、B、D"
+          "explain": "八卦卦画与取象"
         },
         {
           "id": "B",
           "text": "先天后天方位",
-          "explain": "先天后天方位。A、B、D"
+          "explain": "先天后天方位"
         },
         {
           "id": "C",
           "text": "六爻纳甲装卦",
-          "explain": "六爻纳甲装卦不能成立。下列哪些属于第二阶段重点？"
+          "explain": "六爻纳甲装卦。正确说法是：八卦卦画与取象、先天后天方位、六十四卦上下结构。"
         },
         {
           "id": "D",
           "text": "六十四卦上下结构",
-          "explain": "六十四卦上下结构。A、B、D"
+          "explain": "六十四卦上下结构"
         }
       ],
       "answer": [
@@ -945,7 +945,7 @@
         "B",
         "D"
       ],
-      "explanation": "下列哪些属于第二阶段重点？",
+      "explanation": "应同时选取：八卦卦画与取象、先天后天方位、六十四卦上下结构。",
       "chapter": "六十四卦的形成",
       "difficulty": "medium",
       "stageId": "s2",
@@ -959,28 +959,28 @@
         {
           "id": "A",
           "text": "北",
-          "explain": "北。坤先天方位是？"
+          "explain": "北。这一说法成立。"
         },
         {
           "id": "B",
           "text": "南",
-          "explain": "南不能成立。坤先天方位是？"
+          "explain": "南。正确说法是：北。"
         },
         {
           "id": "C",
           "text": "东",
-          "explain": "东不能成立。坤先天方位是？"
+          "explain": "东。正确说法是：北。"
         },
         {
           "id": "D",
           "text": "西",
-          "explain": "西不能成立。坤先天方位是？"
+          "explain": "西。正确说法是：北。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坤先天方位是？",
+      "explanation": "北。这一说法成立。",
       "chapter": "先天八卦",
       "difficulty": "medium",
       "stageId": "s2",
@@ -994,18 +994,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。谈八卦方位时必须先声明先天还是后天。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。谈八卦方位时必须先声明先天还是后天。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "谈八卦方位时必须先声明先天还是后天。",
+      "explanation": "题中的说法成立。",
       "chapter": "八卦的方位与五行",
       "difficulty": "medium",
       "stageId": "s2",
@@ -1019,28 +1019,28 @@
         {
           "id": "A",
           "text": "元亨利贞",
-          "explain": "元亨利贞。乾卦卦辞是？"
+          "explain": "元亨利贞。这一说法成立。"
         },
         {
           "id": "B",
           "text": "潜龙勿用",
-          "explain": "潜龙勿用不能成立。乾卦卦辞是？"
+          "explain": "潜龙勿用。正确说法是：元亨利贞。"
         },
         {
           "id": "C",
           "text": "天行健",
-          "explain": "天行健不能成立。乾卦卦辞是？"
+          "explain": "天行健。正确说法是：元亨利贞。"
         },
         {
           "id": "D",
           "text": "帝出乎震",
-          "explain": "帝出乎震不能成立。乾卦卦辞是？"
+          "explain": "帝出乎震。正确说法是：元亨利贞。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "乾卦卦辞是？",
+      "explanation": "元亨利贞。这一说法成立。",
       "chapter": "卦辞、爻辞与象辞",
       "difficulty": "medium",
       "stageId": "s2",
@@ -1054,28 +1054,28 @@
         {
           "id": "A",
           "text": "木",
-          "explain": "木。震巽的五行是？"
+          "explain": "木。这一说法成立。"
         },
         {
           "id": "B",
           "text": "金",
-          "explain": "金不能成立。震巽的五行是？"
+          "explain": "金。正确说法是：木。"
         },
         {
           "id": "C",
           "text": "土",
-          "explain": "土不能成立。震巽的五行是？"
+          "explain": "土。正确说法是：木。"
         },
         {
           "id": "D",
           "text": "火",
-          "explain": "火不能成立。震巽的五行是？"
+          "explain": "火。正确说法是：木。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "震巽的五行是？",
+      "explanation": "木。这一说法成立。",
       "chapter": "八卦的方位与五行",
       "difficulty": "medium",
       "stageId": "s2",
@@ -1089,18 +1089,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。三画乾与六画乾名称都可称乾，但画数不同，阅读时要说明。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。三画乾与六画乾名称都可称乾，但画数不同，阅读时要说明。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "三画乾与六画乾名称都可称乾，但画数不同，阅读时要说明。",
+      "explanation": "题中的说法成立。",
       "chapter": "乾卦",
       "difficulty": "medium",
       "stageId": "s2",

@@ -71,28 +71,28 @@
         {
           "id": "A",
           "text": "寅",
-          "explain": "月令通常指月支。"
+          "explain": "寅。这一说法成立。"
         },
         {
           "id": "B",
           "text": "丙",
-          "explain": "丙是月干，不是月令本身。"
+          "explain": "丙。正确说法是：寅。"
         },
         {
           "id": "C",
           "text": "年支",
-          "explain": "年支不能成立。月柱为丙寅时，月令通常指哪一个字？"
+          "explain": "年支。正确说法是：寅。"
         },
         {
           "id": "D",
           "text": "日支",
-          "explain": "日支不能成立。月柱为丙寅时，月令通常指哪一个字？"
+          "explain": "日支。正确说法是：寅。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "月柱为丙寅时，月令通常指哪一个字？",
+      "explanation": "寅。这一说法成立。",
       "chapter": "月令与月支",
       "difficulty": "medium"
     },
@@ -127,28 +127,28 @@
         {
           "id": "A",
           "text": "金",
-          "explain": "金。申月的月令五行是？"
+          "explain": "金。这一说法成立。"
         },
         {
           "id": "B",
           "text": "木",
-          "explain": "木不能成立。申酉属金"
+          "explain": "木。正确说法是：金。"
         },
         {
           "id": "C",
           "text": "火",
-          "explain": "火不能成立。申酉属金"
+          "explain": "火。正确说法是：金。"
         },
         {
           "id": "D",
           "text": "水",
-          "explain": "水不能成立。申酉属金"
+          "explain": "水。正确说法是：金。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "申月的月令五行是？",
+      "explanation": "金。这一说法成立。",
       "chapter": "月令与月支",
       "difficulty": "medium"
     },

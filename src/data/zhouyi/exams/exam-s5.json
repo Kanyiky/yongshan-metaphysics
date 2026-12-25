@@ -13,28 +13,28 @@
         {
           "id": "A",
           "text": "日柱天干",
-          "explain": "日柱天干。日主是？"
+          "explain": "日柱天干。这一说法成立。"
         },
         {
           "id": "B",
           "text": "年柱天干",
-          "explain": "年柱天干不能成立。日主是？"
+          "explain": "年柱天干。正确说法是：日柱天干。"
         },
         {
           "id": "C",
           "text": "世爻",
-          "explain": "世爻不能成立。日主是？"
+          "explain": "世爻。正确说法是：日柱天干。"
         },
         {
           "id": "D",
           "text": "体卦",
-          "explain": "体卦不能成立。日主是？"
+          "explain": "体卦。正确说法是：日柱天干。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "日主是？",
+      "explanation": "日柱天干。这一说法成立。",
       "chapter": "日主的概念",
       "difficulty": "medium",
       "stageId": "s5",
@@ -48,28 +48,28 @@
         {
           "id": "A",
           "text": "正官",
-          "explain": "正官。甲日见辛，十神为？"
+          "explain": "正官。这一说法成立。"
         },
         {
           "id": "B",
           "text": "七杀",
-          "explain": "七杀不能成立。甲日见辛，十神为？"
+          "explain": "七杀。正确说法是：正官。"
         },
         {
           "id": "C",
           "text": "正财",
-          "explain": "正财不能成立。甲日见辛，十神为？"
+          "explain": "正财。正确说法是：正官。"
         },
         {
           "id": "D",
           "text": "食神",
-          "explain": "食神不能成立。甲日见辛，十神为？"
+          "explain": "食神。正确说法是：正官。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见辛，十神为？",
+      "explanation": "正官。这一说法成立。",
       "chapter": "正官与七杀",
       "difficulty": "medium",
       "stageId": "s5",
@@ -83,28 +83,28 @@
         {
           "id": "A",
           "text": "七杀",
-          "explain": "七杀。甲日见庚，十神为？"
+          "explain": "七杀。这一说法成立。"
         },
         {
           "id": "B",
           "text": "正官",
-          "explain": "正官不能成立。甲日见庚，十神为？"
+          "explain": "正官。正确说法是：七杀。"
         },
         {
           "id": "C",
           "text": "偏财",
-          "explain": "偏财不能成立。甲日见庚，十神为？"
+          "explain": "偏财。正确说法是：七杀。"
         },
         {
           "id": "D",
           "text": "伤官",
-          "explain": "伤官不能成立。甲日见庚，十神为？"
+          "explain": "伤官。正确说法是：七杀。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见庚，十神为？",
+      "explanation": "七杀。这一说法成立。",
       "chapter": "正官与七杀",
       "difficulty": "medium",
       "stageId": "s5",
@@ -118,18 +118,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。八字月柱通常按节气换月。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。八字月柱通常按节气换月。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "八字月柱通常按节气换月。",
+      "explanation": "题中的说法成立。",
       "chapter": "年柱、月柱、日柱、时柱",
       "difficulty": "medium",
       "stageId": "s5",
@@ -143,28 +143,28 @@
         {
           "id": "A",
           "text": "木",
-          "explain": "木。寅月的月令五行偏于？"
+          "explain": "木。这一说法成立。"
         },
         {
           "id": "B",
           "text": "金",
-          "explain": "金不能成立。寅月的月令五行偏于？"
+          "explain": "金。正确说法是：木。"
         },
         {
           "id": "C",
           "text": "水",
-          "explain": "水不能成立。寅月的月令五行偏于？"
+          "explain": "水。正确说法是：木。"
         },
         {
           "id": "D",
           "text": "火",
-          "explain": "火不能成立。寅月的月令五行偏于？"
+          "explain": "火。正确说法是：木。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "寅月的月令五行偏于？",
+      "explanation": "木。这一说法成立。",
       "chapter": "月令与月支",
       "difficulty": "medium",
       "stageId": "s5",
@@ -178,28 +178,28 @@
         {
           "id": "A",
           "text": "劫财",
-          "explain": "劫财。甲日见乙，十神为？"
+          "explain": "劫财。这一说法成立。"
         },
         {
           "id": "B",
           "text": "比肩",
-          "explain": "比肩不能成立。甲日见乙，十神为？"
+          "explain": "比肩。正确说法是：劫财。"
         },
         {
           "id": "C",
           "text": "正印",
-          "explain": "正印不能成立。甲日见乙，十神为？"
+          "explain": "正印。正确说法是：劫财。"
         },
         {
           "id": "D",
           "text": "食神",
-          "explain": "食神不能成立。甲日见乙，十神为？"
+          "explain": "食神。正确说法是：劫财。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见乙，十神为？",
+      "explanation": "劫财。这一说法成立。",
       "chapter": "比肩与劫财",
       "difficulty": "medium",
       "stageId": "s5",
@@ -213,28 +213,28 @@
         {
           "id": "A",
           "text": "食神",
-          "explain": "食神。甲日见丙，十神为？"
+          "explain": "食神。这一说法成立。"
         },
         {
           "id": "B",
           "text": "伤官",
-          "explain": "伤官不能成立。甲日见丙，十神为？"
+          "explain": "伤官。正确说法是：食神。"
         },
         {
           "id": "C",
           "text": "正官",
-          "explain": "正官不能成立。甲日见丙，十神为？"
+          "explain": "正官。正确说法是：食神。"
         },
         {
           "id": "D",
           "text": "偏印",
-          "explain": "偏印不能成立。甲日见丙，十神为？"
+          "explain": "偏印。正确说法是：食神。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见丙，十神为？",
+      "explanation": "食神。这一说法成立。",
       "chapter": "食神与伤官",
       "difficulty": "medium",
       "stageId": "s5",
@@ -248,28 +248,28 @@
         {
           "id": "A",
           "text": "正财",
-          "explain": "正财。甲日见己，十神为？"
+          "explain": "正财。这一说法成立。"
         },
         {
           "id": "B",
           "text": "偏财",
-          "explain": "偏财不能成立。甲日见己，十神为？"
+          "explain": "偏财。正确说法是：正财。"
         },
         {
           "id": "C",
           "text": "正官",
-          "explain": "正官不能成立。甲日见己，十神为？"
+          "explain": "正官。正确说法是：正财。"
         },
         {
           "id": "D",
           "text": "比肩",
-          "explain": "比肩不能成立。甲日见己，十神为？"
+          "explain": "比肩。正确说法是：正财。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见己，十神为？",
+      "explanation": "正财。这一说法成立。",
       "chapter": "正财与偏财",
       "difficulty": "medium",
       "stageId": "s5",
@@ -283,28 +283,28 @@
         {
           "id": "A",
           "text": "正印",
-          "explain": "正印。甲日见癸，十神为？"
+          "explain": "正印。这一说法成立。"
         },
         {
           "id": "B",
           "text": "偏印",
-          "explain": "偏印不能成立。甲日见癸，十神为？"
+          "explain": "偏印。正确说法是：正印。"
         },
         {
           "id": "C",
           "text": "伤官",
-          "explain": "伤官不能成立。甲日见癸，十神为？"
+          "explain": "伤官。正确说法是：正印。"
         },
         {
           "id": "D",
           "text": "七杀",
-          "explain": "七杀不能成立。甲日见癸，十神为？"
+          "explain": "七杀。正确说法是：正印。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见癸，十神为？",
+      "explanation": "正印。这一说法成立。",
       "chapter": "正印与偏印",
       "difficulty": "medium",
       "stageId": "s5",
@@ -318,18 +318,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。判断旺衰可以只数五行个数，不必看月令。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。判断旺衰可以只数五行个数，不必看月令。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "判断旺衰可以只数五行个数，不必看月令。",
+      "explanation": "题中的说法不成立。",
       "chapter": "五行旺衰",
       "difficulty": "medium",
       "stageId": "s5",
@@ -343,28 +343,28 @@
         {
           "id": "A",
           "text": "月令支持日主",
-          "explain": "月令支持日主。得令主要指？"
+          "explain": "月令支持日主"
         },
         {
           "id": "B",
           "text": "时柱有财",
-          "explain": "时柱有财不能成立。得令主要指？"
+          "explain": "时柱有财。正确说法是：月令支持日主。"
         },
         {
           "id": "C",
           "text": "年柱有冲",
-          "explain": "年柱有冲不能成立。得令主要指？"
+          "explain": "年柱有冲。正确说法是：月令支持日主。"
         },
         {
           "id": "D",
           "text": "只看生肖",
-          "explain": "只看生肖不能成立。得令主要指？"
+          "explain": "只看生肖。正确说法是：月令支持日主。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "得令主要指？",
+      "explanation": "月令支持日主",
       "chapter": "得令、得地与得势",
       "difficulty": "medium",
       "stageId": "s5",
@@ -378,28 +378,28 @@
         {
           "id": "A",
           "text": "月令",
-          "explain": "月令。格局常从何处取？"
+          "explain": "月令。这一说法成立。"
         },
         {
           "id": "B",
           "text": "只看时柱",
-          "explain": "只看时柱不能成立。格局常从何处取？"
+          "explain": "只看时柱。正确说法是：月令。"
         },
         {
           "id": "C",
           "text": "世爻",
-          "explain": "世爻不能成立。格局常从何处取？"
+          "explain": "世爻。正确说法是：月令。"
         },
         {
           "id": "D",
           "text": "体卦",
-          "explain": "体卦不能成立。格局常从何处取？"
+          "explain": "体卦。正确说法是：月令。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "格局常从何处取？",
+      "explanation": "月令。这一说法成立。",
       "chapter": "八字格局",
       "difficulty": "medium",
       "stageId": "s5",
@@ -413,18 +413,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。用神是命局平衡的关键，喜神辅助用神。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。用神是命局平衡的关键，喜神辅助用神。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "用神是命局平衡的关键，喜神辅助用神。",
+      "explanation": "题中的说法成立。",
       "chapter": "用神与喜神",
       "difficulty": "medium",
       "stageId": "s5",
@@ -438,28 +438,28 @@
         {
           "id": "A",
           "text": "妨害用神或加剧失衡的力量",
-          "explain": "妨害用神或加剧失衡的力量。忌神是？"
+          "explain": "妨害用神或加剧失衡的力量"
         },
         {
           "id": "B",
           "text": "日主别名",
-          "explain": "日主别名不能成立。忌神是？"
+          "explain": "日主别名。正确说法是：妨害用神或加剧失衡的力量。"
         },
         {
           "id": "C",
           "text": "世爻别名",
-          "explain": "世爻别名不能成立。忌神是？"
+          "explain": "世爻别名。正确说法是：妨害用神或加剧失衡的力量。"
         },
         {
           "id": "D",
           "text": "体卦别名",
-          "explain": "体卦别名不能成立。忌神是？"
+          "explain": "体卦别名。正确说法是：妨害用神或加剧失衡的力量。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "忌神是？",
+      "explanation": "妨害用神或加剧失衡的力量",
       "chapter": "忌神与闲神",
       "difficulty": "medium",
       "stageId": "s5",
@@ -473,28 +473,28 @@
         {
           "id": "A",
           "text": "十年阶段",
-          "explain": "十年阶段。大运通常表示？"
+          "explain": "十年阶段。这一说法成立。"
         },
         {
           "id": "B",
           "text": "一个时辰",
-          "explain": "一个时辰不能成立。大运通常表示？"
+          "explain": "一个时辰。正确说法是：十年阶段。"
         },
         {
           "id": "C",
           "text": "一爻",
-          "explain": "一爻不能成立。大运通常表示？"
+          "explain": "一爻。正确说法是：十年阶段。"
         },
         {
           "id": "D",
           "text": "一宫",
-          "explain": "一宫不能成立。大运通常表示？"
+          "explain": "一宫。正确说法是：十年阶段。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "大运通常表示？",
+      "explanation": "十年阶段。这一说法成立。",
       "chapter": "大运与流年",
       "difficulty": "medium",
       "stageId": "s5",
@@ -508,22 +508,22 @@
         {
           "id": "A",
           "text": "定日主",
-          "explain": "定日主。A、B、D"
+          "explain": "定日主。这一说法成立。"
         },
         {
           "id": "B",
           "text": "看月令",
-          "explain": "看月令。A、B、D"
+          "explain": "看月令。这一说法成立。"
         },
         {
           "id": "C",
           "text": "先定世应",
-          "explain": "先定世应不能成立。八字分析流程包括？"
+          "explain": "先定世应。正确说法是：定日主、看月令、取用神。"
         },
         {
           "id": "D",
           "text": "取用神",
-          "explain": "取用神。A、B、D"
+          "explain": "取用神。这一说法成立。"
         }
       ],
       "answer": [
@@ -531,7 +531,7 @@
         "B",
         "D"
       ],
-      "explanation": "八字分析流程包括？",
+      "explanation": "应同时选取：定日主、看月令、取用神。",
       "chapter": "八字综合命局分析",
       "difficulty": "medium",
       "stageId": "s5",
@@ -545,28 +545,28 @@
         {
           "id": "A",
           "text": "立春",
-          "explain": "立春。年柱通常以何为界？"
+          "explain": "立春。这一说法成立。"
         },
         {
           "id": "B",
           "text": "公历元旦",
-          "explain": "公历元旦不能成立。年柱通常以何为界？"
+          "explain": "公历元旦。正确说法是：立春。"
         },
         {
           "id": "C",
           "text": "冬至 alone",
-          "explain": "冬至 alone不能成立。年柱通常以何为界？"
+          "explain": "冬至 alone。正确说法是：立春。"
         },
         {
           "id": "D",
           "text": "农历初一",
-          "explain": "农历初一不能成立。年柱通常以何为界？"
+          "explain": "农历初一。正确说法是：立春。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "年柱通常以何为界？",
+      "explanation": "立春。这一说法成立。",
       "chapter": "年柱、月柱、日柱、时柱",
       "difficulty": "medium",
       "stageId": "s5",
@@ -580,18 +580,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。排盘错误时可以继续分析格局。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。排盘错误时可以继续分析格局。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "排盘错误时可以继续分析格局。",
+      "explanation": "题中的说法不成立。",
       "chapter": "八字排盘基础",
       "difficulty": "medium",
       "stageId": "s5",
@@ -605,28 +605,28 @@
         {
           "id": "A",
           "text": "同我且同阴阳",
-          "explain": "同我且同阴阳。比肩的定义是？"
+          "explain": "同我且同阴阳"
         },
         {
           "id": "B",
           "text": "克我且同阴阳",
-          "explain": "克我且同阴阳不能成立。比肩的定义是？"
+          "explain": "克我且同阴阳。正确说法是：同我且同阴阳。"
         },
         {
           "id": "C",
           "text": "我生且同阴阳",
-          "explain": "我生且同阴阳不能成立。比肩的定义是？"
+          "explain": "我生且同阴阳。正确说法是：同我且同阴阳。"
         },
         {
           "id": "D",
           "text": "生我且异阴阳",
-          "explain": "生我且异阴阳不能成立。比肩的定义是？"
+          "explain": "生我且异阴阳。正确说法是：同我且同阴阳。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "比肩的定义是？",
+      "explanation": "同我且同阴阳",
       "chapter": "比肩与劫财",
       "difficulty": "medium",
       "stageId": "s5",
@@ -640,28 +640,28 @@
         {
           "id": "A",
           "text": "我生且异阴阳",
-          "explain": "我生且异阴阳。伤官的定义是？"
+          "explain": "我生且异阴阳"
         },
         {
           "id": "B",
           "text": "我生且同阴阳",
-          "explain": "我生且同阴阳不能成立。伤官的定义是？"
+          "explain": "我生且同阴阳。正确说法是：我生且异阴阳。"
         },
         {
           "id": "C",
           "text": "同我",
-          "explain": "同我不能成立。伤官的定义是？"
+          "explain": "同我。正确说法是：我生且异阴阳。"
         },
         {
           "id": "D",
           "text": "克我",
-          "explain": "克我不能成立。伤官的定义是？"
+          "explain": "克我。正确说法是：我生且异阴阳。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "伤官的定义是？",
+      "explanation": "我生且异阴阳",
       "chapter": "食神与伤官",
       "difficulty": "medium",
       "stageId": "s5",
@@ -675,28 +675,28 @@
         {
           "id": "A",
           "text": "我克且同阴阳",
-          "explain": "我克且同阴阳。偏财的定义是？"
+          "explain": "我克且同阴阳"
         },
         {
           "id": "B",
           "text": "我克且异阴阳",
-          "explain": "我克且异阴阳不能成立。偏财的定义是？"
+          "explain": "我克且异阴阳。正确说法是：我克且同阴阳。"
         },
         {
           "id": "C",
           "text": "生我",
-          "explain": "生我不能成立。偏财的定义是？"
+          "explain": "生我。正确说法是：我克且同阴阳。"
         },
         {
           "id": "D",
           "text": "克我",
-          "explain": "克我不能成立。偏财的定义是？"
+          "explain": "克我。正确说法是：我克且同阴阳。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "偏财的定义是？",
+      "explanation": "我克且同阴阳",
       "chapter": "正财与偏财",
       "difficulty": "medium",
       "stageId": "s5",
@@ -710,28 +710,28 @@
         {
           "id": "A",
           "text": "生我且同阴阳",
-          "explain": "生我且同阴阳。偏印的定义是？"
+          "explain": "生我且同阴阳"
         },
         {
           "id": "B",
           "text": "生我且异阴阳",
-          "explain": "生我且异阴阳不能成立。偏印的定义是？"
+          "explain": "生我且异阴阳。正确说法是：生我且同阴阳。"
         },
         {
           "id": "C",
           "text": "我生",
-          "explain": "我生不能成立。偏印的定义是？"
+          "explain": "我生。正确说法是：生我且同阴阳。"
         },
         {
           "id": "D",
           "text": "同我",
-          "explain": "同我不能成立。偏印的定义是？"
+          "explain": "同我。正确说法是：生我且同阴阳。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "偏印的定义是？",
+      "explanation": "生我且同阴阳",
       "chapter": "正印与偏印",
       "difficulty": "medium",
       "stageId": "s5",
@@ -745,18 +745,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。得地通常指地支通根。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。得地通常指地支通根。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "得地通常指地支通根。",
+      "explanation": "题中的说法成立。",
       "chapter": "得令、得地与得势",
       "difficulty": "medium",
       "stageId": "s5",
@@ -770,28 +770,28 @@
         {
           "id": "A",
           "text": "当年干支",
-          "explain": "当年干支。流年是？"
+          "explain": "当年干支。这一说法成立。"
         },
         {
           "id": "B",
           "text": "日主",
-          "explain": "日主不能成立。流年是？"
+          "explain": "日主。正确说法是：当年干支。"
         },
         {
           "id": "C",
           "text": "世爻",
-          "explain": "世爻不能成立。流年是？"
+          "explain": "世爻。正确说法是：当年干支。"
         },
         {
           "id": "D",
           "text": "体卦",
-          "explain": "体卦不能成立。流年是？"
+          "explain": "体卦。正确说法是：当年干支。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "流年是？",
+      "explanation": "当年干支。这一说法成立。",
       "chapter": "大运与流年",
       "difficulty": "medium",
       "stageId": "s5",
@@ -805,22 +805,22 @@
         {
           "id": "A",
           "text": "日主",
-          "explain": "日主。A、B、C"
+          "explain": "日主。这一说法成立。"
         },
         {
           "id": "B",
           "text": "五行生克",
-          "explain": "五行生克。A、B、C"
+          "explain": "五行生克。这一说法成立。"
         },
         {
           "id": "C",
           "text": "阴阳同异",
-          "explain": "阴阳同异。A、B、C"
+          "explain": "阴阳同异。这一说法成立。"
         },
         {
           "id": "D",
           "text": "先定世爻",
-          "explain": "先定世爻不能成立。十神推导需要？"
+          "explain": "先定世爻。正确说法是：日主、五行生克、阴阳同异。"
         }
       ],
       "answer": [
@@ -828,7 +828,7 @@
         "B",
         "C"
       ],
-      "explanation": "十神推导需要？",
+      "explanation": "应同时选取：日主、五行生克、阴阳同异。",
       "chapter": "十神的形成",
       "difficulty": "medium",
       "stageId": "s5",
@@ -842,28 +842,28 @@
         {
           "id": "A",
           "text": "得令",
-          "explain": "得令。月令在寅，日主甲木，通常称？"
+          "explain": "得令。这一说法成立。"
         },
         {
           "id": "B",
           "text": "失令",
-          "explain": "失令不能成立。月令在寅，日主甲木，通常称？"
+          "explain": "失令。正确说法是：得令。"
         },
         {
           "id": "C",
           "text": "旬空",
-          "explain": "旬空不能成立。月令在寅，日主甲木，通常称？"
+          "explain": "旬空。正确说法是：得令。"
         },
         {
           "id": "D",
           "text": "月破",
-          "explain": "月破不能成立。月令在寅，日主甲木，通常称？"
+          "explain": "月破。正确说法是：得令。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "月令在寅，日主甲木，通常称？",
+      "explanation": "得令。这一说法成立。",
       "chapter": "月令与月支",
       "difficulty": "medium",
       "stageId": "s5",
@@ -877,18 +877,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。综合分析可以跳过排盘检查。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。综合分析可以跳过排盘检查。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "综合分析可以跳过排盘检查。",
+      "explanation": "题中的说法不成立。",
       "chapter": "八字综合命局分析",
       "difficulty": "medium",
       "stageId": "s5",
@@ -902,28 +902,28 @@
         {
           "id": "A",
           "text": "作用相对不关键的力量",
-          "explain": "作用相对不关键的力量。闲神是？"
+          "explain": "作用相对不关键的力量"
         },
         {
           "id": "B",
           "text": "日主",
-          "explain": "日主不能成立。闲神是？"
+          "explain": "日主。正确说法是：作用相对不关键的力量。"
         },
         {
           "id": "C",
           "text": "用神",
-          "explain": "用神不能成立。闲神是？"
+          "explain": "用神。正确说法是：作用相对不关键的力量。"
         },
         {
           "id": "D",
           "text": "月令",
-          "explain": "月令不能成立。闲神是？"
+          "explain": "月令。正确说法是：作用相对不关键的力量。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "闲神是？",
+      "explanation": "作用相对不关键的力量",
       "chapter": "忌神与闲神",
       "difficulty": "medium",
       "stageId": "s5",
@@ -937,28 +937,28 @@
         {
           "id": "A",
           "text": "出生时辰",
-          "explain": "出生时辰。时柱的地支由什么决定？"
+          "explain": "出生时辰。这一说法成立。"
         },
         {
           "id": "B",
           "text": "世爻",
-          "explain": "世爻不能成立。时柱的地支由什么决定？"
+          "explain": "世爻。正确说法是：出生时辰。"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "体卦不能成立。时柱的地支由什么决定？"
+          "explain": "体卦。正确说法是：出生时辰。"
         },
         {
           "id": "D",
           "text": "卦宫",
-          "explain": "卦宫不能成立。时柱的地支由什么决定？"
+          "explain": "卦宫。正确说法是：出生时辰。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "时柱的地支由什么决定？",
+      "explanation": "出生时辰。这一说法成立。",
       "chapter": "年柱、月柱、日柱、时柱",
       "difficulty": "medium",
       "stageId": "s5",
@@ -972,18 +972,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。八字结论应保持条件性，并说明非科学定论。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。八字结论应保持条件性，并说明非科学定论。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "八字结论应保持条件性，并说明非科学定论。",
+      "explanation": "题中的说法成立。",
       "chapter": "八字综合命局分析",
       "difficulty": "medium",
       "stageId": "s5",
@@ -997,28 +997,28 @@
         {
           "id": "A",
           "text": "偏财",
-          "explain": "偏财。甲日见戊，十神为？"
+          "explain": "偏财。这一说法成立。"
         },
         {
           "id": "B",
           "text": "正财",
-          "explain": "正财不能成立。甲日见戊，十神为？"
+          "explain": "正财。正确说法是：偏财。"
         },
         {
           "id": "C",
           "text": "正官",
-          "explain": "正官不能成立。甲日见戊，十神为？"
+          "explain": "正官。正确说法是：偏财。"
         },
         {
           "id": "D",
           "text": "食神",
-          "explain": "食神不能成立。甲日见戊，十神为？"
+          "explain": "食神。正确说法是：偏财。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见戊，十神为？",
+      "explanation": "偏财。这一说法成立。",
       "chapter": "正财与偏财",
       "difficulty": "medium",
       "stageId": "s5",
@@ -1032,28 +1032,28 @@
         {
           "id": "A",
           "text": "伤官",
-          "explain": "伤官。甲日见丁，十神为？"
+          "explain": "伤官。这一说法成立。"
         },
         {
           "id": "B",
           "text": "食神",
-          "explain": "食神不能成立。甲日见丁，十神为？"
+          "explain": "食神。正确说法是：伤官。"
         },
         {
           "id": "C",
           "text": "正印",
-          "explain": "正印不能成立。甲日见丁，十神为？"
+          "explain": "正印。正确说法是：伤官。"
         },
         {
           "id": "D",
           "text": "比肩",
-          "explain": "比肩不能成立。甲日见丁，十神为？"
+          "explain": "比肩。正确说法是：伤官。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见丁，十神为？",
+      "explanation": "伤官。这一说法成立。",
       "chapter": "食神与伤官",
       "difficulty": "medium",
       "stageId": "s5",
@@ -1067,28 +1067,28 @@
         {
           "id": "A",
           "text": "偏印",
-          "explain": "偏印。甲日见壬，十神为？"
+          "explain": "偏印。这一说法成立。"
         },
         {
           "id": "B",
           "text": "正印",
-          "explain": "正印不能成立。甲日见壬，十神为？"
+          "explain": "正印。正确说法是：偏印。"
         },
         {
           "id": "C",
           "text": "七杀",
-          "explain": "七杀不能成立。甲日见壬，十神为？"
+          "explain": "七杀。正确说法是：偏印。"
         },
         {
           "id": "D",
           "text": "劫财",
-          "explain": "劫财不能成立。甲日见壬，十神为？"
+          "explain": "劫财。正确说法是：偏印。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "甲日见壬，十神为？",
+      "explanation": "偏印。这一说法成立。",
       "chapter": "正印与偏印",
       "difficulty": "medium",
       "stageId": "s5",
@@ -1102,22 +1102,22 @@
         {
           "id": "A",
           "text": "月令",
-          "explain": "月令。A、B、C"
+          "explain": "月令。这一说法成立。"
         },
         {
           "id": "B",
           "text": "通根",
-          "explain": "通根。A、B、C"
+          "explain": "通根。这一说法成立。"
         },
         {
           "id": "C",
           "text": "生扶克泄",
-          "explain": "生扶克泄。A、B、C"
+          "explain": "生扶克泄。这一说法成立。"
         },
         {
           "id": "D",
           "text": "只看生肖性格",
-          "explain": "只看生肖性格不能成立。旺衰判断应参考？"
+          "explain": "只看生肖性格。正确说法是：月令、通根、生扶克泄。"
         }
       ],
       "answer": [
@@ -1125,7 +1125,7 @@
         "B",
         "C"
       ],
-      "explanation": "旺衰判断应参考？",
+      "explanation": "应同时选取：月令、通根、生扶克泄。",
       "chapter": "五行旺衰",
       "difficulty": "medium",
       "stageId": "s5",
@@ -1139,28 +1139,28 @@
         {
           "id": "A",
           "text": "看清原局",
-          "explain": "看清原局。分析岁运之前应先？"
+          "explain": "看清原局。这一说法成立。"
         },
         {
           "id": "B",
           "text": "先断流日",
-          "explain": "先断流日不能成立。分析岁运之前应先？"
+          "explain": "先断流日。正确说法是：看清原局。"
         },
         {
           "id": "C",
           "text": "先定世应",
-          "explain": "先定世应不能成立。分析岁运之前应先？"
+          "explain": "先定世应。正确说法是：看清原局。"
         },
         {
           "id": "D",
           "text": "先定体用",
-          "explain": "先定体用不能成立。分析岁运之前应先？"
+          "explain": "先定体用。正确说法是：看清原局。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "分析岁运之前应先？",
+      "explanation": "看清原局。这一说法成立。",
       "chapter": "大运与流年",
       "difficulty": "medium",
       "stageId": "s5",
@@ -1174,18 +1174,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。教学命例必须标明是假设数据，不能冒充真实人物命盘。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。教学命例必须标明是假设数据，不能冒充真实人物命盘。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "教学命例必须标明是假设数据，不能冒充真实人物命盘。",
+      "explanation": "题中的说法成立。",
       "chapter": "八字综合命局分析",
       "difficulty": "medium",
       "stageId": "s5",
@@ -1199,28 +1199,28 @@
         {
           "id": "A",
           "text": "八",
-          "explain": "八。四柱共有几个字？"
+          "explain": "八。这一说法成立。"
         },
         {
           "id": "B",
           "text": "四",
-          "explain": "四不能成立。四柱共有几个字？"
+          "explain": "四。正确说法是：八。"
         },
         {
           "id": "C",
           "text": "六",
-          "explain": "六不能成立。四柱共有几个字？"
+          "explain": "六。正确说法是：八。"
         },
         {
           "id": "D",
           "text": "十",
-          "explain": "十不能成立。四柱共有几个字？"
+          "explain": "十。正确说法是：八。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "四柱共有几个字？",
+      "explanation": "八。这一说法成立。",
       "chapter": "四柱八字的形成",
       "difficulty": "medium",
       "stageId": "s5",
@@ -1234,28 +1234,28 @@
         {
           "id": "A",
           "text": "必须解释形成依据",
-          "explain": "必须解释形成依据。本阶段对口诀的态度是？"
+          "explain": "必须解释形成依据"
         },
         {
           "id": "B",
           "text": "只背口诀即可",
-          "explain": "只背口诀即可不能成立。本阶段对口诀的态度是？"
+          "explain": "只背口诀即可。正确说法是：必须解释形成依据。"
         },
         {
           "id": "C",
           "text": "口诀等于科学定律",
-          "explain": "口诀等于科学定律不能成立。本阶段对口诀的态度是？"
+          "explain": "口诀等于科学定律。正确说法是：必须解释形成依据。"
         },
         {
           "id": "D",
           "text": "口诀可替代排盘",
-          "explain": "口诀可替代排盘不能成立。本阶段对口诀的态度是？"
+          "explain": "口诀可替代排盘。正确说法是：必须解释形成依据。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "本阶段对口诀的态度是？",
+      "explanation": "必须解释形成依据",
       "chapter": "十神的形成",
       "difficulty": "medium",
       "stageId": "s5",

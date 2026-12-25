@@ -13,28 +13,28 @@
         {
           "id": "A",
           "text": "六",
-          "explain": "六。《汉书·艺文志》数术略有几类？"
+          "explain": "六。这一说法成立。"
         },
         {
           "id": "B",
           "text": "二",
-          "explain": "二不能成立。《汉书·艺文志》数术略有几类？"
+          "explain": "二。正确说法是：六。"
         },
         {
           "id": "C",
           "text": "八",
-          "explain": "八不能成立。《汉书·艺文志》数术略有几类？"
+          "explain": "八。正确说法是：六。"
         },
         {
           "id": "D",
           "text": "十",
-          "explain": "十不能成立。《汉书·艺文志》数术略有几类？"
+          "explain": "十。正确说法是：六。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "《汉书·艺文志》数术略有几类？",
+      "explanation": "六。这一说法成立。",
       "chapter": "传统术数的概念",
       "difficulty": "medium",
       "stageId": "s4",
@@ -48,28 +48,28 @@
         {
           "id": "A",
           "text": "日主",
-          "explain": "日主。八字的中心参照是？"
+          "explain": "日主。这一说法成立。"
         },
         {
           "id": "B",
           "text": "世爻",
-          "explain": "世爻不能成立。八字的中心参照是？"
+          "explain": "世爻。正确说法是：日主。"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "体卦不能成立。八字的中心参照是？"
+          "explain": "体卦。正确说法是：日主。"
         },
         {
           "id": "D",
           "text": "命宫",
-          "explain": "命宫不能成立。八字的中心参照是？"
+          "explain": "命宫。正确说法是：日主。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "八字的中心参照是？",
+      "explanation": "日主。这一说法成立。",
       "chapter": "四柱八字的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -83,28 +83,28 @@
         {
           "id": "A",
           "text": "装卦取用神",
-          "explain": "装卦取用神。六爻的关键步骤之一是？"
+          "explain": "装卦取用神。这一说法成立。"
         },
         {
           "id": "B",
           "text": "只排大运",
-          "explain": "只排大运不能成立。六爻的关键步骤之一是？"
+          "explain": "只排大运。正确说法是：装卦取用神。"
         },
         {
           "id": "C",
           "text": "只定体用",
-          "explain": "只定体用不能成立。六爻的关键步骤之一是？"
+          "explain": "只定体用。正确说法是：装卦取用神。"
         },
         {
           "id": "D",
           "text": "只安星",
-          "explain": "只安星不能成立。六爻的关键步骤之一是？"
+          "explain": "只安星。正确说法是：装卦取用神。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "六爻的关键步骤之一是？",
+      "explanation": "装卦取用神。这一说法成立。",
       "chapter": "六爻预测的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -118,28 +118,28 @@
         {
           "id": "A",
           "text": "体用",
-          "explain": "体用。梅花的关键结构是？"
+          "explain": "体用。这一说法成立。"
         },
         {
           "id": "B",
           "text": "世应",
-          "explain": "世应不能成立。梅花的关键结构是？"
+          "explain": "世应。正确说法是：体用。"
         },
         {
           "id": "C",
           "text": "日主",
-          "explain": "日主不能成立。梅花的关键结构是？"
+          "explain": "日主。正确说法是：体用。"
         },
         {
           "id": "D",
           "text": "十二宫",
-          "explain": "十二宫不能成立。梅花的关键结构是？"
+          "explain": "十二宫。正确说法是：体用。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "梅花的关键结构是？",
+      "explanation": "体用。这一说法成立。",
       "chapter": "梅花易数的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -153,28 +153,28 @@
         {
           "id": "A",
           "text": "九宫",
-          "explain": "九宫。奇门常用框架是？"
+          "explain": "九宫。这一说法成立。"
         },
         {
           "id": "B",
           "text": "只四柱",
-          "explain": "只四柱不能成立。奇门常用框架是？"
+          "explain": "只四柱。正确说法是：九宫。"
         },
         {
           "id": "C",
           "text": "只六亲",
-          "explain": "只六亲不能成立。奇门常用框架是？"
+          "explain": "只六亲。正确说法是：九宫。"
         },
         {
           "id": "D",
           "text": "只体用",
-          "explain": "只体用不能成立。奇门常用框架是？"
+          "explain": "只体用。正确说法是：九宫。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "奇门常用框架是？",
+      "explanation": "九宫。这一说法成立。",
       "chapter": "奇门遁甲的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -188,28 +188,28 @@
         {
           "id": "A",
           "text": "星曜十二宫",
-          "explain": "星曜十二宫。紫微常用结构是？"
+          "explain": "星曜十二宫。这一说法成立。"
         },
         {
           "id": "B",
           "text": "只纳甲",
-          "explain": "只纳甲不能成立。紫微常用结构是？"
+          "explain": "只纳甲。正确说法是：星曜十二宫。"
         },
         {
           "id": "C",
           "text": "只体用",
-          "explain": "只体用不能成立。紫微常用结构是？"
+          "explain": "只体用。正确说法是：星曜十二宫。"
         },
         {
           "id": "D",
           "text": "只月令",
-          "explain": "只月令不能成立。紫微常用结构是？"
+          "explain": "只月令。正确说法是：星曜十二宫。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "紫微常用结构是？",
+      "explanation": "星曜十二宫。这一说法成立。",
       "chapter": "紫微斗数的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -223,18 +223,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。本阶段是通识课，不是选定一派后放弃其他。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。本阶段是通识课，不是选定一派后放弃其他。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "本阶段是通识课，不是选定一派后放弃其他。",
+      "explanation": "题中的说法成立。",
       "chapter": "传统术数的概念",
       "difficulty": "medium",
       "stageId": "s4",
@@ -248,18 +248,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。八字与六爻输入材料完全相同。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。八字与六爻输入材料完全相同。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "八字与六爻输入材料完全相同。",
+      "explanation": "题中的说法不成立。",
       "chapter": "各种术数的主要预测对象",
       "difficulty": "medium",
       "stageId": "s4",
@@ -273,28 +273,28 @@
         {
           "id": "A",
           "text": "六爻",
-          "explain": "六爻。《卜筮正宗》主要属于？"
+          "explain": "六爻。这一说法成立。"
         },
         {
           "id": "B",
           "text": "紫微",
-          "explain": "紫微不能成立。《卜筮正宗》主要属于？"
+          "explain": "紫微。正确说法是：六爻。"
         },
         {
           "id": "C",
           "text": "奇门",
-          "explain": "奇门不能成立。《卜筮正宗》主要属于？"
+          "explain": "奇门。正确说法是：六爻。"
         },
         {
           "id": "D",
           "text": "八字唯一经典",
-          "explain": "八字唯一经典不能成立。《卜筮正宗》主要属于？"
+          "explain": "八字唯一经典。正确说法是：六爻。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "《卜筮正宗》主要属于？",
+      "explanation": "六爻。这一说法成立。",
       "chapter": "各种术数的理论来源",
       "difficulty": "medium",
       "stageId": "s4",
@@ -308,28 +308,28 @@
         {
           "id": "A",
           "text": "一",
-          "explain": "一。先天数乾为？"
+          "explain": "一。这一说法成立。"
         },
         {
           "id": "B",
           "text": "八",
-          "explain": "八不能成立。先天数乾为？"
+          "explain": "八。正确说法是：一。"
         },
         {
           "id": "C",
           "text": "三",
-          "explain": "三不能成立。先天数乾为？"
+          "explain": "三。正确说法是：一。"
         },
         {
           "id": "D",
           "text": "六",
-          "explain": "六不能成立。先天数乾为？"
+          "explain": "六。正确说法是：一。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数乾为？",
+      "explanation": "一。这一说法成立。",
       "chapter": "梅花易数的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -343,22 +343,22 @@
         {
           "id": "A",
           "text": "排四柱",
-          "explain": "排四柱。A、B、D"
+          "explain": "排四柱。这一说法成立。"
         },
         {
           "id": "B",
           "text": "定日主",
-          "explain": "定日主。A、B、D"
+          "explain": "定日主。这一说法成立。"
         },
         {
           "id": "C",
           "text": "先定世应",
-          "explain": "先定世应不能成立。八字步骤通常包括？"
+          "explain": "先定世应。正确说法是：排四柱、定日主、看月令。"
         },
         {
           "id": "D",
           "text": "看月令",
-          "explain": "看月令。A、B、D"
+          "explain": "看月令。这一说法成立。"
         }
       ],
       "answer": [
@@ -366,7 +366,7 @@
         "B",
         "D"
       ],
-      "explanation": "八字步骤通常包括？",
+      "explanation": "应同时选取：排四柱、定日主、看月令。",
       "chapter": "不同术数的分析方法",
       "difficulty": "medium",
       "stageId": "s4",
@@ -380,28 +380,28 @@
         {
           "id": "A",
           "text": "乙丙丁",
-          "explain": "乙丙丁。三奇通常指？"
+          "explain": "乙丙丁。这一说法成立。"
         },
         {
           "id": "B",
           "text": "甲乙丙",
-          "explain": "甲乙丙不能成立。三奇通常指？"
+          "explain": "甲乙丙。正确说法是：乙丙丁。"
         },
         {
           "id": "C",
           "text": "子丑寅",
-          "explain": "子丑寅不能成立。三奇通常指？"
+          "explain": "子丑寅。正确说法是：乙丙丁。"
         },
         {
           "id": "D",
           "text": "乾坤震",
-          "explain": "乾坤震不能成立。三奇通常指？"
+          "explain": "乾坤震。正确说法是：乙丙丁。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "三奇通常指？",
+      "explanation": "乙丙丁。这一说法成立。",
       "chapter": "奇门遁甲的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -415,18 +415,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。共享五行意味着各术数规则完全相同。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。共享五行意味着各术数规则完全相同。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "共享五行意味着各术数规则完全相同。",
+      "explanation": "题中的说法不成立。",
       "chapter": "传统术数体系之间的关系与区别",
       "difficulty": "medium",
       "stageId": "s4",
@@ -440,28 +440,28 @@
         {
           "id": "A",
           "text": "紫微",
-          "explain": "紫微。命宫主要属于？"
+          "explain": "紫微。这一说法成立。"
         },
         {
           "id": "B",
           "text": "六爻",
-          "explain": "六爻不能成立。命宫主要属于？"
+          "explain": "六爻。正确说法是：紫微。"
         },
         {
           "id": "C",
           "text": "梅花",
-          "explain": "梅花不能成立。命宫主要属于？"
+          "explain": "梅花。正确说法是：紫微。"
         },
         {
           "id": "D",
           "text": "河图",
-          "explain": "河图不能成立。命宫主要属于？"
+          "explain": "河图。正确说法是：紫微。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "命宫主要属于？",
+      "explanation": "紫微。这一说法成立。",
       "chapter": "紫微斗数的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -475,28 +475,28 @@
         {
           "id": "A",
           "text": "所问事项的分析焦点",
-          "explain": "所问事项的分析焦点。用神在六爻中指？"
+          "explain": "所问事项的分析焦点"
         },
         {
           "id": "B",
           "text": "日干",
-          "explain": "日干不能成立。用神在六爻中指？"
+          "explain": "日干。正确说法是：所问事项的分析焦点。"
         },
         {
           "id": "C",
           "text": "体卦",
-          "explain": "体卦不能成立。用神在六爻中指？"
+          "explain": "体卦。正确说法是：所问事项的分析焦点。"
         },
         {
           "id": "D",
           "text": "年柱",
-          "explain": "年柱不能成立。用神在六爻中指？"
+          "explain": "年柱。正确说法是：所问事项的分析焦点。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "用神在六爻中指？",
+      "explanation": "所问事项的分析焦点",
       "chapter": "六爻预测的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -510,29 +510,29 @@
         {
           "id": "A",
           "text": "六爻",
-          "explain": "六爻。下列哪些属于占筮而非命理？"
+          "explain": "六爻。这一说法成立。"
         },
         {
           "id": "B",
           "text": "梅花",
-          "explain": "梅花。下列哪些属于占筮而非命理？"
+          "explain": "梅花。这一说法成立。"
         },
         {
           "id": "C",
           "text": "八字",
-          "explain": "八字不能成立。下列哪些属于占筮而非命理？"
+          "explain": "八字。正确说法是：六爻、梅花。"
         },
         {
           "id": "D",
           "text": "紫微",
-          "explain": "紫微不能成立。下列哪些属于占筮而非命理？"
+          "explain": "紫微。正确说法是：六爻、梅花。"
         }
       ],
       "answer": [
         "A",
         "B"
       ],
-      "explanation": "下列哪些属于占筮而非命理？",
+      "explanation": "应同时选取：六爻、梅花。",
       "chapter": "各种术数的主要预测对象",
       "difficulty": "medium",
       "stageId": "s4",
@@ -546,28 +546,28 @@
         {
           "id": "A",
           "text": "基础相通细则分途",
-          "explain": "基础相通细则分途。综合学习应？"
+          "explain": "基础相通细则分途"
         },
         {
           "id": "B",
           "text": "规则全部混合",
-          "explain": "规则全部混合不能成立。综合学习应？"
+          "explain": "规则全部混合。正确说法是：基础相通细则分途。"
         },
         {
           "id": "C",
           "text": "取消文献",
-          "explain": "取消文献不能成立。综合学习应？"
+          "explain": "取消文献。正确说法是：基础相通细则分途。"
         },
         {
           "id": "D",
           "text": "只学口诀",
-          "explain": "只学口诀不能成立。综合学习应？"
+          "explain": "只学口诀。正确说法是：基础相通细则分途。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "综合学习应？",
+      "explanation": "基础相通细则分途",
       "chapter": "传统术数体系之间的关系与区别",
       "difficulty": "medium",
       "stageId": "s4",
@@ -581,18 +581,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。作者题署有争议时应如实说明。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。作者题署有争议时应如实说明。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "作者题署有争议时应如实说明。",
+      "explanation": "题中的说法成立。",
       "chapter": "各种术数的理论来源",
       "difficulty": "medium",
       "stageId": "s4",
@@ -606,28 +606,28 @@
         {
           "id": "A",
           "text": "世柱",
-          "explain": "世柱。八字四柱不包括？"
+          "explain": "世柱。这一说法成立。"
         },
         {
           "id": "B",
           "text": "年柱",
-          "explain": "年柱不能成立。八字四柱不包括？"
+          "explain": "年柱。正确说法是：世柱。"
         },
         {
           "id": "C",
           "text": "月柱",
-          "explain": "月柱不能成立。八字四柱不包括？"
+          "explain": "月柱。正确说法是：世柱。"
         },
         {
           "id": "D",
           "text": "时柱",
-          "explain": "时柱不能成立。八字四柱不包括？"
+          "explain": "时柱。正确说法是：世柱。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "八字四柱不包括？",
+      "explanation": "世柱。这一说法成立。",
       "chapter": "四柱八字的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -641,28 +641,28 @@
         {
           "id": "A",
           "text": "定体用",
-          "explain": "定体用。梅花起卦后通常先？"
+          "explain": "定体用。这一说法成立。"
         },
         {
           "id": "B",
           "text": "定日主",
-          "explain": "定日主不能成立。梅花起卦后通常先？"
+          "explain": "定日主。正确说法是：定体用。"
         },
         {
           "id": "C",
           "text": "定世应",
-          "explain": "定世应不能成立。梅花起卦后通常先？"
+          "explain": "定世应。正确说法是：定体用。"
         },
         {
           "id": "D",
           "text": "定命宫",
-          "explain": "定命宫不能成立。梅花起卦后通常先？"
+          "explain": "定命宫。正确说法是：定体用。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "梅花起卦后通常先？",
+      "explanation": "定体用。这一说法成立。",
       "chapter": "梅花易数的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -676,22 +676,22 @@
         {
           "id": "A",
           "text": "方法",
-          "explain": "方法。A、B、C"
+          "explain": "方法。这一说法成立。"
         },
         {
           "id": "B",
           "text": "步骤",
-          "explain": "步骤。A、B、C"
+          "explain": "步骤。这一说法成立。"
         },
         {
           "id": "C",
           "text": "依据",
-          "explain": "依据。A、B、C"
+          "explain": "依据。这一说法成立。"
         },
         {
           "id": "D",
           "text": "只写吉凶二字",
-          "explain": "只写吉凶二字不能成立。推演记录应有？"
+          "explain": "只写吉凶二字。正确说法是：方法、步骤、依据。"
         }
       ],
       "answer": [
@@ -699,7 +699,7 @@
         "B",
         "C"
       ],
-      "explanation": "推演记录应有？",
+      "explanation": "应同时选取：方法、步骤、依据。",
       "chapter": "不同术数的分析方法",
       "difficulty": "medium",
       "stageId": "s4",
@@ -713,18 +713,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。本课程提供在线算命服务。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。本课程提供在线算命服务。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "本课程提供在线算命服务。",
+      "explanation": "题中的说法不成立。",
       "chapter": "传统术数的概念",
       "difficulty": "medium",
       "stageId": "s4",
@@ -738,28 +738,28 @@
         {
           "id": "A",
           "text": "命理",
-          "explain": "命理。《滴天髓》主要属于？"
+          "explain": "命理。这一说法成立。"
         },
         {
           "id": "B",
           "text": "六爻装卦手册",
-          "explain": "六爻装卦手册不能成立。《滴天髓》主要属于？"
+          "explain": "六爻装卦手册。正确说法是：命理。"
         },
         {
           "id": "C",
           "text": "梅花唯一经典",
-          "explain": "梅花唯一经典不能成立。《滴天髓》主要属于？"
+          "explain": "梅花唯一经典。正确说法是：命理。"
         },
         {
           "id": "D",
           "text": "奇门盘式",
-          "explain": "奇门盘式不能成立。《滴天髓》主要属于？"
+          "explain": "奇门盘式。正确说法是：命理。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "《滴天髓》主要属于？",
+      "explanation": "命理。这一说法成立。",
       "chapter": "各种术数的理论来源",
       "difficulty": "medium",
       "stageId": "s4",
@@ -773,28 +773,28 @@
         {
           "id": "A",
           "text": "戊己庚辛壬癸",
-          "explain": "戊己庚辛壬癸。六仪通常指？"
+          "explain": "戊己庚辛壬癸"
         },
         {
           "id": "B",
           "text": "乙丙丁",
-          "explain": "乙丙丁不能成立。六仪通常指？"
+          "explain": "乙丙丁。正确说法是：戊己庚辛壬癸。"
         },
         {
           "id": "C",
           "text": "子丑寅",
-          "explain": "子丑寅不能成立。六仪通常指？"
+          "explain": "子丑寅。正确说法是：戊己庚辛壬癸。"
         },
         {
           "id": "D",
           "text": "乾兑离",
-          "explain": "乾兑离不能成立。六仪通常指？"
+          "explain": "乾兑离。正确说法是：戊己庚辛壬癸。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "六仪通常指？",
+      "explanation": "戊己庚辛壬癸",
       "chapter": "奇门遁甲的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -808,18 +808,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。八字月柱换月通常与节气有关。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。八字月柱换月通常与节气有关。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "八字月柱换月通常与节气有关。",
+      "explanation": "题中的说法成立。",
       "chapter": "四柱八字的基本原理",
       "difficulty": "medium",
       "stageId": "s4",
@@ -833,28 +833,28 @@
         {
           "id": "A",
           "text": "梅花",
-          "explain": "梅花。体卦用卦主要属于？"
+          "explain": "梅花。这一说法成立。"
         },
         {
           "id": "B",
           "text": "八字",
-          "explain": "八字不能成立。体卦用卦主要属于？"
+          "explain": "八字。正确说法是：梅花。"
         },
         {
           "id": "C",
           "text": "紫微",
-          "explain": "紫微不能成立。体卦用卦主要属于？"
+          "explain": "紫微。正确说法是：梅花。"
         },
         {
           "id": "D",
           "text": "奇门九星",
-          "explain": "奇门九星不能成立。体卦用卦主要属于？"
+          "explain": "奇门九星。正确说法是：梅花。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体卦用卦主要属于？",
+      "explanation": "梅花。这一说法成立。",
       "chapter": "传统术数体系之间的关系与区别",
       "difficulty": "medium",
       "stageId": "s4",
@@ -868,22 +868,22 @@
         {
           "id": "A",
           "text": "各体系原理",
-          "explain": "各体系原理。A、B、D"
+          "explain": "各体系原理。这一说法成立。"
         },
         {
           "id": "B",
           "text": "各体系区别",
-          "explain": "各体系区别。A、B、D"
+          "explain": "各体系区别。这一说法成立。"
         },
         {
           "id": "C",
           "text": "把规则混成一套",
-          "explain": "把规则混成一套不能成立。通识阶段应掌握？"
+          "explain": "把规则混成一套。正确说法是：各体系原理、各体系区别、各体系常见对象。"
         },
         {
           "id": "D",
           "text": "各体系常见对象",
-          "explain": "各体系常见对象。A、B、D"
+          "explain": "各体系常见对象"
         }
       ],
       "answer": [
@@ -891,7 +891,7 @@
         "B",
         "D"
       ],
-      "explanation": "通识阶段应掌握？",
+      "explanation": "应同时选取：各体系原理、各体系区别、各体系常见对象。",
       "chapter": "传统术数的概念",
       "difficulty": "medium",
       "stageId": "s4",
@@ -905,28 +905,28 @@
         {
           "id": "A",
           "text": "传统方法学习，非科学定论",
-          "explain": "传统方法学习，非科学定论。本课程对术数判断的立场是？"
+          "explain": "传统方法学习，非科学定论"
         },
         {
           "id": "B",
           "text": "现代科学定律",
-          "explain": "现代科学定律不能成立。本课程对术数判断的立场是？"
+          "explain": "现代科学定律。正确说法是：传统方法学习，非科学定论。"
         },
         {
           "id": "C",
           "text": "可以替代医学法律",
-          "explain": "可以替代医学法律不能成立。本课程对术数判断的立场是？"
+          "explain": "可以替代医学法律。正确说法是：传统方法学习，非科学定论。"
         },
         {
           "id": "D",
           "text": "考试不及格就锁课",
-          "explain": "考试不及格就锁课不能成立。本课程对术数判断的立场是？"
+          "explain": "考试不及格就锁课。正确说法是：传统方法学习，非科学定论。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "本课程对术数判断的立场是？",
+      "explanation": "传统方法学习，非科学定论",
       "chapter": "传统术数的概念",
       "difficulty": "medium",
       "stageId": "s4",

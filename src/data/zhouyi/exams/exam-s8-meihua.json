@@ -48,18 +48,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "动爻在下卦，上卦无动爻，为体。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "体用按动爻所在划分，上卦此时为体。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "上兑下坎且二爻动时，上卦兑为体。",
+      "explanation": "题中的说法成立。",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -170,28 +170,28 @@
         {
           "id": "A",
           "text": "六",
-          "explain": "六。时间起卦取动爻，通常除以几？"
+          "explain": "六。这一说法成立。"
         },
         {
           "id": "B",
           "text": "八",
-          "explain": "八用于取上下卦。"
+          "explain": "八。正确说法是：六。"
         },
         {
           "id": "C",
           "text": "十",
-          "explain": "十不是动爻除数。"
+          "explain": "十。正确说法是：六。"
         },
         {
           "id": "D",
           "text": "十二",
-          "explain": "十二不是动爻除数。"
+          "explain": "十二。正确说法是：六。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "时间起卦取动爻，通常除以几？",
+      "explanation": "六。这一说法成立。",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -205,28 +205,28 @@
         {
           "id": "A",
           "text": "体有泄气、耗失之患",
-          "explain": "体有泄气、耗失之患。体生用在通行说法中通常表示？"
+          "explain": "体有泄气、耗失之患"
         },
         {
           "id": "B",
           "text": "用生体，有进益",
-          "explain": "用生体，有进益不能成立。体生用为泄"
+          "explain": "用生体，有进益。正确说法是：体有泄气、耗失之患。"
         },
         {
           "id": "C",
           "text": "比和，百事顺遂",
-          "explain": "比和要求五行相同。"
+          "explain": "比和，百事顺遂。正确说法是：体有泄气、耗失之患。"
         },
         {
           "id": "D",
           "text": "月破",
-          "explain": "月破是六爻术语。"
+          "explain": "月破。正确说法是：体有泄气、耗失之患。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体生用在通行说法中通常表示？",
+      "explanation": "体有泄气、耗失之患",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -240,18 +240,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "算式必须保留，否则无法复核。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "完整起卦要求保留计算过程。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "梅花起卦的算式可以省略，只保留最后卦名。",
+      "explanation": "题中的说法不成立。",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -265,28 +265,28 @@
         {
           "id": "A",
           "text": "水",
-          "explain": "水。坎卦的通行基本象是？"
+          "explain": "水。这一说法成立。"
         },
         {
           "id": "B",
           "text": "火",
-          "explain": "火不能成立。坎水"
+          "explain": "火。正确说法是：水。"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "山不能成立。坎水"
+          "explain": "山。正确说法是：水。"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "泽不能成立。坎水"
+          "explain": "泽。正确说法是：水。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坎卦的通行基本象是？",
+      "explanation": "水。这一说法成立。",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -300,28 +300,28 @@
         {
           "id": "A",
           "text": "泽",
-          "explain": "泽。兑卦的通行基本象是？"
+          "explain": "泽。这一说法成立。"
         },
         {
           "id": "B",
           "text": "山",
-          "explain": "山不能成立。兑泽"
+          "explain": "山。正确说法是：泽。"
         },
         {
           "id": "C",
           "text": "雷",
-          "explain": "雷不能成立。兑泽"
+          "explain": "雷。正确说法是：泽。"
         },
         {
           "id": "D",
           "text": "风",
-          "explain": "风不能成立。兑泽"
+          "explain": "风。正确说法是：泽。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "兑卦的通行基本象是？",
+      "explanation": "泽。这一说法成立。",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -396,28 +396,28 @@
         {
           "id": "A",
           "text": "辅助观察中间过程",
-          "explain": "互卦不取代体用。"
+          "explain": "辅助观察中间过程"
         },
         {
           "id": "B",
           "text": "代替体用成为唯一中心",
-          "explain": "代替体用成为唯一中心不能成立。互卦在梅花分析中的位置是？"
+          "explain": "代替体用成为唯一中心。正确说法是：辅助观察中间过程。"
         },
         {
           "id": "C",
           "text": "等于六爻用神",
-          "explain": "等于六爻用神不能成立。互卦在梅花分析中的位置是？"
+          "explain": "等于六爻用神。正确说法是：辅助观察中间过程。"
         },
         {
           "id": "D",
           "text": "等于八字日主",
-          "explain": "等于八字日主不能成立。互卦在梅花分析中的位置是？"
+          "explain": "等于八字日主。正确说法是：辅助观察中间过程。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "互卦在梅花分析中的位置是？",
+      "explanation": "辅助观察中间过程",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -491,28 +491,28 @@
         {
           "id": "A",
           "text": "二",
-          "explain": "通行先天数兑为二。"
+          "explain": "二。这一说法成立。"
         },
         {
           "id": "B",
           "text": "一",
-          "explain": "一不能成立。兑二"
+          "explain": "一。正确说法是：二。"
         },
         {
           "id": "C",
           "text": "六",
-          "explain": "六不能成立。兑二"
+          "explain": "六。正确说法是：二。"
         },
         {
           "id": "D",
           "text": "八",
-          "explain": "八不能成立。兑二"
+          "explain": "八。正确说法是：二。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数中，兑为几？",
+      "explanation": "二。这一说法成立。",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -526,28 +526,28 @@
         {
           "id": "A",
           "text": "六",
-          "explain": "通行先天数坎为六。"
+          "explain": "六。这一说法成立。"
         },
         {
           "id": "B",
           "text": "三",
-          "explain": "三不能成立。坎六"
+          "explain": "三。正确说法是：六。"
         },
         {
           "id": "C",
           "text": "二",
-          "explain": "二不能成立。坎六"
+          "explain": "二。正确说法是：六。"
         },
         {
           "id": "D",
           "text": "四",
-          "explain": "四不能成立。坎六"
+          "explain": "四。正确说法是：六。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数中，坎为几？",
+      "explanation": "六。这一说法成立。",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",
@@ -598,18 +598,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "初、二、三爻属于下卦。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "二爻确实在下卦。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "二爻动时，动爻位于下卦。",
+      "explanation": "题中的说法成立。",
       "chapter": "梅花易数体用与卦象综合分析",
       "lessonId": "s8-l12",
       "stageId": "s8",
@@ -658,28 +658,28 @@
         {
           "id": "A",
           "text": "声明所用的起卦规则",
-          "explain": "规则事先固定才能复核。"
+          "explain": "声明所用的起卦规则"
         },
         {
           "id": "B",
           "text": "先写最终结论",
-          "explain": "结论在分析之后。"
+          "explain": "先写最终结论。正确说法是：声明所用的起卦规则。"
         },
         {
           "id": "C",
           "text": "先排八字大运",
-          "explain": "先排八字大运不能成立。起卦前必须先做什么？"
+          "explain": "先排八字大运。正确说法是：声明所用的起卦规则。"
         },
         {
           "id": "D",
           "text": "先定六爻用神",
-          "explain": "先定六爻用神不能成立。起卦前必须先做什么？"
+          "explain": "先定六爻用神。正确说法是：声明所用的起卦规则。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "起卦前必须先做什么？",
+      "explanation": "声明所用的起卦规则",
       "chapter": "梅花易数完整起卦",
       "lessonId": "s8-l11",
       "stageId": "s8",

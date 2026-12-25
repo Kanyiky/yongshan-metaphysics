@@ -13,28 +13,28 @@
         {
           "id": "A",
           "text": "体用",
-          "explain": "体用。梅花分析的核心是？"
+          "explain": "体用。这一说法成立。"
         },
         {
           "id": "B",
           "text": "世应",
-          "explain": "世应不能成立。梅花分析的核心是？"
+          "explain": "世应。正确说法是：体用。"
         },
         {
           "id": "C",
           "text": "日主",
-          "explain": "日主不能成立。梅花分析的核心是？"
+          "explain": "日主。正确说法是：体用。"
         },
         {
           "id": "D",
           "text": "命宫",
-          "explain": "命宫不能成立。梅花分析的核心是？"
+          "explain": "命宫。正确说法是：体用。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "梅花分析的核心是？",
+      "explanation": "体用。这一说法成立。",
       "chapter": "体卦与用卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -48,28 +48,28 @@
         {
           "id": "A",
           "text": "1",
-          "explain": "1。先天数中乾为？"
+          "explain": "1。这一说法成立。"
         },
         {
           "id": "B",
           "text": "8",
-          "explain": "8不能成立。先天数中乾为？"
+          "explain": "8。正确说法是：1。"
         },
         {
           "id": "C",
           "text": "3",
-          "explain": "3不能成立。先天数中乾为？"
+          "explain": "3。正确说法是：1。"
         },
         {
           "id": "D",
           "text": "6",
-          "explain": "6不能成立。先天数中乾为？"
+          "explain": "6。正确说法是：1。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数中乾为？",
+      "explanation": "1。这一说法成立。",
       "chapter": "时间起卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -83,28 +83,28 @@
         {
           "id": "A",
           "text": "8",
-          "explain": "8。先天数中坤为？"
+          "explain": "8。这一说法成立。"
         },
         {
           "id": "B",
           "text": "1",
-          "explain": "1不能成立。先天数中坤为？"
+          "explain": "1。正确说法是：8。"
         },
         {
           "id": "C",
           "text": "2",
-          "explain": "2不能成立。先天数中坤为？"
+          "explain": "2。正确说法是：8。"
         },
         {
           "id": "D",
           "text": "4",
-          "explain": "4不能成立。先天数中坤为？"
+          "explain": "4。正确说法是：8。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数中坤为？",
+      "explanation": "8。这一说法成立。",
       "chapter": "时间起卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -118,18 +118,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。梅花通常不装六亲世应。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。梅花通常不装六亲世应。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "梅花通常不装六亲世应。",
+      "explanation": "题中的说法成立。",
       "chapter": "梅花易数的起源与基本原理",
       "difficulty": "medium",
       "stageId": "s6",
@@ -143,28 +143,28 @@
         {
           "id": "A",
           "text": "用卦",
-          "explain": "用卦。有动爻的一方通常为？"
+          "explain": "用卦。这一说法成立。"
         },
         {
           "id": "B",
           "text": "体卦",
-          "explain": "体卦不能成立。有动爻的一方通常为？"
+          "explain": "体卦。正确说法是：用卦。"
         },
         {
           "id": "C",
           "text": "世爻",
-          "explain": "世爻不能成立。有动爻的一方通常为？"
+          "explain": "世爻。正确说法是：用卦。"
         },
         {
           "id": "D",
           "text": "日主",
-          "explain": "日主不能成立。有动爻的一方通常为？"
+          "explain": "日主。正确说法是：用卦。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "有动爻的一方通常为？",
+      "explanation": "用卦。这一说法成立。",
       "chapter": "体卦与用卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -178,28 +178,28 @@
         {
           "id": "A",
           "text": "八",
-          "explain": "八。余数除八得零时，上卦下卦按？"
+          "explain": "八。这一说法成立。"
         },
         {
           "id": "B",
           "text": "零",
-          "explain": "零不能成立。余数除八得零时，上卦下卦按？"
+          "explain": "零。正确说法是：八。"
         },
         {
           "id": "C",
           "text": "九",
-          "explain": "九不能成立。余数除八得零时，上卦下卦按？"
+          "explain": "九。正确说法是：八。"
         },
         {
           "id": "D",
           "text": "一",
-          "explain": "一不能成立。余数除八得零时，上卦下卦按？"
+          "explain": "一。正确说法是：八。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "余数除八得零时，上卦下卦按？",
+      "explanation": "八。这一说法成立。",
       "chapter": "时间起卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -213,28 +213,28 @@
         {
           "id": "A",
           "text": "六",
-          "explain": "六。动爻余数除以？"
+          "explain": "六。这一说法成立。"
         },
         {
           "id": "B",
           "text": "八",
-          "explain": "八不能成立。动爻余数除以？"
+          "explain": "八。正确说法是：六。"
         },
         {
           "id": "C",
           "text": "十",
-          "explain": "十不能成立。动爻余数除以？"
+          "explain": "十。正确说法是：六。"
         },
         {
           "id": "D",
           "text": "十二",
-          "explain": "十二不能成立。动爻余数除以？"
+          "explain": "十二。正确说法是：六。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "动爻余数除以？",
+      "explanation": "六。这一说法成立。",
       "chapter": "时间起卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -248,28 +248,28 @@
         {
           "id": "A",
           "text": "用对体有生扶",
-          "explain": "用对体有生扶。用生体通常表示？"
+          "explain": "用对体有生扶"
         },
         {
           "id": "B",
           "text": "用克体",
-          "explain": "用克体不能成立。用生体通常表示？"
+          "explain": "用克体。正确说法是：用对体有生扶。"
         },
         {
           "id": "C",
           "text": "体克用",
-          "explain": "体克用不能成立。用生体通常表示？"
+          "explain": "体克用。正确说法是：用对体有生扶。"
         },
         {
           "id": "D",
           "text": "世克应",
-          "explain": "世克应不能成立。用生体通常表示？"
+          "explain": "世克应。正确说法是：用对体有生扶。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "用生体通常表示？",
+      "explanation": "用对体有生扶",
       "chapter": "五行生克",
       "difficulty": "medium",
       "stageId": "s6",
@@ -283,18 +283,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。起卦规则可以算完后再改。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。起卦规则可以算完后再改。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "起卦规则可以算完后再改。",
+      "explanation": "题中的说法不成立。",
       "chapter": "数字起卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -308,28 +308,28 @@
         {
           "id": "A",
           "text": "二三四与三四五",
-          "explain": "二三四与三四五。互卦取本卦哪些爻？"
+          "explain": "二三四与三四五"
         },
         {
           "id": "B",
           "text": "初二三",
-          "explain": "初二三不能成立。互卦取本卦哪些爻？"
+          "explain": "初二三。正确说法是：二三四与三四五。"
         },
         {
           "id": "C",
           "text": "四五上",
-          "explain": "四五上不能成立。互卦取本卦哪些爻？"
+          "explain": "四五上。正确说法是：二三四与三四五。"
         },
         {
           "id": "D",
           "text": "只取世应",
-          "explain": "只取世应不能成立。互卦取本卦哪些爻？"
+          "explain": "只取世应。正确说法是：二三四与三四五。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "互卦取本卦哪些爻？",
+      "explanation": "二三四与三四五",
       "chapter": "互卦与变卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -343,22 +343,22 @@
         {
           "id": "A",
           "text": "时间",
-          "explain": "时间。A、B、C"
+          "explain": "时间。这一说法成立。"
         },
         {
           "id": "B",
           "text": "数字",
-          "explain": "数字。A、B、C"
+          "explain": "数字。这一说法成立。"
         },
         {
           "id": "C",
           "text": "外应",
-          "explain": "外应。A、B、C"
+          "explain": "外应。这一说法成立。"
         },
         {
           "id": "D",
           "text": "只排大运",
-          "explain": "只排大运不能成立。梅花常见起卦包括？"
+          "explain": "只排大运。正确说法是：时间、数字、外应。"
         }
       ],
       "answer": [
@@ -366,7 +366,7 @@
         "B",
         "C"
       ],
-      "explanation": "梅花常见起卦包括？",
+      "explanation": "应同时选取：时间、数字、外应。",
       "chapter": "梅花易数的起源与基本原理",
       "difficulty": "medium",
       "stageId": "s6",
@@ -380,28 +380,28 @@
         {
           "id": "A",
           "text": "水",
-          "explain": "水。坎的基本象是？"
+          "explain": "水。这一说法成立。"
         },
         {
           "id": "B",
           "text": "火",
-          "explain": "火不能成立。坎的基本象是？"
+          "explain": "火。正确说法是：水。"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "山不能成立。坎的基本象是？"
+          "explain": "山。正确说法是：水。"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "泽不能成立。坎的基本象是？"
+          "explain": "泽。正确说法是：水。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "坎的基本象是？",
+      "explanation": "水。这一说法成立。",
       "chapter": "八卦取象",
       "difficulty": "medium",
       "stageId": "s6",
@@ -415,28 +415,28 @@
         {
           "id": "A",
           "text": "火",
-          "explain": "火。离的基本象是？"
+          "explain": "火。这一说法成立。"
         },
         {
           "id": "B",
           "text": "水",
-          "explain": "水不能成立。离的基本象是？"
+          "explain": "水。正确说法是：火。"
         },
         {
           "id": "C",
           "text": "雷",
-          "explain": "雷不能成立。离的基本象是？"
+          "explain": "雷。正确说法是：火。"
         },
         {
           "id": "D",
           "text": "风",
-          "explain": "风不能成立。离的基本象是？"
+          "explain": "风。正确说法是：火。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "离的基本象是？",
+      "explanation": "火。这一说法成立。",
       "chapter": "八卦取象",
       "difficulty": "medium",
       "stageId": "s6",
@@ -450,18 +450,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确不能成立。外应记录可以事后改写原始见闻。"
+          "explain": "正确。这一判断与题中事实不符。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误。外应记录可以事后改写原始见闻。"
+          "explain": "错误。这一判断与题中事实一致。"
         }
       ],
       "answer": [
         "B"
       ],
-      "explanation": "外应记录可以事后改写原始见闻。",
+      "explanation": "题中的说法不成立。",
       "chapter": "外应起卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -475,28 +475,28 @@
         {
           "id": "A",
           "text": "体泄于用",
-          "explain": "体泄于用。体生用通常表示？"
+          "explain": "体泄于用。这一说法成立。"
         },
         {
           "id": "B",
           "text": "用生体",
-          "explain": "用生体不能成立。体生用通常表示？"
+          "explain": "用生体。正确说法是：体泄于用。"
         },
         {
           "id": "C",
           "text": "比和",
-          "explain": "比和不能成立。体生用通常表示？"
+          "explain": "比和。正确说法是：体泄于用。"
         },
         {
           "id": "D",
           "text": "世应相冲",
-          "explain": "世应相冲不能成立。体生用通常表示？"
+          "explain": "世应相冲。正确说法是：体泄于用。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体生用通常表示？",
+      "explanation": "体泄于用。这一说法成立。",
       "chapter": "五行生克",
       "difficulty": "medium",
       "stageId": "s6",
@@ -510,28 +510,28 @@
         {
           "id": "A",
           "text": "体用五行相同",
-          "explain": "体用五行相同。比和是指？"
+          "explain": "体用五行相同"
         },
         {
           "id": "B",
           "text": "世应相同",
-          "explain": "世应相同不能成立。比和是指？"
+          "explain": "世应相同。正确说法是：体用五行相同。"
         },
         {
           "id": "C",
           "text": "日主相同",
-          "explain": "日主相同不能成立。比和是指？"
+          "explain": "日主相同。正确说法是：体用五行相同。"
         },
         {
           "id": "D",
           "text": "年柱相同",
-          "explain": "年柱相同不能成立。比和是指？"
+          "explain": "年柱相同。正确说法是：体用五行相同。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "比和是指？",
+      "explanation": "体用五行相同",
       "chapter": "五行生克",
       "difficulty": "medium",
       "stageId": "s6",
@@ -545,18 +545,18 @@
         {
           "id": "A",
           "text": "正确",
-          "explain": "正确。应期推断必须声明所用规则，且不能说成必然日期。"
+          "explain": "正确。这一判断与题中事实一致。"
         },
         {
           "id": "B",
           "text": "错误",
-          "explain": "错误不能成立。应期推断必须声明所用规则，且不能说成必然日期。"
+          "explain": "错误。这一判断与题中事实不符。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "应期推断必须声明所用规则，且不能说成必然日期。",
+      "explanation": "题中的说法成立。",
       "chapter": "应期推断",
       "difficulty": "medium",
       "stageId": "s6",
@@ -570,28 +570,28 @@
         {
           "id": "A",
           "text": "动爻阴阳改变",
-          "explain": "动爻阴阳改变。变卦由什么产生？"
+          "explain": "动爻阴阳改变"
         },
         {
           "id": "B",
           "text": "日主改变",
-          "explain": "日主改变不能成立。变卦由什么产生？"
+          "explain": "日主改变。正确说法是：动爻阴阳改变。"
         },
         {
           "id": "C",
           "text": "命宫改变",
-          "explain": "命宫改变不能成立。变卦由什么产生？"
+          "explain": "命宫改变。正确说法是：动爻阴阳改变。"
         },
         {
           "id": "D",
           "text": "年柱改变",
-          "explain": "年柱改变不能成立。变卦由什么产生？"
+          "explain": "年柱改变。正确说法是：动爻阴阳改变。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "变卦由什么产生？",
+      "explanation": "动爻阴阳改变",
       "chapter": "互卦与变卦",
       "difficulty": "medium",
       "stageId": "s6",
@@ -605,22 +605,22 @@
         {
           "id": "A",
           "text": "体用",
-          "explain": "体用。A、B、C"
+          "explain": "体用。这一说法成立。"
         },
         {
           "id": "B",
           "text": "生克",
-          "explain": "生克。A、B、C"
+          "explain": "生克。这一说法成立。"
         },
         {
           "id": "C",
           "text": "卦象",
-          "explain": "卦象。A、B、C"
+          "explain": "卦象。这一说法成立。"
         },
         {
           "id": "D",
           "text": "先装六亲",
-          "explain": "先装六亲不能成立。梅花综合分析应包括？"
+          "explain": "先装六亲。正确说法是：体用、生克、卦象。"
         }
       ],
       "answer": [
@@ -628,7 +628,7 @@
         "B",
         "C"
       ],
-      "explanation": "梅花综合分析应包括？",
+      "explanation": "应同时选取：体用、生克、卦象。",
       "chapter": "梅花易数体用与卦象综合分析",
       "difficulty": "medium",
       "stageId": "s6",
@@ -642,28 +642,28 @@
         {
           "id": "A",
           "text": "雷",
-          "explain": "雷。震的基本象是？"
+          "explain": "雷。这一说法成立。"
         },
         {
           "id": "B",
           "text": "风",
-          "explain": "风不能成立。震的基本象是？"
+          "explain": "风。正确说法是：雷。"
         },
         {
           "id": "C",
           "text": "山",
-          "explain": "山不能成立。震的基本象是？"
+          "explain": "山。正确说法是：雷。"
         },
         {
           "id": "D",
           "text": "泽",
-          "explain": "泽不能成立。震的基本象是？"
+          "explain": "泽。正确说法是：雷。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "震的基本象是？",
+      "explanation": "雷。这一说法成立。",
       "chapter": "八卦取象",
       "difficulty": "medium",
       "stageId": "s6",
@@ -677,28 +677,28 @@
         {
           "id": "A",
           "text": "体卦与用卦",
-          "explain": "梅花以体用为中心。"
+          "explain": "体卦与用卦。这一说法成立。"
         },
         {
           "id": "B",
           "text": "日主",
-          "explain": "日主不能成立。梅花易数的分析中心是什么？"
+          "explain": "日主。正确说法是：体卦与用卦。"
         },
         {
           "id": "C",
           "text": "世爻与应爻",
-          "explain": "世爻与应爻不能成立。梅花易数的分析中心是什么？"
+          "explain": "世爻与应爻。正确说法是：体卦与用卦。"
         },
         {
           "id": "D",
           "text": "命宫",
-          "explain": "命宫不能成立。梅花易数的分析中心是什么？"
+          "explain": "命宫。正确说法是：体卦与用卦。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "梅花易数的分析中心是什么？",
+      "explanation": "体卦与用卦。这一说法成立。",
       "chapter": "体卦与用卦",
       "lessonId": "s6b-l06",
       "stageId": "s6",
@@ -737,28 +737,28 @@
         {
           "id": "A",
           "text": "三",
-          "explain": "通行先天数离为三。"
+          "explain": "三。这一说法成立。"
         },
         {
           "id": "B",
           "text": "一",
-          "explain": "一不能成立。离三"
+          "explain": "一。正确说法是：三。"
         },
         {
           "id": "C",
           "text": "六",
-          "explain": "六不能成立。离三"
+          "explain": "六。正确说法是：三。"
         },
         {
           "id": "D",
           "text": "八",
-          "explain": "八不能成立。离三"
+          "explain": "八。正确说法是：三。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "先天数中，离卦为几？",
+      "explanation": "三。这一说法成立。",
       "chapter": "时间起卦",
       "lessonId": "s6b-l03",
       "stageId": "s6",
@@ -772,28 +772,28 @@
         {
           "id": "A",
           "text": "八",
-          "explain": "余零按八计，对应坤。"
+          "explain": "八。这一说法成立。"
         },
         {
           "id": "B",
           "text": "零",
-          "explain": "没有零对应的卦。"
+          "explain": "零。正确说法是：八。"
         },
         {
           "id": "C",
           "text": "九",
-          "explain": "九不是八卦取数。"
+          "explain": "九。正确说法是：八。"
         },
         {
           "id": "D",
           "text": "一",
-          "explain": "余零不是按一计。"
+          "explain": "一。正确说法是：八。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "除八取卦时，余数为零应当按几计？",
+      "explanation": "八。这一说法成立。",
       "chapter": "时间起卦",
       "lessonId": "s6b-l03",
       "stageId": "s6",
@@ -832,28 +832,28 @@
         {
           "id": "A",
           "text": "用卦",
-          "explain": "动爻所在的经卦为用。"
+          "explain": "用卦。这一说法成立。"
         },
         {
           "id": "B",
           "text": "体卦",
-          "explain": "体卦是无动爻的一方。"
+          "explain": "体卦。正确说法是：用卦。"
         },
         {
           "id": "C",
           "text": "世爻",
-          "explain": "世爻是六爻概念。"
+          "explain": "世爻。正确说法是：用卦。"
         },
         {
           "id": "D",
           "text": "日主",
-          "explain": "日主是八字概念。"
+          "explain": "日主。正确说法是：用卦。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "有动爻的经卦通常定为？",
+      "explanation": "用卦。这一说法成立。",
       "chapter": "体卦与用卦",
       "lessonId": "s6b-l06",
       "stageId": "s6",
@@ -867,28 +867,28 @@
         {
           "id": "A",
           "text": "用克体",
-          "explain": "水克火，用克体。"
+          "explain": "用克体。这一说法成立。"
         },
         {
           "id": "B",
           "text": "用生体",
-          "explain": "用生体不能成立。用克体"
+          "explain": "用生体。正确说法是：用克体。"
         },
         {
           "id": "C",
           "text": "比和",
-          "explain": "水与火五行不同。"
+          "explain": "比和。正确说法是：用克体。"
         },
         {
           "id": "D",
           "text": "体克用",
-          "explain": "体克用不能成立。用克体"
+          "explain": "体克用。正确说法是：用克体。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体为离火、用为坎水，关系是？",
+      "explanation": "用克体。这一说法成立。",
       "chapter": "五行生克",
       "lessonId": "s6b-l08",
       "stageId": "s6",
@@ -999,28 +999,28 @@
         {
           "id": "A",
           "text": "比和",
-          "explain": "五行相同为比和。"
+          "explain": "比和。这一说法成立。"
         },
         {
           "id": "B",
           "text": "用克体",
-          "explain": "用克体不能成立。体用五行相同，称为？"
+          "explain": "用克体。正确说法是：比和。"
         },
         {
           "id": "C",
           "text": "体生用",
-          "explain": "体生用不能成立。体用五行相同，称为？"
+          "explain": "体生用。正确说法是：比和。"
         },
         {
           "id": "D",
           "text": "月破",
-          "explain": "月破是六爻术语。"
+          "explain": "月破。正确说法是：比和。"
         }
       ],
       "answer": [
         "A"
       ],
-      "explanation": "体用五行相同，称为？",
+      "explanation": "比和。这一说法成立。",
       "chapter": "五行生克",
       "lessonId": "s6b-l08",
       "stageId": "s6",

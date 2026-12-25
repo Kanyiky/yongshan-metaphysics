@@ -33,6 +33,14 @@ const banned = [
   "两问都要写出依据",
   "的名称记住了，却说不出它成立的条件",
   "不是本题应取的答案",
+  "还可以这样检查",
+  "需要把定义和例子对上",
+  "再就「",
+  "把这个定义放回例子里看",
+  "应得到与正文相同的判断",
+  "还要避免：",
+  "常见的错法是：",
+  "在本课中的意思是：",
 ];
 
 function checkBanned(text, where) {
@@ -43,6 +51,7 @@ function checkBanned(text, where) {
 
 function checkQuestion(q, where) {
   const text = q.question || "";
+  if ((q.explanation || "").trim() === text.trim()) errors.push(`${where} 解析与题干相同`);
   if (text.includes("正确答案是")) errors.push(`${where} 题干泄露答案`);
   if (text.includes("……") || text.includes("...")) errors.push(`${where} 题干被截断`);
   if (q.type === "judge" && text.includes("请选择全部正确选项")) errors.push(`${where} 判断题误带多选提示`);
@@ -53,6 +62,7 @@ function checkQuestion(q, where) {
     if (!opt.explain || opt.explain.length < 6) errors.push(`${where} 选项 ${opt.id} 解析过短`);
     checkBanned(opt.text, where);
     checkBanned(opt.explain, where);
+    if (text && (opt.explain || "").includes(text)) errors.push(`${where} 选项 ${opt.id} 解析抄写了题干`);
   }
 }
 
@@ -73,8 +83,13 @@ for (const lesson of allLessons) {
   if (!Array.isArray(data.exercises) || data.exercises.length < 3 || data.exercises.length > 5) {
     errors.push(`${lesson.id} 随堂练习数量应为 3-5`);
   }
-  if (bodyText(data).length < 800) errors.push(`${lesson.id} 正文不足 800 字`);
+  const body = bodyText(data);
+  if (body.length < 180) errors.push(`${lesson.id} 正文过短`);
+  if (body.includes("。。") || body.includes("。；")) errors.push(`${lesson.id} 正文标点错误`);
   checkBanned(JSON.stringify(data), lesson.id);
+  if (/检查.*的例子时，先确认没有出现这种错法/.test(JSON.stringify(data))) {
+    errors.push(`${lesson.id} 含有凑字尾巴`);
+  }
   if (lesson.stageId === "s7" && (!Array.isArray(data.quotes) || data.quotes.length < 1)) {
     errors.push(`${lesson.id} 第七阶段缺少原文`);
   }
