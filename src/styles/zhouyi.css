@@ -14,6 +14,10 @@
   box-sizing: border-box;
 }
 
+.zhouyi-page [hidden] {
+  display: none !important;
+}
+
 .zhouyi-subnav {
   display: flex;
   flex-wrap: wrap;
@@ -35,11 +39,6 @@
 .zhouyi-subnav a:hover,
 .zhouyi-subnav a.is-current {
   color: #e2c99e;
-}
-
-.zhouyi-subnav-home {
-  margin-right: 8px;
-  color: rgba(190, 169, 133, 0.7) !important;
 }
 
 .zhouyi-wrap {
