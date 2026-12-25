@@ -85,6 +85,17 @@ for (const lesson of allLessons) {
   }
   const body = bodyText(data);
   if (body.length < 180) errors.push(`${lesson.id} 正文过短`);
+  for (const key of ["objectives", "background", "theory", "logic", "examples", "mistakes", "summary", "notes"]) {
+    const vals = data[key];
+    if (!Array.isArray(vals)) continue;
+    const seen = new Set();
+    for (const item of vals) {
+      const marker = typeof item === "string" ? item.trim() : JSON.stringify(item);
+      if (!marker) continue;
+      if (seen.has(marker)) errors.push(`${lesson.id} ${key} 存在课内重复段落`);
+      seen.add(marker);
+    }
+  }
   if (body.includes("。。") || body.includes("。；")) errors.push(`${lesson.id} 正文标点错误`);
   checkBanned(JSON.stringify(data), lesson.id);
   if (/检查.*的例子时，先确认没有出现这种错法/.test(JSON.stringify(data))) {
