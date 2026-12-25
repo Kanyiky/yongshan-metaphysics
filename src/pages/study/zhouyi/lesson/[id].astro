@@ -1,0 +1,127 @@
+---
+import ZhouyiLayout from "../../../../layouts/ZhouyiLayout.astro";
+import { allLessons, getLessonMeta, getAdjacentLessons } from "../../../../data/zhouyi/catalog.js";
+import { loadLesson } from "../../../../data/zhouyi/load.js";
+
+export function getStaticPaths() {
+  return allLessons.map((lesson) => ({ params: { id: lesson.id } }));
+}
+
+const meta = getLessonMeta(Astro.params.id);
+const lesson = loadLesson(meta.id);
+const { prev, next } = getAdjacentLessons(meta.id);
+
+function paras(value) {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
+}
+---
+<ZhouyiLayout title={`${meta.title} · 周易研习课`} current="catalog">
+  <article
+    class="zhouyi-wrap zhouyi-article"
+    data-zhouyi-page="lesson"
+    data-lesson-id={meta.id}
+    data-stage-id={meta.stageId}
+    data-lesson-title={meta.title}
+  >
+    <p class="zhouyi-kicker">{meta.stageNumber} {meta.stageTitle}{meta.branchTitle ? ` · ${meta.branchTitle}` : ""} · 第 {meta.orderInStage} 课</p>
+    <h1>{meta.title}</h1>
+    <p class="zhouyi-lead">本课为文字教材。传统术数内容用于学习概念与方法，不作为科学定论。</p>
+
+    <div class="zhouyi-toolbar">
+      <button class="zhouyi-btn" type="button" data-complete-toggle>标记完成</button>
+      <button class="zhouyi-btn" type="button" data-bookmark-toggle>收藏课程</button>
+      {prev ? <a class="zhouyi-btn" href={`/study/zhouyi/lesson/${prev.id}/`}>上一课</a> : <button class="zhouyi-btn" type="button" disabled>上一课</button>}
+      {next ? <a class="zhouyi-btn" href={`/study/zhouyi/lesson/${next.id}/`}>下一课</a> : <button class="zhouyi-btn" type="button" disabled>下一课</button>}
+    </div>
+
+    {lesson ? (
+      <>
+        <h2>学习目标</h2>
+        <ul>{lesson.objectives.map((item) => <li>{item}</li>)}</ul>
+
+        <h2>知识背景</h2>
+        {paras(lesson.background).map((item) => <p>{item}</p>)}
+
+        <h2>核心概念</h2>
+        <ul>
+          {lesson.concepts.map((item) => (
+            <li><strong>{item.term}：</strong>{item.definition}</li>
+          ))}
+        </ul>
+
+        <h2>详细理论讲解</h2>
+        {paras(lesson.theory).map((item) => <p>{item}</p>)}
+
+        {lesson.quotes && lesson.quotes.length > 0 && (
+          <>
+            <h2>原文、白话与注解</h2>
+            {lesson.quotes.map((quote) => (
+              <blockquote class="zhouyi-quote">
+                <p><strong>{quote.kind === "commentary" ? "后世注解" : "原文"}</strong></p>
+                <p>{quote.text}</p>
+                <small>出处：{quote.source}</small>
+                {quote.vernacular && <p><strong>白话解释</strong>：{quote.vernacular}</p>}
+                {quote.studyNote && <p><strong>学习说明</strong>：{quote.studyNote}</p>}
+              </blockquote>
+            ))}
+          </>
+        )}
+
+        <h2>形成原理与逻辑关系</h2>
+        {paras(lesson.logic).map((item) => <p>{item}</p>)}
+
+        <h2>实际举例</h2>
+        {paras(lesson.examples).map((item) => <p>{item}</p>)}
+
+        <h2>常见误区</h2>
+        <ul>{paras(lesson.mistakes).map((item) => <li>{item}</li>)}</ul>
+
+        <h2>本课重点总结</h2>
+        <ul>{paras(lesson.summary).map((item) => <li>{item}</li>)}</ul>
+
+        {lesson.notes && lesson.notes.length > 0 && (
+          <>
+            <h2>阅读说明</h2>
+            {paras(lesson.notes).map((item) => <p>{item}</p>)}
+          </>
+        )}
+
+        <h2>随堂练习</h2>
+        <p>完成后自动判题，并显示答案与解析。答错的题目会收入错题集。可随时重新练习。</p>
+        <form id="lesson-exercise-form">
+          {lesson.exercises.map((exercise, index) => (
+            <section class="zhouyi-exercise" data-exercise-id={exercise.id} data-exercise-type={exercise.type}>
+              <p><strong>{index + 1}. [{exercise.type === "multiple" ? "多选" : exercise.type === "judge" ? "判断" : "单选"}]</strong> {exercise.question}</p>
+              {exercise.type === "multiple" && <p class="zhouyi-meta">请选择全部正确选项。</p>}
+              {exercise.options.map((option) => (
+                <label class="zhouyi-option">
+                  <input
+                    type={exercise.type === "multiple" ? "checkbox" : "radio"}
+                    name={exercise.id}
+                    value={option.id}
+                  />
+                  <span>{option.id}. {option.text}</span>
+                </label>
+              ))}
+              <div class="zhouyi-explain" data-exercise-result hidden></div>
+            </section>
+          ))}
+          <div class="zhouyi-actions">
+            <button class="zhouyi-btn" type="submit">提交练习</button>
+            <button class="zhouyi-btn" type="button" data-exercise-reset>重新练习</button>
+          </div>
+        </form>
+        <script type="application/json" id="lesson-exercise-data" set:html={JSON.stringify(lesson.exercises)}></script>
+      </>
+    ) : (
+      <p class="zhouyi-empty">本课正文尚未写入。</p>
+    )}
+
+    <div class="zhouyi-toolbar">
+      {prev ? <a class="zhouyi-btn" href={`/study/zhouyi/lesson/${prev.id}/`}>上一课</a> : null}
+      {next ? <a class="zhouyi-btn" href={`/study/zhouyi/lesson/${next.id}/`}>下一课</a> : null}
+      <a class="zhouyi-btn" href={`/study/zhouyi/stage/${meta.stageId}/`}>返回阶段</a>
+    </div>
+  </article>
+</ZhouyiLayout>

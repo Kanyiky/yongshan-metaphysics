@@ -1,0 +1,59 @@
+---
+import SiteLayout from "./SiteLayout.astro";
+import "../styles/zhouyi.css";
+import { allLessons, exams, stages, lessonCount } from "../data/zhouyi/catalog.js";
+
+const {
+  title = "周易研习课 · 庸善文化",
+  description = "从易学基础到传统术数综合研习。文字课程、随堂练习与阶段考试。",
+  current = ""
+} = Astro.props;
+
+const links = [
+  { href: "/study/zhouyi/", id: "home", label: "课程首页" },
+  { href: "/study/zhouyi/catalog/", id: "catalog", label: "八阶段目录" },
+  { href: "/study/zhouyi/exams/", id: "exams", label: "考试中心" },
+  { href: "/study/zhouyi/wrong/", id: "wrong", label: "错题集" },
+  { href: "/study/zhouyi/bookmarks/", id: "bookmarks", label: "我的收藏" },
+  { href: "/study/zhouyi/records/", id: "records", label: "学习记录" }
+];
+
+const meta = {
+  total: lessonCount(),
+  lessons: allLessons.map((lesson) => ({
+    id: lesson.id,
+    title: lesson.title,
+    stageId: lesson.stageId,
+    stageTitle: lesson.stageTitle
+  })),
+  exams: exams.map((exam) => ({ id: exam.id, title: exam.title, stageId: exam.stageId })),
+  stages: stages.map((stage) => ({ id: stage.id, title: stage.title, lessonIds: stage.lessons.map((lesson) => lesson.id) }))
+};
+---
+<SiteLayout title={title} description={description}>
+  <main class="inner-page zhouyi-page">
+    <header class="inner-topbar">
+      <a class="inner-brand" href="/">庸善文化</a>
+      <nav class="inner-nav" aria-label="主导航">
+        <a class="active" href="/study/">诸术研修</a>
+        <a href="/divination/">卦象推演</a>
+        <a href="/library/">术数典籍</a>
+      </nav>
+    </header>
+    <nav class="zhouyi-subnav" aria-label="周易研习课导航">
+      <a class="zhouyi-subnav-home" href="/study/">返回研习院</a>
+      {links.map((link) => (
+        <a href={link.href} class={current === link.id ? "is-current" : ""}>{link.label}</a>
+      ))}
+    </nav>
+    <slot />
+    <footer class="zhouyi-footer">
+      <span>周易研习课</span>
+      <span>学习记录保存在当前浏览器</span>
+      <span>考试成绩仅作学习评价，不限制课程阅读</span>
+    </footer>
+  </main>
+  <script type="application/json" id="zhouyi-meta" set:html={JSON.stringify(meta)}></script>
+</SiteLayout>
+<script src="/zhouyi/store.js" defer></script>
+<script src="/zhouyi/pages.js" defer></script>

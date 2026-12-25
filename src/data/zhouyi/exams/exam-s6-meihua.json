@@ -1,0 +1,1055 @@
+{
+  "id": "exam-s6-meihua",
+  "stageId": "s6",
+  "title": "第六阶段考试 · 梅花易数",
+  "drawCount": 30,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s6-meihua-q01",
+      "type": "single",
+      "question": "梅花分析的核心是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体用",
+          "explain": "体用。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "世应",
+          "explain": "世应。正确说法是：体用。"
+        },
+        {
+          "id": "C",
+          "text": "日主",
+          "explain": "日主。正确说法是：体用。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫。正确说法是：体用。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体用。这一说法成立。",
+      "chapter": "体卦与用卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l06"
+    },
+    {
+      "id": "exam-s6-meihua-q02",
+      "type": "single",
+      "question": "先天数中乾为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "1",
+          "explain": "1。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "8",
+          "explain": "8。正确说法是：1。"
+        },
+        {
+          "id": "C",
+          "text": "3",
+          "explain": "3。正确说法是：1。"
+        },
+        {
+          "id": "D",
+          "text": "6",
+          "explain": "6。正确说法是：1。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "1。这一说法成立。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
+    },
+    {
+      "id": "exam-s6-meihua-q03",
+      "type": "single",
+      "question": "先天数中坤为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "8",
+          "explain": "8。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "1",
+          "explain": "1。正确说法是：8。"
+        },
+        {
+          "id": "C",
+          "text": "2",
+          "explain": "2。正确说法是：8。"
+        },
+        {
+          "id": "D",
+          "text": "4",
+          "explain": "4。正确说法是：8。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "8。这一说法成立。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
+    },
+    {
+      "id": "exam-s6-meihua-q04",
+      "type": "judge",
+      "question": "梅花通常不装六亲世应。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "梅花易数的起源与基本原理",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l01"
+    },
+    {
+      "id": "exam-s6-meihua-q05",
+      "type": "single",
+      "question": "有动爻的一方通常为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用卦",
+          "explain": "用卦。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "体卦",
+          "explain": "体卦。正确说法是：用卦。"
+        },
+        {
+          "id": "C",
+          "text": "世爻",
+          "explain": "世爻。正确说法是：用卦。"
+        },
+        {
+          "id": "D",
+          "text": "日主",
+          "explain": "日主。正确说法是：用卦。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用卦。这一说法成立。",
+      "chapter": "体卦与用卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l06"
+    },
+    {
+      "id": "exam-s6-meihua-q06",
+      "type": "single",
+      "question": "余数除八得零时，上卦下卦按？",
+      "options": [
+        {
+          "id": "A",
+          "text": "八",
+          "explain": "八。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "零",
+          "explain": "零。正确说法是：八。"
+        },
+        {
+          "id": "C",
+          "text": "九",
+          "explain": "九。正确说法是：八。"
+        },
+        {
+          "id": "D",
+          "text": "一",
+          "explain": "一。正确说法是：八。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "八。这一说法成立。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
+    },
+    {
+      "id": "exam-s6-meihua-q07",
+      "type": "single",
+      "question": "动爻余数除以？",
+      "options": [
+        {
+          "id": "A",
+          "text": "六",
+          "explain": "六。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "八",
+          "explain": "八。正确说法是：六。"
+        },
+        {
+          "id": "C",
+          "text": "十",
+          "explain": "十。正确说法是：六。"
+        },
+        {
+          "id": "D",
+          "text": "十二",
+          "explain": "十二。正确说法是：六。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "六。这一说法成立。",
+      "chapter": "时间起卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l03"
+    },
+    {
+      "id": "exam-s6-meihua-q08",
+      "type": "single",
+      "question": "用生体通常表示？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用对体有生扶",
+          "explain": "用对体有生扶"
+        },
+        {
+          "id": "B",
+          "text": "用克体",
+          "explain": "用克体。正确说法是：用对体有生扶。"
+        },
+        {
+          "id": "C",
+          "text": "体克用",
+          "explain": "体克用。正确说法是：用对体有生扶。"
+        },
+        {
+          "id": "D",
+          "text": "世克应",
+          "explain": "世克应。正确说法是：用对体有生扶。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用对体有生扶",
+      "chapter": "五行生克",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l08"
+    },
+    {
+      "id": "exam-s6-meihua-q09",
+      "type": "judge",
+      "question": "起卦规则可以算完后再改。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "数字起卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l04"
+    },
+    {
+      "id": "exam-s6-meihua-q10",
+      "type": "single",
+      "question": "互卦取本卦哪些爻？",
+      "options": [
+        {
+          "id": "A",
+          "text": "二三四与三四五",
+          "explain": "二三四与三四五"
+        },
+        {
+          "id": "B",
+          "text": "初二三",
+          "explain": "初二三。正确说法是：二三四与三四五。"
+        },
+        {
+          "id": "C",
+          "text": "四五上",
+          "explain": "四五上。正确说法是：二三四与三四五。"
+        },
+        {
+          "id": "D",
+          "text": "只取世应",
+          "explain": "只取世应。正确说法是：二三四与三四五。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "二三四与三四五",
+      "chapter": "互卦与变卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l07"
+    },
+    {
+      "id": "exam-s6-meihua-q11",
+      "type": "multiple",
+      "question": "梅花常见起卦包括？",
+      "options": [
+        {
+          "id": "A",
+          "text": "时间",
+          "explain": "时间。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "数字",
+          "explain": "数字。这一说法成立。"
+        },
+        {
+          "id": "C",
+          "text": "外应",
+          "explain": "外应。这一说法成立。"
+        },
+        {
+          "id": "D",
+          "text": "只排大运",
+          "explain": "只排大运。正确说法是：时间、数字、外应。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "应同时选取：时间、数字、外应。",
+      "chapter": "梅花易数的起源与基本原理",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l01"
+    },
+    {
+      "id": "exam-s6-meihua-q12",
+      "type": "single",
+      "question": "坎的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "水。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "火。正确说法是：水。"
+        },
+        {
+          "id": "C",
+          "text": "山",
+          "explain": "山。正确说法是：水。"
+        },
+        {
+          "id": "D",
+          "text": "泽",
+          "explain": "泽。正确说法是：水。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "水。这一说法成立。",
+      "chapter": "八卦取象",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l02"
+    },
+    {
+      "id": "exam-s6-meihua-q13",
+      "type": "single",
+      "question": "离的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "火",
+          "explain": "火。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "水",
+          "explain": "水。正确说法是：火。"
+        },
+        {
+          "id": "C",
+          "text": "雷",
+          "explain": "雷。正确说法是：火。"
+        },
+        {
+          "id": "D",
+          "text": "风",
+          "explain": "风。正确说法是：火。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "火。这一说法成立。",
+      "chapter": "八卦取象",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l02"
+    },
+    {
+      "id": "exam-s6-meihua-q14",
+      "type": "judge",
+      "question": "外应记录可以事后改写原始见闻。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "外应起卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l05"
+    },
+    {
+      "id": "exam-s6-meihua-q15",
+      "type": "single",
+      "question": "体生用通常表示？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体泄于用",
+          "explain": "体泄于用。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "用生体",
+          "explain": "用生体。正确说法是：体泄于用。"
+        },
+        {
+          "id": "C",
+          "text": "比和",
+          "explain": "比和。正确说法是：体泄于用。"
+        },
+        {
+          "id": "D",
+          "text": "世应相冲",
+          "explain": "世应相冲。正确说法是：体泄于用。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体泄于用。这一说法成立。",
+      "chapter": "五行生克",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l08"
+    },
+    {
+      "id": "exam-s6-meihua-q16",
+      "type": "single",
+      "question": "比和是指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体用五行相同",
+          "explain": "体用五行相同"
+        },
+        {
+          "id": "B",
+          "text": "世应相同",
+          "explain": "世应相同。正确说法是：体用五行相同。"
+        },
+        {
+          "id": "C",
+          "text": "日主相同",
+          "explain": "日主相同。正确说法是：体用五行相同。"
+        },
+        {
+          "id": "D",
+          "text": "年柱相同",
+          "explain": "年柱相同。正确说法是：体用五行相同。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体用五行相同",
+      "chapter": "五行生克",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l08"
+    },
+    {
+      "id": "exam-s6-meihua-q17",
+      "type": "judge",
+      "question": "应期推断必须声明所用规则，且不能说成必然日期。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "应期推断",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l11"
+    },
+    {
+      "id": "exam-s6-meihua-q18",
+      "type": "single",
+      "question": "变卦由什么产生？",
+      "options": [
+        {
+          "id": "A",
+          "text": "动爻阴阳改变",
+          "explain": "动爻阴阳改变"
+        },
+        {
+          "id": "B",
+          "text": "日主改变",
+          "explain": "日主改变。正确说法是：动爻阴阳改变。"
+        },
+        {
+          "id": "C",
+          "text": "命宫改变",
+          "explain": "命宫改变。正确说法是：动爻阴阳改变。"
+        },
+        {
+          "id": "D",
+          "text": "年柱改变",
+          "explain": "年柱改变。正确说法是：动爻阴阳改变。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "动爻阴阳改变",
+      "chapter": "互卦与变卦",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l07"
+    },
+    {
+      "id": "exam-s6-meihua-q19",
+      "type": "multiple",
+      "question": "梅花综合分析应包括？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体用",
+          "explain": "体用。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "生克",
+          "explain": "生克。这一说法成立。"
+        },
+        {
+          "id": "C",
+          "text": "卦象",
+          "explain": "卦象。这一说法成立。"
+        },
+        {
+          "id": "D",
+          "text": "先装六亲",
+          "explain": "先装六亲。正确说法是：体用、生克、卦象。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "应同时选取：体用、生克、卦象。",
+      "chapter": "梅花易数体用与卦象综合分析",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s8-l12"
+    },
+    {
+      "id": "exam-s6-meihua-q20",
+      "type": "single",
+      "question": "震的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "雷",
+          "explain": "雷。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "风",
+          "explain": "风。正确说法是：雷。"
+        },
+        {
+          "id": "C",
+          "text": "山",
+          "explain": "山。正确说法是：雷。"
+        },
+        {
+          "id": "D",
+          "text": "泽",
+          "explain": "泽。正确说法是：雷。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "雷。这一说法成立。",
+      "chapter": "八卦取象",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6b-l02"
+    },
+    {
+      "id": "exam-s6-meihua-n21",
+      "type": "single",
+      "question": "梅花易数的分析中心是什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "体卦与用卦",
+          "explain": "体卦与用卦。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主。正确说法是：体卦与用卦。"
+        },
+        {
+          "id": "C",
+          "text": "世爻与应爻",
+          "explain": "世爻与应爻。正确说法是：体卦与用卦。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫。正确说法是：体卦与用卦。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "体卦与用卦。这一说法成立。",
+      "chapter": "体卦与用卦",
+      "lessonId": "s6b-l06",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n22",
+      "type": "judge",
+      "question": "梅花易数通常要先装六亲，再定体用。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "梅花通常不装六亲，而是先定体用。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "六亲属于六爻，梅花先定体用。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "梅花不走六亲装卦",
+      "chapter": "梅花易数的起源与基本原理",
+      "lessonId": "s6b-l01",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n23",
+      "type": "single",
+      "question": "先天数中，离卦为几？",
+      "options": [
+        {
+          "id": "A",
+          "text": "三",
+          "explain": "三。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "一",
+          "explain": "一。正确说法是：三。"
+        },
+        {
+          "id": "C",
+          "text": "六",
+          "explain": "六。正确说法是：三。"
+        },
+        {
+          "id": "D",
+          "text": "八",
+          "explain": "八。正确说法是：三。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "三。这一说法成立。",
+      "chapter": "时间起卦",
+      "lessonId": "s6b-l03",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n24",
+      "type": "single",
+      "question": "除八取卦时，余数为零应当按几计？",
+      "options": [
+        {
+          "id": "A",
+          "text": "八",
+          "explain": "八。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "零",
+          "explain": "零。正确说法是：八。"
+        },
+        {
+          "id": "C",
+          "text": "九",
+          "explain": "九。正确说法是：八。"
+        },
+        {
+          "id": "D",
+          "text": "一",
+          "explain": "一。正确说法是：八。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "八。这一说法成立。",
+      "chapter": "时间起卦",
+      "lessonId": "s6b-l03",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n25",
+      "type": "judge",
+      "question": "起卦规则可以在算出结果以后再改。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "规则必须事先约定，不能事后改。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "事后改规则就无法复核。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "规则事先固定",
+      "chapter": "数字起卦",
+      "lessonId": "s6b-l04",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n26",
+      "type": "single",
+      "question": "有动爻的经卦通常定为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用卦",
+          "explain": "用卦。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "体卦",
+          "explain": "体卦。正确说法是：用卦。"
+        },
+        {
+          "id": "C",
+          "text": "世爻",
+          "explain": "世爻。正确说法是：用卦。"
+        },
+        {
+          "id": "D",
+          "text": "日主",
+          "explain": "日主。正确说法是：用卦。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用卦。这一说法成立。",
+      "chapter": "体卦与用卦",
+      "lessonId": "s6b-l06",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n27",
+      "type": "single",
+      "question": "体为离火、用为坎水，关系是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用克体",
+          "explain": "用克体。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "用生体",
+          "explain": "用生体。正确说法是：用克体。"
+        },
+        {
+          "id": "C",
+          "text": "比和",
+          "explain": "比和。正确说法是：用克体。"
+        },
+        {
+          "id": "D",
+          "text": "体克用",
+          "explain": "体克用。正确说法是：用克体。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用克体。这一说法成立。",
+      "chapter": "五行生克",
+      "lessonId": "s6b-l08",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n28",
+      "type": "multiple",
+      "question": "梅花常见起卦方式包括哪些？",
+      "options": [
+        {
+          "id": "A",
+          "text": "时间起卦",
+          "explain": "时间是常见方式。"
+        },
+        {
+          "id": "B",
+          "text": "数字起卦",
+          "explain": "数字是常见方式。"
+        },
+        {
+          "id": "C",
+          "text": "外应起卦",
+          "explain": "外应也是常见方式。"
+        },
+        {
+          "id": "D",
+          "text": "只排八字大运",
+          "explain": "大运属于八字，不是梅花起卦。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "梅花可用时间、数字或外应起卦",
+      "chapter": "梅花易数的起源与基本原理",
+      "lessonId": "s6b-l01",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n29",
+      "type": "judge",
+      "question": "外应记录可以在看到结果后改写原始见闻。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "外应必须当场记录，不能事后改写。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "事后改写就无法复核。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "外应须当场记录",
+      "chapter": "外应起卦",
+      "lessonId": "s6b-l05",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n30",
+      "type": "single",
+      "question": "互卦主要取本卦哪些爻？",
+      "options": [
+        {
+          "id": "A",
+          "text": "二三四爻与三四五爻",
+          "explain": "这是通行互卦取法。"
+        },
+        {
+          "id": "B",
+          "text": "初爻到三爻",
+          "explain": "那是下卦，不是互卦。"
+        },
+        {
+          "id": "C",
+          "text": "四爻到上爻",
+          "explain": "那是上卦，不是互卦。"
+        },
+        {
+          "id": "D",
+          "text": "只取世应",
+          "explain": "只取世应不能成立。互卦取中间四爻"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "互卦取中间四爻",
+      "chapter": "互卦与变卦",
+      "lessonId": "s6b-l07",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n31",
+      "type": "single",
+      "question": "体用五行相同，称为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "比和",
+          "explain": "比和。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "用克体",
+          "explain": "用克体。正确说法是：比和。"
+        },
+        {
+          "id": "C",
+          "text": "体生用",
+          "explain": "体生用。正确说法是：比和。"
+        },
+        {
+          "id": "D",
+          "text": "月破",
+          "explain": "月破。正确说法是：比和。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "比和。这一说法成立。",
+      "chapter": "五行生克",
+      "lessonId": "s6b-l08",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-meihua-n32",
+      "type": "judge",
+      "question": "应期可以说成必然发生的日期。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "应期只是传统推断方法，不能说成必然日期。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "应期必须声明规则，并且保持条件性。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "应期不是必然日期",
+      "chapter": "应期推断",
+      "lessonId": "s6b-l11",
+      "stageId": "s6",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,1055 @@
+{
+  "id": "exam-s6-liuyao",
+  "stageId": "s6",
+  "title": "第六阶段考试 · 六爻",
+  "drawCount": 30,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s6-liuyao-q01",
+      "type": "single",
+      "question": "六爻分析的焦点通常是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用神",
+          "explain": "用神。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主。正确说法是：用神。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦。正确说法是：用神。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫。正确说法是：用神。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用神。这一说法成立。",
+      "chapter": "六爻预测的基本原理",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l01"
+    },
+    {
+      "id": "exam-s6-liuyao-q02",
+      "type": "single",
+      "question": "铜钱起卦通常记录方向是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "自下而上",
+          "explain": "自下而上。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "自上而下",
+          "explain": "自上而下。正确说法是：自下而上。"
+        },
+        {
+          "id": "C",
+          "text": "从中间开始",
+          "explain": "从中间开始。正确说法是：自下而上。"
+        },
+        {
+          "id": "D",
+          "text": "随机不记顺序",
+          "explain": "随机不记顺序。正确说法是：自下而上。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "自下而上。这一说法成立。",
+      "chapter": "起卦方法",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l02"
+    },
+    {
+      "id": "exam-s6-liuyao-q03",
+      "type": "single",
+      "question": "乾卦纳甲通行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "甲壬",
+          "explain": "甲壬。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "乙癸",
+          "explain": "乙癸。正确说法是：甲壬。"
+        },
+        {
+          "id": "C",
+          "text": "庚",
+          "explain": "庚。正确说法是：甲壬。"
+        },
+        {
+          "id": "D",
+          "text": "辛",
+          "explain": "辛。正确说法是：甲壬。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "甲壬。这一说法成立。",
+      "chapter": "纳甲基础",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l03"
+    },
+    {
+      "id": "exam-s6-liuyao-q04",
+      "type": "single",
+      "question": "六亲中生我者为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "父母",
+          "explain": "父母。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "子孙",
+          "explain": "子孙。正确说法是：父母。"
+        },
+        {
+          "id": "C",
+          "text": "官鬼",
+          "explain": "官鬼。正确说法是：父母。"
+        },
+        {
+          "id": "D",
+          "text": "妻财",
+          "explain": "妻财。正确说法是：父母。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "父母。这一说法成立。",
+      "chapter": "六亲体系",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l05"
+    },
+    {
+      "id": "exam-s6-liuyao-q05",
+      "type": "single",
+      "question": "世爻通常代表？",
+      "options": [
+        {
+          "id": "A",
+          "text": "自己或问卦主体",
+          "explain": "自己或问卦主体"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主。正确说法是：自己或问卦主体。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦。正确说法是：自己或问卦主体。"
+        },
+        {
+          "id": "D",
+          "text": "年柱",
+          "explain": "年柱。正确说法是：自己或问卦主体。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "自己或问卦主体",
+      "chapter": "世爻与应爻",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l07"
+    },
+    {
+      "id": "exam-s6-liuyao-q06",
+      "type": "judge",
+      "question": "月破是月建所冲之爻。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "旬空与月破",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l11"
+    },
+    {
+      "id": "exam-s6-liuyao-q07",
+      "type": "single",
+      "question": "旬空主要依据？",
+      "options": [
+        {
+          "id": "A",
+          "text": "日柱所在之旬",
+          "explain": "日柱所在之旬"
+        },
+        {
+          "id": "B",
+          "text": "年柱 alone",
+          "explain": "年柱 alone。正确说法是：日柱所在之旬。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦。正确说法是：日柱所在之旬。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫。正确说法是：日柱所在之旬。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "日柱所在之旬",
+      "chapter": "旬空与月破",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l11"
+    },
+    {
+      "id": "exam-s6-liuyao-q08",
+      "type": "single",
+      "question": "动爻是指？",
+      "options": [
+        {
+          "id": "A",
+          "text": "发动并可变之爻",
+          "explain": "发动并可变之爻"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主。正确说法是：发动并可变之爻。"
+        },
+        {
+          "id": "C",
+          "text": "月令",
+          "explain": "月令。正确说法是：发动并可变之爻。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫。正确说法是：发动并可变之爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "发动并可变之爻",
+      "chapter": "动爻与变爻",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l10"
+    },
+    {
+      "id": "exam-s6-liuyao-q09",
+      "type": "judge",
+      "question": "六神可以单独决定用神旺衰。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "六神体系",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l06"
+    },
+    {
+      "id": "exam-s6-liuyao-q10",
+      "type": "single",
+      "question": "装卦不包括？",
+      "options": [
+        {
+          "id": "A",
+          "text": "改用梅花体用替换六亲",
+          "explain": "改用梅花体用替换六亲"
+        },
+        {
+          "id": "B",
+          "text": "纳甲",
+          "explain": "纳甲。正确说法是：改用梅花体用替换六亲。"
+        },
+        {
+          "id": "C",
+          "text": "世应",
+          "explain": "世应。正确说法是：改用梅花体用替换六亲。"
+        },
+        {
+          "id": "D",
+          "text": "六亲",
+          "explain": "六亲。正确说法是：改用梅花体用替换六亲。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "改用梅花体用替换六亲",
+      "chapter": "装卦方法",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l04"
+    },
+    {
+      "id": "exam-s6-liuyao-q11",
+      "type": "multiple",
+      "question": "六爻综合判断应检查？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用神",
+          "explain": "用神。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "月日",
+          "explain": "月日。这一说法成立。"
+        },
+        {
+          "id": "C",
+          "text": "动变",
+          "explain": "动变。这一说法成立。"
+        },
+        {
+          "id": "D",
+          "text": "只看生肖",
+          "explain": "只看生肖。正确说法是：用神、月日、动变。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "应同时选取：用神、月日、动变。",
+      "chapter": "六爻综合判断",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l13"
+    },
+    {
+      "id": "exam-s6-liuyao-q12",
+      "type": "single",
+      "question": "我克者为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "妻财",
+          "explain": "妻财。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "官鬼",
+          "explain": "官鬼。正确说法是：妻财。"
+        },
+        {
+          "id": "C",
+          "text": "父母",
+          "explain": "父母。正确说法是：妻财。"
+        },
+        {
+          "id": "D",
+          "text": "子孙",
+          "explain": "子孙。正确说法是：妻财。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "妻财。这一说法成立。",
+      "chapter": "六亲体系",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l05"
+    },
+    {
+      "id": "exam-s6-liuyao-q13",
+      "type": "single",
+      "question": "克我者为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "官鬼",
+          "explain": "官鬼。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "妻财",
+          "explain": "妻财。正确说法是：官鬼。"
+        },
+        {
+          "id": "C",
+          "text": "兄弟",
+          "explain": "兄弟。正确说法是：官鬼。"
+        },
+        {
+          "id": "D",
+          "text": "父母",
+          "explain": "父母。正确说法是：官鬼。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "官鬼。这一说法成立。",
+      "chapter": "六亲体系",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l05"
+    },
+    {
+      "id": "exam-s6-liuyao-q14",
+      "type": "judge",
+      "question": "六爻与梅花可以共用世应和体用而不加区分。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "六爻预测的基本原理",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l01"
+    },
+    {
+      "id": "exam-s6-liuyao-q15",
+      "type": "single",
+      "question": "月建是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "当月地支",
+          "explain": "当月地支。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主。正确说法是：当月地支。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦。正确说法是：当月地支。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫。正确说法是：当月地支。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "当月地支。这一说法成立。",
+      "chapter": "月建与日辰",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l09"
+    },
+    {
+      "id": "exam-s6-liuyao-q16",
+      "type": "single",
+      "question": "坤卦纳甲通行是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乙癸",
+          "explain": "乙癸。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "甲壬",
+          "explain": "甲壬。正确说法是：乙癸。"
+        },
+        {
+          "id": "C",
+          "text": "丙",
+          "explain": "丙。正确说法是：乙癸。"
+        },
+        {
+          "id": "D",
+          "text": "丁",
+          "explain": "丁。正确说法是：乙癸。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乙癸。这一说法成立。",
+      "chapter": "纳甲基础",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l03"
+    },
+    {
+      "id": "exam-s6-liuyao-q17",
+      "type": "judge",
+      "question": "用神选择必须先明确所问之事。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "用神选择",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l08"
+    },
+    {
+      "id": "exam-s6-liuyao-q18",
+      "type": "single",
+      "question": "变爻由什么产生？",
+      "options": [
+        {
+          "id": "A",
+          "text": "动爻变化",
+          "explain": "动爻变化。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "日主变化",
+          "explain": "日主变化。正确说法是：动爻变化。"
+        },
+        {
+          "id": "C",
+          "text": "命宫变化",
+          "explain": "命宫变化。正确说法是：动爻变化。"
+        },
+        {
+          "id": "D",
+          "text": "年柱变化",
+          "explain": "年柱变化。正确说法是：动爻变化。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "动爻变化。这一说法成立。",
+      "chapter": "动爻与变爻",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l10"
+    },
+    {
+      "id": "exam-s6-liuyao-q19",
+      "type": "multiple",
+      "question": "起卦记录应包括？",
+      "options": [
+        {
+          "id": "A",
+          "text": "每次结果",
+          "explain": "每次结果。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "爻的顺序",
+          "explain": "爻的顺序。这一说法成立。"
+        },
+        {
+          "id": "C",
+          "text": "动爻标记",
+          "explain": "动爻标记。这一说法成立。"
+        },
+        {
+          "id": "D",
+          "text": "事后随意改卦",
+          "explain": "事后随意改卦。正确说法是：每次结果、爻的顺序、动爻标记。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "应同时选取：每次结果、爻的顺序、动爻标记。",
+      "chapter": "起卦方法",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l02"
+    },
+    {
+      "id": "exam-s6-liuyao-q20",
+      "type": "single",
+      "question": "同我者为？",
+      "options": [
+        {
+          "id": "A",
+          "text": "兄弟",
+          "explain": "兄弟。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "父母",
+          "explain": "父母。正确说法是：兄弟。"
+        },
+        {
+          "id": "C",
+          "text": "子孙",
+          "explain": "子孙。正确说法是：兄弟。"
+        },
+        {
+          "id": "D",
+          "text": "官鬼",
+          "explain": "官鬼。正确说法是：兄弟。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "兄弟。这一说法成立。",
+      "chapter": "六亲体系",
+      "difficulty": "medium",
+      "stageId": "s6",
+      "lessonId": "s6a-l05"
+    },
+    {
+      "id": "exam-s6-liuyao-n21",
+      "type": "single",
+      "question": "六亲的参照是什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "卦宫五行",
+          "explain": "六亲以卦宫五行为我，不是以日主为我。"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主是八字参照，不是六亲参照。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦是梅花概念。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫是紫微概念。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "六亲按卦宫五行推定",
+      "chapter": "六亲体系",
+      "lessonId": "s6a-l05",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n22",
+      "type": "judge",
+      "question": "月破与旬空是同一个术语。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "月破是月建所冲，旬空按日柱之旬，二者不同。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "两个术语的成立条件不同，不能混称。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "月破与旬空要分开",
+      "chapter": "旬空与月破",
+      "lessonId": "s6a-l11",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n23",
+      "type": "single",
+      "question": "问钱财时，通行常取哪一亲为用神？",
+      "options": [
+        {
+          "id": "A",
+          "text": "妻财",
+          "explain": "问钱财通行取妻财为用神。"
+        },
+        {
+          "id": "B",
+          "text": "父母",
+          "explain": "父母多用于文书、长辈一类问题。"
+        },
+        {
+          "id": "C",
+          "text": "官鬼",
+          "explain": "官鬼多用于功名、官府一类问题。"
+        },
+        {
+          "id": "D",
+          "text": "兄弟",
+          "explain": "兄弟不是问钱财的首选通行用神。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用神依所问而定",
+      "chapter": "用神选择",
+      "lessonId": "s6a-l08",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n24",
+      "type": "judge",
+      "question": "六神可以不看用神旺衰，单独决定一卦的结论。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "六神体系",
+      "lessonId": "s6a-l06",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n25",
+      "type": "single",
+      "question": "世爻通常代表什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "自己或问卦主体",
+          "explain": "这是世爻的通行含义。"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主不能成立。世爻代表主体"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦不能成立。世爻代表主体"
+        },
+        {
+          "id": "D",
+          "text": "年柱",
+          "explain": "年柱不能成立。世爻代表主体"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "世爻代表主体",
+      "chapter": "世爻与应爻",
+      "lessonId": "s6a-l07",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n26",
+      "type": "multiple",
+      "question": "六爻综合判断通常要检查哪些项目？",
+      "options": [
+        {
+          "id": "A",
+          "text": "用神",
+          "explain": "用神是判断中心。"
+        },
+        {
+          "id": "B",
+          "text": "月建与日辰",
+          "explain": "月建与日辰。综合判断要检查用神、月日和动变"
+        },
+        {
+          "id": "C",
+          "text": "动爻与变爻",
+          "explain": "动爻与变爻。综合判断要检查用神、月日和动变"
+        },
+        {
+          "id": "D",
+          "text": "只看生肖",
+          "explain": "生肖不是六爻综合判断的项目。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "综合判断要检查用神、月日和动变",
+      "chapter": "六爻综合判断",
+      "lessonId": "s6a-l13",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n27",
+      "type": "single",
+      "question": "通行纳甲中，震卦纳什么天干？",
+      "options": [
+        {
+          "id": "A",
+          "text": "庚",
+          "explain": "庚。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "甲",
+          "explain": "甲。正确说法是：庚。"
+        },
+        {
+          "id": "C",
+          "text": "戊",
+          "explain": "戊。正确说法是：庚。"
+        },
+        {
+          "id": "D",
+          "text": "丙",
+          "explain": "丙。正确说法是：庚。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "庚。这一说法成立。",
+      "chapter": "纳甲基础",
+      "lessonId": "s6a-l03",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n28",
+      "type": "judge",
+      "question": "铜钱起卦应当自上而下记录六爻。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "通行记录是自下而上，初爻在最下。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "应当自下而上记录，不能从上往下。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "起卦自下而上",
+      "chapter": "起卦方法",
+      "lessonId": "s6a-l02",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n29",
+      "type": "single",
+      "question": "变爻由什么产生？",
+      "options": [
+        {
+          "id": "A",
+          "text": "动爻变化",
+          "explain": "动爻变化。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "日主变化",
+          "explain": "日主变化。正确说法是：动爻变化。"
+        },
+        {
+          "id": "C",
+          "text": "体卦变化",
+          "explain": "体卦变化。正确说法是：动爻变化。"
+        },
+        {
+          "id": "D",
+          "text": "年柱变化",
+          "explain": "年柱变化。正确说法是：动爻变化。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "动爻变化。这一说法成立。",
+      "chapter": "动爻与变爻",
+      "lessonId": "s6a-l10",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n30",
+      "type": "single",
+      "question": "月建指什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "占卦当月的地支",
+          "explain": "月建是当月地支。"
+        },
+        {
+          "id": "B",
+          "text": "日主",
+          "explain": "日主是八字概念。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦是梅花概念。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫是紫微概念。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "月建是当月地支",
+      "chapter": "月建与日辰",
+      "lessonId": "s6a-l09",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n31",
+      "type": "judge",
+      "question": "用神选定以后，可以因为结果不理想而中途改换用神。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "用神依所问而定，不能因结果改换。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "问题不变时，不能中途改用神。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "用神不能随意改换",
+      "chapter": "用神选择",
+      "lessonId": "s6a-l08",
+      "stageId": "s6",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s6-liuyao-n32",
+      "type": "single",
+      "question": "装卦时，六亲依据什么推定？",
+      "options": [
+        {
+          "id": "A",
+          "text": "卦宫五行",
+          "explain": "卦宫五行。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "日主五行",
+          "explain": "日主五行。正确说法是：卦宫五行。"
+        },
+        {
+          "id": "C",
+          "text": "体卦五行",
+          "explain": "体卦五行。正确说法是：卦宫五行。"
+        },
+        {
+          "id": "D",
+          "text": "只看卦辞",
+          "explain": "只看卦辞。正确说法是：卦宫五行。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "卦宫五行。这一说法成立。",
+      "chapter": "装卦方法",
+      "lessonId": "s6a-l04",
+      "stageId": "s6",
+      "difficulty": "medium"
+    }
+  ]
+}

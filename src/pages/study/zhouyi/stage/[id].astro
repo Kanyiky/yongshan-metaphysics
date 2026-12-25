@@ -1,0 +1,67 @@
+---
+import ZhouyiLayout from "../../../../layouts/ZhouyiLayout.astro";
+import { stages, exams, getStage, PASS_SCORE } from "../../../../data/zhouyi/catalog.js";
+
+export function getStaticPaths() {
+  return stages.map((stage) => ({ params: { id: stage.id } }));
+}
+
+const stage = getStage(Astro.params.id);
+const stageExams = exams.filter((exam) => exam.stageId === stage.id);
+---
+<ZhouyiLayout title={`${stage.title} · 周易研习课`} current="catalog">
+  <section class="zhouyi-wrap" data-zhouyi-page="stage" data-stage-id={stage.id} data-lesson-count={stage.lessons.length}>
+    <p class="zhouyi-kicker">第{stage.number}阶段</p>
+    <h1 class="zhouyi-section-title" style="margin-top:0">{stage.title}</h1>
+    <p class="zhouyi-lead">{stage.goal}</p>
+
+    <div class="zhouyi-stats">
+      <div class="zhouyi-stat"><span>课程总数</span><strong>{stage.lessons.length}</strong></div>
+      <div class="zhouyi-stat"><span>已完成课程</span><strong data-stage-done>0</strong></div>
+      <div class="zhouyi-stat"><span>阶段完成百分比</span><strong data-stage-percent>0%</strong></div>
+      <div class="zhouyi-stat"><span>考试参考线</span><strong>{PASS_SCORE} 分</strong></div>
+    </div>
+
+    <div class="zhouyi-stats">
+      {stageExams.map((exam) => (
+        <div class="zhouyi-stat" data-exam-id={exam.id}>
+          <span>{exam.title}</span>
+          <strong data-exam-best>最高 —</strong>
+          <small class="zhouyi-meta" data-exam-latest>最近 —</small>
+        </div>
+      ))}
+    </div>
+
+    {stage.branches ? stage.branches.map((branch) => (
+      <div>
+        <h2 class="zhouyi-branch">{branch.title}</h2>
+        <div class="zhouyi-lesson-list">
+          {branch.lessons.map((lesson, index) => (
+            <a class="zhouyi-lesson-row" href={`/study/zhouyi/lesson/${lesson.id}/`} data-lesson-id={lesson.id}>
+              <span class="zhouyi-index">{String(index + 1).padStart(2, "0")}</span>
+              <span><strong>{lesson.title}</strong><small>全部开放，可直接阅读</small></span>
+              <span class="zhouyi-side" data-lesson-flag>未完成</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )) : (
+      <div class="zhouyi-lesson-list">
+        {stage.lessons.map((lesson, index) => (
+          <a class="zhouyi-lesson-row" href={`/study/zhouyi/lesson/${lesson.id}/`} data-lesson-id={lesson.id}>
+            <span class="zhouyi-index">{String(index + 1).padStart(2, "0")}</span>
+            <span><strong>{lesson.title}</strong><small>全部开放，可直接阅读</small></span>
+            <span class="zhouyi-side" data-lesson-flag>未完成</span>
+          </a>
+        ))}
+      </div>
+    )}
+
+    <div class="zhouyi-actions">
+      {stageExams.map((exam) => (
+        <a class="zhouyi-btn" href={`/study/zhouyi/exams/${exam.id}/`}>进入{exam.title}</a>
+      ))}
+      <a class="zhouyi-btn" href="/study/zhouyi/catalog/">返回目录</a>
+    </div>
+  </section>
+</ZhouyiLayout>

@@ -1,0 +1,1285 @@
+{
+  "id": "exam-s3",
+  "stageId": "s3",
+  "title": "第三阶段考试 · 天干地支与历法",
+  "drawCount": 30,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s3-q01",
+      "type": "single",
+      "question": "十天干顺序正确的是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "甲乙丙丁戊己庚辛壬癸",
+          "explain": "甲乙丙丁戊己庚辛壬癸"
+        },
+        {
+          "id": "B",
+          "text": "子丑寅卯",
+          "explain": "子丑寅卯。正确说法是：甲乙丙丁戊己庚辛壬癸。"
+        },
+        {
+          "id": "C",
+          "text": "甲子乙丑",
+          "explain": "甲子乙丑。正确说法是：甲乙丙丁戊己庚辛壬癸。"
+        },
+        {
+          "id": "D",
+          "text": "乾坤震巽",
+          "explain": "乾坤震巽。正确说法是：甲乙丙丁戊己庚辛壬癸。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "甲乙丙丁戊己庚辛壬癸",
+      "chapter": "十天干的由来",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l01"
+    },
+    {
+      "id": "exam-s3-q02",
+      "type": "single",
+      "question": "阴干是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乙丁己辛癸",
+          "explain": "乙丁己辛癸。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "甲丙戊庚壬",
+          "explain": "甲丙戊庚壬。正确说法是：乙丁己辛癸。"
+        },
+        {
+          "id": "C",
+          "text": "子寅辰",
+          "explain": "子寅辰。正确说法是：乙丁己辛癸。"
+        },
+        {
+          "id": "D",
+          "text": "寅卯",
+          "explain": "寅卯。正确说法是：乙丁己辛癸。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乙丁己辛癸。这一说法成立。",
+      "chapter": "十天干的阴阳属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l02"
+    },
+    {
+      "id": "exam-s3-q03",
+      "type": "single",
+      "question": "庚辛属？",
+      "options": [
+        {
+          "id": "A",
+          "text": "金",
+          "explain": "金。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "木",
+          "explain": "木。正确说法是：金。"
+        },
+        {
+          "id": "C",
+          "text": "火",
+          "explain": "火。正确说法是：金。"
+        },
+        {
+          "id": "D",
+          "text": "水",
+          "explain": "水。正确说法是：金。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金。这一说法成立。",
+      "chapter": "十天干的五行属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l03"
+    },
+    {
+      "id": "exam-s3-q04",
+      "type": "single",
+      "question": "十二支顺序开头是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "子丑寅卯",
+          "explain": "子丑寅卯。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "甲乙丙丁",
+          "explain": "甲乙丙丁。正确说法是：子丑寅卯。"
+        },
+        {
+          "id": "C",
+          "text": "寅子丑卯",
+          "explain": "寅子丑卯。正确说法是：子丑寅卯。"
+        },
+        {
+          "id": "D",
+          "text": "亥子丑寅",
+          "explain": "亥子丑寅。正确说法是：子丑寅卯。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "子丑寅卯。这一说法成立。",
+      "chapter": "十二地支的基本概念",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l04"
+    },
+    {
+      "id": "exam-s3-q05",
+      "type": "single",
+      "question": "阳支是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "子寅辰午申戌",
+          "explain": "子寅辰午申戌"
+        },
+        {
+          "id": "B",
+          "text": "丑卯巳未酉亥",
+          "explain": "丑卯巳未酉亥。正确说法是：子寅辰午申戌。"
+        },
+        {
+          "id": "C",
+          "text": "甲丙戊",
+          "explain": "甲丙戊。正确说法是：子寅辰午申戌。"
+        },
+        {
+          "id": "D",
+          "text": "辰戌丑未",
+          "explain": "辰戌丑未。正确说法是：子寅辰午申戌。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "子寅辰午申戌",
+      "chapter": "十二地支的阴阳属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l05"
+    },
+    {
+      "id": "exam-s3-q06",
+      "type": "single",
+      "question": "申酉属？",
+      "options": [
+        {
+          "id": "A",
+          "text": "金",
+          "explain": "金。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "木",
+          "explain": "木。正确说法是：金。"
+        },
+        {
+          "id": "C",
+          "text": "火",
+          "explain": "火。正确说法是：金。"
+        },
+        {
+          "id": "D",
+          "text": "水",
+          "explain": "水。正确说法是：金。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金。这一说法成立。",
+      "chapter": "十二地支的五行属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l06"
+    },
+    {
+      "id": "exam-s3-q07",
+      "type": "judge",
+      "question": "六十甲子共六十组，不是一百二十组。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "六十甲子",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l07"
+    },
+    {
+      "id": "exam-s3-q08",
+      "type": "single",
+      "question": "卯藏干通常是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乙",
+          "explain": "乙。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "甲",
+          "explain": "甲。正确说法是：乙。"
+        },
+        {
+          "id": "C",
+          "text": "丙",
+          "explain": "丙。正确说法是：乙。"
+        },
+        {
+          "id": "D",
+          "text": "庚",
+          "explain": "庚。正确说法是：乙。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乙。这一说法成立。",
+      "chapter": "地支藏干",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l08"
+    },
+    {
+      "id": "exam-s3-q09",
+      "type": "single",
+      "question": "甲己合？",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确，这是五合之一",
+          "explain": "正确，这是五合之一"
+        },
+        {
+          "id": "B",
+          "text": "甲庚合",
+          "explain": "甲庚合。正确说法是：正确，这是五合之一。"
+        },
+        {
+          "id": "C",
+          "text": "甲乙合",
+          "explain": "甲乙合。正确说法是：正确，这是五合之一。"
+        },
+        {
+          "id": "D",
+          "text": "甲癸合",
+          "explain": "甲癸合。正确说法是：正确，这是五合之一。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "正确，这是五合之一",
+      "chapter": "天干五合",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l09"
+    },
+    {
+      "id": "exam-s3-q10",
+      "type": "single",
+      "question": "寅亥是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "六合",
+          "explain": "六合。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "六冲",
+          "explain": "六冲。正确说法是：六合。"
+        },
+        {
+          "id": "C",
+          "text": "三刑",
+          "explain": "三刑。正确说法是：六合。"
+        },
+        {
+          "id": "D",
+          "text": "自刑",
+          "explain": "自刑。正确说法是：六合。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "六合。这一说法成立。",
+      "chapter": "地支六合",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l10"
+    },
+    {
+      "id": "exam-s3-q11",
+      "type": "single",
+      "question": "亥卯未三合？",
+      "options": [
+        {
+          "id": "A",
+          "text": "木",
+          "explain": "木。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "火。正确说法是：木。"
+        },
+        {
+          "id": "C",
+          "text": "水",
+          "explain": "水。正确说法是：木。"
+        },
+        {
+          "id": "D",
+          "text": "金",
+          "explain": "金。正确说法是：木。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "木。这一说法成立。",
+      "chapter": "地支三合与三会",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l11"
+    },
+    {
+      "id": "exam-s3-q12",
+      "type": "single",
+      "question": "子午是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "冲",
+          "explain": "冲。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "合",
+          "explain": "合。正确说法是：冲。"
+        },
+        {
+          "id": "C",
+          "text": "害",
+          "explain": "害。正确说法是：冲。"
+        },
+        {
+          "id": "D",
+          "text": "三会",
+          "explain": "三会。正确说法是：冲。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "冲。这一说法成立。",
+      "chapter": "地支六冲",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l12"
+    },
+    {
+      "id": "exam-s3-q13",
+      "type": "single",
+      "question": "子未是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "害",
+          "explain": "害。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "冲",
+          "explain": "冲。正确说法是：害。"
+        },
+        {
+          "id": "C",
+          "text": "合",
+          "explain": "合。正确说法是：害。"
+        },
+        {
+          "id": "D",
+          "text": "三合",
+          "explain": "三合。正确说法是：害。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "害。这一说法成立。",
+      "chapter": "地支六害与六破",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l13"
+    },
+    {
+      "id": "exam-s3-q14",
+      "type": "single",
+      "question": "子卯是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "刑",
+          "explain": "刑。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "冲",
+          "explain": "冲。正确说法是：刑。"
+        },
+        {
+          "id": "C",
+          "text": "合",
+          "explain": "合。正确说法是：刑。"
+        },
+        {
+          "id": "D",
+          "text": "三会",
+          "explain": "三会。正确说法是：刑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "刑。这一说法成立。",
+      "chapter": "地支三刑",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l14"
+    },
+    {
+      "id": "exam-s3-q15",
+      "type": "single",
+      "question": "立春后八字月令通常进入？",
+      "options": [
+        {
+          "id": "A",
+          "text": "寅月",
+          "explain": "寅月。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "子月",
+          "explain": "子月。正确说法是：寅月。"
+        },
+        {
+          "id": "C",
+          "text": "卯月",
+          "explain": "卯月。正确说法是：寅月。"
+        },
+        {
+          "id": "D",
+          "text": "正月初一才换",
+          "explain": "正月初一才换。正确说法是：寅月。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "寅月。这一说法成立。",
+      "chapter": "十二时辰与二十四节气",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l15"
+    },
+    {
+      "id": "exam-s3-q16",
+      "type": "judge",
+      "question": "合化不一定成功，需要条件。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "天干五合",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l09"
+    },
+    {
+      "id": "exam-s3-q17",
+      "type": "single",
+      "question": "辰戌丑未属？",
+      "options": [
+        {
+          "id": "A",
+          "text": "土",
+          "explain": "土。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "木",
+          "explain": "木。正确说法是：土。"
+        },
+        {
+          "id": "C",
+          "text": "金",
+          "explain": "金。正确说法是：土。"
+        },
+        {
+          "id": "D",
+          "text": "水",
+          "explain": "水。正确说法是：土。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "土。这一说法成立。",
+      "chapter": "十二地支的五行属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l06"
+    },
+    {
+      "id": "exam-s3-q18",
+      "type": "single",
+      "question": "戊癸合？",
+      "options": [
+        {
+          "id": "A",
+          "text": "是",
+          "explain": "是。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "不是",
+          "explain": "不是。正确说法是：是。"
+        },
+        {
+          "id": "C",
+          "text": "戊己合",
+          "explain": "戊己合。正确说法是：是。"
+        },
+        {
+          "id": "D",
+          "text": "戊庚合",
+          "explain": "戊庚合。正确说法是：是。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "是。这一说法成立。",
+      "chapter": "天干五合",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l09"
+    },
+    {
+      "id": "exam-s3-q19",
+      "type": "single",
+      "question": "巳酉丑三合？",
+      "options": [
+        {
+          "id": "A",
+          "text": "金",
+          "explain": "金。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "水",
+          "explain": "水。正确说法是：金。"
+        },
+        {
+          "id": "C",
+          "text": "木",
+          "explain": "木。正确说法是：金。"
+        },
+        {
+          "id": "D",
+          "text": "火",
+          "explain": "火。正确说法是：金。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金。这一说法成立。",
+      "chapter": "地支三合与三会",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l11"
+    },
+    {
+      "id": "exam-s3-q20",
+      "type": "single",
+      "question": "卯酉是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "冲",
+          "explain": "冲。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "合",
+          "explain": "合。正确说法是：冲。"
+        },
+        {
+          "id": "C",
+          "text": "害",
+          "explain": "害。正确说法是：冲。"
+        },
+        {
+          "id": "D",
+          "text": "三会",
+          "explain": "三会。正确说法是：冲。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "冲。这一说法成立。",
+      "chapter": "地支六冲",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l12"
+    },
+    {
+      "id": "exam-s3-q21",
+      "type": "multiple",
+      "question": "下列哪些正确？",
+      "options": [
+        {
+          "id": "A",
+          "text": "甲为阳干",
+          "explain": "甲为阳干。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "子为阳支",
+          "explain": "子为阳支。这一说法成立。"
+        },
+        {
+          "id": "C",
+          "text": "己为阳干",
+          "explain": "己为阳干。正确说法是：甲为阳干、子为阳支、午为阳支。"
+        },
+        {
+          "id": "D",
+          "text": "午为阳支",
+          "explain": "午为阳支。这一说法成立。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "应同时选取：甲为阳干、子为阳支、午为阳支。",
+      "chapter": "十天干的阴阳属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l02"
+    },
+    {
+      "id": "exam-s3-q22",
+      "type": "judge",
+      "question": "地支藏干可以直接当作梅花易数体用规则。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "地支藏干",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l08"
+    },
+    {
+      "id": "exam-s3-q23",
+      "type": "single",
+      "question": "寅卯辰是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "三会木",
+          "explain": "三会木。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "三合木",
+          "explain": "三合木。正确说法是：三会木。"
+        },
+        {
+          "id": "C",
+          "text": "三合水",
+          "explain": "三合水。正确说法是：三会木。"
+        },
+        {
+          "id": "D",
+          "text": "六冲",
+          "explain": "六冲。正确说法是：三会木。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "三会木。这一说法成立。",
+      "chapter": "地支三合与三会",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l11"
+    },
+    {
+      "id": "exam-s3-q24",
+      "type": "single",
+      "question": "午时是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "11-13时",
+          "explain": "11-13时"
+        },
+        {
+          "id": "B",
+          "text": "23-1时",
+          "explain": "23-1时。正确说法是：11-13时。"
+        },
+        {
+          "id": "C",
+          "text": "1-3时",
+          "explain": "1-3时。正确说法是：11-13时。"
+        },
+        {
+          "id": "D",
+          "text": "15-17时",
+          "explain": "15-17时。正确说法是：11-13时。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "11-13时",
+      "chapter": "十二时辰与二十四节气",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l15"
+    },
+    {
+      "id": "exam-s3-q25",
+      "type": "single",
+      "question": "乙庚合化通行说化？",
+      "options": [
+        {
+          "id": "A",
+          "text": "金",
+          "explain": "金。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "木",
+          "explain": "木。正确说法是：金。"
+        },
+        {
+          "id": "C",
+          "text": "水",
+          "explain": "水。正确说法是：金。"
+        },
+        {
+          "id": "D",
+          "text": "火",
+          "explain": "火。正确说法是：金。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "金。这一说法成立。",
+      "chapter": "天干五合",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l09"
+    },
+    {
+      "id": "exam-s3-q26",
+      "type": "judge",
+      "question": "巳与己是同一个符号。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "十二地支的基本概念",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l04"
+    },
+    {
+      "id": "exam-s3-q27",
+      "type": "single",
+      "question": "丑未是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "冲",
+          "explain": "冲。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "合",
+          "explain": "合。正确说法是：冲。"
+        },
+        {
+          "id": "C",
+          "text": "害",
+          "explain": "害。正确说法是：冲。"
+        },
+        {
+          "id": "D",
+          "text": "三合",
+          "explain": "三合。正确说法是：冲。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "冲。这一说法成立。",
+      "chapter": "地支六冲",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l12"
+    },
+    {
+      "id": "exam-s3-q28",
+      "type": "single",
+      "question": "寅的本气通常是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "甲",
+          "explain": "甲。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "乙",
+          "explain": "乙。正确说法是：甲。"
+        },
+        {
+          "id": "C",
+          "text": "丙",
+          "explain": "丙。正确说法是：甲。"
+        },
+        {
+          "id": "D",
+          "text": "戊",
+          "explain": "戊。正确说法是：甲。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "甲。这一说法成立。",
+      "chapter": "地支藏干",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l08"
+    },
+    {
+      "id": "exam-s3-q29",
+      "type": "multiple",
+      "question": "八字历法界限哪些正确？",
+      "options": [
+        {
+          "id": "A",
+          "text": "年柱通常以立春为界",
+          "explain": "年柱通常以立春为界"
+        },
+        {
+          "id": "B",
+          "text": "月柱通常以节为界",
+          "explain": "月柱通常以节为界"
+        },
+        {
+          "id": "C",
+          "text": "一律按公历元旦换年",
+          "explain": "一律按公历元旦换年。正确说法是：年柱通常以立春为界、月柱通常以节为界、惊蛰后为卯月。"
+        },
+        {
+          "id": "D",
+          "text": "惊蛰后为卯月",
+          "explain": "惊蛰后为卯月"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "应同时选取：年柱通常以立春为界、月柱通常以节为界、惊蛰后为卯月。",
+      "chapter": "十二时辰与二十四节气",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l15"
+    },
+    {
+      "id": "exam-s3-q30",
+      "type": "single",
+      "question": "辰辰相见属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "自刑",
+          "explain": "自刑。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "六合",
+          "explain": "六合。正确说法是：自刑。"
+        },
+        {
+          "id": "C",
+          "text": "六冲",
+          "explain": "六冲。正确说法是：自刑。"
+        },
+        {
+          "id": "D",
+          "text": "三会",
+          "explain": "三会。正确说法是：自刑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "自刑。这一说法成立。",
+      "chapter": "地支三刑",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l14"
+    },
+    {
+      "id": "exam-s3-q31",
+      "type": "single",
+      "question": "丙辛合化通行说化？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "水。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "火。正确说法是：水。"
+        },
+        {
+          "id": "C",
+          "text": "金",
+          "explain": "金。正确说法是：水。"
+        },
+        {
+          "id": "D",
+          "text": "土",
+          "explain": "土。正确说法是：水。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "水。这一说法成立。",
+      "chapter": "天干五合",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l09"
+    },
+    {
+      "id": "exam-s3-q32",
+      "type": "judge",
+      "question": "见冲见刑就可以不看其他条件直接下最终结论。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "地支六冲",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l12"
+    },
+    {
+      "id": "exam-s3-q33",
+      "type": "single",
+      "question": "亥子属？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "水。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "火。正确说法是：水。"
+        },
+        {
+          "id": "C",
+          "text": "木",
+          "explain": "木。正确说法是：水。"
+        },
+        {
+          "id": "D",
+          "text": "金",
+          "explain": "金。正确说法是：水。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "水。这一说法成立。",
+      "chapter": "十二地支的五行属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l06"
+    },
+    {
+      "id": "exam-s3-q34",
+      "type": "single",
+      "question": "甲子之后是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乙丑",
+          "explain": "乙丑。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "乙子",
+          "explain": "乙子。正确说法是：乙丑。"
+        },
+        {
+          "id": "C",
+          "text": "甲丑",
+          "explain": "甲丑。正确说法是：乙丑。"
+        },
+        {
+          "id": "D",
+          "text": "丙寅",
+          "explain": "丙寅。正确说法是：乙丑。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "乙丑。这一说法成立。",
+      "chapter": "六十甲子",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l07"
+    },
+    {
+      "id": "exam-s3-q35",
+      "type": "multiple",
+      "question": "地支关系学习应做到？",
+      "options": [
+        {
+          "id": "A",
+          "text": "合冲刑害破分表记忆",
+          "explain": "合冲刑害破分表记忆"
+        },
+        {
+          "id": "B",
+          "text": "区分六破与六爻月破",
+          "explain": "区分六破与六爻月破"
+        },
+        {
+          "id": "C",
+          "text": "所有关系一律断凶",
+          "explain": "所有关系一律断凶。正确说法是：合冲刑害破分表记忆、区分六破与六爻月破、先记通行表再看流派差异。"
+        },
+        {
+          "id": "D",
+          "text": "先记通行表再看流派差异",
+          "explain": "先记通行表再看流派差异"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "应同时选取：合冲刑害破分表记忆、区分六破与六爻月破、先记通行表再看流派差异。",
+      "chapter": "地支六害与六破",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l13"
+    },
+    {
+      "id": "exam-s3-q36",
+      "type": "single",
+      "question": "壬癸属？",
+      "options": [
+        {
+          "id": "A",
+          "text": "水",
+          "explain": "水。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "火",
+          "explain": "火。正确说法是：水。"
+        },
+        {
+          "id": "C",
+          "text": "土",
+          "explain": "土。正确说法是：水。"
+        },
+        {
+          "id": "D",
+          "text": "金",
+          "explain": "金。正确说法是：水。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "水。这一说法成立。",
+      "chapter": "十天干的五行属性",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l03"
+    },
+    {
+      "id": "exam-s3-q37",
+      "type": "single",
+      "question": "子时通行划分是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "23时至1时",
+          "explain": "23时至1时"
+        },
+        {
+          "id": "B",
+          "text": "11时至13时",
+          "explain": "11时至13时。正确说法是：23时至1时。"
+        },
+        {
+          "id": "C",
+          "text": "1时至3时",
+          "explain": "1时至3时。正确说法是：23时至1时。"
+        },
+        {
+          "id": "D",
+          "text": "21时至23时",
+          "explain": "21时至23时。正确说法是：23时至1时。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "23时至1时",
+      "chapter": "十二时辰与二十四节气",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l15"
+    },
+    {
+      "id": "exam-s3-q38",
+      "type": "judge",
+      "question": "阳干配阳支、阴干配阴支，是六十甲子的结果之一。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "六十甲子",
+      "difficulty": "medium",
+      "stageId": "s3",
+      "lessonId": "s3-l07"
+    }
+  ]
+}

@@ -1,0 +1,1045 @@
+{
+  "id": "exam-s7",
+  "stageId": "s7",
+  "title": "第七阶段考试 · 传统经典研读",
+  "drawCount": 30,
+  "kind": "objective",
+  "questions": [
+    {
+      "id": "exam-s7-q01",
+      "type": "single",
+      "question": "《系辞》属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "传文",
+          "explain": "传文。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "卦辞",
+          "explain": "卦辞。正确说法是：传文。"
+        },
+        {
+          "id": "C",
+          "text": "六爻装卦口诀",
+          "explain": "六爻装卦口诀。正确说法是：传文。"
+        },
+        {
+          "id": "D",
+          "text": "八字排盘表",
+          "explain": "八字排盘表。正确说法是：传文。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "传文。这一说法成立。",
+      "chapter": "《系辞传》核心思想",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l02"
+    },
+    {
+      "id": "exam-s7-q02",
+      "type": "single",
+      "question": "《说卦》主要讨论？",
+      "options": [
+        {
+          "id": "A",
+          "text": "八卦取象",
+          "explain": "八卦取象。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "大运排法",
+          "explain": "大运排法。正确说法是：八卦取象。"
+        },
+        {
+          "id": "C",
+          "text": "紫微安星",
+          "explain": "紫微安星。正确说法是：八卦取象。"
+        },
+        {
+          "id": "D",
+          "text": "奇门值符",
+          "explain": "奇门值符。正确说法是：八卦取象。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "八卦取象。这一说法成立。",
+      "chapter": "《说卦传》与八卦取象",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l03"
+    },
+    {
+      "id": "exam-s7-q03",
+      "type": "judge",
+      "question": "卦辞、爻辞与注疏应当分开书写。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "经、传、注分层，是阅读经典的基本要求。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "这一判断成立，不能选错误。经、传、注分层，是阅读经典的基本要求。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "经、传、注分层，是阅读经典的基本要求",
+      "chapter": "经典原文与后世注解",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l13"
+    },
+    {
+      "id": "exam-s7-q04",
+      "type": "single",
+      "question": "《子平真诠》侧重？",
+      "options": [
+        {
+          "id": "A",
+          "text": "格局",
+          "explain": "格局。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "梅花体用",
+          "explain": "梅花体用。正确说法是：格局。"
+        },
+        {
+          "id": "C",
+          "text": "六爻世应",
+          "explain": "六爻世应。正确说法是：格局。"
+        },
+        {
+          "id": "D",
+          "text": "奇门八门",
+          "explain": "奇门八门。正确说法是：格局。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "格局。这一说法成立。",
+      "chapter": "《子平真诠》格局理论",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l08"
+    },
+    {
+      "id": "exam-s7-q05",
+      "type": "single",
+      "question": "《穷通宝鉴》侧重？",
+      "options": [
+        {
+          "id": "A",
+          "text": "调候",
+          "explain": "调候。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "六爻飞伏",
+          "explain": "六爻飞伏。正确说法是：调候。"
+        },
+        {
+          "id": "C",
+          "text": "梅花应期",
+          "explain": "梅花应期。正确说法是：调候。"
+        },
+        {
+          "id": "D",
+          "text": "紫微四化 only",
+          "explain": "紫微四化 only。正确说法是：调候。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "调候。这一说法成立。",
+      "chapter": "《穷通宝鉴》调候理论",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l07"
+    },
+    {
+      "id": "exam-s7-q06",
+      "type": "single",
+      "question": "《卜筮正宗》属于？",
+      "options": [
+        {
+          "id": "A",
+          "text": "六爻",
+          "explain": "六爻。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "八字唯一经典",
+          "explain": "八字唯一经典。正确说法是：六爻。"
+        },
+        {
+          "id": "C",
+          "text": "梅花",
+          "explain": "梅花。正确说法是：六爻。"
+        },
+        {
+          "id": "D",
+          "text": "奇门",
+          "explain": "奇门。正确说法是：六爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "六爻。这一说法成立。",
+      "chapter": "《卜筮正宗》六爻理论",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l09"
+    },
+    {
+      "id": "exam-s7-q07",
+      "type": "judge",
+      "question": "《滴天髓》传统题署不存在任何争议。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "《滴天髓》理论研读",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l06"
+    },
+    {
+      "id": "exam-s7-q08",
+      "type": "single",
+      "question": "读案例首先应看？",
+      "options": [
+        {
+          "id": "A",
+          "text": "原问题与规则",
+          "explain": "原问题与规则"
+        },
+        {
+          "id": "B",
+          "text": "只看最终吉凶",
+          "explain": "只看最终吉凶。正确说法是：原问题与规则。"
+        },
+        {
+          "id": "C",
+          "text": "改写原条件",
+          "explain": "改写原条件。正确说法是：原问题与规则。"
+        },
+        {
+          "id": "D",
+          "text": "换成梅花体用",
+          "explain": "换成梅花体用。正确说法是：原问题与规则。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "原问题与规则",
+      "chapter": "《增删卜易》案例研读",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l10"
+    },
+    {
+      "id": "exam-s7-q09",
+      "type": "multiple",
+      "question": "文献阅读应分开？",
+      "options": [
+        {
+          "id": "A",
+          "text": "原文",
+          "explain": "原文。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "注解",
+          "explain": "注解。这一说法成立。"
+        },
+        {
+          "id": "C",
+          "text": "白话",
+          "explain": "白话。这一说法成立。"
+        },
+        {
+          "id": "D",
+          "text": "把注本当原文",
+          "explain": "把注本当原文。正确说法是：原文、注解、白话。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "应同时选取：原文、注解、白话。",
+      "chapter": "经典原文与后世注解",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l13"
+    },
+    {
+      "id": "exam-s7-q10",
+      "type": "single",
+      "question": "比较经典差异时应？",
+      "options": [
+        {
+          "id": "A",
+          "text": "分别陈述",
+          "explain": "分别陈述。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "强行统一",
+          "explain": "强行统一。正确说法是：分别陈述。"
+        },
+        {
+          "id": "C",
+          "text": "取消文本",
+          "explain": "取消文本。正确说法是：分别陈述。"
+        },
+        {
+          "id": "D",
+          "text": "只背口诀",
+          "explain": "只背口诀。正确说法是：分别陈述。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "分别陈述。这一说法成立。",
+      "chapter": "不同经典的理论差异",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l11"
+    },
+    {
+      "id": "exam-s7-q11",
+      "type": "judge",
+      "question": "不确定的历史信息可以编造具体年代。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "传统术数的历史发展",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l14"
+    },
+    {
+      "id": "exam-s7-q12",
+      "type": "single",
+      "question": "流派边界的作用是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "保证推理可复核",
+          "explain": "保证推理可复核"
+        },
+        {
+          "id": "B",
+          "text": "贬低其他流派",
+          "explain": "贬低其他流派。正确说法是：保证推理可复核。"
+        },
+        {
+          "id": "C",
+          "text": "取消基础",
+          "explain": "取消基础。正确说法是：保证推理可复核。"
+        },
+        {
+          "id": "D",
+          "text": "锁课",
+          "explain": "锁课。正确说法是：保证推理可复核。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "保证推理可复核",
+      "chapter": "不同流派的理论边界",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l15"
+    },
+    {
+      "id": "exam-s7-q13",
+      "type": "single",
+      "question": "经文研读第一步是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "读原文",
+          "explain": "读原文。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "先看网络口诀",
+          "explain": "先看网络口诀。正确说法是：读原文。"
+        },
+        {
+          "id": "C",
+          "text": "先自动排盘",
+          "explain": "先自动排盘。正确说法是：读原文。"
+        },
+        {
+          "id": "D",
+          "text": "先改写卦辞",
+          "explain": "先改写卦辞。正确说法是：读原文。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "读原文。这一说法成立。",
+      "chapter": "《周易》经文研读",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l01"
+    },
+    {
+      "id": "exam-s7-q14",
+      "type": "judge",
+      "question": "《渊海子平》属于命理文献。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实一致。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实不符。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "题中的说法成立。",
+      "chapter": "《渊海子平》命理理论",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l04"
+    },
+    {
+      "id": "exam-s7-q15",
+      "type": "single",
+      "question": "《三命通会》的性质更接近？",
+      "options": [
+        {
+          "id": "A",
+          "text": "汇编",
+          "explain": "汇编。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "单篇卦辞",
+          "explain": "单篇卦辞。正确说法是：汇编。"
+        },
+        {
+          "id": "C",
+          "text": "梅花起卦表",
+          "explain": "梅花起卦表。正确说法是：汇编。"
+        },
+        {
+          "id": "D",
+          "text": "奇门局盘 only",
+          "explain": "奇门局盘 only。正确说法是：汇编。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "汇编。这一说法成立。",
+      "chapter": "《三命通会》命理体系",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l05"
+    },
+    {
+      "id": "exam-s7-q16",
+      "type": "multiple",
+      "question": "综合理解要求？",
+      "options": [
+        {
+          "id": "A",
+          "text": "先分清差异",
+          "explain": "先分清差异。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "再对照共同问题",
+          "explain": "再对照共同问题"
+        },
+        {
+          "id": "C",
+          "text": "取消体系边界",
+          "explain": "取消体系边界。正确说法是：先分清差异、再对照共同问题、回到文本。"
+        },
+        {
+          "id": "D",
+          "text": "回到文本",
+          "explain": "回到文本。这一说法成立。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "D"
+      ],
+      "explanation": "应同时选取：先分清差异、再对照共同问题、回到文本。",
+      "chapter": "经典理论综合理解",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l16"
+    },
+    {
+      "id": "exam-s7-q17",
+      "type": "single",
+      "question": "引用加引号的前提是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "能指出层次与出处",
+          "explain": "能指出层次与出处"
+        },
+        {
+          "id": "B",
+          "text": "听起来像古文",
+          "explain": "听起来像古文。正确说法是：能指出层次与出处。"
+        },
+        {
+          "id": "C",
+          "text": "网络反复转载",
+          "explain": "网络反复转载。正确说法是：能指出层次与出处。"
+        },
+        {
+          "id": "D",
+          "text": "自己觉得像",
+          "explain": "自己觉得像。正确说法是：能指出层次与出处。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "能指出层次与出处",
+      "chapter": "经典原文与后世注解",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l13"
+    },
+    {
+      "id": "exam-s7-q18",
+      "type": "judge",
+      "question": "教学案例应当标明是教学假设，不能冒充古籍原例。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "没有可靠原文时，案例只能作为教学示范。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "这一判断成立，不能选错误。没有可靠原文时，案例只能作为教学示范。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "没有可靠原文时，案例只能作为教学示范",
+      "chapter": "古代命理案例分析",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l12"
+    },
+    {
+      "id": "exam-s7-q19",
+      "type": "single",
+      "question": "《增删卜易》案例研读课若无可靠原文应？",
+      "options": [
+        {
+          "id": "A",
+          "text": "只讲方法并用教学卦",
+          "explain": "只讲方法并用教学卦"
+        },
+        {
+          "id": "B",
+          "text": "编造原文",
+          "explain": "编造原文。正确说法是：只讲方法并用教学卦。"
+        },
+        {
+          "id": "C",
+          "text": "改用八字口诀",
+          "explain": "改用八字口诀。正确说法是：只讲方法并用教学卦。"
+        },
+        {
+          "id": "D",
+          "text": "跳过全部六爻",
+          "explain": "跳过全部六爻。正确说法是：只讲方法并用教学卦。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "只讲方法并用教学卦",
+      "chapter": "《增删卜易》案例研读",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l10"
+    },
+    {
+      "id": "exam-s7-q20",
+      "type": "single",
+      "question": "本阶段对科学定论的态度是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "传统理论学习，非科学定论",
+          "explain": "传统理论学习，非科学定论"
+        },
+        {
+          "id": "B",
+          "text": "已经科学证明",
+          "explain": "已经科学证明。正确说法是：传统理论学习，非科学定论。"
+        },
+        {
+          "id": "C",
+          "text": "可以替代医学",
+          "explain": "可以替代医学。正确说法是：传统理论学习，非科学定论。"
+        },
+        {
+          "id": "D",
+          "text": "考试锁课",
+          "explain": "考试锁课。正确说法是：传统理论学习，非科学定论。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "传统理论学习，非科学定论",
+      "chapter": "经典理论综合理解",
+      "difficulty": "medium",
+      "stageId": "s7",
+      "lessonId": "s7-l16"
+    },
+    {
+      "id": "exam-s7-n21",
+      "type": "single",
+      "question": "《子平真诠》主张八字用神专求什么？",
+      "options": [
+        {
+          "id": "A",
+          "text": "月令",
+          "explain": "原文说八字用神专求月令。"
+        },
+        {
+          "id": "B",
+          "text": "世爻",
+          "explain": "世爻不能成立。用神专求月令"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦不能成立。用神专求月令"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫不能成立。用神专求月令"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "用神专求月令",
+      "chapter": "《子平真诠》格局理论",
+      "lessonId": "s7-l08",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n22",
+      "type": "judge",
+      "question": "任铁樵对《滴天髓》的解释可以不加说明地写成《滴天髓》原文。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "任铁樵的文字是后世注解，必须标明。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "注解不能冒充原文。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "注解与原文分开",
+      "chapter": "《滴天髓》理论研读",
+      "lessonId": "s7-l06",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n23",
+      "type": "single",
+      "question": "《穷通宝鉴》最突出的思路是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "调候",
+          "explain": "调候。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "六爻世应",
+          "explain": "六爻世应。正确说法是：调候。"
+        },
+        {
+          "id": "C",
+          "text": "梅花体用",
+          "explain": "梅花体用。正确说法是：调候。"
+        },
+        {
+          "id": "D",
+          "text": "紫微安星",
+          "explain": "紫微安星。正确说法是：调候。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "调候。这一说法成立。",
+      "chapter": "《穷通宝鉴》调候理论",
+      "lessonId": "s7-l07",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n24",
+      "type": "single",
+      "question": "《卜筮正宗》主要属于哪一套方法？",
+      "options": [
+        {
+          "id": "A",
+          "text": "六爻",
+          "explain": "六爻。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "八字格局",
+          "explain": "八字格局。正确说法是：六爻。"
+        },
+        {
+          "id": "C",
+          "text": "梅花体用",
+          "explain": "梅花体用。正确说法是：六爻。"
+        },
+        {
+          "id": "D",
+          "text": "奇门九宫",
+          "explain": "奇门九宫。正确说法是：六爻。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "六爻。这一说法成立。",
+      "chapter": "《卜筮正宗》六爻理论",
+      "lessonId": "s7-l09",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n25",
+      "type": "judge",
+      "question": "没有可靠原文时，可以编造《增删卜易》的案例原文。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "正确。这一判断与题中事实不符。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "错误。这一判断与题中事实一致。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "explanation": "题中的说法不成立。",
+      "chapter": "《增删卜易》案例研读",
+      "lessonId": "s7-l10",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n26",
+      "type": "single",
+      "question": "“一阴一阳之谓道”出自？",
+      "options": [
+        {
+          "id": "A",
+          "text": "《周易·系辞上》",
+          "explain": "《周易·系辞上》"
+        },
+        {
+          "id": "B",
+          "text": "乾卦卦辞",
+          "explain": "乾卦卦辞。正确说法是：《周易·系辞上》。"
+        },
+        {
+          "id": "C",
+          "text": "《滴天髓》开篇",
+          "explain": "《滴天髓》开篇。正确说法是：《周易·系辞上》。"
+        },
+        {
+          "id": "D",
+          "text": "《卜筮正宗》用神章",
+          "explain": "《卜筮正宗》用神章。正确说法是：《周易·系辞上》。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "《周易·系辞上》",
+      "chapter": "《系辞传》核心思想",
+      "lessonId": "s7-l02",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n27",
+      "type": "multiple",
+      "question": "阅读经典时应当分开的层次包括哪些？",
+      "options": [
+        {
+          "id": "A",
+          "text": "原文",
+          "explain": "原文。原文、注解、白话分层"
+        },
+        {
+          "id": "B",
+          "text": "后世注解",
+          "explain": "后世注解。原文、注解、白话分层"
+        },
+        {
+          "id": "C",
+          "text": "白话解释",
+          "explain": "白话与原文分开。"
+        },
+        {
+          "id": "D",
+          "text": "把注疏直接写成原文",
+          "explain": "这是应当避免的做法。"
+        }
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "原文、注解、白话分层",
+      "chapter": "经典原文与后世注解",
+      "lessonId": "s7-l13",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n28",
+      "type": "judge",
+      "question": "《子平真诠》重月令格局，《穷通宝鉴》重调候，两书侧重不同。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "两书可以对照，但不能写成完全相同。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "这一判断成立，不能选错误。两书可以对照，但不能写成完全相同。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "两书可以对照，但不能写成完全相同",
+      "chapter": "不同经典的理论差异",
+      "lessonId": "s7-l11",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n29",
+      "type": "single",
+      "question": "《说卦传》中乾的基本象是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "天",
+          "explain": "天。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "地",
+          "explain": "地。正确说法是：天。"
+        },
+        {
+          "id": "C",
+          "text": "水",
+          "explain": "水。正确说法是：天。"
+        },
+        {
+          "id": "D",
+          "text": "火",
+          "explain": "火。正确说法是：天。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "天。这一说法成立。",
+      "chapter": "《说卦传》与八卦取象",
+      "lessonId": "s7-l03",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n30",
+      "type": "single",
+      "question": "《渊海子平》论命通常以什么为主？",
+      "options": [
+        {
+          "id": "A",
+          "text": "日干",
+          "explain": "日干。这一说法成立。"
+        },
+        {
+          "id": "B",
+          "text": "世爻",
+          "explain": "世爻。正确说法是：日干。"
+        },
+        {
+          "id": "C",
+          "text": "体卦",
+          "explain": "体卦。正确说法是：日干。"
+        },
+        {
+          "id": "D",
+          "text": "命宫",
+          "explain": "命宫。正确说法是：日干。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "日干。这一说法成立。",
+      "chapter": "《渊海子平》命理理论",
+      "lessonId": "s7-l04",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n31",
+      "type": "judge",
+      "question": "综合理解经典之前，应当先分清各书差异。",
+      "options": [
+        {
+          "id": "A",
+          "text": "正确",
+          "explain": "综合不是取消各书边界。"
+        },
+        {
+          "id": "B",
+          "text": "错误",
+          "explain": "这一判断成立，不能选错误。综合不是取消各书边界。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "综合不是取消各书边界",
+      "chapter": "经典理论综合理解",
+      "lessonId": "s7-l16",
+      "stageId": "s7",
+      "difficulty": "medium"
+    },
+    {
+      "id": "exam-s7-n32",
+      "type": "single",
+      "question": "乾卦卦辞是？",
+      "options": [
+        {
+          "id": "A",
+          "text": "乾：元亨利贞",
+          "explain": "乾：元亨利贞。卦辞与爻辞、传文分开"
+        },
+        {
+          "id": "B",
+          "text": "潜龙勿用",
+          "explain": "潜龙勿用不能成立。卦辞与爻辞、传文分开"
+        },
+        {
+          "id": "C",
+          "text": "天行健",
+          "explain": "天行健不能成立。卦辞与爻辞、传文分开"
+        },
+        {
+          "id": "D",
+          "text": "一阴一阳之谓道",
+          "explain": "一阴一阳之谓道不能成立。卦辞与爻辞、传文分开"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "explanation": "卦辞与爻辞、传文分开",
+      "chapter": "《周易》经文研读",
+      "lessonId": "s7-l01",
+      "stageId": "s7",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+import ZhouyiLayout from "../../../layouts/ZhouyiLayout.astro";
+import { stages } from "../../../data/zhouyi/catalog.js";
+---
+<ZhouyiLayout title="八阶段课程目录 · 周易研习课" current="catalog">
+  <section class="zhouyi-wrap" data-zhouyi-page="catalog">
+    <p class="zhouyi-kicker">CURRICULUM</p>
+    <h1 class="zhouyi-section-title" style="margin-top:0">八阶段课程目录</h1>
+    <p class="zhouyi-lead">全部课程自始开放。完成标记与考试成绩分开保存。</p>
+    {stages.map((stage) => (
+      <section>
+        <h2 class="zhouyi-section-title"><a href={`/study/zhouyi/stage/${stage.id}/`}>{stage.number}　{stage.title}</a></h2>
+        {stage.branches ? stage.branches.map((branch) => (
+          <div>
+            <h3 class="zhouyi-branch">{branch.title}</h3>
+            <div class="zhouyi-lesson-list">
+              {branch.lessons.map((lesson, index) => (
+                <a class="zhouyi-lesson-row" href={`/study/zhouyi/lesson/${lesson.id}/`} data-lesson-id={lesson.id}>
+                  <span class="zhouyi-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span><strong>{lesson.title}</strong><small>{stage.title} · {branch.title}</small></span>
+                  <span class="zhouyi-side" data-lesson-flag>未完成</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )) : (
+          <div class="zhouyi-lesson-list">
+            {stage.lessons.map((lesson, index) => (
+              <a class="zhouyi-lesson-row" href={`/study/zhouyi/lesson/${lesson.id}/`} data-lesson-id={lesson.id}>
+                <span class="zhouyi-index">{String(index + 1).padStart(2, "0")}</span>
+                <span><strong>{lesson.title}</strong><small>{stage.title}</small></span>
+                <span class="zhouyi-side" data-lesson-flag>未完成</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    ))}
+  </section>
+</ZhouyiLayout>

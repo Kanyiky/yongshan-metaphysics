@@ -1,0 +1,23 @@
+---
+import ZhouyiLayout from "../../../../layouts/ZhouyiLayout.astro";
+import { exams, PASS_SCORE } from "../../../../data/zhouyi/catalog.js";
+---
+<ZhouyiLayout title="考试中心 · 周易研习课" current="exams">
+  <section class="zhouyi-wrap" data-zhouyi-page="exams">
+    <p class="zhouyi-kicker">EXAM CENTER</p>
+    <h1 class="zhouyi-section-title" style="margin-top:0">考试中心</h1>
+    <p class="zhouyi-lead">所有考试均可自由进入，不限制补考次数。每次随机抽题且同一次考试不重复。{PASS_SCORE} 分仅作为学习评价参考，不影响任何课程访问。第六阶段六爻与梅花易数使用两套独立题库。</p>
+    <div class="zhouyi-plain-list">
+      {exams.map((exam) => (
+        <a class="zhouyi-plain-row" href={`/study/zhouyi/exams/${exam.id}/`} data-exam-id={exam.id}>
+          <span class="zhouyi-index">{exam.kind === "subjective" ? "推演" : "考试"}</span>
+          <span>
+            <strong>{exam.title}</strong>
+            <small>{exam.kind === "subjective" ? "主观推演 · 提交后显示评分维度与参考分析" : `随机抽取 ${exam.drawCount} 题 · 提交后显示答案与解析`}</small>
+          </span>
+          <span class="zhouyi-side" data-exam-score>尚未考试</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</ZhouyiLayout>
