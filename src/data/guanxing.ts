@@ -1,10 +1,10 @@
 export type GuanxingIcon =
-  | "hexagram"
-  | "plum"
-  | "numbers"
-  | "luopan"
-  | "mansions"
-  | "armillary";
+  | "bazi"
+  | "liuyao"
+  | "meihua"
+  | "ziwei"
+  | "qimen"
+  | "xiaoliuren";
 
 export type GuanxingEntry = {
   slug: string;
@@ -17,40 +17,40 @@ export const GUANXING_SCROLL_KEY = "guanxing-scroll-y";
 
 export const guanxingEntries: GuanxingEntry[] = [
   {
-    slug: "yi",
-    name: "术数入口 · 壹",
-    summary: "循卦爻，观阴阳消长",
-    icon: "hexagram"
+    slug: "bazi",
+    name: "八字命理",
+    summary: "四柱排盘 · 五行生克",
+    icon: "bazi"
   },
   {
-    slug: "er",
-    name: "术数入口 · 贰",
-    summary: "取时象，察体用生克",
-    icon: "plum"
+    slug: "liuyao",
+    name: "六爻测算",
+    summary: "六爻起卦 · 卦象推演",
+    icon: "liuyao"
   },
   {
-    slug: "san",
-    name: "术数入口 · 叁",
-    summary: "以数入象，推演变化",
-    icon: "numbers"
+    slug: "meihua",
+    name: "梅花易数",
+    summary: "象数起卦 · 体用推演",
+    icon: "meihua"
   },
   {
-    slug: "si",
-    name: "术数入口 · 肆",
-    summary: "按方位，辨天时地利",
-    icon: "luopan"
+    slug: "ziwei",
+    name: "紫微斗数",
+    summary: "星曜排盘 · 十二宫位",
+    icon: "ziwei"
   },
   {
-    slug: "wu",
-    name: "术数入口 · 伍",
-    summary: "观星宿，察气运流转",
-    icon: "mansions"
+    slug: "qimen",
+    name: "奇门遁甲",
+    summary: "九宫排局 · 时空推演",
+    icon: "qimen"
   },
   {
-    slug: "liu",
-    name: "术数入口 · 陆",
-    summary: "合天地之数，探命理",
-    icon: "armillary"
+    slug: "xiaoliuren",
+    name: "小六壬",
+    summary: "六宫起课 · 六神推断",
+    icon: "xiaoliuren"
   }
 ];
 
