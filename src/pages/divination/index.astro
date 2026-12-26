@@ -1,27 +1,48 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";
-const methods = [
-  ["01", "周易六爻", "SIX YAO", "铜钱起卦、六爻排盘、本卦、变卦与爻辞。"],
-  ["02", "梅花易数", "MEI HUA", "时间起卦、数字起卦、体用关系与卦象分析。"],
-  ["03", "数字起卦", "NUMBER DIVINATION", "依据明确取数规则生成卦象，展示完整计算过程。"]
-];
+import GuanxingLayout from "../../layouts/GuanxingLayout.astro";
+import GuanxingBrand from "../../components/guanxing/GuanxingBrand.astro";
+import GuanxingHero from "../../components/guanxing/GuanxingHero.astro";
+import GuanxingGrid from "../../components/guanxing/GuanxingGrid.astro";
+import GuanxingFooter from "../../components/guanxing/GuanxingFooter.astro";
+import { GUANXING_SCROLL_KEY } from "../../data/guanxing";
 ---
-<SiteLayout title="卦象推演 · 庸善文化">
-  <main class="inner-page">
-    <header class="inner-topbar">
-      <a class="inner-brand" href="/">庸善文化</a>
-      <nav class="inner-nav"><a href="/study/">诸术研修</a><a class="active" href="/divination/">卦象推演</a><a href="/library/">术数典籍</a></nav>
-    </header>
-    <section class="subpage-hero">
-      <p class="eyebrow">TRADITIONAL DIVINATION</p><h1>卦象推演</h1>
-      <p>以传统方法为基础，呈现起卦规则、卦象结构与经典解释。</p>
-      <span class="subpage-index">02 / DIVINATION TOOLS</span>
-    </section>
-    <section class="page-body">
-      <div class="content-heading"><span class="eyebrow">DIVINATION METHODS</span><h2>选择起卦方式</h2></div>
-      <div class="path-list">{methods.map(method => (
-        <article class="path-row"><span class="path-index">{method[0]}</span><div class="path-info"><small>{method[2]}</small><h3>{method[1]}</h3><p>{method[3]}</p></div><span class="path-status">工具建设中</span></article>
-      ))}</div>
-    </section>
+<GuanxingLayout title="观星演命 · 庸善文化">
+  <main class="gx-page">
+    <GuanxingBrand />
+    <GuanxingHero />
+    <GuanxingGrid />
+    <GuanxingFooter />
   </main>
-</SiteLayout>
+</GuanxingLayout>
+<script define:vars={{ scrollKey: GUANXING_SCROLL_KEY }}>
+  const saveScroll = () => {
+    sessionStorage.setItem(scrollKey, String(window.scrollY || window.pageYOffset || 0));
+  };
+
+  const restoreScroll = () => {
+    const stored = sessionStorage.getItem(scrollKey);
+    if (stored == null) return;
+    const top = Number(stored);
+    if (!Number.isFinite(top)) return;
+    window.scrollTo(0, top);
+  };
+
+  const restoreWhenReady = () => {
+    restoreScroll();
+    requestAnimationFrame(() => {
+      restoreScroll();
+      sessionStorage.removeItem(scrollKey);
+    });
+  };
+
+  if (document.readyState === "complete") {
+    restoreWhenReady();
+  } else {
+    window.addEventListener("load", restoreWhenReady, { once: true });
+  }
+  window.addEventListener("pageshow", restoreWhenReady);
+  window.addEventListener("pagehide", saveScroll);
+  document.querySelectorAll("[data-gx-entry]").forEach((link) => {
+    link.addEventListener("click", saveScroll);
+  });
+</script>
