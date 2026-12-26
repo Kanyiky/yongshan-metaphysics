@@ -1,0 +1,17 @@
+---
+import { guanxingEntries } from "../../data/guanxing";
+import GuanxingSigil from "./GuanxingSigil.astro";
+---
+<section class="gx-grid-wrap" aria-label="术数入口">
+  <div class="gx-grid">
+    {guanxingEntries.map((entry) => (
+      <a class="gx-card" href={`/divination/${entry.slug}/`} data-gx-entry>
+        <span class="gx-card-icon">
+          <GuanxingSigil icon={entry.icon} />
+        </span>
+        <h2 class="gx-card-name">{entry.name}</h2>
+        <p class="gx-card-summary">{entry.summary}</p>
+      </a>
+    ))}
+  </div>
+</section>

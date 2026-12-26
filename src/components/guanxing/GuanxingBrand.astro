@@ -1,0 +1,17 @@
+---
+const { pageLabel = "观星演命" } = Astro.props as { pageLabel?: string };
+---
+<header class="gx-brand">
+  <a class="gx-brand-home" href="/" aria-label="返回庸善文化首页">
+    <span class="gx-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16.5"></circle>
+        <circle cx="20" cy="20" r="11.5"></circle>
+        <path d="M20 4.5v31M4.5 20h31M9 9l22 22M31 9 9 31"></path>
+        <circle cx="20" cy="20" r="3"></circle>
+      </svg>
+    </span>
+    <span class="gx-brand-name">庸善文化</span>
+  </a>
+  <p class="gx-brand-page">{pageLabel}</p>
+</header>

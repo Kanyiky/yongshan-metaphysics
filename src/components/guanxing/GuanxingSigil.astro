@@ -1,0 +1,73 @@
+---
+import type { GuanxingIcon } from "../../data/guanxing";
+
+const { icon } = Astro.props as { icon: GuanxingIcon };
+---
+<svg class="gx-sigil" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+  {icon === "hexagram" && (
+    <>
+      <rect x="18" y="14" width="44" height="52" rx="1.5" />
+      <path d="M26 24h28M26 32h12M42 32h12M26 40h28M26 48h12M42 48h12M26 56h28" />
+      <circle cx="40" cy="40" r="2.2" />
+    </>
+  )}
+  {icon === "plum" && (
+    <>
+      <circle cx="40" cy="40" r="22" />
+      <path d="M40 18c4 8 4 14 0 22-4-8-4-14 0-22Z" />
+      <path d="M58.8 32.2c-8.4 2.2-13.4 6.2-16.8 14.6 8.2-3.6 13.4-7.2 16.8-14.6Z" />
+      <path d="M51.6 58.6c-2.6-8.2-7.2-12.8-16.2-15.2 4.8 7.4 9.2 12 16.2 15.2Z" />
+      <path d="M28.4 58.6c7-3.2 11.4-7.8 16.2-15.2-9 2.4-13.6 7-16.2 15.2Z" />
+      <path d="M21.2 32.2c3.4 7.4 8.6 11 16.8 14.6-3.4-8.4-8.4-12.4-16.8-14.6Z" />
+      <circle cx="40" cy="40" r="3.2" />
+    </>
+  )}
+  {icon === "numbers" && (
+    <>
+      <rect x="16" y="16" width="48" height="48" />
+      <path d="M32 16v48M48 16v48M16 32h48M16 48h48" />
+      <circle cx="24" cy="24" r="1.6" />
+      <circle cx="40" cy="24" r="1.6" />
+      <circle cx="56" cy="24" r="1.6" />
+      <circle cx="24" cy="40" r="1.6" />
+      <circle cx="40" cy="40" r="2.1" />
+      <circle cx="56" cy="40" r="1.6" />
+      <circle cx="24" cy="56" r="1.6" />
+      <circle cx="40" cy="56" r="1.6" />
+      <circle cx="56" cy="56" r="1.6" />
+    </>
+  )}
+  {icon === "luopan" && (
+    <>
+      <circle cx="40" cy="40" r="24" />
+      <circle cx="40" cy="40" r="16" />
+      <circle cx="40" cy="40" r="5" />
+      <path d="M40 16v8M40 56v8M16 40h8M56 40h8" />
+      <path d="M40 22l3.2 14.4L40 40l-3.2-3.6Z" />
+      <path d="M22.8 22.8l5.2 5.2M57.2 22.8l-5.2 5.2M22.8 57.2l5.2-5.2M57.2 57.2l-5.2-5.2" />
+    </>
+  )}
+  {icon === "mansions" && (
+    <>
+      <circle cx="22" cy="28" r="1.8" />
+      <circle cx="34" cy="20" r="1.8" />
+      <circle cx="48" cy="24" r="2.1" />
+      <circle cx="58" cy="36" r="1.8" />
+      <circle cx="46" cy="46" r="1.8" />
+      <circle cx="30" cy="50" r="1.8" />
+      <circle cx="40" cy="60" r="1.6" />
+      <path d="M22 28l12-8 14 4 10 12-12 10-16 4 10 10" />
+      <path d="M34 20l12 26" />
+    </>
+  )}
+  {icon === "armillary" && (
+    <>
+      <circle cx="40" cy="40" r="23" />
+      <ellipse cx="40" cy="40" rx="23" ry="9" />
+      <ellipse cx="40" cy="40" rx="9" ry="23" />
+      <path d="M40 17v46M17 40h46" />
+      <circle cx="40" cy="40" r="3" />
+      <path d="M40 14v6M40 60v6" />
+    </>
+  )}
+</svg>
