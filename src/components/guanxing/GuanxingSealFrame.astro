@@ -1,0 +1,31 @@
+---
+const { gradientId } = Astro.props as { gradientId: string };
+---
+<svg
+  class="seal-frame"
+  viewBox="0 0 140 140"
+  fill="none"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6D1A0"></stop>
+      <stop offset="48%" stop-color="#A98249"></stop>
+      <stop offset="100%" stop-color="#E1C38A"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="70" cy="70" r="65" stroke={`url(#${gradientId})`} stroke-width="1.2"></circle>
+  <circle cx="70" cy="70" r="59" stroke="#A98249" stroke-width=".65"></circle>
+  <circle cx="70" cy="70" r="54" stroke="#B99A63" stroke-width=".5" stroke-dasharray="2 3"></circle>
+  <path
+    d="M70 1V10 M70 130V139 M1 70H10 M130 70H139"
+    stroke="#D8BC84"
+    stroke-width="1.4"
+  ></path>
+  <path
+    d="M24 24L31 31 M109 109L116 116 M116 24L109 31 M31 109L24 116"
+    stroke="#A98249"
+    stroke-width=".8"
+  ></path>
+  <slot />
+</svg>

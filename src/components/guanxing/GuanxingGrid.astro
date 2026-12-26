@@ -2,15 +2,36 @@
 import { guanxingEntries } from "../../data/guanxing";
 import GuanxingSigil from "./GuanxingSigil.astro";
 ---
-<section class="gx-grid-wrap" aria-label="术数入口">
-  <div class="gx-grid">
-    {guanxingEntries.map((entry) => (
-      <a class="gx-card" href={`/divination/${entry.slug}/`} data-gx-entry>
-        <span class="gx-card-icon">
+<section class="divination-section" aria-label="传统术数测算">
+  <div class="divination-heading">
+    <span class="divination-heading-line"></span>
+    <span>六法演数 · 各有所宗</span>
+    <span class="divination-heading-line"></span>
+  </div>
+  <div class="divination-grid">
+    {guanxingEntries.map((entry, index) => (
+      <a
+        class="divination-card"
+        href={`/divination/${entry.slug}/`}
+        aria-label={`进入${entry.name}`}
+        data-gx-entry
+      >
+        <span class="card-corner corner-tl"></span>
+        <span class="card-corner corner-tr"></span>
+        <span class="card-corner corner-bl"></span>
+        <span class="card-corner corner-br"></span>
+        <span class="divination-emblem">
           <GuanxingSigil icon={entry.icon} />
         </span>
-        <h2 class="gx-card-name">{entry.name}</h2>
-        <p class="gx-card-summary">{entry.summary}</p>
+        <span class="divination-copy">
+          <span class="divination-index">{String(index + 1).padStart(2, "0")} / SIX ARTS</span>
+          <span class="divination-name">{entry.name}</span>
+          <span class="divination-description">{entry.summary}</span>
+          <span class="divination-enter">
+            进入推演
+            <span class="enter-arrow">↗</span>
+          </span>
+        </span>
       </a>
     ))}
   </div>
