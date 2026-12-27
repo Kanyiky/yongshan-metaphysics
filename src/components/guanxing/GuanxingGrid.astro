@@ -1,38 +1,52 @@
 ---
 import { guanxingEntries } from "../../data/guanxing";
-import GuanxingSigil from "./GuanxingSigil.astro";
+import GuanxingEmblem from "./GuanxingEmblem.astro";
+
+const artType = {
+  bazi: "bazi",
+  liuyao: "liuyao",
+  meihua: "meihua",
+  ziwei: "ziwei",
+  qimen: "qimen",
+  xiaoliuren: "xiaoliu"
+} as const;
 ---
-<section class="divination-section" aria-label="传统术数测算">
-  <div class="divination-heading">
-    <span class="divination-heading-line"></span>
-    <span>六法演数 · 各有所宗</span>
-    <span class="divination-heading-line"></span>
+<section class="celestial-section" aria-label="传统术数测算">
+  <div class="celestial-section-title">
+    <span></span>
+    <p>六法演数 <i>·</i> 各有所宗</p>
+    <span></span>
   </div>
-  <div class="divination-grid">
-    {guanxingEntries.map((entry, index) => (
-      <a
-        class="divination-card"
-        href={`/divination/${entry.slug}/`}
-        aria-label={`进入${entry.name}`}
-        data-gx-entry
-      >
-        <span class="card-corner corner-tl"></span>
-        <span class="card-corner corner-tr"></span>
-        <span class="card-corner corner-bl"></span>
-        <span class="card-corner corner-br"></span>
-        <span class="divination-emblem">
-          <GuanxingSigil icon={entry.icon} />
-        </span>
-        <span class="divination-copy">
-          <span class="divination-index">{String(index + 1).padStart(2, "0")} / SIX ARTS</span>
-          <span class="divination-name">{entry.name}</span>
-          <span class="divination-description">{entry.summary}</span>
-          <span class="divination-enter">
-            进入推演
-            <span class="enter-arrow">↗</span>
+  <div class="celestial-grid">
+    {guanxingEntries.map((entry, index) => {
+      const id = artType[entry.icon];
+      return (
+        <a
+          class={`celestial-card celestial-card-${id}`}
+          href={`/divination/${entry.slug}/`}
+          aria-label={`进入${entry.name}`}
+          data-gx-entry
+        >
+          <span class="celestial-card-aura" aria-hidden="true"></span>
+          <span class="celestial-card-orbit" aria-hidden="true"></span>
+          <span class="celestial-card-emblem">
+            <GuanxingEmblem type={id} />
           </span>
-        </span>
-      </a>
-    ))}
+          <span class="celestial-card-content">
+            <span class="celestial-card-index">NO. {String(index + 1).padStart(2, "0")} <span>CELESTIAL ARTS</span></span>
+            <h2>{entry.name}</h2>
+            <p>{entry.summary}</p>
+            <span class="celestial-card-enter">
+              <span>进入推演</span>
+              <span class="celestial-enter-arrow">⟶</span>
+            </span>
+          </span>
+          <span class="celestial-card-corner tl" aria-hidden="true"></span>
+          <span class="celestial-card-corner tr" aria-hidden="true"></span>
+          <span class="celestial-card-corner bl" aria-hidden="true"></span>
+          <span class="celestial-card-corner br" aria-hidden="true"></span>
+        </a>
+      );
+    })}
   </div>
 </section>
