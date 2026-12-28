@@ -1,7 +1,6 @@
 ---
-import "@fontsource-variable/noto-serif-sc";
-import "@fontsource-variable/noto-sans-sc";
 import "@fontsource-variable/manrope";
+import "../styles/fonts.css";
 import "../styles/global.css";
 
 const { title = "庸善文化", description = "东方玄学与传统术数数字平台", canonical = "" } = Astro.props;
@@ -13,6 +12,8 @@ const { title = "庸善文化", description = "东方玄学与传统术数数字
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0d19" />
     <meta name="description" content={description} />
+    <link rel="preload" href="/fonts/SourceHanSerifSC-VF.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/SourceHanSansSC-VF.woff2" as="font" type="font/woff2" crossorigin />
     {canonical ? <link rel="canonical" href={canonical} /> : null}
     <title>{title}</title>
   </head>

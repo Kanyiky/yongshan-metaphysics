@@ -27,10 +27,14 @@ const artType = {
           aria-label={`进入${entry.name}`}
           data-gx-entry
         >
-          <span class="celestial-card-aura" aria-hidden="true"></span>
-          <span class="celestial-card-orbit" aria-hidden="true"></span>
-          <span class="celestial-card-emblem">
-            <GuanxingEmblem type={id} />
+          <span class="celestial-card-badge">
+            <span class="celestial-card-emblem">
+              <span class="celestial-emblem-glow" aria-hidden="true"></span>
+              <span class="celestial-emblem-bg" aria-hidden="true"></span>
+              <span class="celestial-emblem-ring-outer" aria-hidden="true"></span>
+              <span class="celestial-emblem-ring-inner" aria-hidden="true"></span>
+              <GuanxingEmblem type={id} />
+            </span>
           </span>
           <span class="celestial-card-content">
             <span class="celestial-card-index">NO. {String(index + 1).padStart(2, "0")} <span>CELESTIAL ARTS</span></span>
