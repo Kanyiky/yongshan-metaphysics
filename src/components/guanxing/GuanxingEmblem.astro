@@ -6,10 +6,10 @@ const gold = "#D9BD86";
 const muted = "#A88A56";
 
 const ticks = Array.from({ length: 48 }, (_, i) => {
-  const a = (i * Math.PI) / 24;
+  const a = (i * Math.PI) / 24 - Math.PI / 2;
   const major = i % 4 === 0;
-  const r1 = major ? 70 : 73;
-  const r2 = 77;
+  const r1 = major ? 71.2 : 73.4;
+  const r2 = 76.6;
   return {
     x1: 90 + Math.cos(a) * r1,
     y1: 90 + Math.sin(a) * r1,
@@ -20,23 +20,23 @@ const ticks = Array.from({ length: 48 }, (_, i) => {
 });
 
 const baziPillars = [0, 1, 2, 3];
-const baziMarks = [65, 78, 91, 104, 117];
+const baziMarks = [66, 78, 90, 102, 114];
 const liuyaoRows = [0, 1, 2, 3, 4, 5];
 const meihuaPetals = [0, 1, 2, 3, 4];
 const ziweiStars = Array.from({ length: 12 }, (_, i) => {
   const a = (i * Math.PI) / 6 - Math.PI / 2;
   return {
-    x: 90 + Math.cos(a) * 43,
-    y: 90 + Math.sin(a) * 43
+    x: 90 + Math.cos(a) * 42,
+    y: 90 + Math.sin(a) * 42
   };
 });
 const xiaoliuNodes = Array.from({ length: 6 }, (_, i) => {
   const a = (i * Math.PI) / 3 - Math.PI / 2;
   return {
-    x: 90 + Math.cos(a) * 45,
-    y: 90 + Math.sin(a) * 45,
-    cx: 90 + Math.cos(a) * 31,
-    cy: 90 + Math.sin(a) * 31
+    x: 90 + Math.cos(a) * 44,
+    y: 90 + Math.sin(a) * 44,
+    cx: 90 + Math.cos(a) * 30.5,
+    cy: 90 + Math.sin(a) * 30.5
   };
 });
 ---
@@ -47,22 +47,12 @@ const xiaoliuNodes = Array.from({ length: 6 }, (_, i) => {
   aria-hidden="true"
 >
   <defs>
-    <radialGradient id={`glow-${type}`}>
-      <stop offset="0%" stop-color="#C5A66D" stop-opacity=".2"></stop>
-      <stop offset="75%" stop-color="#C5A66D" stop-opacity=".025"></stop>
-      <stop offset="100%" stop-color="#C5A66D" stop-opacity="0"></stop>
-    </radialGradient>
     <linearGradient id={`metal-${type}`} x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#E9D7AA"></stop>
       <stop offset="48%" stop-color="#A47C45"></stop>
       <stop offset="100%" stop-color="#E6CC95"></stop>
     </linearGradient>
   </defs>
-
-  <circle cx="90" cy="90" r="88" fill={`url(#glow-${type})`}></circle>
-  <circle cx="90" cy="90" r="77" stroke={`url(#metal-${type})`} stroke-width="1.2"></circle>
-  <circle cx="90" cy="90" r="70" stroke={muted} stroke-width=".65" opacity=".8"></circle>
-  <circle cx="90" cy="90" r="64" stroke={gold} stroke-width=".55" stroke-dasharray="1.5 4" opacity=".8"></circle>
 
   {ticks.map((tick) => (
     <line
@@ -71,15 +61,15 @@ const xiaoliuNodes = Array.from({ length: 6 }, (_, i) => {
       x2={tick.x2}
       y2={tick.y2}
       stroke={tick.major ? gold : muted}
-      stroke-width={tick.major ? "1.2" : ".55"}
-      opacity={tick.major ? ".9" : ".55"}
+      stroke-width={tick.major ? "1.15" : ".55"}
+      opacity={tick.major ? ".88" : ".52"}
     ></line>
   ))}
 
   <path
-    d="M90 5V14 M90 166V175 M5 90H14 M166 90H175"
+    d="M90 8.5V16.5 M90 163.5V171.5 M8.5 90H16.5 M163.5 90H171.5"
     stroke={gold}
-    stroke-width="1.3"
+    stroke-width="1.2"
   ></path>
 
   {type === "bazi" && (
@@ -87,47 +77,47 @@ const xiaoliuNodes = Array.from({ length: 6 }, (_, i) => {
       {baziPillars.map((i) => (
         <g>
           <rect
-            x={44 + i * 24}
-            y="53"
-            width="19"
-            height="74"
+            x={45 + i * 24}
+            y="54"
+            width="18"
+            height="72"
             rx="2"
             stroke={gold}
             stroke-width="1.15"
           ></rect>
           {baziMarks.map((y) => (
             <path
-              d={`M${47 + i * 24} ${y}H${60 + i * 24}`}
+              d={`M${48 + i * 24} ${y}H${60 + i * 24}`}
               stroke={muted}
               stroke-width=".7"
             ></path>
           ))}
         </g>
       ))}
-      <circle cx="90" cy="90" r="46" stroke={gold} stroke-width=".55" stroke-dasharray="1.5 4" opacity=".75"></circle>
     </g>
   )}
 
   {type === "liuyao" && (
     <g>
-      {liuyaoRows.map((i) => (
-        i % 2 === 0 ? (
+      {liuyaoRows.map((i) => {
+        const y = 52.5 + i * 15;
+        const yang = i % 2 === 0;
+        return yang ? (
           <path
-            d={`M65 ${48 + i * 15}H115`}
+            d={`M64 ${y}H116`}
             stroke={gold}
-            stroke-width="4"
+            stroke-width="3.6"
             stroke-linecap="round"
           ></path>
         ) : (
           <path
-            d={`M65 ${48 + i * 15}H84 M96 ${48 + i * 15}H115`}
+            d={`M64 ${y}H83.5 M96.5 ${y}H116`}
             stroke={gold}
-            stroke-width="4"
+            stroke-width="3.6"
             stroke-linecap="round"
           ></path>
-        )
-      ))}
-      <circle cx="90" cy="90" r="48" stroke={gold} stroke-width=".55" stroke-dasharray="1.5 4" opacity=".75"></circle>
+        );
+      })}
     </g>
   )}
 
@@ -136,46 +126,45 @@ const xiaoliuNodes = Array.from({ length: 6 }, (_, i) => {
       {meihuaPetals.map((i) => (
         <ellipse
           cx="90"
-          cy="62"
-          rx="13"
-          ry="29"
+          cy="63.5"
+          rx="12.4"
+          ry="26.5"
           transform={`rotate(${i * 72} 90 90)`}
           stroke={gold}
           stroke-width="1.15"
         ></ellipse>
       ))}
-      <circle cx="90" cy="90" r="9" stroke={gold} stroke-width="1.1" fill="rgba(217, 189, 134, 0.18)"></circle>
-      <circle cx="90" cy="90" r="4" fill={gold}></circle>
-      <path d="M90 119V135 M82 127L90 135L98 127" stroke={gold} stroke-width="1.15"></path>
+      <circle cx="90" cy="90" r="8.6" stroke={gold} stroke-width="1.1" fill="rgba(217, 189, 134, 0.16)"></circle>
+      <circle cx="90" cy="90" r="3.6" fill={gold}></circle>
     </g>
   )}
 
   {type === "ziwei" && (
     <g>
-      <circle cx="90" cy="90" r="43" stroke={gold} stroke-width="1.05"></circle>
-      <circle cx="90" cy="90" r="29" stroke={muted} stroke-width=".7" stroke-dasharray="1.5 4"></circle>
+      <circle cx="90" cy="90" r="42" stroke={gold} stroke-width="1.05"></circle>
+      <circle cx="90" cy="90" r="28" stroke={muted} stroke-width=".7" stroke-dasharray="1.5 4"></circle>
       <path
-        d="M90 47L97.4 76.2L126 69L104.2 90L126 111L97.4 103.8L90 133L82.6 103.8L54 111L75.8 90L54 69L82.6 76.2Z"
+        d="M90 48L97.2 76.4L125.2 69.4L104 90L125.2 110.6L97.2 103.6L90 132L82.8 103.6L54.8 110.6L76 90L54.8 69.4L82.8 76.4Z"
         stroke={gold}
         stroke-width=".9"
       ></path>
-      <path d="M90 47V133 M47 90H133 M59.6 59.6L120.4 120.4 M120.4 59.6L59.6 120.4" stroke={muted} stroke-width=".65" opacity=".85"></path>
+      <path d="M90 48V132 M48 90H132 M60.3 60.3L119.7 119.7 M119.7 60.3L60.3 119.7" stroke={muted} stroke-width=".65" opacity=".85"></path>
       {ziweiStars.map((star) => (
-        <circle cx={star.x} cy={star.y} r="2.8" fill={gold}></circle>
+        <circle cx={star.x} cy={star.y} r="2.6" fill={gold}></circle>
       ))}
-      <circle cx="90" cy="90" r="7" stroke={gold} stroke-width="1.1"></circle>
+      <circle cx="90" cy="90" r="6.6" stroke={gold} stroke-width="1.1"></circle>
     </g>
   )}
 
   {type === "qimen" && (
     <g>
-      <rect x="48" y="48" width="84" height="84" stroke={gold} stroke-width="1.15"></rect>
-      <path d="M76 48V132 M104 48V132 M48 76H132 M48 104H132" stroke={gold} stroke-width=".8"></path>
-      <circle cx="90" cy="90" r="25" stroke={gold} stroke-width="1.05"></circle>
-      <circle cx="90" cy="90" r="8" stroke={gold} stroke-width="1"></circle>
-      <path d="M90 58V122 M58 90H122" stroke={muted} stroke-width=".7"></path>
+      <rect x="50" y="50" width="80" height="80" stroke={gold} stroke-width="1.15"></rect>
+      <path d="M76.67 50V130 M103.33 50V130 M50 76.67H130 M50 103.33H130" stroke={gold} stroke-width=".8"></path>
+      <circle cx="90" cy="90" r="23.5" stroke={gold} stroke-width="1.05"></circle>
+      <circle cx="90" cy="90" r="7.4" stroke={gold} stroke-width="1"></circle>
+      <path d="M90 60V120 M60 90H120" stroke={muted} stroke-width=".7"></path>
       <path
-        d="M90 52L94.2 60.2H85.8Z M128 90L119.8 94.2V85.8Z M90 128L85.8 119.8H94.2Z M52 90L60.2 85.8V94.2Z"
+        d="M90 53.2L93.8 60.6H86.2Z M126.8 90L119.4 93.8V86.2Z M90 126.8L86.2 119.4H93.8Z M53.2 90L60.6 86.2V93.8Z"
         fill={gold}
       ></path>
     </g>
@@ -183,17 +172,17 @@ const xiaoliuNodes = Array.from({ length: 6 }, (_, i) => {
 
   {type === "xiaoliu" && (
     <g>
-      <circle cx="90" cy="90" r="45" stroke={gold} stroke-width="1.05"></circle>
-      <circle cx="90" cy="90" r="31" stroke={muted} stroke-width=".7" stroke-dasharray="1.5 4"></circle>
+      <circle cx="90" cy="90" r="44" stroke={gold} stroke-width="1.05"></circle>
+      <circle cx="90" cy="90" r="30.5" stroke={muted} stroke-width=".7" stroke-dasharray="1.5 4"></circle>
       {xiaoliuNodes.map((node) => (
         <g>
           <path d={`M90 90L${node.x} ${node.y}`} stroke={muted} stroke-width=".8"></path>
-          <circle cx={node.cx} cy={node.cy} r="7" stroke={gold} stroke-width="1.05"></circle>
-          <circle cx={node.cx} cy={node.cy} r="2.3" fill={gold}></circle>
+          <circle cx={node.cx} cy={node.cy} r="6.6" stroke={gold} stroke-width="1.05"></circle>
+          <circle cx={node.cx} cy={node.cy} r="2.2" fill={gold}></circle>
         </g>
       ))}
-      <circle cx="90" cy="90" r="9" stroke={gold} stroke-width="1.15"></circle>
-      <circle cx="90" cy="90" r="3" fill={gold}></circle>
+      <circle cx="90" cy="90" r="8.4" stroke={gold} stroke-width="1.15"></circle>
+      <circle cx="90" cy="90" r="2.8" fill={gold}></circle>
     </g>
   )}
 </svg>
