@@ -63,7 +63,6 @@ a { color: inherit; text-decoration: none; }
 .brand-mark { width:31px; height:31px; color:var(--gold); }
 .brand-mark svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:.8; opacity:.88; }
 .brand-name { font-family:var(--serif); font-size:17px; letter-spacing:.2em; color:#e5dac8; }
-.top-note { font-family:var(--serif); color:rgba(204,190,169,.62); font-size:12px; letter-spacing:.22em; }
 
 .hero {
   position:relative; width:min(1600px,100%); min-height:calc(100svh - 88px); margin:0 auto;
@@ -298,7 +297,6 @@ a { color: inherit; text-decoration: none; }
   .topbar { height:66px; padding:0 22px; }
   .brand-mark { width:26px; height:26px; }
   .brand-name { font-size:15px; }
-  .top-note { font-size:9px; letter-spacing:.1em; }
   .hero {
     display:flex; flex-direction:column; align-items:stretch; min-height:0;
     padding:0 20px 28px; gap:0;

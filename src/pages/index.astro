@@ -17,7 +17,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         </span>
         <span class="brand-name">庸善文化</span>
       </a>
-      <span class="top-note">东方术数 · 传统智慧</span>
     </header>
 
     <section class="hero">
@@ -207,7 +206,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   z-index:8;
   display:flex;
   align-items:center;
-  justify-content:space-between;
+  justify-content:flex-start;
   width:min(1320px,calc(100% - 12vw));
   height:88px;
   flex:0 0 88px;
@@ -240,12 +239,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 .home.home-redesign .brand-name {
   color:#e5dac8;
   font-size:16px;
-  letter-spacing:.2em;
-}
-
-.home.home-redesign .top-note {
-  color:rgba(211,197,175,.54);
-  font-size:10px;
   letter-spacing:.2em;
 }
 
@@ -664,11 +657,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   .home.home-redesign .brand-name {
     font-size:14px;
     letter-spacing:.16em;
-  }
-
-  .home.home-redesign .top-note {
-    font-size:8px;
-    letter-spacing:.08em;
   }
 
   .home.home-redesign .hero {
@@ -1872,6 +1860,144 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   .home.home-redesign .sigil-divination .divination-dial,
   .home.home-redesign .sigil-library .library-seal {
     animation:none !important;
+  }
+}
+
+</style>
+<style is:global>
+
+/* =====================================================
+   home-hero-scale-v1
+   桌面端放大三栏主视觉，并整体略微上移
+   ===================================================== */
+
+@media (min-width:1101px) {
+  .home.home-redesign .topbar {
+    width:min(1520px,calc(100% - 56px));
+  }
+
+  .home.home-redesign .hero {
+    grid-template-columns:minmax(380px,.98fr) minmax(460px,1.22fr) minmax(280px,.78fr);
+    gap:clamp(18px,2.1vw,40px);
+    width:min(1520px,calc(100% - 56px));
+    max-width:1520px;
+    margin-top:0;
+    padding:0 0 80px;
+  }
+
+  .home.home-redesign .hero-copy {
+    padding-left:8px;
+    transform:translateY(-16px);
+  }
+
+  .home.home-redesign .eyebrow {
+    gap:14px;
+    margin:0 0 32px;
+    font-size:9px;
+    letter-spacing:.26em;
+  }
+
+  .home.home-redesign .eyebrow-line {
+    width:32px;
+  }
+
+  .home.home-redesign .hero h1 {
+    font-size:clamp(67px,5.85vw,96px);
+    line-height:1.42;
+  }
+
+  .home.home-redesign .headline-second {
+    margin-left:clamp(54px,5.8vw,100px);
+  }
+
+  .home.home-redesign .subtitle {
+    margin:31px 0 0 clamp(52px,5.6vw,96px);
+    font-size:15px;
+    letter-spacing:.2em;
+  }
+
+  .home.home-redesign .copy-decoration {
+    margin:38px 0 0 clamp(52px,5.6vw,96px);
+  }
+
+  .home.home-redesign .celestial-stage {
+    max-width:min(748px,calc(100svh - 176px));
+    transform:translate3d(var(--shift-x,0px),var(--shift-y,0px),0) scale(1.08);
+  }
+
+  .home.home-redesign .portal-nav {
+    gap:29px;
+    padding:0 0 0 8px;
+  }
+
+  .home.home-redesign .portal,
+  .home.home-redesign .portal:nth-child(2),
+  .home.home-redesign .portal:nth-child(3) {
+    grid-template-columns:94px minmax(0,1fr);
+    gap:17px;
+    min-height:108px;
+    padding:6px 0;
+  }
+
+  .home.home-redesign .portal:nth-child(2) {
+    margin-left:26px;
+    width:calc(100% - 26px);
+  }
+
+  .home.home-redesign .portal:nth-child(3) {
+    margin-left:9px;
+    width:calc(100% - 9px);
+  }
+
+  .home.home-redesign .portal-emblem {
+    width:90px;
+    height:90px;
+    flex:0 0 90px;
+  }
+
+  .home.home-redesign .portal-copy {
+    gap:10px;
+  }
+
+  .home.home-redesign .portal-title {
+    font-size:23px;
+    letter-spacing:.14em;
+  }
+
+  .home.home-redesign .portal-sub {
+    font-size:12px;
+    letter-spacing:.1em;
+  }
+
+  .home.home-redesign .portal-index {
+    font-size:12px;
+  }
+}
+
+@media (max-width:1280px) and (min-width:1101px) {
+  .home.home-redesign .hero {
+    padding-bottom:68px;
+    gap:20px;
+  }
+
+  .home.home-redesign .hero h1 {
+    font-size:clamp(66px,5.85vw,78px);
+  }
+
+  .home.home-redesign .celestial-stage {
+    max-width:min(620px,calc(100svh - 168px));
+    transform:translate3d(var(--shift-x,0px),var(--shift-y,0px),0) scale(1.05);
+  }
+}
+
+@media (max-width:760px) {
+  .home.home-redesign .hero {
+    padding:0 18px 32px;
+    margin-top:-4px;
+  }
+
+  .home.home-redesign .hero-copy {
+    margin-top:clamp(4px,1.2svh,12px);
   }
 }
 
