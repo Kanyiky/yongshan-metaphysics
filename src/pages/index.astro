@@ -42,7 +42,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         <div class="orbit-overlay orbit-two" aria-hidden="true"></div>
         <div class="orbit-overlay orbit-three" aria-hidden="true"></div>
         <div class="stage-glow" aria-hidden="true"></div>
-        <div class="stage-caption"><span>天象 · 星纪</span><i></i><span>观象授时</span></div>
       </div>
 
       <nav class="portal-nav" aria-label="主要栏目">
@@ -159,12 +158,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         </a>
       </nav>
     </section>
-
-    <footer class="home-footer">
-      <span>YONGSHAN CULTURE</span>
-      <span class="footer-center">知其理 · 察其变 · 行其道</span>
-      <span>EST. 东方智慧</span>
-    </footer>
   </main>
 
   <script>
@@ -266,9 +259,10 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   gap:clamp(16px,2vw,34px);
   width:min(1320px,calc(100% - 12vw));
   max-width:1320px;
-  min-height:calc(100svh - 148px);
+  flex:1 1 auto;
+  min-height:calc(100svh - 88px);
   margin:0 auto;
-  padding:0;
+  padding:0 0 28px;
 }
 
 .home.home-redesign .hero-copy {
@@ -391,13 +385,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   z-index:1;
   inset:9%;
   filter:blur(36px);
-}
-
-.home.home-redesign .stage-caption {
-  right:4%;
-  bottom:5%;
-  font-size:10px;
-  letter-spacing:.2em;
 }
 
 /* 分类：取消矩形菜单，改为错落式艺术入口 */
@@ -588,32 +575,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   50% { transform:rotate(-3deg) translateY(-3px); }
 }
 
-/* 底部信息回到页面布局中，不再悬浮在空旷区域 */
-.home.home-redesign .home-footer {
-  position:relative;
-  z-index:7;
-  left:auto;
-  right:auto;
-  bottom:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  width:min(1320px,calc(100% - 12vw));
-  min-height:48px;
-  margin:0 auto 12px;
-  color:rgba(184,171,153,.43);
-  font-family:var(--latin);
-  font-size:8px;
-  letter-spacing:.2em;
-}
-
-.home.home-redesign .footer-center {
-  color:rgba(204,190,168,.48);
-  font-family:var(--serif);
-  font-size:10px;
-  letter-spacing:.16em;
-}
-
 /* 中等屏幕：两列主视觉，分类独占下方 */
 @media (max-width:1100px) and (min-width:761px) {
   .home.home-redesign .hero {
@@ -621,7 +582,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     grid-template-rows:minmax(390px,1fr) auto;
     gap:8px 18px;
     width:90%;
-    min-height:calc(100svh - 140px);
+    min-height:calc(100svh - 88px);
   }
 
   .home.home-redesign .hero-copy {
@@ -720,7 +681,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     min-height:0;
     flex:1 0 auto;
     margin:0;
-    padding:0 18px 8px;
+    padding:0 18px 24px;
   }
 
   .home.home-redesign .hero-copy {
@@ -768,8 +729,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     margin:-15px auto -27px;
     transform:translate3d(var(--shift-x,0px),var(--shift-y,0px),0);
   }
-
-  .home.home-redesign .stage-caption { display:none; }
 
   .home.home-redesign .portal-nav {
     position:relative;
@@ -843,19 +802,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   }
 
   .home.home-redesign .portal-index { display:none; }
-
-  .home.home-redesign .home-footer {
-    width:calc(100% - 40px);
-    min-height:27px;
-    margin:0 auto 7px;
-    font-size:6px;
-    letter-spacing:.09em;
-  }
-
-  .home.home-redesign .footer-center {
-    font-size:8px;
-    letter-spacing:.03em;
-  }
 }
 
 /* 小屏手机：压缩非必要空间，避免分类掉出首屏 */
@@ -897,7 +843,6 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 
   .home.home-redesign .portal-title { font-size:12px; }
   .home.home-redesign .portal-sub { font-size:7px; }
-  .home.home-redesign .footer-center { display:none; }
 }
 
 /* 减少动态效果设置 */
