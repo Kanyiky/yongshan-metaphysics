@@ -4,7 +4,10 @@ export type GuanxingIcon =
   | "meihua"
   | "ziwei"
   | "qimen"
-  | "xiaoliuren";
+  | "xiaoliuren"
+  | "chenggu"
+  | "daliuren"
+  | "nayin";
 
 export type GuanxingEntry = {
   slug: string;
@@ -51,6 +54,24 @@ export const guanxingEntries: GuanxingEntry[] = [
     name: "小六壬",
     summary: "六宫起课 · 六神推断",
     icon: "xiaoliuren"
+  },
+  {
+    slug: "chenggu",
+    name: "称骨算命",
+    summary: "生辰称骨 · 歌诀论命",
+    icon: "chenggu"
+  },
+  {
+    slug: "daliuren",
+    name: "大六壬",
+    summary: "天地盘式 · 四课三传",
+    icon: "daliuren"
+  },
+  {
+    slug: "nayin",
+    name: "纳音论命",
+    summary: "六十甲子 · 五行纳音",
+    icon: "nayin"
   }
 ];
 
