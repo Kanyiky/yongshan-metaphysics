@@ -439,6 +439,14 @@ body.gx-body {
   box-shadow:
     0 0 0 1px rgba(164, 124, 69, 0.18),
     inset 0 0 8px rgba(217, 189, 134, 0.08);
+  transform-origin: 50% 50%;
+  animation: gx-emblem-orbit 36s linear infinite;
+}
+
+.celestial-emblem-orbit {
+  transform-box: view-box;
+  transform-origin: 90px 90px;
+  animation: gx-emblem-orbit 36s linear infinite;
 }
 
 .celestial-emblem-ring-inner {
@@ -610,6 +618,11 @@ body.gx-body {
   50% { opacity: 0.9; }
 }
 
+@keyframes gx-emblem-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .celestial-card:hover {
     transform: translateY(-5px);
@@ -649,6 +662,15 @@ body.gx-body {
 
 .celestial-card:active {
   transform: scale(0.985);
+}
+
+.celestial-card:hover .celestial-emblem-ring-outer,
+.celestial-card:hover .celestial-emblem-orbit,
+.celestial-card-emblem:hover .celestial-emblem-ring-outer,
+.celestial-card-emblem:hover .celestial-emblem-orbit,
+.celestial-card:focus-visible .celestial-emblem-ring-outer,
+.celestial-card:focus-visible .celestial-emblem-orbit {
+  animation-play-state: paused;
 }
 
 .celestial-card:focus-visible {
@@ -930,7 +952,9 @@ body.gx-body {
   .gx-hero-mist,
   .celestial-scene-mist,
   .gx-hero-stars span,
-  .celestial-scene-stars span {
+  .celestial-scene-stars span,
+  .celestial-emblem-ring-outer,
+  .celestial-emblem-orbit {
     animation: none !important;
   }
 

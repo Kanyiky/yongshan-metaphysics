@@ -54,23 +54,25 @@ const xiaoliuNodes = Array.from({ length: 6 }, (_, i) => {
     </linearGradient>
   </defs>
 
-  {ticks.map((tick) => (
-    <line
-      x1={tick.x1}
-      y1={tick.y1}
-      x2={tick.x2}
-      y2={tick.y2}
-      stroke={tick.major ? gold : muted}
-      stroke-width={tick.major ? "1.15" : ".55"}
-      opacity={tick.major ? ".88" : ".52"}
-    ></line>
-  ))}
+  <g class="celestial-emblem-orbit">
+    {ticks.map((tick) => (
+      <line
+        x1={tick.x1}
+        y1={tick.y1}
+        x2={tick.x2}
+        y2={tick.y2}
+        stroke={tick.major ? gold : muted}
+        stroke-width={tick.major ? "1.15" : ".55"}
+        opacity={tick.major ? ".88" : ".52"}
+      ></line>
+    ))}
 
-  <path
-    d="M90 8.5V16.5 M90 163.5V171.5 M8.5 90H16.5 M163.5 90H171.5"
-    stroke={gold}
-    stroke-width="1.2"
-  ></path>
+    <path
+      d="M90 8.5V16.5 M90 163.5V171.5 M8.5 90H16.5 M163.5 90H171.5"
+      stroke={gold}
+      stroke-width="1.2"
+    ></path>
+  </g>
 
   {type === "bazi" && (
     <g>
