@@ -1,12 +1,35 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { DEFAULT_LOCALE, getHomeCopy, LOCALE_STORAGE_KEY } from "../lib/i18n";
+
+const copy = getHomeCopy(DEFAULT_LOCALE);
 ---
-<SiteLayout title="庸善文化 · 知命而行" description="探五术之理、寻万法之源">
+<SiteLayout title={copy.title} description={copy.description}>
+  <Fragment slot="head">
+    <script is:inline define:vars={{ storageKey: LOCALE_STORAGE_KEY }}>
+      (function () {
+        try {
+          var stored = localStorage.getItem(storageKey);
+          if (stored === "en") {
+            document.documentElement.lang = "en";
+            document.documentElement.setAttribute("data-locale", "en");
+          } else {
+            document.documentElement.setAttribute("data-locale", "zh");
+          }
+        } catch (e) {}
+        window.setTimeout(function () {
+          if (!document.documentElement.getAttribute("data-i18n-ready")) {
+            document.documentElement.setAttribute("data-i18n-ready", "true");
+          }
+        }, 1800);
+      })();
+    </script>
+  </Fragment>
   <main class="home home-redesign">
     <div class="home-texture" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="brand" href="/" aria-label="庸善文化首页">
+      <a class="brand" href="/" aria-label={copy.brandAria} data-i18n-aria="brandAria">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 40 40">
             <circle cx="20" cy="20" r="16.5"/>
@@ -15,27 +38,49 @@ import SiteLayout from "../layouts/SiteLayout.astro";
             <circle cx="20" cy="20" r="3"/>
           </svg>
         </span>
-        <span class="brand-name">庸善文化</span>
+        <span class="brand-name" data-i18n="brandName">{copy.brandName}</span>
       </a>
+      <div class="lang-switch" data-lang-switch>
+        <button
+          class="lang-switch-btn"
+          type="button"
+          aria-expanded="false"
+          aria-haspopup="listbox"
+          aria-controls="home-lang-menu"
+          aria-label={copy.langAria}
+          data-i18n-aria="langAria"
+        >
+          <span class="lang-switch-current" data-i18n="langCurrent">{copy.langCurrent}</span>
+          <span class="lang-switch-caret" aria-hidden="true"></span>
+        </button>
+        <ul class="lang-switch-menu" id="home-lang-menu" role="listbox" hidden>
+          <li role="none">
+            <button class="lang-switch-option" type="button" role="option" data-locale-option="zh" aria-selected="true" data-i18n="langOptionZh">{copy.langOptionZh}</button>
+          </li>
+          <li role="none">
+            <button class="lang-switch-option" type="button" role="option" data-locale-option="en" aria-selected="false" data-i18n="langOptionEn">{copy.langOptionEn}</button>
+          </li>
+        </ul>
+      </div>
     </header>
 
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow">
           <span class="eyebrow-line"></span>
-          <span>THE ART OF ORIENTAL WISDOM</span>
+          <span data-i18n="eyebrow">{copy.eyebrow}</span>
         </div>
         <h1>
-          <span class="headline-line headline-first">知命而行，</span>
-          <span class="headline-line headline-second">观式而为。</span>
+          <span class="headline-line headline-first" data-i18n="headlineFirst">{copy.headlineFirst}</span>
+          <span class="headline-line headline-second" data-i18n="headlineSecond">{copy.headlineSecond}</span>
         </h1>
-        <p class="subtitle">探五术之理、寻万法之源</p>
+        <p class="subtitle" data-i18n="subtitle">{copy.subtitle}</p>
         <div class="copy-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
 
-      <div class="celestial-stage" aria-label="东方天象艺术主视觉">
+      <div class="celestial-stage" aria-label={copy.stageAria} data-i18n-aria="stageAria">
         <div class="celestial-image-wrap">
-          <img class="celestial-image" src="/images/hero-celestial-original.webp" alt="金色月轮、古铜色天体轨迹与水墨群山构成的东方天象图" fetchpriority="high" />
+          <img class="celestial-image" src="/images/hero-celestial-original.webp" alt={copy.imageAlt} data-i18n-alt="imageAlt" fetchpriority="high" />
         </div>
         <div class="orbit-overlay orbit-one" aria-hidden="true"></div>
         <div class="orbit-overlay orbit-two" aria-hidden="true"></div>
@@ -43,7 +88,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         <div class="stage-glow" aria-hidden="true"></div>
       </div>
 
-      <nav class="portal-nav" aria-label="主要栏目">
+      <nav class="portal-nav" aria-label={copy.navAria} data-i18n-aria="navAria">
         <a class="portal portal-study" href="/study/">
           <span class="portal-emblem emblem-study" aria-hidden="true">
   <svg class="sigil-svg sigil-study" viewBox="0 0 120 120">
@@ -70,8 +115,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   </svg>
 </span>
           <span class="portal-copy">
-            <span class="portal-title">诸术研修</span>
-            <span class="portal-sub">融会诸法 · 穷理探源</span>
+            <span class="portal-title" data-i18n="studyTitle">{copy.studyTitle}</span>
+            <span class="portal-sub" data-i18n="studySub">{copy.studySub}</span>
           </span>
           <span class="portal-index">01</span>
         </a>
@@ -122,8 +167,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   </svg>
 </span>
           <span class="portal-copy">
-            <span class="portal-title">观星演命</span>
-            <span class="portal-sub">观象取数 · 察变知机</span>
+            <span class="portal-title" data-i18n="divinationTitle">{copy.divinationTitle}</span>
+            <span class="portal-sub" data-i18n="divinationSub">{copy.divinationSub}</span>
           </span>
           <span class="portal-index">02</span>
         </a>
@@ -150,8 +195,8 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   </svg>
 </span>
           <span class="portal-copy">
-            <span class="portal-title">术数典籍</span>
-            <span class="portal-sub">溯源经典 · 参详古义</span>
+            <span class="portal-title" data-i18n="libraryTitle">{copy.libraryTitle}</span>
+            <span class="portal-sub" data-i18n="librarySub">{copy.librarySub}</span>
           </span>
           <span class="portal-index">03</span>
         </a>
@@ -160,6 +205,16 @@ import SiteLayout from "../layouts/SiteLayout.astro";
   </main>
 
   <script>
+    import {
+      applyHomeCopy,
+      DEFAULT_LOCALE,
+      getLocale,
+      isLocale,
+      setLocale,
+      subscribeLocale,
+      type Locale,
+    } from "../lib/i18n";
+
     const home = document.querySelector(".home");
     const stage = document.querySelector(".celestial-stage");
 
@@ -176,6 +231,71 @@ import SiteLayout from "../layouts/SiteLayout.astro";
         stage.style.setProperty("--shift-x", "0px");
         stage.style.setProperty("--shift-y", "0px");
       });
+    }
+
+    const switcher = document.querySelector("[data-lang-switch]");
+    const switcherButton = switcher?.querySelector<HTMLButtonElement>(".lang-switch-btn");
+    const switcherMenu = switcher?.querySelector<HTMLElement>(".lang-switch-menu");
+    const localeOptions = switcher ? Array.from(switcher.querySelectorAll<HTMLButtonElement>("[data-locale-option]")) : [];
+
+    function syncSwitcher(locale: Locale) {
+      localeOptions.forEach((option) => {
+        const selected = option.dataset.localeOption === locale;
+        option.setAttribute("aria-selected", selected ? "true" : "false");
+      });
+    }
+
+    function closeMenu() {
+      if (!switcherButton || !switcherMenu) return;
+      switcherButton.setAttribute("aria-expanded", "false");
+      switcherMenu.hidden = true;
+    }
+
+    function openMenu() {
+      if (!switcherButton || !switcherMenu) return;
+      switcherButton.setAttribute("aria-expanded", "true");
+      switcherMenu.hidden = false;
+    }
+
+    function applyLocale(locale: Locale) {
+      applyHomeCopy(locale);
+      syncSwitcher(locale);
+    }
+
+    applyLocale(getLocale());
+    subscribeLocale((locale) => {
+      applyLocale(locale);
+    });
+
+    switcherButton?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const expanded = switcherButton.getAttribute("aria-expanded") === "true";
+      if (expanded) closeMenu();
+      else openMenu();
+    });
+
+    localeOptions.forEach((option) => {
+      option.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const next = option.dataset.localeOption;
+        if (!isLocale(next)) return;
+        setLocale(next);
+        closeMenu();
+        switcherButton?.focus();
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!switcher || !(event.target instanceof Node) || switcher.contains(event.target)) return;
+      closeMenu();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    if (!document.documentElement.dataset.locale) {
+      document.documentElement.dataset.locale = DEFAULT_LOCALE;
     }
   </script>
 
@@ -1799,6 +1919,240 @@ import SiteLayout from "../layouts/SiteLayout.astro";
     .home.home-redesign .celestial-image {
       transform:scale(1.27);
     }
+  }
+}
+
+</style>
+<style is:global>
+
+/* =====================================================
+   home-i18n-switch-v1
+   右上角语言切换与英文排版微调
+   不改变背景、天象、入口图标与中文构图
+   ===================================================== */
+
+html[data-locale="en"]:not([data-i18n-ready="true"]) .home.home-redesign {
+  opacity:0;
+}
+
+.home.home-redesign .topbar {
+  justify-content:space-between;
+  gap:16px;
+}
+
+.home.home-redesign .lang-switch {
+  position:relative;
+  z-index:12;
+  flex:0 0 auto;
+  margin-left:auto;
+}
+
+.home.home-redesign .lang-switch-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:44px;
+  min-height:36px;
+  padding:6px 2px 5px;
+  border:0;
+  border-bottom:1px solid rgba(187,162,125,.28);
+  background:transparent;
+  color:rgba(214,204,188,.58);
+  font-family:var(--latin);
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:.16em;
+  line-height:1;
+  cursor:pointer;
+}
+
+.home.home-redesign .lang-switch-btn:hover,
+.home.home-redesign .lang-switch-btn[aria-expanded="true"] {
+  color:rgba(229,218,200,.82);
+  border-bottom-color:rgba(198,174,133,.48);
+}
+
+.home.home-redesign .lang-switch-caret {
+  width:5px;
+  height:5px;
+  margin-top:-2px;
+  border-right:1px solid currentColor;
+  border-bottom:1px solid currentColor;
+  transform:rotate(45deg);
+  opacity:.7;
+}
+
+.home.home-redesign .lang-switch-menu {
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  min-width:96px;
+  margin:0;
+  padding:5px 0;
+  list-style:none;
+  border:1px solid rgba(154,164,186,.22);
+  background:rgba(11,13,25,.94);
+  box-shadow:0 12px 28px rgba(0,0,0,.28);
+}
+
+.home.home-redesign .lang-switch-menu[hidden] {
+  display:none;
+}
+
+.home.home-redesign .lang-switch-option {
+  display:block;
+  width:100%;
+  min-height:36px;
+  padding:8px 14px;
+  border:0;
+  background:transparent;
+  color:rgba(221,210,194,.7);
+  font-family:var(--latin);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-align:left;
+  cursor:pointer;
+}
+
+.home.home-redesign .lang-switch-option:hover,
+.home.home-redesign .lang-switch-option[aria-selected="true"] {
+  color:#ead9b8;
+  background:linear-gradient(90deg,rgba(194,169,128,.08),transparent 92%);
+}
+
+html[data-locale="en"] .home.home-redesign .brand-name {
+  font-family:var(--latin);
+  font-size:13px;
+  letter-spacing:.18em;
+}
+
+html[data-locale="en"] .home.home-redesign .hero h1 {
+  font-family:var(--latin);
+  font-size:clamp(26px,2.2vw,38px);
+  line-height:1.22;
+  letter-spacing:0;
+}
+
+html[data-locale="en"] .home.home-redesign .headline-line {
+  white-space:nowrap;
+}
+
+html[data-locale="en"] .home.home-redesign .headline-second {
+  margin-left:clamp(18px,2.4vw,42px);
+}
+
+html[data-locale="en"] .home.home-redesign .subtitle {
+  font-family:var(--latin);
+  font-size:13px;
+  letter-spacing:.08em;
+  white-space:normal;
+}
+
+html[data-locale="en"] .home.home-redesign .portal-title {
+  font-family:var(--latin);
+  font-size:15px;
+  letter-spacing:.12em;
+}
+
+html[data-locale="en"] .home.home-redesign .portal-sub {
+  font-family:var(--latin);
+  letter-spacing:.04em;
+  white-space:normal;
+}
+
+@media (min-width:1101px) {
+  html[data-locale="en"] .home.home-redesign .hero h1 {
+    font-size:clamp(30px,2.35vw,40px);
+  }
+
+  html[data-locale="en"] .home.home-redesign .subtitle {
+    font-size:14px;
+    letter-spacing:.1em;
+  }
+
+  html[data-locale="en"] .home.home-redesign .portal-title {
+    font-size:16px;
+    letter-spacing:.11em;
+  }
+
+  html[data-locale="en"] .home.home-redesign .portal-sub {
+    font-size:11px;
+  }
+}
+
+@media (max-width:1100px) and (min-width:761px) {
+  html[data-locale="en"] .home.home-redesign .hero h1 {
+    font-size:clamp(24px,2.8vw,34px);
+  }
+
+  html[data-locale="en"] .home.home-redesign .portal-title {
+    font-size:13px;
+    letter-spacing:.08em;
+  }
+}
+
+@media (max-width:760px) {
+  .home.home-redesign .lang-switch-btn {
+    min-height:40px;
+    font-size:11px;
+    letter-spacing:.12em;
+  }
+
+  html[data-locale="en"] .home.home-redesign .brand-name {
+    font-size:11px;
+    letter-spacing:.1em;
+  }
+
+  html[data-locale="en"] .home.home-redesign .hero h1 {
+    font-size:clamp(22px,5.8vw,30px);
+    line-height:1.28;
+    letter-spacing:.005em;
+  }
+
+  html[data-locale="en"] .home.home-redesign .headline-line {
+    white-space:nowrap;
+  }
+
+  html[data-locale="en"] .home.home-redesign .headline-first {
+    margin-left:0;
+  }
+
+  html[data-locale="en"] .home.home-redesign .headline-second {
+    margin-left:0;
+  }
+
+  html[data-locale="en"] .home.home-redesign .subtitle {
+    margin-left:0;
+    font-size:11px;
+    letter-spacing:.06em;
+  }
+
+  html[data-locale="en"] .home.home-redesign .copy-decoration {
+    margin-left:0;
+  }
+
+  html[data-locale="en"] .home.home-redesign .portal-title {
+    font-size:10px;
+    letter-spacing:.04em;
+    white-space:normal;
+    line-height:1.25;
+    text-wrap:balance;
+  }
+}
+
+@media (max-width:380px) {
+  html[data-locale="en"] .home.home-redesign .brand-name {
+    font-size:10px;
+    letter-spacing:.08em;
+  }
+
+  html[data-locale="en"] .home.home-redesign .hero h1 {
+    font-size:23px;
+  }
+
+  html[data-locale="en"] .home.home-redesign .portal-title {
+    font-size:9px;
   }
 }
 
