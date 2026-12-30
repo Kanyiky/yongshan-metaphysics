@@ -36,30 +36,16 @@ import "../../../styles/bazi.css";
           <BaziHeroVisual />
         </div>
 
-        <section class="bz-records" id="records" aria-labelledby="bz-records-title">
-          <div class="bz-records-head">
-            <span class="bz-seal" aria-hidden="true">录</span>
-            <h2 id="bz-records-title">我的排盘记录</h2>
+        <section class="bz-form-section" id="form" aria-labelledby="bz-form-title">
+          <div class="bz-form-head">
+            <div class="bz-page-title">
+              <h2 id="bz-form-title">填写出生资料</h2>
+              <p class="bz-help">请根据实际出生信息填写，资料确认后将生成对应四柱命盘。</p>
+            </div>
+            <span class="bz-head-orbit" aria-hidden="true"></span>
           </div>
-          <div class="bz-record-empty" id="bz-record-empty">
-            <span class="bz-empty-mark" aria-hidden="true"></span>
-            <p>暂无排盘记录。完成排盘并保存后，可在此重新打开。</p>
-          </div>
-          <div class="bz-record-list" id="bz-record-list"></div>
-        </section>
-      </section>
 
-      <section class="bz-view" id="bz-view-form" hidden>
-        <div class="bz-page-head">
-          <button class="bz-back" type="button" id="bz-form-back">返回八字命理</button>
-          <div class="bz-page-title">
-            <h1>填写出生资料</h1>
-            <p class="bz-help">请根据实际出生信息填写，资料确认后将生成对应四柱命盘。</p>
-          </div>
-          <span class="bz-head-orbit" aria-hidden="true"></span>
-        </div>
-
-        <div class="bz-form-stage">
+          <div class="bz-form-stage">
           <form class="bz-form" id="bz-form" novalidate>
             <section class="bz-folio">
               <header class="bz-folio-head">
@@ -165,9 +151,22 @@ import "../../../styles/bazi.css";
             </div>
           </form>
 
-          <div class="bz-form-axis" aria-hidden="true"></div>
-          <BaziChartPreview />
-        </div>
+            <div class="bz-form-axis" aria-hidden="true"></div>
+            <BaziChartPreview />
+          </div>
+        </section>
+
+        <section class="bz-records" id="records" aria-labelledby="bz-records-title">
+          <div class="bz-records-head">
+            <span class="bz-seal" aria-hidden="true">录</span>
+            <h2 id="bz-records-title">我的排盘记录</h2>
+          </div>
+          <div class="bz-record-empty" id="bz-record-empty">
+            <span class="bz-empty-mark" aria-hidden="true"></span>
+            <p>暂无排盘记录。完成排盘并保存后，可在此重新打开。</p>
+          </div>
+          <div class="bz-record-list" id="bz-record-list"></div>
+        </section>
       </section>
 
       <section class="bz-view" id="bz-view-result" hidden>

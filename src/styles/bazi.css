@@ -52,7 +52,6 @@
   opacity: 0.18;
 }
 
-.bz-page[data-view="form"] .bz-scene img { opacity: 0.12; object-position: 72% 38%; }
 .bz-page[data-view="result"] .bz-scene img { opacity: 0.08; object-position: 30% 60%; }
 
 .bz-shell {
@@ -227,7 +226,7 @@
 }
 
 .bz-records {
-  margin-top: 36px;
+  margin-top: 40px;
   padding-top: 8px;
 }
 
@@ -321,6 +320,34 @@
 
 .bz-page-head h1 { margin: 0; }
 .bz-page-title .bz-help { margin-top: 8px; }
+
+.bz-form-section,
+.bz-records {
+  scroll-margin-top: 18px;
+}
+
+.bz-form-section {
+  margin-top: 36px;
+  padding-top: 8px;
+}
+
+.bz-form-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bz-gold-line);
+}
+
+.bz-form-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
 
 .bz-head-orbit {
   width: 54px;
