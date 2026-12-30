@@ -174,9 +174,52 @@
 .bz-hero-visual {
   width: min(460px, 100%);
   margin: 0 auto;
+  overflow: hidden;
 }
 
-.bz-hero-visual svg { display: block; width: 100%; height: auto; }
+.bz-hero-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.bz-hero-orbit {
+  transform-box: view-box;
+  transform-origin: 240px 252px;
+}
+
+.bz-hero-orbit-outer {
+  animation: bz-hero-orbit-cw 120s linear infinite;
+}
+
+.bz-hero-orbit-mid {
+  animation: bz-hero-orbit-ccw 92s linear infinite;
+}
+
+.bz-hero-pillars,
+.bz-hero-wuxing,
+.bz-hero-glow,
+.bz-hero-stars {
+  transform: none;
+}
+
+@keyframes bz-hero-orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bz-hero-orbit-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-hero-orbit-outer,
+  .bz-hero-orbit-mid {
+    animation: none !important;
+  }
+}
 
 .bz-home-axis,
 .bz-form-axis {
