@@ -67,7 +67,8 @@ export type BaziProfile = {
   leapMonth: boolean;
   shichen: string;
   hourUnknown: boolean;
-  location: BaziLocation | null;
+  /** 旧版本地记录可能仍带出生地；新流程不再采集，读取时忽略即可。 */
+  location?: BaziLocation | null;
   convertedSolar?: { year: number; month: number; day: number } | null;
   convertedLunar?: { year: number; month: number; day: number; leapMonth: boolean } | null;
 };
@@ -194,7 +195,7 @@ export type BaziChartResult = {
 };
 
 export type ValidationIssue = {
-  field: "gender" | "date" | "time" | "location" | "calendar";
+  field: "gender" | "date" | "time" | "calendar";
   message: string;
 };
 

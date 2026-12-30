@@ -116,8 +116,7 @@ check("时辰不详时演示时柱为未知且不计入十神位置", () => {
     year: 1990,
     month: 5,
     day: 12,
-    hourUnknown: true,
-    location: { province: "北京市", city: "北京市", district: "东城区", label: "北京市 东城区" }
+    hourUnknown: true
   };
   const chart = engine.assembleDemoChart(profile);
   assert.equal(chart.pillars.hour, null);
@@ -148,8 +147,7 @@ check("报告引擎生成六章且声明待确认规则", () => {
     year: 1992,
     month: 8,
     day: 8,
-    shichen: "wu",
-    location: { province: "上海市", city: "上海市", district: "黄浦区", label: "上海市 黄浦区" }
+    shichen: "wu"
   };
   const chart = engine.assembleDemoChart(profile);
   const report = generateBaziReport(profile, chart);
@@ -167,6 +165,29 @@ check("报告引擎生成六章且声明待确认规则", () => {
   assert.equal(allRulesPending(), true);
   assert.equal(chart.isDemo, true);
   assert.match(chart.note, /演示数据，非真实排盘/);
+});
+
+check("校验不再要求出生地，旧记录中的地点字段可忽略", () => {
+  const engine = new BaziEngine();
+  const profile = {
+    ...createEmptyProfile(),
+    gender: "male",
+    year: 1990,
+    month: 5,
+    day: 12,
+    shichen: "wu"
+  };
+  assert.equal(engine.validate(profile).length, 0);
+  const legacy = {
+    ...profile,
+    location: { province: "北京市", city: "北京市", district: "东城区", label: "北京市 东城区" }
+  };
+  assert.equal(engine.validate(legacy).length, 0);
+  const preview = engine.previewSummary(profile);
+  assert.equal(preview.ready, true);
+  assert.equal(preview.lines.some((line) => line.includes("出生地点") || line.includes("地点")), false);
+  const chart = engine.assembleDemoChart(legacy);
+  assert.equal(chart.pillars.year.stem, "甲");
 });
 
 check("藏干表与十神统计可复核", () => {

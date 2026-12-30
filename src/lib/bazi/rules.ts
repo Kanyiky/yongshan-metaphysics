@@ -78,21 +78,21 @@ export const PENDING_RULES: BaziRuleRecord[] = [
     question: "是否启用真太阳时，以及均时差、经度差如何取值？",
     options: [
       { id: "disabled", label: "暂不启用", summary: "仅按所选时辰记录，不做经度校正。" },
-      { id: "longitude-only", label: "仅经度差", summary: "按出生地经度相对东经 120 度校正。" },
+      { id: "longitude-only", label: "仅经度差", summary: "按当地经度相对东经 120 度校正。" },
       { id: "longitude-equation", label: "经度差加均时差", summary: "同时计入地球公转引起的均时差。" }
     ],
-    note: "地点只作行政区记录，系统不会把地名文字冒充经纬度，也不会在规则确认前做真太阳时换算。"
+    note: "当前排盘不采集地区信息。真太阳时换算待规则确认前不会启用。"
   },
   {
     id: "birthTimezone",
-    name: "出生地时区",
+    name: "出生时区",
     status: "pending",
     question: "历史时区、夏令时与港澳台地区时间如何统一？",
     options: [
       { id: "beijing-civil", label: "统一北京时间", summary: "中国大陆常用做法，以东八区民用时记录。" },
-      { id: "local-civil", label: "当地民用时", summary: "按出生地当时法定时区记录，再决定是否换算。" }
+      { id: "local-civil", label: "当地民用时", summary: "按当地当时法定时区记录，再决定是否换算。" }
     ],
-    note: "时区规则待确认。当前只保存用户选择的地区名称。"
+    note: "时区规则待确认。当前排盘不依赖地区信息。"
   },
   {
     id: "dayunDirection",
