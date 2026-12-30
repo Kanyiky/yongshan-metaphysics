@@ -393,8 +393,9 @@ const copy = getHomeCopy(DEFAULT_LOCALE);
   gap:13px;
   margin:0 0 28px;
   color:rgba(201,190,171,.56);
-  font-family:var(--latin);
+  font-family:var(--font-en-editorial);
   font-size:8px;
+  font-weight:400;
   letter-spacing:.25em;
 }
 
@@ -643,7 +644,7 @@ const copy = getHomeCopy(DEFAULT_LOCALE);
   top:5px;
   right:10px;
   color:rgba(207,185,147,.25);
-  font:25px var(--latin);
+  font:400 25px var(--font-en-ui);
   letter-spacing:.08em;
   pointer-events:none;
 }
@@ -1455,7 +1456,7 @@ const copy = getHomeCopy(DEFAULT_LOCALE);
   top:1px;
   right:7px;
   color:rgba(207,185,147,.28);
-  font:italic 11px var(--latin);
+  font:italic 400 11px var(--font-en-ui);
   letter-spacing:.12em;
   transition:color .5s ease,transform .5s ease;
 }
@@ -1959,9 +1960,9 @@ html[data-locale="en"]:not([data-i18n-ready="true"]) .home.home-redesign {
   border-bottom:1px solid rgba(187,162,125,.28);
   background:transparent;
   color:rgba(214,204,188,.58);
-  font-family:var(--latin);
+  font-family:var(--font-en-ui), var(--font-sans);
   font-size:11px;
-  font-weight:400;
+  font-weight:500;
   letter-spacing:.16em;
   line-height:1;
   cursor:pointer;
@@ -2008,8 +2009,9 @@ html[data-locale="en"]:not([data-i18n-ready="true"]) .home.home-redesign {
   border:0;
   background:transparent;
   color:rgba(221,210,194,.7);
-  font-family:var(--latin);
+  font-family:var(--font-en-ui), var(--font-sans);
   font-size:12px;
+  font-weight:500;
   letter-spacing:.08em;
   text-align:left;
   cursor:pointer;
@@ -2022,14 +2024,17 @@ html[data-locale="en"]:not([data-i18n-ready="true"]) .home.home-redesign {
 }
 
 html[data-locale="en"] .home.home-redesign .brand-name {
-  font-family:var(--latin);
+  font-family:var(--font-en-display);
   font-size:13px;
+  font-weight:500;
   letter-spacing:.18em;
 }
 
 html[data-locale="en"] .home.home-redesign .hero h1 {
-  font-family:var(--latin);
+  font-family:var(--font-en-editorial);
   font-size:clamp(26px,2.2vw,38px);
+  font-weight:500;
+  font-style:normal;
   line-height:1.22;
   letter-spacing:0;
 }
@@ -2043,22 +2048,41 @@ html[data-locale="en"] .home.home-redesign .headline-second {
 }
 
 html[data-locale="en"] .home.home-redesign .subtitle {
-  font-family:var(--latin);
+  font-family:var(--font-en-editorial);
   font-size:13px;
+  font-weight:400;
   letter-spacing:.08em;
   white-space:normal;
 }
 
 html[data-locale="en"] .home.home-redesign .portal-title {
-  font-family:var(--latin);
+  font-family:var(--font-en-display);
   font-size:15px;
+  font-weight:400;
   letter-spacing:.12em;
 }
 
 html[data-locale="en"] .home.home-redesign .portal-sub {
-  font-family:var(--latin);
+  font-family:var(--font-en-body);
+  font-weight:400;
   letter-spacing:.04em;
   white-space:normal;
+}
+
+html[data-locale="en"] .home.home-redesign .eyebrow {
+  font-family:var(--font-en-editorial);
+  font-weight:400;
+}
+
+html[data-locale="en"] .home.home-redesign .portal-index {
+  font-family:var(--font-en-ui);
+  font-weight:400;
+}
+
+html[data-locale="en"] .home.home-redesign .lang-switch-btn,
+html[data-locale="en"] .home.home-redesign .lang-switch-option {
+  font-family:var(--font-en-ui);
+  font-weight:500;
 }
 
 @media (min-width:1101px) {

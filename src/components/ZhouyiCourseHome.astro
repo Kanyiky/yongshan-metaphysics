@@ -27,7 +27,7 @@ const total = lessonCount();
   <div class="zhouyi-stage-list">
     {stages.map((stage) => (
       <a class="zhouyi-stage-card" href={`/study/zhouyi/stage/${stage.id}/`} data-stage-id={stage.id} data-lesson-count={stage.lessons.length}>
-        <span class="zhouyi-index">{stage.number}</span>
+        <span class="zhouyi-index en-num">{stage.number}</span>
         <span>
           <strong>{stage.title}</strong>
           <small>{stage.goal}</small>

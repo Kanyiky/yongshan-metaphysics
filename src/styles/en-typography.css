@@ -1,0 +1,151 @@
+/* YSAME CULTURE English type system.
+   Chinese pages keep Source Han. English text uses one of the four self-hosted families. */
+
+.en-display,
+.en-brand,
+.en-section {
+  font-family: var(--font-en-display);
+  font-synthesis: none;
+}
+
+.en-editorial,
+.en-title,
+.en-subtitle,
+.en-quote {
+  font-family: var(--font-en-editorial);
+  font-synthesis: none;
+}
+
+.en-body,
+.en-body-em,
+.en-body-heading {
+  font-family: var(--font-en-body);
+  font-synthesis: none;
+}
+
+.en-ui,
+.en-nav,
+.en-button,
+.en-meta,
+.en-num,
+.en-alert {
+  font-family: var(--font-en-ui);
+  font-synthesis: none;
+}
+
+.en-brand { font-weight: 500; }
+.en-title { font-weight: 500; font-style: normal; }
+.en-display,
+.en-section,
+.en-subtitle,
+.en-quote,
+.en-body,
+.en-meta,
+.en-num { font-weight: 400; }
+.en-body-em { font-weight: 500; }
+.en-body-heading { font-weight: 600; }
+.en-nav,
+.en-button { font-weight: 500; }
+.en-alert { font-weight: 600; }
+
+/* English fragments that already exist on Chinese pages */
+.eyebrow,
+.zhouyi-kicker.en-editorial {
+  font-family: var(--font-en-editorial);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.portal-index,
+.path-index,
+.subpage-index,
+.zhouyi-index.en-num {
+  font-family: var(--font-en-ui);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.zhouyi-stat strong,
+.zhouyi-side {
+  font-family: var(--font-en-ui), var(--font-serif);
+}
+
+/* Future English pages and the homepage English locale */
+html[lang="en"] body {
+  font-family: var(--font-en-body);
+  font-weight: 400;
+}
+
+html[lang="en"] h1,
+html[lang="en"] .en-title {
+  font-family: var(--font-en-editorial);
+  font-weight: 500;
+  font-style: normal;
+}
+
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] .en-section {
+  font-family: var(--font-en-display);
+  font-weight: 400;
+}
+
+html[lang="en"] p,
+html[lang="en"] li,
+html[lang="en"] .en-body {
+  font-family: var(--font-en-body);
+}
+
+html[lang="en"] strong,
+html[lang="en"] b,
+html[lang="en"] .en-body-em {
+  font-family: var(--font-en-body);
+  font-weight: 500;
+}
+
+html[lang="en"] h4,
+html[lang="en"] h5,
+html[lang="en"] h6 {
+  font-family: var(--font-en-body);
+  font-weight: 600;
+}
+
+html[lang="en"] nav,
+html[lang="en"] button,
+html[lang="en"] .en-nav,
+html[lang="en"] .en-button {
+  font-family: var(--font-en-ui);
+  font-weight: 500;
+}
+
+html[lang="en"] input,
+html[lang="en"] select,
+html[lang="en"] textarea,
+html[lang="en"] label,
+html[lang="en"] time,
+html[lang="en"] .en-meta,
+html[lang="en"] .en-num {
+  font-family: var(--font-en-ui);
+  font-weight: 400;
+}
+
+html[lang="en"] .en-alert,
+html[lang="en"] [role="alert"] {
+  font-family: var(--font-en-ui);
+  font-weight: 600;
+}
+
+html[lang="en"] .brand-name,
+html[lang="en"] .inner-brand,
+html[lang="en"] .gx-brand-name {
+  font-family: var(--font-en-display);
+  font-weight: 500;
+}
+
+html[lang="en"] .inner-nav,
+html[lang="en"] .zhouyi-subnav,
+html[lang="en"] .zhouyi-btn,
+html[lang="en"] .gx-back {
+  font-family: var(--font-en-ui);
+  font-weight: 500;
+}
