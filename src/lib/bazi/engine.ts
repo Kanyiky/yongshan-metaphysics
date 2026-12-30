@@ -51,7 +51,6 @@ export function createEmptyProfile(): BaziProfile {
     leapMonth: false,
     shichen: "",
     hourUnknown: false,
-    location: null,
     convertedSolar: null,
     convertedLunar: null
   };
@@ -149,9 +148,6 @@ export class BaziEngine {
     if (!profile.hourUnknown && !shichenById(profile.shichen)) {
       issues.push({ field: "time", message: "请选择十二时辰，或勾选出生时辰不详。" });
     }
-    if (!profile.location?.label) {
-      issues.push({ field: "location", message: "请从联想列表中选择出生地点，不能只填写未确认的文字。" });
-    }
     return issues;
   }
 
@@ -224,27 +220,26 @@ export class BaziEngine {
   previewSummary(profile: BaziProfile) {
     const dateReady = profile.year !== "" && profile.month !== "" && profile.day !== "";
     const timeReady = profile.hourUnknown || Boolean(shichenById(profile.shichen));
-    const ready = Boolean(profile.gender && dateReady && timeReady && profile.location?.label);
-    if (!ready) {
-      return {
-        ready: false,
-        title: "四柱待定",
-        lines: ["出生资料尚未确认完整。正式排盘前不展示任何四柱干支。"]
-      };
-    }
-    const dateText = profile.calendar === "lunar"
-      ? formatLunarDate(Number(profile.year), Number(profile.month), Number(profile.day), profile.leapMonth)
-      : formatSolarDate(Number(profile.year), Number(profile.month), Number(profile.day));
+    const ready = Boolean(profile.gender && dateReady && timeReady);
+    const dateText = dateReady
+      ? (profile.calendar === "lunar"
+        ? formatLunarDate(Number(profile.year), Number(profile.month), Number(profile.day), profile.leapMonth)
+        : formatSolarDate(Number(profile.year), Number(profile.month), Number(profile.day)))
+      : "未填写";
+    const timeText = profile.hourUnknown
+      ? "时辰不详，时柱留空"
+      : formatShichen(profile.shichen, profile.hourUnknown);
     return {
-      ready: true,
-      title: "已确认资料摘要",
+      ready,
+      title: ready ? "已填资料摘要" : "四柱待定",
       lines: [
         `称呼：${profile.name || "未填写"}`,
-        `性别：${profile.gender === "male" ? "男" : "女"}`,
-        `出生日期：${dateText}`,
-        `出生时辰：${formatShichen(profile.shichen, profile.hourUnknown)}`,
-        `出生地点：${profile.location?.label}`,
-        "四柱将在确认排盘后展示。当前规则待确认，结果页会标明演示数据。"
+        `性别：${profile.gender === "male" ? "男" : profile.gender === "female" ? "女" : "未选择"}`,
+        `历法与日期：${profile.calendar === "lunar" ? "农历" : "公历"} · ${dateText}`,
+        `出生时辰：${timeText}`,
+        ready
+          ? "四柱将在确认排盘后展示。当前规则待确认，结果页会标明演示数据。"
+          : "出生资料尚未填写完整。正式排盘前不展示任何四柱干支。"
       ]
     };
   }

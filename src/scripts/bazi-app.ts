@@ -1,12 +1,12 @@
 import { BAZI_DRAFT_KEY, BAZI_STORAGE_KEY, YEAR_END, YEAR_START, escapeHtml, formatSavedAt } from "../data/bazi/constants";
 import { branchKnowledge, stemKnowledge, tenGodKnowledge, wuxingKnowledge } from "../data/bazi/knowledge";
-import { findBaziRegion, searchBaziRegions } from "../data/bazi/regions";
 import {
   BRANCH_META,
   SHICHEN_LIST,
   STEM_META,
   daysInSolarMonth,
-  formatShichen
+  formatShichen,
+  shichenById
 } from "../lib/bazi/core";
 import { baziEngine, createEmptyProfile } from "../lib/bazi/engine";
 import { LUNAR_DAYS, LUNAR_MONTHS, formatLunarDate, formatSolarDate, lunarYearLeapMonth } from "../lib/bazi/lunar";
@@ -61,6 +61,27 @@ function formatProfileDate(profile: BaziProfile) {
 
 function elementClass(element: string) {
   return `bz-${element}`;
+}
+
+const SHICHEN_GROUPS = [
+  { title: "夜", ids: ["hai", "zi", "chou"] },
+  { title: "晨", ids: ["yin", "mao", "chen"] },
+  { title: "昼", ids: ["si", "wu", "wei"] },
+  { title: "暮", ids: ["shen", "you", "xu"] }
+];
+
+function normalizeProfile(raw: Partial<BaziProfile> | BaziProfile): BaziProfile {
+  const empty = createEmptyProfile();
+  return {
+    ...empty,
+    ...raw,
+    name: raw.name || "",
+    gender: raw.gender === "male" || raw.gender === "female" ? raw.gender : "",
+    calendar: raw.calendar === "lunar" ? "lunar" : "solar",
+    leapMonth: Boolean(raw.leapMonth),
+    shichen: raw.shichen || "",
+    hourUnknown: Boolean(raw.hourUnknown)
+  };
 }
 
 function pillarSummary(result: BaziChartResult) {
@@ -214,27 +235,71 @@ export function initBaziApp() {
   }
 
   function renderShichen() {
+    const ring = $("#bz-shichen-ring");
     const grid = $("#bz-shichen-grid");
-    if (!grid) return;
-    if (!grid.childElementCount) {
-      grid.innerHTML = SHICHEN_LIST.map((item) => `
-        <button class="bz-shichen" type="button" data-shichen="${item.id}">
-          <strong>${item.name}</strong>
-          <span>${item.range}</span>
-        </button>
+    const dial = $("#bz-shichen-dial");
+    if (ring && !ring.childElementCount) {
+      ring.innerHTML = SHICHEN_LIST.map((item, index) => {
+        const angle = (index / 12) * Math.PI * 2 - Math.PI / 2;
+        const x = 50 + Math.cos(angle) * 40;
+        const y = 50 + Math.sin(angle) * 40;
+        return `
+          <button class="bz-dial-node" type="button" data-shichen="${item.id}" style="left:${x}%;top:${y}%">
+            <strong>${item.name}</strong>
+            <span>${item.range}</span>
+          </button>
+        `;
+      }).join("");
+    }
+    if (grid && !grid.childElementCount) {
+      grid.innerHTML = SHICHEN_GROUPS.map((group) => `
+        <section class="bz-shichen-group">
+          <h3>${group.title}</h3>
+          <div class="bz-shichen-row">
+            ${group.ids.map((id) => {
+              const item = shichenById(id);
+              if (!item) return "";
+              return `
+                <button class="bz-shichen" type="button" data-shichen="${item.id}">
+                  <strong>${item.name}</strong>
+                  <span>${item.range}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
       `).join("");
     }
-    $all("[data-shichen]", grid).forEach((btn) => {
+    $all("[data-shichen]").forEach((btn) => {
       btn.classList.toggle("is-on", btn.dataset.shichen === profile.shichen);
       (btn as HTMLButtonElement).disabled = profile.hourUnknown;
     });
+    if (dial) dial.classList.toggle("is-disabled", profile.hourUnknown);
+    const selected = shichenById(profile.shichen);
+    const dialName = $("#bz-dial-name");
+    const dialRange = $("#bz-dial-range");
+    if (dialName) dialName.textContent = profile.hourUnknown ? "时辰不详" : selected?.name || "未选";
+    if (dialRange) dialRange.textContent = profile.hourUnknown ? "时柱留空" : selected?.range || "请选择时辰";
   }
 
   function renderPreview() {
+    const title = $("#bz-preview-title");
     const body = $("#bz-preview-body");
     if (!body) return;
     const preview = baziEngine.previewSummary(profile);
-    body.innerHTML = `<strong>${preview.title}</strong>${preview.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}`;
+    if (title) title.textContent = preview.ready ? "资料已齐 · 四柱待排" : "四柱待定";
+    const dateReady = profile.year !== "" && profile.month !== "" && profile.day !== "";
+    const dateText = dateReady ? formatProfileDate(profile) : "未填写";
+    const timeText = profile.hourUnknown
+      ? "时辰不详，时柱留空"
+      : formatShichen(profile.shichen, profile.hourUnknown);
+    body.innerHTML = `
+      <div><dt>称呼</dt><dd>${escapeHtml(profile.name || "未填写")}</dd></div>
+      <div><dt>性别</dt><dd>${genderLabel(profile.gender)}</dd></div>
+      <div><dt>历法与日期</dt><dd>${profile.calendar === "lunar" ? "农历" : "公历"} · ${dateText}</dd></div>
+      <div><dt>出生时辰</dt><dd>${timeText}</dd></div>
+      <p class="bz-preview-note">${escapeHtml(preview.lines[preview.lines.length - 1] || "")}</p>
+    `;
   }
 
   function fillForm() {
@@ -259,10 +324,6 @@ export function initBaziApp() {
     renderShichen();
     const hourStatus = $("#bz-hour-status");
     if (hourStatus) hourStatus.hidden = !profile.hourUnknown;
-    const locationInput = $("#bz-location") as HTMLInputElement | null;
-    if (locationInput) locationInput.value = profile.location?.label || "";
-    const selected = $("#bz-selected-place");
-    if (selected) selected.textContent = profile.location ? `已选择：${profile.location.label}` : "尚未选择出生地点";
     const calendarNote = $("#bz-calendar-note");
     if (calendarNote) {
       calendarNote.textContent = profile.calendar === "lunar"
@@ -303,13 +364,11 @@ export function initBaziApp() {
     setError("#bz-error-gender", "");
     setError("#bz-error-date", "");
     setError("#bz-error-time", "");
-    setError("#bz-error-location", "");
     const issues = baziEngine.validate(profile);
     issues.forEach((issue) => {
       if (issue.field === "gender") setError("#bz-error-gender", issue.message);
       if (issue.field === "date") setError("#bz-error-date", issue.message);
       if (issue.field === "time") setError("#bz-error-time", issue.message);
-      if (issue.field === "location") setError("#bz-error-location", issue.message);
     });
     return issues.length === 0;
   }
@@ -330,8 +389,8 @@ export function initBaziApp() {
           <span>${genderLabel(record.profile.gender)} · ${formatProfileDate(record.profile)} · ${formatShichen(record.profile.shichen, record.profile.hourUnknown)}</span>
           <em>最近排盘 ${formatSavedAt(record.savedAt)} · ${pillarSummary(record.result)}</em>
         </div>
-        <button class="bz-ghost bz-small" type="button" data-open-record="${record.id}">打开命盘</button>
-        <button class="bz-ghost bz-small" type="button" data-del-record="${record.id}">删除</button>
+        <button class="bz-text-link" type="button" data-open-record="${record.id}">打开</button>
+        <button class="bz-text-link" type="button" data-del-record="${record.id}">删除</button>
       `;
       list.append(item);
     });
@@ -372,7 +431,6 @@ export function initBaziApp() {
         <div><dt>出生日期</dt><dd>${formatProfileDate(profile)}</dd></div>
         <div><dt>出生历法</dt><dd>${profile.calendar === "lunar" ? "农历" : "公历"}</dd></div>
         <div><dt>出生时辰</dt><dd>${formatShichen(profile.shichen, profile.hourUnknown)}</dd></div>
-        <div><dt>出生地点</dt><dd>${escapeHtml(profile.location?.label || "未选择")}</dd></div>
       `;
     }
 
@@ -531,7 +589,7 @@ export function initBaziApp() {
       <h1>八字命理报告</h1>
       <p>${chart.note}</p>
       <h2>出生资料</h2>
-      <p>称呼：${escapeHtml(profile.name || "未填写")}　性别：${genderLabel(profile.gender)}　日期：${formatProfileDate(profile)}　历法：${profile.calendar === "lunar" ? "农历" : "公历"}　时辰：${formatShichen(profile.shichen, profile.hourUnknown)}　地点：${escapeHtml(profile.location?.label || "未选择")}</p>
+      <p>称呼：${escapeHtml(profile.name || "未填写")}　性别：${genderLabel(profile.gender)}　日期：${formatProfileDate(profile)}　历法：${profile.calendar === "lunar" ? "农历" : "公历"}　时辰：${formatShichen(profile.shichen, profile.hourUnknown)}</p>
       <h2>四柱命盘</h2>
       <table>
         <tr><th>项目</th><th>年柱</th><th>月柱</th><th>日柱</th><th>时柱</th></tr>
@@ -646,7 +704,7 @@ export function initBaziApp() {
       fillForm();
     });
 
-    $("#bz-shichen-grid")?.addEventListener("click", (event) => {
+    $("#bz-shichen-board")?.addEventListener("click", (event) => {
       const btn = (event.target as HTMLElement).closest("[data-shichen]") as HTMLElement | null;
       if (!btn || profile.hourUnknown) return;
       profile.shichen = btn.dataset.shichen || "";
@@ -656,30 +714,6 @@ export function initBaziApp() {
     $("#bz-hour-unknown")?.addEventListener("change", () => {
       collectForm();
       if (profile.hourUnknown) profile.shichen = "";
-      fillForm();
-    });
-
-    const locationInput = $("#bz-location") as HTMLInputElement | null;
-    const suggest = $("#bz-suggest-list");
-    const showSuggest = () => {
-      if (!locationInput || !suggest) return;
-      const matches = searchBaziRegions(locationInput.value, 10);
-      suggest.hidden = matches.length === 0;
-      suggest.innerHTML = matches.map((item) => `<button type="button" data-place="${item.label}">${item.label}</button>`).join("");
-    };
-    locationInput?.addEventListener("input", () => {
-      profile.location = null;
-      showSuggest();
-      renderPreview();
-    });
-    locationInput?.addEventListener("focus", showSuggest);
-    suggest?.addEventListener("click", (event) => {
-      const target = (event.target as HTMLElement).closest("[data-place]") as HTMLElement | null;
-      if (!target || !locationInput) return;
-      const region = findBaziRegion(target.dataset.place || "");
-      profile.location = region;
-      locationInput.value = region?.label || "";
-      suggest.hidden = true;
       fillForm();
     });
 
@@ -763,7 +797,7 @@ export function initBaziApp() {
       if (openId) {
         const record = readRecords().find((item) => item.id === openId.dataset.openRecord);
         if (!record) return;
-        profile = cloneProfile(record.profile);
+        profile = normalizeProfile(record.profile);
         result = record.result;
         baseline = cloneProfile(profile);
         selectedDayun = "";
@@ -850,7 +884,7 @@ export function initBaziApp() {
       const raw = sessionStorage.getItem(BAZI_DRAFT_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
-      if (parsed.profile) profile = { ...createEmptyProfile(), ...parsed.profile };
+      if (parsed.profile) profile = normalizeProfile(parsed.profile);
       if (parsed.result?.pillars) result = parsed.result;
     } catch {
       /* ignore broken draft */
