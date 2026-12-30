@@ -61,6 +61,11 @@
   letter-spacing: 0.16em;
 }
 
+.zhouyi-kicker.en-editorial {
+  font-family: var(--font-en-editorial);
+  font-weight: 400;
+}
+
 .zhouyi-lead {
   max-width: 720px;
   margin: 16px 0 0;
@@ -178,6 +183,11 @@
 .zhouyi-index {
   color: rgba(190, 169, 133, 0.55);
   font: 13px var(--latin);
+}
+
+.zhouyi-index.en-num {
+  font-family: var(--font-en-ui);
+  font-weight: 400;
 }
 
 .zhouyi-stage-card strong,

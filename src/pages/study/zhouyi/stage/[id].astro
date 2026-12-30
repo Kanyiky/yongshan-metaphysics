@@ -38,7 +38,7 @@ const stageExams = exams.filter((exam) => exam.stageId === stage.id);
         <div class="zhouyi-lesson-list">
           {branch.lessons.map((lesson, index) => (
             <a class="zhouyi-lesson-row" href={`/study/zhouyi/lesson/${lesson.id}/`} data-lesson-id={lesson.id}>
-              <span class="zhouyi-index">{String(index + 1).padStart(2, "0")}</span>
+              <span class="zhouyi-index en-num">{String(index + 1).padStart(2, "0")}</span>
               <span><strong>{lesson.title}</strong><small>全部开放，可直接阅读</small></span>
               <span class="zhouyi-side" data-lesson-flag>未完成</span>
             </a>
@@ -49,7 +49,7 @@ const stageExams = exams.filter((exam) => exam.stageId === stage.id);
       <div class="zhouyi-lesson-list">
         {stage.lessons.map((lesson, index) => (
           <a class="zhouyi-lesson-row" href={`/study/zhouyi/lesson/${lesson.id}/`} data-lesson-id={lesson.id}>
-            <span class="zhouyi-index">{String(index + 1).padStart(2, "0")}</span>
+            <span class="zhouyi-index en-num">{String(index + 1).padStart(2, "0")}</span>
             <span><strong>{lesson.title}</strong><small>全部开放，可直接阅读</small></span>
             <span class="zhouyi-side" data-lesson-flag>未完成</span>
           </a>

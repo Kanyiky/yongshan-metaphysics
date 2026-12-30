@@ -10,7 +10,7 @@
   --gx-mist: #b4c0d0;
   --gx-sans: var(--font-sans);
   --gx-serif: var(--font-serif);
-  --gx-en: var(--font-en);
+  --gx-en: var(--font-en-ui);
   --gx-badge: 126px;
 }
 
