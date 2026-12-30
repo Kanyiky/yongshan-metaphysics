@@ -1,0 +1,188 @@
+import assert from "node:assert/strict";
+import { register } from "node:module";
+import { pathToFileURL } from "node:url";
+
+register(
+  "data:text/javascript," +
+    encodeURIComponent(`
+      export async function resolve(specifier, context, nextResolve) {
+        try {
+          return await nextResolve(specifier, context);
+        } catch (error) {
+          if (
+            specifier.startsWith(".") &&
+            !specifier.endsWith(".ts") &&
+            !specifier.endsWith(".js") &&
+            !specifier.endsWith(".mjs") &&
+            !specifier.endsWith(".json")
+          ) {
+            return nextResolve(specifier + ".ts", context);
+          }
+          throw error;
+        }
+      }
+    `),
+  pathToFileURL("./")
+);
+
+const { analyzeRelations, collectTenGods, countWuXing, getNayin, hiddenStemsOf, jiaziTable, tenGod, validateSolarDate } =
+  await import("../src/lib/bazi/core.ts");
+const { BaziEngine, createEmptyProfile } = await import("../src/lib/bazi/engine.ts");
+const { generateBaziReport } = await import("../src/lib/bazi/report-engine.ts");
+const { PENDING_RULES, allRulesPending } = await import("../src/lib/bazi/rules.ts");
+const { lunarToSolar, solarToLunar, validateLunarDate } = await import("../src/lib/bazi/lunar.ts");
+
+const failures = [];
+
+function check(name, fn) {
+  try {
+    fn();
+    console.log(`ok  ${name}`);
+  } catch (error) {
+    failures.push({ name, error });
+    console.error(`fail  ${name}`);
+    console.error(error);
+  }
+}
+
+check("六十甲子共 60 组且纳音成对", () => {
+  const table = jiaziTable();
+  assert.equal(table.length, 60);
+  assert.equal(table[0].ganzhi, "甲子");
+  assert.equal(table[59].ganzhi, "癸亥");
+  assert.equal(getNayin("甲", "子"), "海中金");
+  assert.equal(getNayin("乙", "丑"), "海中金");
+  assert.equal(getNayin("庚", "申"), "石榴木");
+  assert.equal(getNayin("癸", "亥"), "大海水");
+  table.forEach((item, index) => {
+    assert.ok(item.nayin, `${item.ganzhi} 缺少纳音`);
+    if (index % 2 === 1) assert.equal(item.nayin, table[index - 1].nayin);
+  });
+});
+
+check("十神推导以戊土日主为参照", () => {
+  assert.equal(tenGod("戊", "戊"), "比肩");
+  assert.equal(tenGod("戊", "己"), "劫财");
+  assert.equal(tenGod("戊", "庚"), "食神");
+  assert.equal(tenGod("戊", "辛"), "伤官");
+  assert.equal(tenGod("戊", "壬"), "偏财");
+  assert.equal(tenGod("戊", "癸"), "正财");
+  assert.equal(tenGod("戊", "甲"), "七杀");
+  assert.equal(tenGod("戊", "乙"), "正官");
+  assert.equal(tenGod("戊", "丙"), "偏印");
+  assert.equal(tenGod("戊", "丁"), "正印");
+});
+
+check("干支合冲刑害破可被检出", () => {
+  const relations = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "子" },
+    { key: "month", label: "月柱", stem: "己", branch: "丑" },
+    { key: "day", label: "日柱", stem: "戊", branch: "午" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "申" }
+  ]);
+  assert.ok(relations.some((item) => item.scope === "天干" && item.type === "合" && item.members.includes("甲") && item.members.includes("己")));
+  assert.ok(relations.some((item) => item.scope === "地支" && item.type === "合" && item.members.includes("子") && item.members.includes("丑")));
+  assert.ok(relations.some((item) => item.scope === "地支" && item.type === "冲" && item.members.includes("子") && item.members.includes("午")));
+});
+
+check("五行数量统计排除未知时柱", () => {
+  const withHour = countWuXing([
+    { key: "year", label: "年柱", stem: "甲", branch: "子" },
+    { key: "month", label: "月柱", stem: "丙", branch: "寅" },
+    { key: "day", label: "日柱", stem: "戊", branch: "辰" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "申" }
+  ]);
+  const withoutHour = countWuXing([
+    { key: "year", label: "年柱", stem: "甲", branch: "子" },
+    { key: "month", label: "月柱", stem: "丙", branch: "寅" },
+    { key: "day", label: "日柱", stem: "戊", branch: "辰" },
+    null
+  ]);
+  const metalWith = withHour.find((item) => item.key === "metal")?.count;
+  const metalWithout = withoutHour.find((item) => item.key === "metal")?.count;
+  assert.equal(metalWith, 2);
+  assert.equal(metalWithout, 0);
+  const totalWith = withHour.reduce((sum, item) => sum + item.count, 0);
+  const totalWithout = withoutHour.reduce((sum, item) => sum + item.count, 0);
+  assert.equal(totalWith, 8);
+  assert.equal(totalWithout, 6);
+});
+
+check("时辰不详时演示时柱为未知且不计入十神位置", () => {
+  const engine = new BaziEngine();
+  const profile = {
+    ...createEmptyProfile(),
+    gender: "male",
+    year: 1990,
+    month: 5,
+    day: 12,
+    hourUnknown: true,
+    location: { province: "北京市", city: "北京市", district: "东城区", label: "北京市 东城区" }
+  };
+  const chart = engine.assembleDemoChart(profile);
+  assert.equal(chart.pillars.hour, null);
+  assert.equal(chart.hourUnknown, true);
+  const metal = chart.wuxing.find((item) => item.key === "metal");
+  assert.equal(metal?.sources.some((item) => item.includes("时柱")), false);
+  const hourGods = chart.tenGods.flatMap((item) => item.positions).filter((item) => item.includes("时柱"));
+  assert.equal(hourGods.length, 0);
+});
+
+check("公历与农历日期校验", () => {
+  assert.equal(validateSolarDate(2024, 2, 29).ok, true);
+  assert.equal(validateSolarDate(2023, 2, 29).ok, false);
+  assert.equal(validateSolarDate(2024, 4, 31).ok, false);
+  assert.equal(validateLunarDate(2023, 1, 30, false).ok, false);
+  const lunar = solarToLunar(2024, 2, 10);
+  assert.ok(lunar);
+  const solar = lunarToSolar(lunar.year, lunar.month, lunar.day, lunar.leapMonth);
+  assert.deepEqual(solar, { year: 2024, month: 2, day: 10 });
+});
+
+check("报告引擎生成六章且声明待确认规则", () => {
+  const engine = new BaziEngine();
+  const profile = {
+    ...createEmptyProfile(),
+    name: "测试",
+    gender: "female",
+    year: 1992,
+    month: 8,
+    day: 8,
+    shichen: "wu",
+    location: { province: "上海市", city: "上海市", district: "黄浦区", label: "上海市 黄浦区" }
+  };
+  const chart = engine.assembleDemoChart(profile);
+  const report = generateBaziReport(profile, chart);
+  assert.equal(report.chapters.length, 6);
+  assert.deepEqual(report.chapters.map((item) => item.id), ["01", "02", "03", "04", "05", "06"]);
+  report.chapters.forEach((chapter) => {
+    assert.ok(chapter.conclusion);
+    assert.ok(chapter.evidence.length);
+    assert.ok(chapter.theory.length);
+    assert.ok(chapter.analysis.length);
+    assert.ok(chapter.relations.length);
+  });
+  assert.match(report.disclaimer, /不构成对现实事件的确定性预测/);
+  assert.equal(PENDING_RULES.length, 13);
+  assert.equal(allRulesPending(), true);
+  assert.equal(chart.isDemo, true);
+  assert.match(chart.note, /演示数据，非真实排盘/);
+});
+
+check("藏干表与十神统计可复核", () => {
+  const hidden = hiddenStemsOf("寅", "戊");
+  assert.deepEqual(hidden.map((item) => item.stem), ["甲", "丙", "戊"]);
+  const stats = collectTenGods("戊", [
+    { key: "year", label: "年柱", stem: "甲", branch: "子", hiddenStems: hiddenStemsOf("子", "戊") },
+    { key: "day", label: "日柱", stem: "戊", branch: "辰", hiddenStems: hiddenStemsOf("辰", "戊") }
+  ]);
+  assert.equal(stats.length, 10);
+  assert.ok(stats.find((item) => item.name === "七杀")?.count);
+});
+
+if (failures.length) {
+  console.error(`\n${failures.length} 项测试失败`);
+  process.exit(1);
+}
+
+console.log("\n全部八字引擎测试通过");

@@ -124,3 +124,7 @@ export function searchBaziRegions(keyword: string, limit = 12) {
   if (!query) return BAZI_REGIONS.slice(0, limit);
   return BAZI_REGIONS.filter((item) => item.label.includes(query) || item.province.includes(query) || item.city.includes(query) || item.district.includes(query)).slice(0, limit);
 }
+
+export function findBaziRegion(label: string) {
+  return BAZI_REGIONS.find((item) => item.label === label) || null;
+}
