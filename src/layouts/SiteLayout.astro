@@ -16,6 +16,7 @@ const { title = "庸善文化", description = "东方玄学与传统术数数字
     <link rel="preload" href="/fonts/SourceHanSansSC-VF.woff2" as="font" type="font/woff2" crossorigin />
     {canonical ? <link rel="canonical" href={canonical} /> : null}
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <slot />
