@@ -5,9 +5,11 @@ import GuanxingFooter from "../../components/guanxing/GuanxingFooter.astro";
 import { getGuanxingEntry, guanxingEntries } from "../../data/guanxing";
 
 export function getStaticPaths() {
-  return guanxingEntries.map((entry) => ({
-    params: { slug: entry.slug }
-  }));
+  return guanxingEntries
+    .filter((entry) => entry.slug !== "bazi")
+    .map((entry) => ({
+      params: { slug: entry.slug }
+    }));
 }
 
 const { slug } = Astro.params;
