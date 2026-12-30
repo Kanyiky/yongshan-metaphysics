@@ -10,29 +10,16 @@ import { GUANXING_SCROLL_KEY } from "../../data/guanxing";
   <main class="gx-page celestial-page">
     <div class="celestial-scene" aria-hidden="true">
       <picture class="gx-hero-media celestial-scene-media">
-        <source media="(max-width: 760px)" srcset="/images/guanxing-hero-mobile.webp" type="image/webp" />
+        <source media="(max-width: 760px)" srcset="/images/celestial/bg-mobile.webp" type="image/webp" />
         <img
-          src="/images/guanxing-hero-desktop.webp"
+          src="/images/celestial/bg-desktop.webp"
           alt=""
-          width="1280"
-          height="720"
+          width="1344"
+          height="756"
           fetchpriority="high"
         />
       </picture>
       <div class="gx-hero-veil celestial-scene-veil"></div>
-      <div class="gx-hero-mist celestial-scene-mist"></div>
-      <svg class="gx-hero-trails celestial-scene-trails" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
-        <path class="gx-trail gx-trail-a" d="M120 118c180 42 310 18 470 64 150 44 268 18 430-22" />
-        <path class="gx-trail gx-trail-b" d="M210 86c90 70 168 92 248 78 96-16 150-78 246-70 88 8 150 62 248 54" />
-        <circle class="gx-trail-star" cx="318" cy="142" r="1.6" />
-        <circle class="gx-trail-star" cx="590" cy="182" r="1.4" />
-        <circle class="gx-trail-star" cx="860" cy="168" r="1.5" />
-        <circle class="gx-trail-star" cx="1128" cy="132" r="1.3" />
-      </svg>
-      <div class="gx-hero-stars celestial-scene-stars">
-        <span></span><span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <div class="celestial-scene-map"></div>
     </div>
     <GuanxingBrand />
     <GuanxingHero />

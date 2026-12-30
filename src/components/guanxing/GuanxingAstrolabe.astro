@@ -1,0 +1,201 @@
+---
+const CX = 500;
+const CY = 500;
+const bronze = "#b99a63";
+const bronzeSoft = "#a88a56";
+const bronzeDim = "#8d7344";
+
+const polar = (angleDeg: number, radius: number) => {
+  const rad = ((angleDeg - 90) * Math.PI) / 180;
+  return {
+    x: CX + Math.cos(rad) * radius,
+    y: CY + Math.sin(rad) * radius
+  };
+};
+
+const ticks = Array.from({ length: 120 }, (_, i) => {
+  const major = i % 5 === 0;
+  const inner = polar(i * 3, major ? 456 : 466);
+  const outer = polar(i * 3, 486);
+  return { ...inner, x2: outer.x, y2: outer.y, major };
+});
+
+const rimStars = [12, 48, 86, 132, 178, 214, 258, 304, 338].map((angle, i) => {
+  const point = polar(angle, i % 2 === 0 ? 448 : 472);
+  return { ...point, r: i % 3 === 0 ? 2.1 : 1.4 };
+});
+
+const trigrams = [
+  { name: "离", bits: [1, 0, 1], angle: 0 },
+  { name: "坤", bits: [0, 0, 0], angle: 45 },
+  { name: "兑", bits: [1, 1, 0], angle: 90 },
+  { name: "乾", bits: [1, 1, 1], angle: 135 },
+  { name: "坎", bits: [0, 1, 0], angle: 180 },
+  { name: "艮", bits: [0, 0, 1], angle: 225 },
+  { name: "震", bits: [1, 0, 0], angle: 270 },
+  { name: "巽", bits: [0, 1, 1], angle: 315 }
+].map((item) => ({
+  ...item,
+  ...polar(item.angle, 392)
+}));
+
+const luoshu = [
+  { n: "四", x: 430, y: 430 },
+  { n: "九", x: 500, y: 430 },
+  { n: "二", x: 570, y: 430 },
+  { n: "三", x: 430, y: 500 },
+  { n: "五", x: 500, y: 500 },
+  { n: "七", x: 570, y: 500 },
+  { n: "八", x: 430, y: 570 },
+  { n: "一", x: 500, y: 570 },
+  { n: "六", x: 570, y: 570 }
+];
+
+const orbitStars = Array.from({ length: 8 }, (_, i) => polar(i * 45 + 18, 128));
+const innerStars = Array.from({ length: 6 }, (_, i) => polar(i * 60, 86));
+const orbitLinks = orbitStars.map((star, i) => {
+  const next = orbitStars[(i + 3) % orbitStars.length];
+  return { x1: star.x, y1: star.y, x2: next.x, y2: next.y };
+});
+---
+<div class="gx-astrolabe" aria-hidden="true">
+  <svg
+    class="gx-astrolabe-svg"
+    viewBox="0 0 1000 1000"
+    fill="none"
+    focusable="false"
+  >
+    <g class="gx-astrolabe-decor" data-gx-layer="decor">
+      <circle cx={CX} cy={CY} r="492" stroke={bronze} stroke-width="1.1" opacity="0.72"></circle>
+      <circle cx={CX} cy={CY} r="486" stroke={bronzeSoft} stroke-width="0.55" opacity="0.55"></circle>
+      <circle cx={CX} cy={CY} r="454" stroke={bronze} stroke-width="0.8" opacity="0.62"></circle>
+      <circle cx={CX} cy={CY} r="438" stroke={bronzeDim} stroke-width="0.45" opacity="0.48"></circle>
+      {ticks.map((tick) => (
+        <line
+          x1={tick.x}
+          y1={tick.y}
+          x2={tick.x2}
+          y2={tick.y2}
+          stroke={tick.major ? bronze : bronzeSoft}
+          stroke-width={tick.major ? "1.05" : "0.45"}
+          opacity={tick.major ? "0.78" : "0.42"}
+        ></line>
+      ))}
+      {rimStars.map((star) => (
+        <circle cx={star.x} cy={star.y} r={star.r} fill={bronze} opacity="0.7"></circle>
+      ))}
+      <circle cx={CX} cy={CY} r="348" stroke={bronzeSoft} stroke-width="0.6" opacity="0.5"></circle>
+    </g>
+
+    <g class="gx-astrolabe-bagua" data-gx-layer="bagua" data-gx-rotate="cw-180">
+      <circle cx={CX} cy={CY} r="430" stroke={bronze} stroke-width="0.7" opacity="0.58"></circle>
+      <circle cx={CX} cy={CY} r="354" stroke={bronze} stroke-width="0.7" opacity="0.58"></circle>
+      {trigrams.map((gua) => (
+        <g transform={`translate(${gua.x} ${gua.y}) rotate(${gua.angle})`}>
+          {gua.bits.map((yang, index) => {
+            const y = 16 - index * 16;
+            return yang ? (
+              <line
+                x1="-22"
+                y1={y}
+                x2="22"
+                y2={y}
+                stroke={bronze}
+                stroke-width="3.1"
+                stroke-linecap="round"
+                opacity="0.92"
+              ></line>
+            ) : (
+              <g>
+                <line
+                  x1="-22"
+                  y1={y}
+                  x2="-5.5"
+                  y2={y}
+                  stroke={bronze}
+                  stroke-width="3.1"
+                  stroke-linecap="round"
+                  opacity="0.92"
+                ></line>
+                <line
+                  x1="5.5"
+                  y1={y}
+                  x2="22"
+                  y2={y}
+                  stroke={bronze}
+                  stroke-width="3.1"
+                  stroke-linecap="round"
+                  opacity="0.92"
+                ></line>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </g>
+
+    <g class="gx-astrolabe-luoshu" data-gx-layer="luoshu">
+      <rect x="395" y="395" width="210" height="210" stroke={bronze} stroke-width="0.8" opacity="0.62"></rect>
+      <path
+        d="M465 395V605 M535 395V605 M395 465H605 M395 535H605"
+        stroke={bronzeSoft}
+        stroke-width="0.55"
+        opacity="0.55"
+      ></path>
+      {luoshu.map((cell) => (
+        <text
+          x={cell.x}
+          y={cell.y}
+          text-anchor="middle"
+          dominant-baseline="central"
+          fill={bronze}
+          font-size="28"
+          font-family="Source Han Serif SC, serif"
+          opacity="0.88"
+        >{cell.n}</text>
+      ))}
+    </g>
+
+    <g class="gx-astrolabe-orbits" data-gx-layer="orbits" data-gx-rotate="ccw-240">
+      <circle cx={CX} cy={CY} r="168" stroke={bronze} stroke-width="0.7" opacity="0.55"></circle>
+      <circle cx={CX} cy={CY} r="148" stroke={bronzeSoft} stroke-width="0.45" opacity="0.42"></circle>
+      <circle cx={CX} cy={CY} r="128" stroke={bronze} stroke-width="0.6" opacity="0.5"></circle>
+      <circle cx={CX} cy={CY} r="86" stroke={bronzeSoft} stroke-width="0.5" opacity="0.46"></circle>
+      <circle cx={CX} cy={CY} r="68" stroke={bronzeDim} stroke-width="0.4" opacity="0.4"></circle>
+      {orbitLinks.map((link) => (
+        <line
+          x1={link.x1}
+          y1={link.y1}
+          x2={link.x2}
+          y2={link.y2}
+          stroke={bronzeSoft}
+          stroke-width="0.45"
+          opacity="0.38"
+        ></line>
+      ))}
+      {orbitStars.map((star) => (
+        <circle cx={star.x} cy={star.y} r="2.3" fill={bronze} opacity="0.78"></circle>
+      ))}
+      {innerStars.map((star) => (
+        <circle cx={star.x} cy={star.y} r="1.6" fill={bronzeSoft} opacity="0.7"></circle>
+      ))}
+    </g>
+
+    <g class="gx-astrolabe-taiji" data-gx-layer="taiji">
+      <circle cx={CX} cy={CY} r="48" stroke={bronze} stroke-width="1.05" opacity="0.86"></circle>
+      <path
+        d="M500 452 A48 48 0 0 1 500 548 A24 24 0 0 1 500 500 A24 24 0 0 0 500 452 Z"
+        fill={bronze}
+        opacity="0.22"
+      ></path>
+      <path
+        d="M500 452 A48 48 0 0 1 500 548 A24 24 0 0 1 500 500 A24 24 0 0 0 500 452"
+        stroke={bronze}
+        stroke-width="0.9"
+        opacity="0.8"
+      ></path>
+      <circle cx="500" cy="476" r="5.2" fill={bronze} opacity="0.82"></circle>
+      <circle cx="500" cy="524" r="5.2" stroke={bronze} stroke-width="1" opacity="0.82"></circle>
+    </g>
+  </svg>
+</div>

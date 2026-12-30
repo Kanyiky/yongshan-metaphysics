@@ -11,7 +11,7 @@
   --gx-sans: var(--font-sans);
   --gx-serif: var(--font-serif);
   --gx-en: var(--font-en);
-  --gx-badge: 150px;
+  --gx-badge: 126px;
 }
 
 *,
@@ -53,16 +53,11 @@ body.gx-body {
 }
 
 .celestial-scene {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: fixed;
+  inset: 0;
   z-index: 0;
-  height: min(860px, 94vh);
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
 }
 
 .gx-hero-media,
@@ -78,7 +73,7 @@ body.gx-body {
 .gx-hero-media img,
 .celestial-scene-media img {
   object-fit: cover;
-  object-position: 49% 98%;
+  object-position: 22% 56%;
 }
 
 .gx-hero-veil,
@@ -88,93 +83,11 @@ body.gx-body {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 12%, rgba(7, 16, 28, 0.34) 0%, rgba(7, 16, 28, 0.12) 26%, transparent 48%),
-    linear-gradient(180deg, rgba(7, 16, 28, 0.1) 0%, rgba(7, 16, 28, 0.02) 22%, rgba(8, 20, 36, 0.14) 44%, rgba(7, 16, 28, 0.48) 68%, rgba(7, 16, 28, 0.84) 86%, #07101c 100%),
-    linear-gradient(180deg, transparent 0%, transparent 58%, rgba(7, 16, 28, 0.42) 80%, #07101c 100%);
-}
-
-.gx-hero-mist,
-.celestial-scene-mist {
-  position: absolute;
-  left: -8%;
-  right: -8%;
-  top: 42%;
-  z-index: 2;
-  height: 28%;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 30% 80%, rgba(170, 182, 199, 0.1), transparent 52%),
-    radial-gradient(ellipse at 72% 90%, rgba(16, 30, 51, 0.28), transparent 58%);
-  animation: gx-mist-drift 22s ease-in-out infinite alternate;
-}
-
-.gx-hero-trails,
-.celestial-scene-trails {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 58%;
-  pointer-events: none;
-}
-
-.gx-trail {
-  fill: none;
-  stroke: rgba(185, 154, 99, 0.22);
-  stroke-width: 0.8;
-}
-
-.gx-trail-b {
-  stroke: rgba(185, 154, 99, 0.14);
-  stroke-dasharray: 3 8;
-}
-
-.gx-trail-star {
-  fill: rgba(240, 235, 221, 0.62);
-}
-
-.gx-hero-stars,
-.celestial-scene-stars {
-  position: absolute;
-  inset: 0 0 42% 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.gx-hero-stars span,
-.celestial-scene-stars span {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: rgba(240, 235, 221, 0.78);
-  animation: gx-star-twinkle 4.8s ease-in-out infinite;
-}
-
-.gx-hero-stars span:nth-child(1),
-.celestial-scene-stars span:nth-child(1) { top: 16%; left: 18%; animation-delay: 0s; }
-.gx-hero-stars span:nth-child(2),
-.celestial-scene-stars span:nth-child(2) { top: 22%; left: 73%; animation-delay: 0.8s; }
-.gx-hero-stars span:nth-child(3),
-.celestial-scene-stars span:nth-child(3) { top: 12%; left: 54%; animation-delay: 1.6s; }
-.gx-hero-stars span:nth-child(4),
-.celestial-scene-stars span:nth-child(4) { top: 28%; left: 31%; animation-delay: 2.2s; }
-.gx-hero-stars span:nth-child(5),
-.celestial-scene-stars span:nth-child(5) { top: 19%; left: 86%; animation-delay: 1.1s; }
-.gx-hero-stars span:nth-child(6),
-.celestial-scene-stars span:nth-child(6) { top: 31%; left: 62%; animation-delay: 2.8s; }
-
-.celestial-scene-map {
-  position: absolute;
-  inset: 38% 0 8% 0;
-  z-index: 2;
-  opacity: 0.12;
-  background-image:
-    radial-gradient(circle at 18% 22%, rgba(217, 189, 134, 0.28) 0 1px, transparent 1.4px),
-    radial-gradient(circle at 72% 18%, rgba(217, 189, 134, 0.22) 0 1px, transparent 1.4px),
-    radial-gradient(circle at 44% 36%, rgba(170, 182, 199, 0.22) 0 1px, transparent 1.4px);
-  background-size: 180px 180px, 220px 220px, 160px 160px;
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 72%, transparent 100%);
+    radial-gradient(ellipse at 50% 10%, rgba(8, 18, 34, 0.1) 0%, transparent 42%),
+    radial-gradient(ellipse at 28% 52%, rgba(7, 16, 28, 0.08) 0%, transparent 46%),
+    radial-gradient(ellipse at 50% 74%, rgba(5, 12, 24, 0.26) 0%, rgba(7, 16, 28, 0.12) 42%, transparent 70%),
+    linear-gradient(180deg, rgba(7, 16, 28, 0.14) 0%, rgba(7, 16, 28, 0.04) 16%, rgba(8, 18, 34, 0.08) 38%, rgba(6, 14, 26, 0.22) 64%, rgba(5, 10, 20, 0.56) 86%, #07101c 100%),
+    linear-gradient(90deg, rgba(7, 16, 28, 0.1) 0%, transparent 18%, transparent 84%, rgba(7, 16, 28, 0.16) 100%);
 }
 
 .gx-brand {
@@ -183,7 +96,7 @@ body.gx-body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(1360px, calc(100% - 64px));
+  width: min(1320px, calc(100% - 64px));
   min-height: 64px;
   margin: 0 auto;
   padding: 14px 0 4px;
@@ -233,8 +146,8 @@ body.gx-body {
   z-index: 3;
   min-height: 0;
   height: auto;
-  padding-top: 16px;
-  padding-bottom: 28px;
+  padding-top: 28px;
+  padding-bottom: 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -264,7 +177,7 @@ body.gx-body {
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse at 50% 50%, rgba(7, 16, 28, 0.58) 0%, rgba(7, 16, 28, 0.28) 46%, transparent 74%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(7, 16, 28, 0.5) 0%, rgba(7, 16, 28, 0.22) 46%, transparent 74%);
 }
 
 .celestial-hero-title,
@@ -296,7 +209,7 @@ body.gx-body {
 }
 
 .celestial-section {
-  width: min(1360px, calc(100% - 64px));
+  width: min(1320px, calc(100% - 64px));
   margin: 0 auto;
   margin-top: 0;
   padding: 4px 0 28px;
@@ -309,7 +222,7 @@ body.gx-body {
   justify-content: center;
   align-items: center;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   color: #cbb892;
   font-family: var(--gx-serif);
   font-size: 13px;
@@ -338,7 +251,48 @@ body.gx-body {
   transform: rotate(180deg);
 }
 
+.celestial-grid-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.gx-astrolabe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: clamp(1000px, 78vw, 1150px);
+  height: clamp(1000px, 78vw, 1150px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.16;
+}
+
+.gx-astrolabe-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gx-astrolabe-bagua,
+.gx-astrolabe-orbits {
+  transform-box: view-box;
+  transform-origin: 500px 500px;
+}
+
+.gx-astrolabe-bagua {
+  animation: gx-astrolabe-cw 180s linear infinite;
+}
+
+.gx-astrolabe-orbits {
+  animation: gx-astrolabe-ccw 240s linear infinite;
+}
+
 .celestial-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
@@ -346,25 +300,26 @@ body.gx-body {
 
 .celestial-card {
   min-width: 0;
-  height: 240px;
-  padding: 0 24px;
+  height: 185px;
+  padding: 22px;
   position: relative;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
   text-decoration: none;
   color: #eee4cf;
   overflow: hidden;
-  border: 1px solid rgba(183, 160, 112, 0.22);
-  border-radius: 18px;
+  border: 1px solid rgba(185, 154, 99, 0.28);
+  border-radius: 14px;
   background:
-    radial-gradient(circle at 22% 48%, rgba(197, 166, 109, 0.1), transparent 42%),
-    linear-gradient(165deg, rgba(18, 36, 60, 0.5), rgba(8, 16, 30, 0.62));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+    radial-gradient(circle at 18% 50%, rgba(185, 154, 99, 0.08), transparent 42%),
+    radial-gradient(ellipse at 78% 18%, rgba(78, 108, 156, 0.08), transparent 46%),
+    linear-gradient(165deg, rgba(14, 28, 48, 0.4), rgba(7, 16, 30, 0.5));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 16px 36px rgba(0, 0, 0, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 12px 28px rgba(0, 0, 0, 0.18);
   transition:
     transform 0.35s ease,
     border-color 0.35s ease,
@@ -372,28 +327,34 @@ body.gx-body {
     background 0.35s ease;
 }
 
+.celestial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(108deg, transparent 36%, rgba(217, 189, 134, 0.14) 50%, transparent 64%);
+  transform: translateX(-130%);
+  opacity: 0;
+}
+
 .celestial-card::after {
   content: "";
   position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: -22%;
-  height: 48%;
+  inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 100%, rgba(78, 108, 156, 0.16), transparent 70%),
-    radial-gradient(circle at 18% 80%, rgba(217, 189, 134, 0.08) 0 1px, transparent 1.4px),
-    radial-gradient(circle at 82% 70%, rgba(170, 182, 199, 0.08) 0 1px, transparent 1.4px);
-  opacity: 0.9;
+    radial-gradient(circle at 16% 78%, rgba(217, 189, 134, 0.07) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 84% 24%, rgba(170, 182, 199, 0.07) 0 1px, transparent 1.4px),
+    radial-gradient(ellipse at 50% 120%, rgba(78, 108, 156, 0.12), transparent 62%);
+  opacity: 0.85;
 }
 
 .celestial-card-badge {
-  flex: 0 0 40%;
-  width: 40%;
-  max-width: 176px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex: 0 0 var(--gx-badge);
+  width: var(--gx-badge);
+  height: var(--gx-badge);
+  display: grid;
+  place-items: center;
   position: relative;
   z-index: 1;
 }
@@ -401,8 +362,9 @@ body.gx-body {
 .celestial-card-emblem {
   width: var(--gx-badge);
   height: var(--gx-badge);
-  flex: 0 0 var(--gx-badge);
   position: relative;
+  display: grid;
+  place-items: center;
   z-index: 1;
   transition: filter 0.35s ease;
 }
@@ -413,32 +375,37 @@ body.gx-body {
 .celestial-emblem-ring-inner,
 .celestial-emblem {
   position: absolute;
-  inset: 0;
-  margin: auto;
+  left: 50%;
+  top: 50%;
+  margin: 0;
   border-radius: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .celestial-emblem-glow {
-  inset: -10px;
-  background: radial-gradient(circle, rgba(197, 166, 109, 0.22), rgba(197, 166, 109, 0.05) 58%, transparent 74%);
+  width: calc(100% + 18px);
+  height: calc(100% + 18px);
+  background: radial-gradient(circle, rgba(185, 154, 99, 0.2), rgba(185, 154, 99, 0.04) 58%, transparent 74%);
   filter: blur(1px);
   pointer-events: none;
   transition: background 0.35s ease, opacity 0.35s ease;
 }
 
 .celestial-emblem-bg {
-  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
   background:
-    radial-gradient(circle at 50% 42%, rgba(28, 42, 64, 0.92), rgba(8, 16, 30, 0.96) 72%);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+    radial-gradient(circle at 50% 42%, rgba(28, 42, 64, 0.9), rgba(8, 16, 30, 0.94) 72%);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.32);
 }
 
 .celestial-emblem-ring-outer {
-  inset: 3px;
-  border: 1.2px solid rgba(217, 189, 134, 0.82);
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border: 1.1px solid rgba(185, 154, 99, 0.7);
   box-shadow:
-    0 0 0 1px rgba(164, 124, 69, 0.18),
-    inset 0 0 8px rgba(217, 189, 134, 0.08);
+    0 0 0 1px rgba(164, 124, 69, 0.14),
+    inset 0 0 8px rgba(185, 154, 99, 0.06);
   transform-origin: 50% 50%;
   animation: gx-emblem-orbit 36s linear infinite;
 }
@@ -446,12 +413,13 @@ body.gx-body {
 .celestial-emblem-orbit {
   transform-box: view-box;
   transform-origin: 90px 90px;
-  animation: gx-emblem-orbit 36s linear infinite;
+  animation: gx-emblem-orbit-svg 36s linear infinite;
 }
 
 .celestial-emblem-ring-inner {
-  inset: 12px;
-  border: 0.7px solid rgba(185, 154, 99, 0.62);
+  width: calc(100% - 22px);
+  height: calc(100% - 22px);
+  border: 0.7px solid rgba(185, 154, 99, 0.5);
 }
 
 .celestial-emblem {
@@ -459,95 +427,46 @@ body.gx-body {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 6px rgba(192, 157, 96, 0.12));
+  filter: drop-shadow(0 0 6px rgba(185, 154, 99, 0.1));
   transition: filter 0.35s ease, opacity 0.35s ease;
 }
 
 .celestial-card-content {
   min-width: 0;
   display: flex;
-  flex: 1 1 58%;
+  flex: 1 1 auto;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   position: relative;
   z-index: 1;
-}
-
-.celestial-card-index {
-  color: rgba(179, 154, 108, 0.78);
-  font-family: var(--gx-en);
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 1.5px;
-}
-
-.celestial-card-index span {
-  margin-left: 8px;
-  color: rgba(179, 154, 108, 0.62);
-  letter-spacing: 1.5px;
 }
 
 .celestial-card-content h2 {
   margin: 0;
   color: var(--gx-moon);
   font-family: var(--gx-serif);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 600;
   letter-spacing: 1px;
-  line-height: 1.4;
+  line-height: 1.35;
   white-space: nowrap;
 }
 
 .celestial-card-content p {
   margin: 0;
   max-width: 100%;
-  color: #c3cedb;
+  color: #b4c0d0;
   font-family: var(--gx-sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.04em;
-  line-height: 1.8;
+  letter-spacing: 0.01em;
+  line-height: 1.65;
 }
-
-.celestial-card-enter {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 4px;
-  padding-bottom: 3px;
-  color: #d0b27c;
-  font-family: var(--gx-sans);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  border-bottom: 1px solid rgba(190, 158, 104, 0.38);
-  transition: gap 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.celestial-enter-arrow {
-  font-size: 15px;
-  line-height: 1;
-}
-
-.celestial-card-corner {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-color: rgba(201, 173, 120, 0.7);
-  border-style: solid;
-  opacity: 0.7;
-  pointer-events: none;
-  transition: opacity 0.3s ease, border-color 0.3s ease;
-}
-
-.celestial-card-corner.tl { left: 8px; top: 8px; border-width: 1px 0 0 1px; }
-.celestial-card-corner.tr { right: 8px; top: 8px; border-width: 1px 1px 0 0; }
-.celestial-card-corner.bl { left: 8px; bottom: 8px; border-width: 0 0 1px 1px; }
-.celestial-card-corner.br { right: 8px; bottom: 8px; border-width: 0 1px 1px 0; }
 
 .gx-footer {
-  margin-top: 8px;
+  margin-top: auto;
   padding: 10px 24px 22px;
   text-align: center;
   position: relative;
@@ -608,55 +527,59 @@ body.gx-body {
   letter-spacing: 0.12em;
 }
 
-@keyframes gx-mist-drift {
-  from { transform: translate3d(-1.5%, 0, 0); opacity: 0.72; }
-  to { transform: translate3d(1.8%, -1.2%, 0); opacity: 1; }
-}
-
-@keyframes gx-star-twinkle {
-  0%, 100% { opacity: 0.28; }
-  50% { opacity: 0.9; }
-}
-
 @keyframes gx-emblem-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes gx-emblem-orbit-svg {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
+@keyframes gx-astrolabe-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gx-astrolabe-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes gx-card-sweep {
+  0% { transform: translateX(-130%); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateX(130%); opacity: 0; }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .celestial-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(219, 187, 127, 0.48);
+    transform: translateY(-4px);
+    border-color: rgba(196, 165, 110, 0.46);
     background:
-      radial-gradient(circle at 22% 48%, rgba(197, 166, 109, 0.16), transparent 46%),
-      linear-gradient(165deg, rgba(24, 44, 72, 0.58), rgba(10, 22, 40, 0.68));
+      radial-gradient(circle at 18% 50%, rgba(185, 154, 99, 0.14), transparent 46%),
+      radial-gradient(ellipse at 78% 18%, rgba(78, 108, 156, 0.14), transparent 48%),
+      linear-gradient(165deg, rgba(20, 38, 62, 0.54), rgba(10, 22, 40, 0.64));
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.07),
-      0 18px 38px rgba(0, 0, 0, 0.24);
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 16px 32px rgba(0, 0, 0, 0.22);
   }
 
-  .celestial-card:hover .celestial-card-corner {
-    opacity: 0.95;
-    border-color: #d4b77c;
+  .celestial-card:hover::before {
+    animation: gx-card-sweep 1.15s ease;
   }
 
   .celestial-card:hover .celestial-emblem-glow {
-    background: radial-gradient(circle, rgba(217, 189, 134, 0.34), rgba(197, 166, 109, 0.08) 58%, transparent 76%);
+    background: radial-gradient(circle, rgba(196, 165, 110, 0.3), rgba(185, 154, 99, 0.07) 58%, transparent 76%);
+  }
+
+  .celestial-card:hover .celestial-emblem-ring-outer {
+    border-color: rgba(217, 189, 134, 0.88);
   }
 
   .celestial-card:hover .celestial-emblem {
-    filter: drop-shadow(0 0 10px rgba(211, 176, 112, 0.28));
-  }
-
-  .celestial-card:hover .celestial-card-content h2,
-  .celestial-card:hover .celestial-card-content p {
-    color: #f7f1e4;
-  }
-
-  .celestial-card:hover .celestial-card-enter {
-    gap: 16px;
-    color: #ead2a5;
-    border-color: rgba(224, 195, 138, 0.62);
+    filter: drop-shadow(0 0 10px rgba(196, 165, 110, 0.24));
   }
 }
 
@@ -678,28 +601,19 @@ body.gx-body {
   outline-offset: 4px;
 }
 
-@media (min-width: 1401px) {
-  .celestial-section,
-  .gx-brand {
-    width: min(1360px, calc(100% - 64px));
-  }
-
-  .celestial-grid {
-    gap: 20px;
-  }
-
-  .celestial-card {
-    height: 240px;
-    padding: 0 24px;
-    gap: 22px;
-  }
-
+@media (min-width: 1600px) {
   :root {
-    --gx-badge: 150px;
+    --gx-badge: 130px;
+  }
+
+  .gx-astrolabe {
+    width: 1150px;
+    height: 1150px;
+    opacity: 0.16;
   }
 }
 
-@media (max-width: 1400px) and (min-width: 1050px) {
+@media (max-width: 1280px) and (min-width: 1050px) {
   .celestial-section,
   .gx-brand {
     width: calc(100% - 64px);
@@ -707,41 +621,26 @@ body.gx-body {
 
   .celestial-hero,
   .gx-hero {
-    padding-top: 10px;
-    padding-bottom: 22px;
-  }
-
-  .celestial-scene {
-    height: min(760px, 92vh);
+    padding-top: 18px;
+    padding-bottom: 28px;
   }
 
   .gx-hero-media img,
   .celestial-scene-media img {
-    object-position: 50% 100%;
+    object-position: 12% 58%;
   }
 
   .celestial-card {
-    height: 220px;
-    padding: 0 18px;
-    gap: 20px;
-  }
-
-  .celestial-card-badge {
-    flex-basis: 38%;
-    width: 38%;
-    max-width: 148px;
+    padding: 20px;
   }
 
   :root {
-    --gx-badge: 128px;
+    --gx-badge: 120px;
   }
 
-  .celestial-card-content h2 {
-    font-size: 24px;
-  }
-
-  .celestial-emblem-ring-inner {
-    inset: 10px;
+  .gx-astrolabe {
+    width: min(1000px, 86vw);
+    height: min(1000px, 86vw);
   }
 }
 
@@ -752,13 +651,7 @@ body.gx-body {
   }
 
   .celestial-grid {
-    gap: 14px;
-  }
-
-  .celestial-card {
-    height: 210px;
-    padding: 0 14px;
-    gap: 14px;
+    gap: 18px;
   }
 
   :root {
@@ -769,8 +662,9 @@ body.gx-body {
     font-size: 22px;
   }
 
-  .celestial-card-content p {
-    font-size: 13px;
+  .gx-astrolabe {
+    width: min(860px, 92vw);
+    height: min(860px, 92vw);
   }
 }
 
@@ -791,19 +685,23 @@ body.gx-body {
     letter-spacing: 0.16em;
   }
 
-  .celestial-scene {
-    height: min(520px, 78vh);
-  }
-
   .gx-hero-media img,
   .celestial-scene-media img {
-    object-position: center 100%;
+    object-position: 40% 34%;
+  }
+
+  .gx-hero-veil,
+  .celestial-scene-veil {
+    background:
+      radial-gradient(ellipse at 50% 12%, rgba(8, 18, 34, 0.08) 0%, transparent 40%),
+      radial-gradient(ellipse at 42% 48%, rgba(7, 16, 28, 0.1) 0%, transparent 48%),
+      linear-gradient(180deg, rgba(7, 16, 28, 0.1) 0%, rgba(7, 16, 28, 0.04) 22%, rgba(6, 14, 26, 0.28) 52%, rgba(5, 10, 20, 0.58) 82%, #07101c 100%);
   }
 
   .celestial-hero,
   .gx-hero {
-    padding-top: 8px;
-    padding-bottom: 16px;
+    padding-top: 10px;
+    padding-bottom: 18px;
   }
 
   .celestial-hero-title,
@@ -820,18 +718,6 @@ body.gx-body {
     font-weight: 400;
     letter-spacing: 0.06em;
     line-height: 1.8;
-  }
-
-  .gx-hero-trails .gx-trail-b,
-  .gx-hero-stars span:nth-child(n + 4),
-  .celestial-scene-stars span:nth-child(n + 4) {
-    display: none;
-  }
-
-  .gx-hero-mist,
-  .celestial-scene-mist {
-    animation-duration: 28s;
-    opacity: 0.8;
   }
 
   .gx-placeholder {
@@ -863,14 +749,20 @@ body.gx-body {
 
   .celestial-section-title span { width: 28px; }
 
+  .gx-astrolabe {
+    width: min(88vw, 420px);
+    height: min(88vw, 420px);
+    opacity: 0.1;
+  }
+
   .celestial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
   .celestial-card {
-    height: 205px;
-    padding: 12px 8px 10px;
+    height: 196px;
+    padding: 14px 8px 12px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -878,42 +770,62 @@ body.gx-body {
     text-align: center;
   }
 
+  .celestial-card:nth-child(9) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 12px) / 2);
+  }
+
   .celestial-card-badge {
     flex: 0 0 auto;
-    width: 100%;
-    max-width: none;
+    width: 92px;
+    height: 92px;
   }
 
   :root {
-    --gx-badge: 105px;
+    --gx-badge: 92px;
   }
 
   .celestial-card-content {
     align-items: center;
     flex: 0 0 auto;
-    gap: 4px;
+    gap: 6px;
   }
 
-  .celestial-card-index { font-size: 9px; }
-  .celestial-card-index span { display: none; }
   .celestial-card-content h2 {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: 1px;
-    line-height: 1.4;
+    line-height: 1.35;
     white-space: nowrap;
   }
-  .celestial-card-content p {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.8;
-  }
-  .celestial-card-enter { margin-top: 2px; font-size: 11px; gap: 6px; }
 
-  .celestial-emblem-bg { inset: 5px; }
-  .celestial-emblem-ring-outer { inset: 2px; }
-  .celestial-emblem-ring-inner { inset: 9px; }
-  .celestial-emblem-glow { inset: -8px; }
+  .celestial-card-content p {
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  .celestial-emblem-bg {
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+  }
+
+  .celestial-emblem-ring-outer {
+    width: calc(100% - 3px);
+    height: calc(100% - 3px);
+  }
+
+  .celestial-emblem-ring-inner {
+    width: calc(100% - 18px);
+    height: calc(100% - 18px);
+  }
+
+  .celestial-emblem-glow {
+    width: calc(100% + 14px);
+    height: calc(100% + 14px);
+  }
 }
 
 @media (max-width: 359px) {
@@ -931,41 +843,39 @@ body.gx-body {
   }
 
   .celestial-card {
-    height: 198px;
-    padding: 10px 6px 8px;
+    height: 188px;
+    padding: 12px 8px 10px;
   }
 
   :root {
-    --gx-badge: 90px;
+    --gx-badge: 84px;
   }
 
-  .celestial-card-content h2 {
-    font-size: 19px;
-  }
-
-  .celestial-card-content p {
-    font-size: 12px;
+  .celestial-card-badge {
+    width: 84px;
+    height: 84px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gx-hero-mist,
-  .celestial-scene-mist,
-  .gx-hero-stars span,
-  .celestial-scene-stars span,
+  .gx-astrolabe-bagua,
+  .gx-astrolabe-orbits,
   .celestial-emblem-ring-outer,
   .celestial-emblem-orbit {
     animation: none !important;
   }
 
   .celestial-card,
+  .celestial-card::before,
   .celestial-card::after,
-  .celestial-card-corner,
   .celestial-card-emblem,
   .celestial-emblem,
   .celestial-emblem-glow,
-  .celestial-card-enter,
   .gx-back {
     transition: none !important;
+  }
+
+  .celestial-card:hover::before {
+    animation: none !important;
   }
 }
