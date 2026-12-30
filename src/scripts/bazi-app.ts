@@ -13,7 +13,8 @@ import { LUNAR_DAYS, LUNAR_MONTHS, formatLunarDate, formatSolarDate, lunarYearLe
 import { PENDING_RULES } from "../lib/bazi/rules";
 import type { BaziChartResult, BaziPillar, BaziProfile, SavedBaziRecord, WuXing } from "../lib/bazi/types";
 
-type ViewName = "home" | "form" | "result";
+type ViewName = "home" | "result";
+type HomeScroll = "top" | "form" | "records";
 
 function $(selector: string, root: ParentNode = document) {
   return root.querySelector(selector) as HTMLElement | null;
@@ -25,10 +26,6 @@ function $all(selector: string, root: ParentNode = document) {
 
 function cloneProfile(profile: BaziProfile): BaziProfile {
   return JSON.parse(JSON.stringify(profile));
-}
-
-function profilesEqual(a: BaziProfile, b: BaziProfile) {
-  return JSON.stringify(a) === JSON.stringify(b);
 }
 
 function readRecords(): SavedBaziRecord[] {
@@ -95,7 +92,6 @@ export function initBaziApp() {
 
   let view: ViewName = "home";
   let profile = createEmptyProfile();
-  let baseline = createEmptyProfile();
   let result: BaziChartResult | null = null;
   let pendingAction: null | (() => void) = null;
   let selectedDayun = "";
@@ -104,7 +100,6 @@ export function initBaziApp() {
 
   const views = {
     home: $("#bz-view-home"),
-    form: $("#bz-view-form"),
     result: $("#bz-view-result")
   };
 
@@ -121,40 +116,54 @@ export function initBaziApp() {
     }, 2200);
   }
 
-  function setHash(next: ViewName, replace = false) {
-    const hash = next === "home" ? "#home" : `#${next}`;
+  function setHash(next: ViewName, replace = false, homeHash = "#home") {
+    const hash = next === "home" ? homeHash : `#${next}`;
     if (replace) history.replaceState({ view: next }, "", hash);
     else history.pushState({ view: next }, "", hash);
   }
 
-  function renderView(next: ViewName) {
+  function scrollToHomeTarget(target: HomeScroll, focusForm = false) {
+    if (target === "top") {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const selector = target === "records" ? "#records" : "#form";
+    const node = $(selector);
+    node?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (focusForm && target === "form") {
+      window.setTimeout(() => {
+        ($("#bz-name") as HTMLInputElement | null)?.focus({ preventScroll: true });
+      }, 320);
+    }
+  }
+
+  function renderView(next: ViewName, homeScroll: HomeScroll = "top") {
     view = next;
     page.dataset.view = next;
     (Object.keys(views) as ViewName[]).forEach((key) => {
       const node = views[key];
       if (node) node.hidden = key !== next;
     });
-    window.scrollTo(0, 0);
-    if (next === "home") renderRecords();
-    if (next === "form") fillForm();
-    if (next === "result") renderResult();
-  }
-
-  function go(next: ViewName, replace = false) {
-    setHash(next, replace);
-    renderView(next);
-  }
-
-  function isDirty() {
-    return !profilesEqual(profile, baseline);
-  }
-
-  function confirmIfDirty(message: string, action: () => void) {
-    if (!isDirty()) {
-      action();
-      return;
+    if (next === "home") {
+      fillForm();
+      renderRecords();
+      scrollToHomeTarget(homeScroll, homeScroll === "form");
+    } else {
+      window.scrollTo(0, 0);
+      if (next === "result") renderResult();
     }
-    openModal(message, action);
+  }
+
+  function go(next: ViewName, replace = false, homeScroll: HomeScroll = "top") {
+    const homeHash = homeScroll === "form" ? "#form" : homeScroll === "records" ? "#records" : "#home";
+    setHash(next, replace, homeHash);
+    renderView(next, homeScroll);
+  }
+
+  function homeScrollFromHash(hash: string): HomeScroll {
+    if (hash === "form") return "form";
+    if (hash === "records") return "records";
+    return "top";
   }
 
   function openModal(message: string, action: () => void) {
@@ -634,17 +643,14 @@ export function initBaziApp() {
 
   function bind() {
     $("#bz-start")?.addEventListener("click", () => {
-      baseline = cloneProfile(profile);
-      go("form");
+      setHash("home", false, "#form");
+      scrollToHomeTarget("form", true);
     });
 
     $("#bz-goto-records")?.addEventListener("click", (event) => {
       event.preventDefault();
-      $("#records")?.scrollIntoView({ behavior: "smooth" });
-    });
-
-    $("#bz-form-back")?.addEventListener("click", () => {
-      confirmIfDirty("出生资料已修改但尚未确认排盘，返回后未保存的修改将丢失。是否继续？", () => go("home"));
+      setHash("home", false, "#records");
+      scrollToHomeTarget("records");
     });
 
     $("#bz-name")?.addEventListener("input", () => {
@@ -725,7 +731,6 @@ export function initBaziApp() {
         profile.convertedLunar = conversion.lunar;
       }
       result = baziEngine.assembleDemoChart(profile);
-      baseline = cloneProfile(profile);
       selectedDayun = "";
       hiddenOpen = false;
       persistDraft();
@@ -735,15 +740,13 @@ export function initBaziApp() {
     $("#bz-reset")?.addEventListener("click", () => {
       openModal("重置后已填写的出生资料将清空。是否确认？", () => {
         profile = createEmptyProfile();
-        baseline = createEmptyProfile();
         fillForm();
         showToast("资料已重置。");
       });
     });
 
     $("#bz-edit")?.addEventListener("click", () => {
-      baseline = cloneProfile(profile);
-      go("form");
+      go("home", false, "form");
     });
 
     $("#bz-save")?.addEventListener("click", () => {
@@ -767,8 +770,7 @@ export function initBaziApp() {
     });
 
     $("#bz-again")?.addEventListener("click", () => {
-      baseline = cloneProfile(profile);
-      go("form");
+      go("home", false, "form");
     });
 
     $("#bz-result-home")?.addEventListener("click", () => go("home"));
@@ -799,7 +801,6 @@ export function initBaziApp() {
         if (!record) return;
         profile = normalizeProfile(record.profile);
         result = record.result;
-        baseline = cloneProfile(profile);
         selectedDayun = "";
         go("result");
         return;
@@ -868,14 +869,9 @@ export function initBaziApp() {
     $("#bz-modal-ok")?.addEventListener("click", () => closeModal(true));
 
     window.addEventListener("popstate", () => {
-      const hash = location.hash.replace("#", "") as ViewName | "";
-      const next: ViewName = hash === "form" || hash === "result" ? hash : "home";
-      if (view === "form" && next !== "form" && isDirty()) {
-        history.pushState({ view: "form" }, "", "#form");
-        confirmIfDirty("出生资料已修改但尚未确认排盘，离开后未保存的修改将丢失。是否继续？", () => renderView(next));
-        return;
-      }
-      renderView(next);
+      const hash = location.hash.replace("#", "");
+      const next: ViewName = hash === "result" ? "result" : "home";
+      renderView(next, next === "home" ? homeScrollFromHash(hash) : "top");
     });
   }
 
@@ -894,7 +890,11 @@ export function initBaziApp() {
   restoreDraft();
   bind();
   const hash = location.hash.replace("#", "");
-  if (hash === "form") renderView("form");
-  else if ((hash === "result" || hash.startsWith("bz-report-") || hash === "overview" || hash === "wuxing-gods" || hash === "luck" || hash === "report") && result) renderView("result");
-  else go("home", true);
+  if ((hash === "result" || hash.startsWith("bz-report-") || hash === "overview" || hash === "wuxing-gods" || hash === "luck" || hash === "report") && result) {
+    renderView("result");
+  } else if (hash === "form" || hash === "records") {
+    go("home", true, homeScrollFromHash(hash));
+  } else {
+    go("home", true);
+  }
 }
