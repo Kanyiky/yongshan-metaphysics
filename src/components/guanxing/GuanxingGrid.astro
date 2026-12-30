@@ -1,6 +1,7 @@
 ---
 import { guanxingEntries } from "../../data/guanxing";
 import GuanxingEmblem from "./GuanxingEmblem.astro";
+import GuanxingAstrolabe from "./GuanxingAstrolabe.astro";
 
 const artType = {
   bazi: "bazi",
@@ -20,40 +21,34 @@ const artType = {
     <p>九法演数 <i>·</i> 各有所宗</p>
     <span></span>
   </div>
-  <div class="celestial-grid">
-    {guanxingEntries.map((entry, index) => {
-      const id = artType[entry.icon];
-      return (
-        <a
-          class={`celestial-card celestial-card-${id}`}
-          href={`/divination/${entry.slug}/`}
-          aria-label={`进入${entry.name}`}
-          data-gx-entry
-        >
-          <span class="celestial-card-badge">
-            <span class="celestial-card-emblem">
-              <span class="celestial-emblem-glow" aria-hidden="true"></span>
-              <span class="celestial-emblem-bg" aria-hidden="true"></span>
-              <span class="celestial-emblem-ring-outer" aria-hidden="true"></span>
-              <span class="celestial-emblem-ring-inner" aria-hidden="true"></span>
-              <GuanxingEmblem type={id} />
+  <div class="celestial-grid-stage">
+    <GuanxingAstrolabe />
+    <div class="celestial-grid">
+      {guanxingEntries.map((entry) => {
+        const id = artType[entry.icon];
+        return (
+          <a
+            class={`celestial-card celestial-card-${id}`}
+            href={`/divination/${entry.slug}/`}
+            aria-label={`进入${entry.name}`}
+            data-gx-entry
+          >
+            <span class="celestial-card-badge">
+              <span class="celestial-card-emblem">
+                <span class="celestial-emblem-glow" aria-hidden="true"></span>
+                <span class="celestial-emblem-bg" aria-hidden="true"></span>
+                <span class="celestial-emblem-ring-outer" aria-hidden="true"></span>
+                <span class="celestial-emblem-ring-inner" aria-hidden="true"></span>
+                <GuanxingEmblem type={id} />
+              </span>
             </span>
-          </span>
-          <span class="celestial-card-content">
-            <span class="celestial-card-index">NO. {String(index + 1).padStart(2, "0")} <span>CELESTIAL ARTS</span></span>
-            <h2>{entry.name}</h2>
-            <p>{entry.summary}</p>
-            <span class="celestial-card-enter">
-              <span>进入推演</span>
-              <span class="celestial-enter-arrow">⟶</span>
+            <span class="celestial-card-content">
+              <h2>{entry.name}</h2>
+              <p>{entry.intro}</p>
             </span>
-          </span>
-          <span class="celestial-card-corner tl" aria-hidden="true"></span>
-          <span class="celestial-card-corner tr" aria-hidden="true"></span>
-          <span class="celestial-card-corner bl" aria-hidden="true"></span>
-          <span class="celestial-card-corner br" aria-hidden="true"></span>
-        </a>
-      );
-    })}
+          </a>
+        );
+      })}
+    </div>
   </div>
 </section>
