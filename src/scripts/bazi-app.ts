@@ -1,36 +1,19 @@
+import { BAZI_DRAFT_KEY, BAZI_STORAGE_KEY, YEAR_END, YEAR_START, escapeHtml, formatSavedAt } from "../data/bazi/constants";
+import { branchKnowledge, stemKnowledge, tenGodKnowledge, wuxingKnowledge } from "../data/bazi/knowledge";
+import { findBaziRegion, searchBaziRegions } from "../data/bazi/regions";
 import {
-  BAZI_DRAFT_KEY,
-  BAZI_STORAGE_KEY,
-  BRANCH_TERMS,
-  LUNAR_DAYS,
-  LUNAR_MONTHS,
-  REPORT_CHAPTERS,
-  STEM_TERMS,
-  WUXING_EXPLAIN,
+  BRANCH_META,
+  SHICHEN_LIST,
+  STEM_META,
   daysInSolarMonth,
-  formatSavedAt
-} from "../data/bazi";
-import { searchBaziRegions } from "../data/bazi-regions";
-import {
-  createEmptyProfile,
-  getBaziPreviewResult,
-  type BaziChartResult,
-  type BaziPillar,
-  type BaziProfile,
-  type WuXing
-} from "../lib/bazi-engine";
+  formatShichen
+} from "../lib/bazi/core";
+import { baziEngine, createEmptyProfile } from "../lib/bazi/engine";
+import { LUNAR_DAYS, LUNAR_MONTHS, formatLunarDate, formatSolarDate, lunarYearLeapMonth } from "../lib/bazi/lunar";
+import { PENDING_RULES } from "../lib/bazi/rules";
+import type { BaziChartResult, BaziPillar, BaziProfile, SavedBaziRecord, WuXing } from "../lib/bazi/types";
 
 type ViewName = "home" | "form" | "result";
-
-type SavedRecord = {
-  id: string;
-  savedAt: string;
-  profile: BaziProfile;
-  result: BaziChartResult;
-};
-
-const YEAR_START = 1920;
-const YEAR_END = 2026;
 
 function $(selector: string, root: ParentNode = document) {
   return root.querySelector(selector) as HTMLElement | null;
@@ -41,24 +24,24 @@ function $all(selector: string, root: ParentNode = document) {
 }
 
 function cloneProfile(profile: BaziProfile): BaziProfile {
-  return { ...profile };
+  return JSON.parse(JSON.stringify(profile));
 }
 
 function profilesEqual(a: BaziProfile, b: BaziProfile) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-function readRecords(): SavedRecord[] {
+function readRecords(): SavedBaziRecord[] {
   try {
     const raw = localStorage.getItem(BAZI_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.filter((item) => item?.result?.pillars && item?.profile) : [];
   } catch {
     return [];
   }
 }
 
-function writeRecords(records: SavedRecord[]) {
+function writeRecords(records: SavedBaziRecord[]) {
   localStorage.setItem(BAZI_STORAGE_KEY, JSON.stringify(records));
 }
 
@@ -68,27 +51,21 @@ function genderLabel(gender: BaziProfile["gender"]) {
   return "未选择";
 }
 
-function calendarLabel(calendar: BaziProfile["calendar"]) {
-  return calendar === "lunar" ? "农历" : "公历";
-}
-
 function formatProfileDate(profile: BaziProfile) {
   if (profile.year === "" || profile.month === "" || profile.day === "") return "未填写";
   if (profile.calendar === "lunar") {
-    const leap = profile.leapMonth ? "闰" : "";
-    return `农历 ${profile.year}年 ${leap}${LUNAR_MONTHS[Number(profile.month) - 1]} ${LUNAR_DAYS[Number(profile.day) - 1]}`;
+    return formatLunarDate(Number(profile.year), Number(profile.month), Number(profile.day), profile.leapMonth);
   }
-  return `公历 ${profile.year}年${profile.month}月${profile.day}日`;
-}
-
-function formatProfileTime(profile: BaziProfile) {
-  if (profile.hourUnknown) return "时辰不详";
-  if (profile.hour === "" || profile.minute === "") return "未填写";
-  return `${String(profile.hour).padStart(2, "0")}时${String(profile.minute).padStart(2, "0")}分`;
+  return formatSolarDate(Number(profile.year), Number(profile.month), Number(profile.day));
 }
 
 function elementClass(element: string) {
   return `bz-${element}`;
+}
+
+function pillarSummary(result: BaziChartResult) {
+  const hour = result.pillars.hour ? `${result.pillars.hour.stem}${result.pillars.hour.branch}` : "未知";
+  return `${result.pillars.year.stem}${result.pillars.year.branch} ${result.pillars.month.stem}${result.pillars.month.branch} ${result.pillars.day.stem}${result.pillars.day.branch} ${hour}`;
 }
 
 export function initBaziApp() {
@@ -99,10 +76,10 @@ export function initBaziApp() {
   let profile = createEmptyProfile();
   let baseline = createEmptyProfile();
   let result: BaziChartResult | null = null;
-  let dirtyFromResult = false;
   let pendingAction: null | (() => void) = null;
-  let selectedDayun = "dy-4";
+  let selectedDayun = "";
   let hiddenOpen = false;
+  let pendingCalendar: BaziProfile["calendar"] | null = null;
 
   const views = {
     home: $("#bz-view-home"),
@@ -131,12 +108,12 @@ export function initBaziApp() {
 
   function renderView(next: ViewName) {
     view = next;
+    page.dataset.view = next;
     (Object.keys(views) as ViewName[]).forEach((key) => {
       const node = views[key];
       if (node) node.hidden = key !== next;
     });
     window.scrollTo(0, 0);
-    if (toastEl) toastEl.hidden = true;
     if (next === "home") renderRecords();
     if (next === "form") fillForm();
     if (next === "result") renderResult();
@@ -156,6 +133,10 @@ export function initBaziApp() {
       action();
       return;
     }
+    openModal(message, action);
+  }
+
+  function openModal(message: string, action: () => void) {
     pendingAction = action;
     if (modalText) modalText.textContent = message;
     if (modal) modal.hidden = false;
@@ -165,6 +146,7 @@ export function initBaziApp() {
     if (modal) modal.hidden = true;
     const action = pendingAction;
     pendingAction = null;
+    pendingCalendar = null;
     if (runPending && action) action();
   }
 
@@ -182,16 +164,16 @@ export function initBaziApp() {
   function fillMonthDayOptions() {
     const monthSelect = $("#bz-month") as HTMLSelectElement | null;
     const daySelect = $("#bz-day") as HTMLSelectElement | null;
+    const yearLabel = $("#bz-year-label");
     const monthLabel = $("#bz-month-label");
     const dayLabel = $("#bz-day-label");
     if (!monthSelect || !daySelect) return;
 
-    const currentMonth = profile.month;
-    const currentDay = profile.day;
     monthSelect.innerHTML = `<option value="">请选择</option>`;
     daySelect.innerHTML = `<option value="">请选择</option>`;
 
     if (profile.calendar === "lunar") {
+      if (yearLabel) yearLabel.textContent = "农历年";
       if (monthLabel) monthLabel.textContent = "农历月";
       if (dayLabel) dayLabel.textContent = "农历日";
       LUNAR_MONTHS.forEach((label, index) => {
@@ -207,17 +189,16 @@ export function initBaziApp() {
         daySelect.append(option);
       });
     } else {
-      if (monthLabel) monthLabel.textContent = "公历月";
-      if (dayLabel) dayLabel.textContent = "公历日";
+      if (yearLabel) yearLabel.textContent = "年";
+      if (monthLabel) monthLabel.textContent = "月";
+      if (dayLabel) dayLabel.textContent = "日";
       for (let month = 1; month <= 12; month += 1) {
         const option = document.createElement("option");
         option.value = String(month);
         option.textContent = `${month}月`;
         monthSelect.append(option);
       }
-      const year = Number(profile.year) || YEAR_END;
-      const month = Number(profile.month) || 1;
-      const maxDay = daysInSolarMonth(year, month);
+      const maxDay = daysInSolarMonth(Number(profile.year) || YEAR_END, Number(profile.month) || 1);
       for (let day = 1; day <= maxDay; day += 1) {
         const option = document.createElement("option");
         option.value = String(day);
@@ -226,37 +207,38 @@ export function initBaziApp() {
       }
     }
 
-    monthSelect.value = currentMonth === "" ? "" : String(currentMonth);
+    monthSelect.value = profile.month === "" ? "" : String(profile.month);
     const maxDay = profile.calendar === "lunar" ? 30 : daysInSolarMonth(Number(profile.year) || YEAR_END, Number(profile.month) || 1);
-    if (currentDay !== "" && Number(currentDay) > maxDay) profile.day = "";
+    if (profile.day !== "" && Number(profile.day) > maxDay) profile.day = "";
     daySelect.value = profile.day === "" ? "" : String(profile.day);
   }
 
-  function fillTimeOptions() {
-    const hourSelect = $("#bz-hour") as HTMLSelectElement | null;
-    const minuteSelect = $("#bz-minute") as HTMLSelectElement | null;
-    if (!hourSelect || !minuteSelect) return;
-    if (hourSelect.options.length <= 1) {
-      for (let hour = 0; hour <= 23; hour += 1) {
-        const option = document.createElement("option");
-        option.value = String(hour);
-        option.textContent = `${String(hour).padStart(2, "0")}时`;
-        hourSelect.append(option);
-      }
+  function renderShichen() {
+    const grid = $("#bz-shichen-grid");
+    if (!grid) return;
+    if (!grid.childElementCount) {
+      grid.innerHTML = SHICHEN_LIST.map((item) => `
+        <button class="bz-shichen" type="button" data-shichen="${item.id}">
+          <strong>${item.name}</strong>
+          <span>${item.range}</span>
+        </button>
+      `).join("");
     }
-    if (minuteSelect.options.length <= 1) {
-      for (let minute = 0; minute <= 59; minute += 1) {
-        const option = document.createElement("option");
-        option.value = String(minute);
-        option.textContent = `${String(minute).padStart(2, "0")}分`;
-        minuteSelect.append(option);
-      }
-    }
+    $all("[data-shichen]", grid).forEach((btn) => {
+      btn.classList.toggle("is-on", btn.dataset.shichen === profile.shichen);
+      (btn as HTMLButtonElement).disabled = profile.hourUnknown;
+    });
+  }
+
+  function renderPreview() {
+    const body = $("#bz-preview-body");
+    if (!body) return;
+    const preview = baziEngine.previewSummary(profile);
+    body.innerHTML = `<strong>${preview.title}</strong>${preview.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}`;
   }
 
   function fillForm() {
     fillYearOptions();
-    fillTimeOptions();
     const nameInput = $("#bz-name") as HTMLInputElement | null;
     if (nameInput) nameInput.value = profile.name;
     $all("[data-gender]").forEach((btn) => btn.classList.toggle("is-on", btn.dataset.gender === profile.gender));
@@ -267,38 +249,32 @@ export function initBaziApp() {
     const leapWrap = $("#bz-leap-wrap");
     const leapInput = $("#bz-leap") as HTMLInputElement | null;
     if (leapWrap) leapWrap.hidden = profile.calendar !== "lunar";
-    if (leapInput) leapInput.checked = profile.leapMonth;
+    if (leapInput) {
+      const leapMonth = profile.year === "" ? 0 : lunarYearLeapMonth(Number(profile.year));
+      leapInput.checked = profile.leapMonth;
+      leapInput.disabled = profile.calendar === "lunar" && profile.month !== "" && leapMonth !== Number(profile.month);
+    }
     const hourUnknown = $("#bz-hour-unknown") as HTMLInputElement | null;
     if (hourUnknown) hourUnknown.checked = profile.hourUnknown;
-    const timeFields = $("#bz-time-fields");
-    if (timeFields) timeFields.hidden = profile.hourUnknown;
-    const hourSelect = $("#bz-hour") as HTMLSelectElement | null;
-    const minuteSelect = $("#bz-minute") as HTMLSelectElement | null;
-    if (hourSelect) {
-      hourSelect.disabled = profile.hourUnknown;
-      hourSelect.value = profile.hour === "" ? "" : String(profile.hour);
-    }
-    if (minuteSelect) {
-      minuteSelect.disabled = profile.hourUnknown;
-      minuteSelect.value = profile.minute === "" ? "" : String(profile.minute);
-    }
+    renderShichen();
     const hourStatus = $("#bz-hour-status");
     if (hourStatus) hourStatus.hidden = !profile.hourUnknown;
     const locationInput = $("#bz-location") as HTMLInputElement | null;
-    if (locationInput) locationInput.value = profile.location;
+    if (locationInput) locationInput.value = profile.location?.label || "";
     const selected = $("#bz-selected-place");
-    if (selected) selected.textContent = profile.location ? `已选择：${profile.location}` : "尚未选择出生地点";
+    if (selected) selected.textContent = profile.location ? `已选择：${profile.location.label}` : "尚未选择出生地点";
     const calendarNote = $("#bz-calendar-note");
     if (calendarNote) {
       calendarNote.textContent = profile.calendar === "lunar"
-        ? "当前为农历记录。此处只做表单历法记录与结构校验，真实农历转干支规则待排盘引擎接入后统一配置。"
-        : "当前为公历记录。日期将按公历闰年与每月天数校验。";
+        ? "当前为农历。切换回公历前，如已填写日期，将先展示转换结果并请你确认。"
+        : "当前为公历。切换历法时，如已填写日期，将先展示转换结果并请你确认。";
     }
+    renderPreview();
     persistDraft();
   }
 
   function persistDraft() {
-    sessionStorage.setItem(BAZI_DRAFT_KEY, JSON.stringify({ profile, result, dirtyFromResult, view }));
+    sessionStorage.setItem(BAZI_DRAFT_KEY, JSON.stringify({ profile, result, view }));
   }
 
   function collectForm() {
@@ -306,20 +282,15 @@ export function initBaziApp() {
     const yearSelect = $("#bz-year") as HTMLSelectElement | null;
     const monthSelect = $("#bz-month") as HTMLSelectElement | null;
     const daySelect = $("#bz-day") as HTMLSelectElement | null;
-    const hourSelect = $("#bz-hour") as HTMLSelectElement | null;
-    const minuteSelect = $("#bz-minute") as HTMLSelectElement | null;
     const leapInput = $("#bz-leap") as HTMLInputElement | null;
     const hourUnknown = $("#bz-hour-unknown") as HTMLInputElement | null;
-    const locationInput = $("#bz-location") as HTMLInputElement | null;
     profile.name = nameInput?.value.trim() || "";
     profile.year = yearSelect?.value ? Number(yearSelect.value) : "";
     profile.month = monthSelect?.value ? Number(monthSelect.value) : "";
     profile.day = daySelect?.value ? Number(daySelect.value) : "";
     profile.leapMonth = Boolean(leapInput?.checked);
     profile.hourUnknown = Boolean(hourUnknown?.checked);
-    profile.hour = profile.hourUnknown || !hourSelect?.value ? "" : Number(hourSelect.value);
-    profile.minute = profile.hourUnknown || !minuteSelect?.value ? "" : Number(minuteSelect.value);
-    if (locationInput) profile.location = locationInput.value.trim() || profile.location;
+    if (profile.hourUnknown) profile.shichen = "";
   }
 
   function setError(id: string, message: string) {
@@ -329,32 +300,18 @@ export function initBaziApp() {
 
   function validateForm() {
     collectForm();
-    let ok = true;
     setError("#bz-error-gender", "");
     setError("#bz-error-date", "");
     setError("#bz-error-time", "");
-    if (!profile.gender) {
-      setError("#bz-error-gender", "请选择性别。");
-      ok = false;
-    }
-    if (profile.year === "" || profile.month === "" || profile.day === "") {
-      setError("#bz-error-date", "请完整选择出生年、月、日。");
-      ok = false;
-    } else if (profile.calendar === "solar") {
-      const maxDay = daysInSolarMonth(Number(profile.year), Number(profile.month));
-      if (Number(profile.month) < 1 || Number(profile.month) > 12 || Number(profile.day) < 1 || Number(profile.day) > maxDay) {
-        setError("#bz-error-date", "公历日期不合法，请检查闰年与当月天数。");
-        ok = false;
-      }
-    } else if (Number(profile.month) < 1 || Number(profile.month) > 12 || Number(profile.day) < 1 || Number(profile.day) > 30) {
-      setError("#bz-error-date", "农历日期超出正月至腊月、初一至三十的范围。");
-      ok = false;
-    }
-    if (!profile.hourUnknown && (profile.hour === "" || profile.minute === "")) {
-      setError("#bz-error-time", "请选择出生时间，或勾选时辰不详。");
-      ok = false;
-    }
-    return ok;
+    setError("#bz-error-location", "");
+    const issues = baziEngine.validate(profile);
+    issues.forEach((issue) => {
+      if (issue.field === "gender") setError("#bz-error-gender", issue.message);
+      if (issue.field === "date") setError("#bz-error-date", issue.message);
+      if (issue.field === "time") setError("#bz-error-time", issue.message);
+      if (issue.field === "location") setError("#bz-error-location", issue.message);
+    });
+    return issues.length === 0;
   }
 
   function renderRecords() {
@@ -368,211 +325,264 @@ export function initBaziApp() {
       const item = document.createElement("article");
       item.className = "bz-record";
       item.innerHTML = `
-        <button class="bz-record-open" type="button" data-open-record="${record.id}">
-          <strong>${record.profile.name || "未填写称呼"}</strong>
-          <span>${genderLabel(record.profile.gender)} · ${formatProfileDate(record.profile)}</span>
-          <em>保存于 ${formatSavedAt(record.savedAt)}</em>
-        </button>
-        <button class="bz-record-del" type="button" data-del-record="${record.id}">删除</button>
+        <div>
+          <strong>${escapeHtml(record.profile.name || "未填写称呼")}</strong>
+          <span>${genderLabel(record.profile.gender)} · ${formatProfileDate(record.profile)} · ${formatShichen(record.profile.shichen, record.profile.hourUnknown)}</span>
+          <em>最近排盘 ${formatSavedAt(record.savedAt)} · ${pillarSummary(record.result)}</em>
+        </div>
+        <button class="bz-ghost bz-small" type="button" data-open-record="${record.id}">打开命盘</button>
+        <button class="bz-ghost bz-small" type="button" data-del-record="${record.id}">删除</button>
       `;
       list.append(item);
     });
   }
 
+  function unknownHourCell() {
+    return `<span class="bz-muted">未知</span>`;
+  }
+
   function pillarCell(pillar: BaziPillar | null, field: "stem" | "branch" | "tenGod" | "hidden" | "nayin") {
-    if (!pillar) return `<span class="bz-muted">时辰不详<br />未排时柱</span>`;
+    if (!pillar) return unknownHourCell();
     if (field === "stem") {
-      return `<button class="bz-pillar-btn ${elementClass(pillar.stemElement)}" type="button" data-term="stem:${pillar.stem}">${pillar.stem}</button>`;
+      return `<button class="bz-pillar-btn ${elementClass(pillar.stemElement)}" type="button" data-ganzhi="stem:${pillar.key}:${pillar.stem}">${pillar.stem}</button>`;
     }
     if (field === "branch") {
-      return `<button class="bz-pillar-btn ${elementClass(pillar.branchElement)}" type="button" data-term="branch:${pillar.branch}">${pillar.branch}</button>`;
+      return `<button class="bz-pillar-btn ${elementClass(pillar.branchElement)}" type="button" data-ganzhi="branch:${pillar.key}:${pillar.branch}">${pillar.branch}</button>`;
     }
     if (field === "tenGod") return `${pillar.stemTenGod}<br />${pillar.branchTenGod}`;
     if (field === "hidden") {
-      const text = pillar.hiddenStems.map((item) => `${item.stem}${item.tenGod}`).join(" ");
-      return hiddenOpen ? text : "—";
+      return hiddenOpen ? pillar.hiddenStems.map((item) => `${item.stem}${item.tenGod}`).join(" ") : "—";
     }
     return pillar.nayin;
   }
 
-  function renderWuxingSvg(chart: BaziChartResult) {
-    const total = chart.wuxing.reduce((sum, item) => sum + item.count, 0) || 1;
-    const cx = 140;
-    const cy = 140;
-    const rings = chart.wuxing.map((item, index) => {
-      const radius = 38 + index * 16;
-      const ratio = item.count / total;
-      const circ = 2 * Math.PI * radius;
-      const dash = Math.max(8, circ * ratio);
-      return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${item.color}" stroke-opacity="0.9" stroke-width="7" stroke-dasharray="${dash} ${circ}" transform="rotate(-90 ${cx} ${cy})" />`;
-    }).join("");
-    return `<svg class="bz-wx-svg" viewBox="0 0 280 280" aria-hidden="true">${rings}<circle cx="${cx}" cy="${cy}" r="24" fill="#10243a" stroke="#c8ab76" stroke-opacity="0.4" /><text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#f0ebdd" font-size="14">五行</text></svg>`;
-  }
-
   function renderResult() {
-    if (!result) {
-      result = getBaziPreviewResult(profile);
-    }
+    if (!result) return;
     const chart = result;
+    const ruleList = $("#bz-rule-list");
+    if (ruleList && !ruleList.childElementCount) {
+      ruleList.innerHTML = PENDING_RULES.map((rule) => `<li><strong>${rule.name}</strong>：${rule.question} ${rule.note}</li>`).join("");
+    }
+
     const summary = $("#bz-summary");
     if (summary) {
       summary.innerHTML = `
-        <div class="bz-summary-row"><span>姓名或称呼</span><strong>${profile.name || "未填写"}</strong></div>
-        <div class="bz-summary-row"><span>性别</span><strong>${genderLabel(profile.gender)}</strong></div>
-        <div class="bz-summary-row"><span>出生日期</span><strong>${formatProfileDate(profile)}</strong></div>
-        <div class="bz-summary-row"><span>出生时间</span><strong>${formatProfileTime(profile)}</strong></div>
-        <div class="bz-summary-row"><span>出生地点</span><strong>${profile.location || "未选择"}</strong></div>
+        <div><dt>称呼</dt><dd>${escapeHtml(profile.name || "未填写")}</dd></div>
+        <div><dt>性别</dt><dd>${genderLabel(profile.gender)}</dd></div>
+        <div><dt>出生日期</dt><dd>${formatProfileDate(profile)}</dd></div>
+        <div><dt>出生历法</dt><dd>${profile.calendar === "lunar" ? "农历" : "公历"}</dd></div>
+        <div><dt>出生时辰</dt><dd>${formatShichen(profile.shichen, profile.hourUnknown)}</dd></div>
+        <div><dt>出生地点</dt><dd>${escapeHtml(profile.location?.label || "未选择")}</dd></div>
       `;
     }
 
     const hiddenToggle = $("#bz-hidden-toggle");
     if (hiddenToggle) hiddenToggle.textContent = hiddenOpen ? "收起藏干" : "展开藏干";
-    const hiddenDetail = $("#bz-hidden-detail");
-    if (hiddenDetail) {
-      hiddenDetail.hidden = !hiddenOpen;
-      hiddenDetail.textContent = hiddenOpen ? "藏干已展开。演示结构中的藏干与十神仅用于展示层次，并非真实排盘结果。" : "";
-    }
+    const hourLimit = $("#bz-hour-limit");
+    if (hourLimit) hourLimit.hidden = !chart.hourUnknown;
 
     const table = $("#bz-chart-body");
     if (table) {
       const hour = chart.pillars.hour;
       table.innerHTML = `
-        <tr>
-          <th>天干</th>
-          <td>${pillarCell(chart.pillars.year, "stem")}</td>
-          <td>${pillarCell(chart.pillars.month, "stem")}</td>
-          <td class="is-day">${pillarCell(chart.pillars.day, "stem")}</td>
-          <td>${pillarCell(hour, "stem")}</td>
-        </tr>
-        <tr>
-          <th>地支</th>
-          <td>${pillarCell(chart.pillars.year, "branch")}</td>
-          <td>${pillarCell(chart.pillars.month, "branch")}</td>
-          <td class="is-day">${pillarCell(chart.pillars.day, "branch")}</td>
-          <td>${pillarCell(hour, "branch")}</td>
-        </tr>
-        <tr>
-          <th>十神</th>
-          <td>${pillarCell(chart.pillars.year, "tenGod")}</td>
-          <td>${pillarCell(chart.pillars.month, "tenGod")}</td>
-          <td class="is-day">${pillarCell(chart.pillars.day, "tenGod")}</td>
-          <td>${pillarCell(hour, "tenGod")}</td>
-        </tr>
-        <tr>
-          <th>藏干</th>
-          <td>${pillarCell(chart.pillars.year, "hidden")}</td>
-          <td>${pillarCell(chart.pillars.month, "hidden")}</td>
-          <td class="is-day">${pillarCell(chart.pillars.day, "hidden")}</td>
-          <td>${pillarCell(hour, "hidden")}</td>
-        </tr>
-        <tr>
-          <th>纳音</th>
-          <td>${pillarCell(chart.pillars.year, "nayin")}</td>
-          <td>${pillarCell(chart.pillars.month, "nayin")}</td>
-          <td class="is-day">${pillarCell(chart.pillars.day, "nayin")}</td>
-          <td>${pillarCell(hour, "nayin")}</td>
-        </tr>
+        <tr><th>十神</th><td>${pillarCell(chart.pillars.year, "tenGod")}</td><td>${pillarCell(chart.pillars.month, "tenGod")}</td><td class="is-day">${pillarCell(chart.pillars.day, "tenGod")}</td><td>${pillarCell(hour, "tenGod")}</td></tr>
+        <tr><th>天干</th><td>${pillarCell(chart.pillars.year, "stem")}</td><td>${pillarCell(chart.pillars.month, "stem")}</td><td class="is-day">${pillarCell(chart.pillars.day, "stem")}</td><td>${pillarCell(hour, "stem")}</td></tr>
+        <tr><th>地支</th><td>${pillarCell(chart.pillars.year, "branch")}</td><td>${pillarCell(chart.pillars.month, "branch")}</td><td class="is-day">${pillarCell(chart.pillars.day, "branch")}</td><td>${pillarCell(hour, "branch")}</td></tr>
+        <tr><th>藏干</th><td>${pillarCell(chart.pillars.year, "hidden")}</td><td>${pillarCell(chart.pillars.month, "hidden")}</td><td class="is-day">${pillarCell(chart.pillars.day, "hidden")}</td><td>${pillarCell(hour, "hidden")}</td></tr>
+        <tr><th>纳音</th><td>${pillarCell(chart.pillars.year, "nayin")}</td><td>${pillarCell(chart.pillars.month, "nayin")}</td><td class="is-day">${pillarCell(chart.pillars.day, "nayin")}</td><td>${pillarCell(hour, "nayin")}</td></tr>
       `;
     }
 
     const wx = $("#bz-wuxing");
     if (wx) {
       const max = Math.max(...chart.wuxing.map((item) => item.count), 1);
-      wx.innerHTML = `
-        ${renderWuxingSvg(chart)}
-        <div class="bz-wx-list">
-          ${chart.wuxing.map((item) => `
-            <button class="bz-wx-btn" type="button" data-wuxing="${item.key}">
-              <strong class="${elementClass(item.key)}">${item.name}</strong>
-              <span class="bz-wx-bar"><i style="width:${(item.count / max) * 100}%;background:${item.color}"></i></span>
-              <em>${item.count}</em>
-            </button>
+      wx.innerHTML = chart.wuxing.map((item) => `
+        <button class="bz-wx-row" type="button" data-wuxing="${item.key}">
+          <strong class="${elementClass(item.key)}">${item.name}</strong>
+          <span class="bz-wx-bar"><i style="width:${(item.count / max) * 100}%;background:${item.color}"></i></span>
+          <em>${item.count}</em>
+        </button>
+      `).join("");
+    }
+
+    const godTable = $("#bz-tengod-table");
+    if (godTable) {
+      godTable.innerHTML = `
+        <thead><tr><th>十神</th><th>数量</th><th>位置</th><th>与日主关系</th></tr></thead>
+        <tbody>
+          ${chart.tenGods.map((item) => `
+            <tr>
+              <td><button class="bz-text-btn" type="button" data-god="${item.name}">${item.name}</button></td>
+              <td>${item.count}</td>
+              <td>${item.positions.join("、") || (chart.hourUnknown ? "可见柱中未见；时柱未知" : "未见")}</td>
+              <td>${item.relationToDayMaster}</td>
+            </tr>
           `).join("")}
-        </div>
+        </tbody>
       `;
     }
 
+    if (!selectedDayun) selectedDayun = chart.dayun.find((item) => item.status === "current")?.id || chart.dayun[0]?.id || "";
+    const dayunNote = $("#bz-dayun-note");
+    if (dayunNote) dayunNote.textContent = chart.dayunNote;
     const dayun = $("#bz-dayun-track");
     if (dayun) {
       dayun.innerHTML = chart.dayun.map((stage) => `
         <button class="bz-dayun-btn${stage.id === selectedDayun ? " is-on" : ""}" type="button" data-dayun="${stage.id}">
           <strong>${stage.ganzhi}</strong>
+          <span>${stage.stemTenGod}</span>
           <span>起运 ${stage.startAge} 岁</span>
           <span>${stage.startYear}–${stage.endYear}</span>
-          <span>${stage.status === "current" ? "当前阶段（演示）" : stage.status === "past" ? "已过（演示）" : "未至（演示）"}</span>
+          <span>${stage.status === "current" ? "当前阶段" : stage.status === "past" ? "已过" : "未至"}</span>
         </button>
       `).join("");
     }
-    renderLiunian(chart);
-    renderOther(chart);
-    renderReport();
+    renderDayunDetail(chart);
+    renderReport(chart);
+    persistDraft();
   }
 
-  function renderLiunian(chart: BaziChartResult) {
-    const box = $("#bz-liunian");
+  function renderDayunDetail(chart: BaziChartResult) {
     const stage = chart.dayun.find((item) => item.id === selectedDayun) || chart.dayun[0];
-    if (!box || !stage) return;
-    box.innerHTML = stage.liunian.map((item) => `
-      <div>${item.year}年 · ${item.ganzhi}<br />${item.age} 岁（演示）</div>
-    `).join("");
-  }
-
-  function renderOther(chart: BaziChartResult) {
-    const box = $("#bz-other");
-    if (!box) return;
-    box.innerHTML = `
-      <article>
-        <h3>十神配置一览</h3>
-        <ul>${chart.tenGods.map((item) => `<li>${item.pillar}：天干 ${item.stem}；地支 ${item.branch}</li>`).join("")}</ul>
-      </article>
-      <article>
-        <h3>藏干明细</h3>
-        <ul>${chart.hiddenStemDetails.map((item) => `<li>${item.pillar}：${item.items.map((stem) => `${stem.stem}（${stem.tenGod}）`).join("、")}</li>`).join("")}</ul>
-      </article>
-      <article>
-        <h3>五行生克关系</h3>
-        <ul>${chart.relations.map((item) => `<li>${item.title}：${item.detail}</li>`).join("")}</ul>
-      </article>
-      <article>
-        <h3>四柱纳音</h3>
-        <ul>${chart.nayin.map((item) => `<li>${item.pillar}：${item.value}</li>`).join("")}</ul>
-      </article>
+    const detail = $("#bz-dayun-detail");
+    const table = $("#bz-liunian-table");
+    if (!stage || !detail || !table) return;
+    detail.innerHTML = `
+      <p class="bz-help">当前查看：${stage.ganzhi}，${stage.startAge} 岁起，${stage.startYear}–${stage.endYear}。天干十神 ${stage.stemTenGod}。${stage.natalRelation}</p>
+    `;
+    table.innerHTML = `
+      <thead><tr><th>年份</th><th>流年干支</th><th>天干十神</th><th>地支关系</th><th>与原局及大运</th></tr></thead>
+      <tbody>
+        ${stage.liunian.map((item) => `
+          <tr>
+            <td><button class="bz-text-btn" type="button" data-liunian="${item.year}">${item.year}</button></td>
+            <td>${item.ganzhi}</td>
+            <td>${item.stemTenGod}</td>
+            <td>${item.branchRelation}</td>
+            <td>${item.natalRelation}${item.dayunRelation}</td>
+          </tr>
+        `).join("")}
+      </tbody>
     `;
   }
 
-  function renderReport() {
+  function renderReport(chart: BaziChartResult) {
+    const nav = $("#bz-report-nav");
     const box = $("#bz-report");
-    if (!box) return;
-    box.innerHTML = REPORT_CHAPTERS.map((chapter) => `
+    if (!nav || !box) return;
+    nav.innerHTML = chart.report.chapters.map((chapter) => `<button type="button" data-scroll="#bz-report-${chapter.id}">${chapter.id} ${chapter.title}</button>`).join("");
+    box.innerHTML = chart.report.chapters.map((chapter) => `
       <section class="bz-report-chapter" id="bz-report-${chapter.id}">
-        <h2>${chapter.id} ${chapter.title}</h2>
-        ${chapter.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+        <h3>${chapter.id} ${chapter.title}</h3>
+        <h4>本章结论</h4>
+        <p>${chapter.conclusion}</p>
+        <h4>命盘依据</h4>
+        <ul>${chapter.evidence.map((item) => `<li>${item}</li>`).join("")}</ul>
+        <details>
+          <summary>相关传统理论</summary>
+          ${chapter.theory.map((item) => `<p>${item}</p>`).join("")}
+        </details>
+        <h4>具体分析</h4>
+        ${chapter.analysis.map((item) => `<p>${item}</p>`).join("")}
+        <h4>与其他命盘信息的关联</h4>
+        ${chapter.relations.map((item) => `<p>${item}</p>`).join("")}
       </section>
-    `).join("");
+    `).join("") + `<p class="bz-disclaimer">${chart.report.disclaimer}</p>`;
   }
 
-  function showTerm(kind: "stem" | "branch", name: string) {
-    const term = kind === "stem" ? STEM_TERMS[name] : BRANCH_TERMS[name];
-    const panel = $("#bz-term");
-    if (!term || !panel) return;
-    panel.hidden = false;
-    panel.innerHTML = `<strong>${term.name}</strong> · ${term.kind === "stem" ? "天干" : "地支"} · ${term.yinyang}${term.elementName}<br />方位：${term.direction}　季节：${term.season}<br />${term.summary}`;
+  function openDrawer(title: string, html: string) {
+    const drawer = $("#bz-drawer");
+    const heading = $("#bz-drawer-title");
+    const body = $("#bz-drawer-body");
+    if (!drawer || !heading || !body) return;
+    heading.textContent = title;
+    body.innerHTML = html;
+    drawer.hidden = false;
+  }
+
+  function showGanzhi(kind: "stem" | "branch", pillarKey: string, name: string) {
+    if (!result) return;
+    const pillar = result.pillars[pillarKey as keyof typeof result.pillars];
+    if (!pillar) return;
+    const meta = kind === "stem" ? STEM_META[name] : BRANCH_META[name];
+    const knowledge = kind === "stem" ? stemKnowledge(name) : branchKnowledge(name);
+    const related = result.relations.filter((item) => item.members.includes(name)).map((item) => item.detail);
+    openDrawer(`${name} · ${kind === "stem" ? "天干" : "地支"}`, `
+      <p>名称：${name}</p>
+      <p>五行：${meta?.elementName || "未知"}</p>
+      <p>阴阳：${meta?.yinyang === "yang" ? "阳" : "阴"}</p>
+      <p>对应十神：${kind === "stem" ? pillar.stemTenGod : pillar.branchTenGod}</p>
+      <p>藏干：${kind === "branch" ? pillar.hiddenStems.map((item) => `${item.stem}（${item.role}，${item.tenGod}）`).join("、") : "天干无藏干"}</p>
+      <p>当前命盘位置：${pillar.label}</p>
+      <p>相关干支关系：${related.join("") || "本字在当前演示命盘中未检出合冲刑害破。"}</p>
+      <p>传统理论解释：${knowledge?.body || ""}</p>
+      <p class="bz-help">来源：${knowledge?.source || "传统命理通例"}。${knowledge?.schoolNote || ""}</p>
+    `);
+  }
+
+  function buildPrintDoc() {
+    if (!result) return;
+    const doc = $("#bz-print-doc");
+    if (!doc) return;
+    const chart = result;
+    const hour = chart.pillars.hour;
+    doc.hidden = false;
+    doc.innerHTML = `
+      <h1>八字命理报告</h1>
+      <p>${chart.note}</p>
+      <h2>出生资料</h2>
+      <p>称呼：${escapeHtml(profile.name || "未填写")}　性别：${genderLabel(profile.gender)}　日期：${formatProfileDate(profile)}　历法：${profile.calendar === "lunar" ? "农历" : "公历"}　时辰：${formatShichen(profile.shichen, profile.hourUnknown)}　地点：${escapeHtml(profile.location?.label || "未选择")}</p>
+      <h2>四柱命盘</h2>
+      <table>
+        <tr><th>项目</th><th>年柱</th><th>月柱</th><th>日柱</th><th>时柱</th></tr>
+        <tr><td>天干</td><td>${chart.pillars.year.stem}</td><td>${chart.pillars.month.stem}</td><td>${chart.pillars.day.stem}</td><td>${hour ? hour.stem : "未知"}</td></tr>
+        <tr><td>地支</td><td>${chart.pillars.year.branch}</td><td>${chart.pillars.month.branch}</td><td>${chart.pillars.day.branch}</td><td>${hour ? hour.branch : "未知"}</td></tr>
+        <tr><td>纳音</td><td>${chart.pillars.year.nayin}</td><td>${chart.pillars.month.nayin}</td><td>${chart.pillars.day.nayin}</td><td>${hour ? hour.nayin : "未知"}</td></tr>
+      </table>
+      <h2>五行分析</h2>
+      <p>${chart.wuxing.map((item) => `${item.name}${item.count}`).join("　")}。${chart.wuxingStrengthNote}</p>
+      <h2>十神分析</h2>
+      <p>${chart.tenGods.map((item) => `${item.name}${item.count}`).join("　")}</p>
+      <h2>大运流年</h2>
+      <p>${chart.dayunNote}</p>
+      <p>${chart.dayun.map((item) => `${item.ganzhi} ${item.startYear}-${item.endYear}`).join("；")}</p>
+      <h2>命局分析报告</h2>
+      ${chart.report.chapters.map((chapter) => `<h3>${chapter.id} ${chapter.title}</h3><p>${chapter.conclusion}</p><p>${chapter.analysis.join("")}</p>`).join("")}
+      <h2>排盘规则说明</h2>
+      <ol>${PENDING_RULES.map((rule) => `<li>${rule.name}：待确认。${rule.note}</li>`).join("")}</ol>
+      <p>${chart.report.disclaimer}</p>
+    `;
+  }
+
+  function applyCalendarSwitch(next: BaziProfile["calendar"]) {
+    const conversion = baziEngine.convertCalendar(profile);
+    profile.calendar = next;
+    if (conversion) {
+      if (next === "lunar" && conversion.lunar) {
+        profile.year = conversion.lunar.year;
+        profile.month = conversion.lunar.month;
+        profile.day = conversion.lunar.day;
+        profile.leapMonth = conversion.lunar.leapMonth;
+      }
+      if (next === "solar" && conversion.solar) {
+        profile.year = conversion.solar.year;
+        profile.month = conversion.solar.month;
+        profile.day = conversion.solar.day;
+        profile.leapMonth = false;
+      }
+    }
+    fillForm();
   }
 
   function bind() {
     $("#bz-start")?.addEventListener("click", () => {
       baseline = cloneProfile(profile);
-      dirtyFromResult = false;
       go("form");
     });
 
-    $("#bz-back-home")?.addEventListener("click", (event) => {
-      if (view === "form" && isDirty()) {
-        event.preventDefault();
-        confirmIfDirty("出生资料已修改但尚未确认排盘，离开后未保存的修改将丢失。是否继续返回？", () => {
-          window.location.href = "/divination/";
-        });
-      }
+    $("#bz-goto-records")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      $("#records")?.scrollIntoView({ behavior: "smooth" });
     });
 
     $("#bz-form-back")?.addEventListener("click", () => {
@@ -581,6 +591,7 @@ export function initBaziApp() {
 
     $("#bz-name")?.addEventListener("input", () => {
       collectForm();
+      renderPreview();
       persistDraft();
     });
 
@@ -593,130 +604,132 @@ export function initBaziApp() {
 
     $all("[data-calendar]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        collectForm();
         const next = (btn.dataset.calendar as BaziProfile["calendar"]) || "solar";
-        if (next !== profile.calendar) {
+        if (next === profile.calendar) return;
+        const filled = profile.year !== "" && profile.month !== "" && profile.day !== "";
+        if (!filled) {
           profile.calendar = next;
-          profile.month = "";
-          profile.day = "";
           profile.leapMonth = false;
-          showToast("历法已切换，请重新选择月、日。当前不会自动换算公历与农历。");
+          fillForm();
+          return;
         }
-        fillForm();
+        const conversion = baziEngine.convertCalendar(profile);
+        if (!conversion) {
+          showToast("当前日期无法完成历法转换，请先修正日期。");
+          return;
+        }
+        pendingCalendar = next;
+        const targetCalendar = next;
+        openModal(`当前为${conversion.from}。转换后为${conversion.to}。确认后才会改写已填写的日期。`, () => {
+          applyCalendarSwitch(targetCalendar);
+        });
       });
     });
 
     $("#bz-year")?.addEventListener("change", () => {
       collectForm();
       fillMonthDayOptions();
-      persistDraft();
+      fillForm();
     });
     $("#bz-month")?.addEventListener("change", () => {
       collectForm();
       fillMonthDayOptions();
-      persistDraft();
+      fillForm();
     });
     $("#bz-day")?.addEventListener("change", () => {
       collectForm();
-      persistDraft();
+      fillForm();
     });
     $("#bz-leap")?.addEventListener("change", () => {
       collectForm();
-      persistDraft();
+      fillForm();
     });
-    $("#bz-hour")?.addEventListener("change", () => {
-      collectForm();
-      persistDraft();
+
+    $("#bz-shichen-grid")?.addEventListener("click", (event) => {
+      const btn = (event.target as HTMLElement).closest("[data-shichen]") as HTMLElement | null;
+      if (!btn || profile.hourUnknown) return;
+      profile.shichen = btn.dataset.shichen || "";
+      fillForm();
     });
-    $("#bz-minute")?.addEventListener("change", () => {
-      collectForm();
-      persistDraft();
-    });
+
     $("#bz-hour-unknown")?.addEventListener("change", () => {
       collectForm();
-      if (profile.hourUnknown) {
-        profile.hour = "";
-        profile.minute = "";
-      }
+      if (profile.hourUnknown) profile.shichen = "";
       fillForm();
     });
 
     const locationInput = $("#bz-location") as HTMLInputElement | null;
     const suggest = $("#bz-suggest-list");
-    locationInput?.addEventListener("input", () => {
+    const showSuggest = () => {
+      if (!locationInput || !suggest) return;
       const matches = searchBaziRegions(locationInput.value, 10);
-      if (!suggest) return;
       suggest.hidden = matches.length === 0;
       suggest.innerHTML = matches.map((item) => `<button type="button" data-place="${item.label}">${item.label}</button>`).join("");
+    };
+    locationInput?.addEventListener("input", () => {
+      profile.location = null;
+      showSuggest();
+      renderPreview();
     });
-    locationInput?.addEventListener("focus", () => {
-      const matches = searchBaziRegions(locationInput.value, 10);
-      if (!suggest) return;
-      suggest.hidden = false;
-      suggest.innerHTML = matches.map((item) => `<button type="button" data-place="${item.label}">${item.label}</button>`).join("");
-    });
+    locationInput?.addEventListener("focus", showSuggest);
     suggest?.addEventListener("click", (event) => {
       const target = (event.target as HTMLElement).closest("[data-place]") as HTMLElement | null;
       if (!target || !locationInput) return;
-      profile.location = target.dataset.place || "";
-      locationInput.value = profile.location;
+      const region = findBaziRegion(target.dataset.place || "");
+      profile.location = region;
+      locationInput.value = region?.label || "";
       suggest.hidden = true;
       fillForm();
-    });
-    $("#bz-confirm-place")?.addEventListener("click", () => {
-      collectForm();
-      const typed = locationInput?.value.trim() || "";
-      if (!typed) {
-        showToast("请先输入或选择出生地点。");
-        return;
-      }
-      profile.location = typed;
-      fillForm();
-      showToast("出生地点已记录。地点仅作记录，不换算经纬度。");
     });
 
     $("#bz-submit")?.addEventListener("click", () => {
       if (!validateForm()) return;
-      result = getBaziPreviewResult(profile);
+      const conversion = baziEngine.convertCalendar(profile);
+      if (conversion) {
+        profile.convertedSolar = conversion.solar;
+        profile.convertedLunar = conversion.lunar;
+      }
+      result = baziEngine.assembleDemoChart(profile);
       baseline = cloneProfile(profile);
-      dirtyFromResult = false;
-      selectedDayun = "dy-4";
+      selectedDayun = "";
       hiddenOpen = false;
       persistDraft();
       go("result");
     });
 
-    $("#bz-clear")?.addEventListener("click", () => {
-      confirmIfDirty("清空后已填写的出生资料将丢失。是否确认清空？", () => {
+    $("#bz-reset")?.addEventListener("click", () => {
+      openModal("重置后已填写的出生资料将清空。是否确认？", () => {
         profile = createEmptyProfile();
         baseline = createEmptyProfile();
         fillForm();
-        showToast("资料已清空。");
+        showToast("资料已重置。");
       });
-      if (!isDirty()) {
-        profile = createEmptyProfile();
-        baseline = createEmptyProfile();
-        fillForm();
-        showToast("资料已清空。");
-      }
     });
 
     $("#bz-edit")?.addEventListener("click", () => {
       baseline = cloneProfile(profile);
-      dirtyFromResult = true;
       go("form");
     });
 
     $("#bz-save")?.addEventListener("click", () => {
-      if (!result) result = getBaziPreviewResult(profile);
+      if (!result) return;
       const records = readRecords();
       records.unshift({
         id: `bz-${Date.now()}`,
         savedAt: new Date().toISOString(),
+        algorithmVersion: result.algorithmVersion,
+        ruleVersion: result.ruleVersion,
         profile: cloneProfile(profile),
         result
       });
       writeRecords(records);
       showToast("命盘已保存，可在「我的排盘记录」中重新打开。");
+    });
+
+    $("#bz-export")?.addEventListener("click", () => {
+      buildPrintDoc();
+      window.print();
     });
 
     $("#bz-again")?.addEventListener("click", () => {
@@ -725,6 +738,24 @@ export function initBaziApp() {
     });
 
     $("#bz-result-home")?.addEventListener("click", () => go("home"));
+    $("#bz-toggle-rules")?.addEventListener("click", () => {
+      const list = $("#bz-rule-list");
+      if (list) list.hidden = !list.hidden;
+    });
+    $("#bz-hidden-toggle")?.addEventListener("click", () => {
+      hiddenOpen = !hiddenOpen;
+      renderResult();
+    });
+    $("#bz-drawer-close")?.addEventListener("click", () => {
+      const drawer = $("#bz-drawer");
+      if (drawer) drawer.hidden = true;
+    });
+    $("#bz-drawer")?.addEventListener("click", (event) => {
+      if (event.target === $("#bz-drawer")) {
+        const drawer = $("#bz-drawer");
+        if (drawer) drawer.hidden = true;
+      }
+    });
 
     page.addEventListener("click", (event) => {
       const target = event.target as HTMLElement;
@@ -735,41 +766,44 @@ export function initBaziApp() {
         profile = cloneProfile(record.profile);
         result = record.result;
         baseline = cloneProfile(profile);
+        selectedDayun = "";
         go("result");
         return;
       }
       const delId = target.closest("[data-del-record]") as HTMLElement | null;
       if (delId) {
-        writeRecords(readRecords().filter((item) => item.id !== delId.dataset.delRecord));
-        renderRecords();
-        showToast("已删除该条排盘记录。");
+        openModal("删除后该条排盘记录将无法恢复。是否确认删除？", () => {
+          writeRecords(readRecords().filter((item) => item.id !== delId.dataset.delRecord));
+          renderRecords();
+          showToast("已删除该条排盘记录。");
+        });
         return;
       }
-      const termBtn = target.closest("[data-term]") as HTMLElement | null;
-      if (termBtn?.dataset.term) {
-        const [kind, name] = termBtn.dataset.term.split(":");
-        showTerm(kind as "stem" | "branch", name);
-        return;
-      }
-      if (target.closest("[data-toggle-hidden]")) {
-        hiddenOpen = !hiddenOpen;
-        renderResult();
-        const toggle = $("#bz-hidden-toggle");
-        if (toggle) toggle.textContent = hiddenOpen ? "收起藏干" : "展开藏干";
-        const detail = $("#bz-hidden-detail");
-        if (detail) {
-          detail.hidden = !hiddenOpen;
-          detail.textContent = hiddenOpen ? "藏干已展开。演示结构中的藏干与十神仅用于展示层次，并非真实排盘结果。" : "";
-        }
+      const ganzhiBtn = target.closest("[data-ganzhi]") as HTMLElement | null;
+      if (ganzhiBtn?.dataset.ganzhi) {
+        const [kind, pillarKey, name] = ganzhiBtn.dataset.ganzhi.split(":");
+        showGanzhi(kind as "stem" | "branch", pillarKey, name);
         return;
       }
       const wxBtn = target.closest("[data-wuxing]") as HTMLElement | null;
-      if (wxBtn?.dataset.wuxing) {
-        const info = WUXING_EXPLAIN[wxBtn.dataset.wuxing as WuXing];
+      if (wxBtn?.dataset.wuxing && result) {
+        const item = result.wuxing.find((entry) => entry.key === wxBtn.dataset.wuxing);
+        const knowledge = wuxingKnowledge(wxBtn.dataset.wuxing as WuXing);
         const panel = $("#bz-wx-detail");
-        if (panel && info) {
+        if (panel && item) {
           panel.hidden = false;
-          panel.innerHTML = `<strong>${info.name}</strong>　季节：${info.season}　方位：${info.direction}<br />${info.nature}<br />相生：${info.generate}　相克：${info.restrain}<br />旺衰信息将在真实排盘计算模块接入后显示。`;
+          panel.innerHTML = `<strong>${item.name}</strong>　数量 ${item.count}<br />来源：${item.sources.join("、") || "无"}<br />生克：${item.generate}；${item.restrain}；${item.generatedBy}；${item.restrainedBy}<br />旺衰说明：${result.wuxingStrengthNote}<br />判断依据：只统计可见天干与地支，不含未知时柱。<br />传统理论：${knowledge.strength?.body || ""}`;
+        }
+        return;
+      }
+      const godBtn = target.closest("[data-god]") as HTMLElement | null;
+      if (godBtn?.dataset.god && result) {
+        const item = result.tenGods.find((entry) => entry.name === godBtn.dataset.god);
+        const knowledge = tenGodKnowledge(godBtn.dataset.god);
+        const panel = $("#bz-god-detail");
+        if (panel && item) {
+          panel.hidden = false;
+          panel.innerHTML = `<strong>${item.name}</strong><br />位置：${item.positions.join("、") || "未见"}<br />${item.relationToDayMaster}<br />${item.combinations.join("")}<br />${knowledge?.body || ""}<br />来源：${knowledge?.source || ""}`;
         }
         return;
       }
@@ -777,6 +811,22 @@ export function initBaziApp() {
       if (dayunBtn?.dataset.dayun && result) {
         selectedDayun = dayunBtn.dataset.dayun;
         renderResult();
+        return;
+      }
+      const scrollBtn = target.closest("[data-scroll]") as HTMLElement | null;
+      if (scrollBtn?.dataset.scroll) {
+        document.querySelector(scrollBtn.dataset.scroll)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const liunianBtn = target.closest("[data-liunian]") as HTMLElement | null;
+      if (liunianBtn?.dataset.liunian && result) {
+        const stage = result.dayun.find((item) => item.id === selectedDayun);
+        const item = stage?.liunian.find((entry) => String(entry.year) === liunianBtn.dataset.liunian);
+        const panel = $("#bz-liunian-detail");
+        if (panel && item) {
+          panel.hidden = false;
+          panel.innerHTML = `<strong>${item.year}年 ${item.ganzhi}</strong><br />天干十神：${item.stemTenGod}<br />${item.branchRelation}<br />${item.natalRelation}<br />${item.dayunRelation}<br />当前为演示流年，不构成岁运判断。`;
+        }
       }
     });
 
@@ -801,8 +851,7 @@ export function initBaziApp() {
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (parsed.profile) profile = { ...createEmptyProfile(), ...parsed.profile };
-      if (parsed.result) result = parsed.result;
-      dirtyFromResult = Boolean(parsed.dirtyFromResult);
+      if (parsed.result?.pillars) result = parsed.result;
     } catch {
       /* ignore broken draft */
     }
@@ -812,10 +861,6 @@ export function initBaziApp() {
   bind();
   const hash = location.hash.replace("#", "");
   if (hash === "form") renderView("form");
-  else if (hash === "result" && (result || profile.gender)) {
-    if (!result) result = getBaziPreviewResult(profile);
-    renderView("result");
-  } else {
-    go("home", true);
-  }
+  else if ((hash === "result" || hash.startsWith("bz-report-") || hash === "overview" || hash === "wuxing-gods" || hash === "luck" || hash === "report") && result) renderView("result");
+  else go("home", true);
 }
