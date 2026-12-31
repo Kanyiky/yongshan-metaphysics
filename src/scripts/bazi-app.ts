@@ -665,7 +665,7 @@ export function initBaziApp() {
 
   restoreDraft();
   bind();
-  refreshNav = bindResultNav();
+  refreshNav = bindResultNav(ui);
   renderLocationControls(profile.location || null);
   const hash = location.hash.replace("#", "");
   if (hash === "result" && result) {

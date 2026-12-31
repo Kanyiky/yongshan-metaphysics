@@ -3,16 +3,67 @@ import { BRANCH_META, STEM_META } from "../../lib/bazi/core";
 import type { BaziChartResult, BaziPillar, BaziProfile } from "../../lib/bazi/types";
 import { $, $all, elementClass } from "./dom";
 
+export const RESULT_CHAPTERS = ["overview", "analysis", "personality", "domains", "dayun", "liunian"] as const;
+export type ResultChapter = (typeof RESULT_CHAPTERS)[number];
+
 export type ResultUiState = {
   selectedLiunian: number | "";
   openGanzhi: string;
+  selectedChapter: ResultChapter;
 };
 
 export function createResultUiState(): ResultUiState {
   return {
     selectedLiunian: "",
-    openGanzhi: ""
+    openGanzhi: "",
+    selectedChapter: "overview"
   };
+}
+
+function isResultChapter(value: string | undefined): value is ResultChapter {
+  return Boolean(value && (RESULT_CHAPTERS as readonly string[]).includes(value));
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function chapterPanelAttrs(chapter: ResultChapter, selected: ResultChapter) {
+  const on = chapter === selected;
+  return `id="sec-${chapter}" data-group="${chapter}" role="tabpanel" aria-labelledby="bz-tab-${chapter}" tabindex="0"${on ? "" : " hidden"}`;
+}
+
+function scrollReportIntoViewIfNeeded() {
+  const view = $("#bz-view-result");
+  const nav = $("#bz-section-nav");
+  if (!view || !nav) return;
+  const navBox = nav.getBoundingClientRect();
+  const scrolledPastNav = window.scrollY > 8 && navBox.top <= 4;
+  if (!scrolledPastNav) return;
+  const top = view.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({
+    top: Math.max(0, top),
+    behavior: prefersReducedMotion() ? "auto" : "smooth"
+  });
+}
+
+export function applyResultChapter(chapter: ResultChapter, options?: { scroll?: boolean }) {
+  const nav = $("#bz-section-nav");
+  if (nav) {
+    $all("[data-nav]", nav).forEach((btn) => {
+      const on = btn.dataset.nav === chapter;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+  }
+  RESULT_CHAPTERS.forEach((key) => {
+    const panel = document.getElementById(`sec-${key}`);
+    if (!panel) return;
+    const on = key === chapter;
+    panel.hidden = !on;
+  });
+  if (options?.scroll) scrollReportIntoViewIfNeeded();
 }
 
 function unknownCell() {
@@ -63,10 +114,12 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
   const overview = report.overview;
   const analysis = report.chapters[1];
   const personality = report.chapters[2];
+  const selected = isResultChapter(state.selectedChapter) ? state.selectedChapter : "overview";
+  state.selectedChapter = selected;
 
   root.innerHTML = `
     <article class="bz-report">
-    <section class="bz-block" id="sec-overview" data-group="overview">
+    <section class="bz-block" ${chapterPanelAttrs("overview", selected)}>
       <header class="bz-block-head">
         <p class="bz-index">01</p>
         <h2>命盘总览</h2>
@@ -101,15 +154,9 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
         <div><dt>喜用神</dt><dd>${escapeHtml(overview.xiyong)}</dd></div>
       </dl>
       <p class="bz-lead">${escapeHtml(overview.brief)}</p>
-      <div class="bz-quiet-actions">
-        <button class="bz-text-btn" type="button" id="bz-edit">修改资料</button>
-        <button class="bz-text-btn" type="button" id="bz-save">保存命盘</button>
-        <button class="bz-text-btn" type="button" id="bz-export">导出 PDF</button>
-        <button class="bz-text-btn" type="button" id="bz-again">重新排盘</button>
-      </div>
     </section>
 
-    <section class="bz-block bz-prose" id="sec-analysis" data-group="analysis">
+    <section class="bz-block bz-prose" ${chapterPanelAttrs("analysis", selected)}>
       <header class="bz-block-head">
         <p class="bz-index">02</p>
         <h2>命局解析</h2>
@@ -117,7 +164,7 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
       ${prose(analysis.paragraphs)}
     </section>
 
-    <section class="bz-block bz-prose" id="sec-personality" data-group="personality">
+    <section class="bz-block bz-prose" ${chapterPanelAttrs("personality", selected)}>
       <header class="bz-block-head">
         <p class="bz-index">03</p>
         <h2>性格与个人特征</h2>
@@ -125,7 +172,7 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
       ${personality.paragraphs.length ? prose(personality.paragraphs) : `<p>当前命盘缺少足够依据展开性格判断。</p>`}
     </section>
 
-    <section class="bz-block bz-prose" id="sec-domains" data-group="domains">
+    <section class="bz-block bz-prose" ${chapterPanelAttrs("domains", selected)}>
       <header class="bz-block-head">
         <p class="bz-index">04</p>
         <h2>人生关键领域</h2>
@@ -136,7 +183,7 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
       `).join("")}
     </section>
 
-    <section class="bz-block" id="sec-dayun" data-group="dayun">
+    <section class="bz-block" ${chapterPanelAttrs("dayun", selected)}>
       <header class="bz-block-head">
         <p class="bz-index">05</p>
         <h2>大运与人生阶段</h2>
@@ -163,7 +210,7 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
       `).join("")}
     </section>
 
-    <section class="bz-block" id="sec-liunian" data-group="liunian">
+    <section class="bz-block" ${chapterPanelAttrs("liunian", selected)}>
       <header class="bz-block-head">
         <p class="bz-index">06</p>
         <h2>当前及未来流年</h2>
@@ -181,32 +228,43 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
     </section>
     </article>
   `;
+  applyResultChapter(selected);
 }
 
-export function bindResultNav() {
+export function bindResultNav(state: ResultUiState) {
   const nav = $("#bz-section-nav");
   if (!nav) return;
+
+  const activate = (chapter: ResultChapter, focusTab = false) => {
+    state.selectedChapter = chapter;
+    applyResultChapter(chapter, { scroll: true });
+    if (focusTab) {
+      const tab = nav.querySelector(`[data-nav="${chapter}"]`) as HTMLElement | null;
+      tab?.focus({ preventScroll: true });
+    }
+  };
+
   nav.addEventListener("click", (event) => {
     const btn = (event.target as HTMLElement).closest("[data-nav]") as HTMLElement | null;
-    if (!btn?.dataset.nav) return;
-    const target = document.querySelector(`[data-group="${btn.dataset.nav}"]`);
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!btn || !isResultChapter(btn.dataset.nav)) return;
+    activate(btn.dataset.nav);
   });
 
-  const groups = ["overview", "analysis", "personality", "domains", "dayun", "liunian"];
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    const group = (visible?.target as HTMLElement | undefined)?.dataset.group;
-    if (!group) return;
-    $all("[data-nav]", nav).forEach((btn) => btn.classList.toggle("is-on", btn.dataset.nav === group));
-  }, { rootMargin: "-30% 0px -55% 0px", threshold: [0.15, 0.4] });
+  nav.addEventListener("keydown", (event) => {
+    const key = (event as KeyboardEvent).key;
+    const focused = (event.target as HTMLElement).closest("[data-nav]") as HTMLElement | null;
+    const current = isResultChapter(focused?.dataset.nav) ? focused.dataset.nav : state.selectedChapter;
+    const currentIndex = RESULT_CHAPTERS.indexOf(current);
+    if (currentIndex < 0) return;
+    let nextIndex = currentIndex;
+    if (key === "ArrowRight" || key === "ArrowDown") nextIndex = (currentIndex + 1) % RESULT_CHAPTERS.length;
+    else if (key === "ArrowLeft" || key === "ArrowUp") nextIndex = (currentIndex - 1 + RESULT_CHAPTERS.length) % RESULT_CHAPTERS.length;
+    else if (key === "Home") nextIndex = 0;
+    else if (key === "End") nextIndex = RESULT_CHAPTERS.length - 1;
+    else return;
+    event.preventDefault();
+    activate(RESULT_CHAPTERS[nextIndex], true);
+  });
 
-  const watch = () => {
-    groups.forEach((group) => {
-      const node = document.querySelector(`[data-group="${group}"]`);
-      if (node) observer.observe(node);
-    });
-  };
-  watch();
-  return watch;
+  return () => applyResultChapter(state.selectedChapter);
 }
