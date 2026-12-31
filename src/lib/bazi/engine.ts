@@ -25,6 +25,7 @@ import {
 import { formatLunarDate, formatSolarDate, lunarToSolar, solarToLunar, validateLunarDate } from "./lunar";
 import { formatBirthplace } from "./location";
 import { analyzeChart } from "./analyzer";
+import { relationsInvolving } from "./relations";
 import { generateBaziReport } from "./report-engine";
 import {
   BAZI_ALGORITHM_VERSION,
@@ -108,18 +109,26 @@ function addAge(birth: { year: number; month: number; day: number }, years: numb
   return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
 }
 
-function luckWeight(natalBranches: string[], natalStems: string[], stage: { stem: string; branch: string }): DayunStage["weight"] {
-  const chong = [["子", "午"], ["丑", "未"], ["寅", "申"], ["卯", "酉"], ["辰", "戌"], ["巳", "亥"]];
-  const he = [["子", "丑"], ["寅", "亥"], ["卯", "戌"], ["辰", "酉"], ["巳", "申"], ["午", "未"]];
-  const hitChong = natalBranches.some((branch) => chong.some(([a, b]) => (a === branch && b === stage.branch) || (b === branch && a === stage.branch)));
-  const hitHe = natalBranches.some((branch) => he.some(([a, b]) => (a === branch && b === stage.branch) || (b === branch && a === stage.branch)));
-  const stemHe = natalStems.some((stem) => {
-    const pairs = [["甲", "己"], ["乙", "庚"], ["丙", "辛"], ["丁", "壬"], ["戊", "癸"]];
-    return pairs.some(([a, b]) => (a === stem && b === stage.stem) || (b === stem && a === stage.stem));
-  });
-  if (hitChong || (hitHe && stemHe)) return "focus";
-  if (hitHe || stemHe) return "normal";
+function luckWeight(relations: ReturnType<typeof analyzeRelations>): DayunStage["weight"] {
+  const involving = relationsInvolving(relations, ["大运"]);
+  const touchesCore = (item: (typeof involving)[number]) => item.pillars.includes("月柱") || item.pillars.includes("日柱");
+  if (involving.some((item) => touchesCore(item) && (item.type === "冲" || item.type === "刑" || item.type === "三合" || item.type === "会"))) return "focus";
+  if (involving.some((item) => item.type === "冲" || item.type === "合" || item.type === "半合" || item.scope === "天干")) return "normal";
   return "mild";
+}
+
+function luckRelationText(natal: Array<{ label: string; stem: string; branch: string }>, extra: { label: string; stem: string; branch: string }, monthBranch: string) {
+  const relations = analyzeRelations([...natal, extra]);
+  const rank = (item: { type: string }) => ({ 冲: 0, 刑: 1, 三合: 2, 会: 2, 合: 3, 半合: 4, 拱合: 5, 害: 6, 破: 7 }[item.type] ?? 8);
+  const hits = relationsInvolving(relations, [extra.label])
+    .filter((item) => item.pillars.includes(extra.label))
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, 4);
+  return {
+    relations,
+    text: hits.map((item) => item.detail.replace(/合而不化，只作合绊，不作化气。/g, "合而不化。")).join("") || `${extra.label}${extra.stem}${extra.branch}与原局未见直接冲合刑会。`,
+    monthBranch
+  };
 }
 
 function buildDayun(
@@ -129,8 +138,7 @@ function buildDayun(
   monthBranch: string,
   yearStem: string,
   dayStem: string,
-  natalStems: string[],
-  natalBranches: string[]
+  natal: Array<{ label: string; stem: string; branch: string }>
 ) {
   const gender = profile.gender === "female" ? "female" : "male";
   const forward = dayunForward(yearStem, gender);
@@ -156,6 +164,7 @@ function buildDayun(
     const startAge = startAgeYears + (i - 1) * 10;
     const status = currentYear < startYear ? "future" : currentYear > endYear ? "past" : "current";
     const hidden = hiddenStemsOf(gz.branch, dayStem);
+    const luck = luckRelationText(natal, { label: "大运", stem: gz.stem, branch: gz.branch }, monthBranch);
     stages.push({
       id: `dy-${i}`,
       index: i,
@@ -170,8 +179,8 @@ function buildDayun(
       stemTenGod: tenGod(dayStem, gz.stem),
       branchTenGod: tenGod(dayStem, mainHiddenStem(gz.branch)),
       branchRelation: `${gz.branch}藏${hidden.map((item) => item.stem).join("、")}`,
-      natalRelation: "",
-      weight: luckWeight(natalBranches, natalStems, gz),
+      natalRelation: luck.text,
+      weight: luckWeight(luck.relations),
       liunian: []
     });
   }
@@ -198,12 +207,22 @@ function buildLiunianWindow(
   birthYearLichun: number,
   dayStem: string,
   stages: DayunStage[],
-  fromYear: number
+  fromYear: number,
+  natal: Array<{ label: string; stem: string; branch: string }>,
+  monthBranch: string
 ): LiunianItem[] {
   const items: LiunianItem[] = [];
   for (let year = fromYear; year <= fromYear + 10; year += 1) {
     const ganzhi = yearGanzhiByLichun(year);
     const stage = stages.find((item) => year >= item.startYear && year <= item.endYear) || stages[stages.length - 1];
+    const extra = [
+      ...natal,
+      ...(stage ? [{ label: "大运", stem: stage.stem, branch: stage.branch }] : []),
+      { label: "流年", stem: ganzhi[0], branch: ganzhi[1] }
+    ];
+    const yearRelations = relationsInvolving(analyzeRelations(extra), ["流年"]);
+    const natalHits = yearRelations.filter((item) => item.pillars.includes("流年") && item.pillars.some((label) => ["年柱", "月柱", "日柱", "时柱"].includes(label)));
+    const dayunHits = yearRelations.filter((item) => item.pillars.includes("流年") && item.pillars.includes("大运"));
     items.push({
       year,
       ganzhi,
@@ -212,9 +231,11 @@ function buildLiunianWindow(
       branchTenGod: tenGod(dayStem, mainHiddenStem(ganzhi[1])),
       dayunId: stage?.id || "",
       dayunGanzhi: stage?.ganzhi || "",
-      branchRelation: "",
-      natalRelation: "",
-      dayunRelation: stage ? `该年处于大运${stage.ganzhi}。` : "该年大运尚未排定。"
+      branchRelation: `${ganzhi[1]}藏${hiddenStemsOf(ganzhi[1], dayStem).map((item) => item.stem).join("、")}`,
+      natalRelation: natalHits.map((item) => item.detail).join("") || `${ganzhi}与原局未见直接冲合刑会。`,
+      dayunRelation: stage
+        ? (dayunHits.map((item) => item.detail).join("") || `该年处于大运${stage.ganzhi}，流年与大运未见直接冲合。`)
+        : "该年大运尚未排定。"
     });
   }
   return items;
@@ -289,12 +310,11 @@ export class BaziEngine {
     const wuxing = countWuXing(visible);
     const tenGods = collectTenGods(dayStem, visible);
     const relations = analyzeRelations(visible);
-    const natalStems = visible.filter(Boolean).map((item) => item!.stem);
-    const natalBranches = visible.filter(Boolean).map((item) => item!.branch);
-    const dayunPack = buildDayun(profile, birth, monthStem, monthBranch, yearStem, dayStem, natalStems, natalBranches);
+    const natal = visible.filter(Boolean).map((item) => ({ label: item!.label, stem: item!.stem, branch: item!.branch }));
+    const dayunPack = buildDayun(profile, birth, monthStem, monthBranch, yearStem, dayStem, natal);
     const lichunYear = lichunYearNumber(birth.year, birth.month, birth.day, birth.hour, birth.minute);
     const currentYear = new Date().getFullYear();
-    const window = buildLiunianWindow(lichunYear, dayStem, dayunPack.stages, currentYear);
+    const window = buildLiunianWindow(lichunYear, dayStem, dayunPack.stages, currentYear, natal, monthBranch);
     dayunPack.stages.forEach((stage) => {
       stage.liunian = window.filter((item) => item.dayunId === stage.id);
     });

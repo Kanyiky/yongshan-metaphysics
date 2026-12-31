@@ -38,6 +38,8 @@ const { generateBaziReport } = await import("../src/lib/bazi/report-engine.ts");
 const { BAZI_RULE_SET_VERSION, ZIPING_STANDARD_V1 } = await import("../src/lib/bazi/rules.ts");
 const { lunarToSolar, solarToLunar, validateLunarDate } = await import("../src/lib/bazi/lunar.ts");
 const { detectSanheAndBanhe, detectSanhui, hiddenStemTenGods, twelveStage } = await import("../src/lib/bazi/lookups.ts");
+const { isStemChong, isStemHe } = await import("../src/lib/bazi/relations.ts");
+const { filterParagraphs } = await import("../src/lib/bazi/filter-engine.ts");
 const { cityMatchRank, cityNameMatches, formatBirthplace, normalizeBirthplace } = await import("../src/lib/bazi/location.ts");
 const { BAZI_RULES } = await import("../src/lib/bazi/rules-db/index.ts");
 
@@ -251,11 +253,11 @@ check("缺失五行不机械判定需补充且核心结论可追溯 ruleId", () 
     assert.equal(text.includes(`需要补充${item.name}`), false);
     assert.equal(text.includes(`必须补${item.name}`), false);
   });
-  const core = chart.report.chapters.flatMap((chapter) => chapter.blocks || []).flatMap((block) => block.items).filter((item) => item.priority === "core");
-  assert.ok(core.length > 0);
-  core.forEach((item) => assert.ok(item.ruleId));
+  assert.ok(chart.report.chapters.every((chapter) => chapter.relations.length > 0));
+  chart.report.chapters.forEach((chapter) => chapter.relations.forEach((ruleId) => assert.ok(ruleId)));
   assert.equal(chart.report.chapters.length, 6);
   assert.deepEqual(chart.report.chapters.map((item) => item.id), ["01", "02", "03", "04", "05", "06"]);
+  assert.deepEqual(chart.report.chapters.map((item) => item.title), ["命盘总览", "命局解析", "性格与个人特征", "人生关键领域", "大运与人生阶段", "当前及未来流年"]);
 });
 
 check("规则库条目具备编号、领域、优先级与综合匹配函数", () => {
@@ -333,6 +335,138 @@ check("报告引擎输出六章且不再声明演示数据", () => {
   assert.equal(report.chapters.length, 6);
   assert.equal(JSON.stringify(report).includes("演示数据"), false);
   assert.match(report.disclaimer, /传统文化研究参考/);
+});
+
+check("天干五合与天干相冲严格区分", () => {
+  assert.equal(isStemHe("甲", "己"), true);
+  assert.equal(isStemChong("甲", "己"), false);
+  assert.equal(isStemChong("甲", "庚"), true);
+  assert.equal(isStemHe("甲", "庚"), false);
+  const relations = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "子" },
+    { key: "month", label: "月柱", stem: "己", branch: "丑" },
+    { key: "day", label: "日柱", stem: "庚", branch: "寅" },
+    { key: "hour", label: "时柱", stem: "乙", branch: "卯" }
+  ]);
+  assert.ok(relations.some((item) => item.scope === "天干" && item.type === "合" && item.comboKind === "五合"));
+  assert.ok(relations.some((item) => item.scope === "天干" && item.type === "冲"));
+  assert.equal(relations.some((item) => item.members.includes("甲") && item.members.includes("己") && item.type === "冲"), false);
+});
+
+check("六合与合化区分，半合拱合不混同三合", () => {
+  const he = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "子" },
+    { key: "month", label: "月柱", stem: "己", branch: "丑" },
+    { key: "day", label: "日柱", stem: "戊", branch: "寅" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "午" }
+  ]);
+  const liuhe = he.find((item) => item.comboKind === "六合");
+  assert.ok(liuhe);
+  assert.ok(liuhe.hua === "合化" || liuhe.hua === "合而不化");
+  assert.match(liuhe.detail, /六合/);
+  assert.equal(liuhe.detail.includes("三合"), false);
+
+  const banhe = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "申" },
+    { key: "month", label: "月柱", stem: "丙", branch: "子" },
+    { key: "day", label: "日柱", stem: "戊", branch: "寅" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "午" }
+  ]);
+  assert.ok(banhe.some((item) => item.type === "半合" && item.comboKind === "生地半合"));
+  assert.equal(banhe.some((item) => item.type === "三合"), false);
+
+  const gonghe = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "申" },
+    { key: "month", label: "月柱", stem: "丙", branch: "辰" },
+    { key: "day", label: "日柱", stem: "戊", branch: "寅" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "午" }
+  ]);
+  assert.ok(gonghe.some((item) => item.type === "拱合" && item.comboKind === "拱合"));
+  assert.equal(gonghe.some((item) => item.type === "三合" && item.members.includes("申") && item.members.includes("辰")), false);
+
+  const lookupGong = detectSanheAndBanhe([
+    { key: "year", label: "年柱", stem: "甲", branch: "申" },
+    { key: "month", label: "月柱", stem: "丙", branch: "辰" },
+    { key: "day", label: "日柱", stem: "戊", branch: "寅" },
+    null
+  ]);
+  assert.ok(lookupGong.some((item) => item.kind === "拱合" && item.group === "申子辰"));
+});
+
+check("自刑只取辰午酉亥且同支多见只记一次", () => {
+  const triple = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "辰" },
+    { key: "month", label: "月柱", stem: "丙", branch: "辰" },
+    { key: "day", label: "日柱", stem: "戊", branch: "辰" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "午" }
+  ]).filter((item) => item.comboKind === "自刑");
+  assert.equal(triple.length, 1);
+  const notSelf = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "寅" },
+    { key: "month", label: "月柱", stem: "丙", branch: "寅" },
+    { key: "day", label: "日柱", stem: "戊", branch: "子" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "午" }
+  ]);
+  assert.equal(notSelf.some((item) => item.comboKind === "自刑"), false);
+  const yinSi = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "寅" },
+    { key: "month", label: "月柱", stem: "丙", branch: "巳" },
+    { key: "day", label: "日柱", stem: "戊", branch: "子" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "午" }
+  ]);
+  assert.ok(yinSi.some((item) => item.type === "刑" && item.members.includes("寅") && item.members.includes("巳")));
+});
+
+check("同一关系不重复计入且旺衰分值与结论一致", () => {
+  const relations = analyzeRelations([
+    { key: "year", label: "年柱", stem: "甲", branch: "子" },
+    { key: "month", label: "月柱", stem: "己", branch: "丑" },
+    { key: "day", label: "日柱", stem: "戊", branch: "午" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "申" }
+  ]);
+  const keys = relations.map((item) => `${item.scope}${item.type}${item.members.join("")}${item.pillars.join("")}`);
+  assert.equal(keys.length, new Set(keys).size);
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu" });
+  const { score, level, supportScore } = chart.analysis.strength;
+  if (score >= 22) assert.equal(level, "偏旺");
+  else if (score >= 10) assert.equal(level, "中和偏旺");
+  else if (score >= -8) assert.equal(level, "中和");
+  else if (score >= -20) assert.equal(level, "中和偏弱");
+  else assert.equal(level, "偏弱");
+  assert.ok(supportScore > 32);
+  assert.match(chart.analysis.strength.conclusion, new RegExp(level));
+});
+
+check("报告无机械四标签、无大运套话且跨章节去重", () => {
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu" });
+  const text = JSON.stringify(chart.report);
+  ["核心结论", "命盘依据", "具体分析", "需要关注"].forEach((label) => {
+    assert.equal(text.includes(label), false, label);
+  });
+  chart.report.dayun.forEach((item) => {
+    assert.equal(item.analysis.join("").includes("此运五行与当前喜用方向有交集"), false);
+    assert.equal(item.conclusion.includes("原局优势较容易被引出"), false);
+  });
+  const overview = chart.report.chapters[0].paragraphs.join("");
+  const analysis = chart.report.chapters[1].paragraphs.join("");
+  assert.equal(overview.includes("通根见于"), false);
+  assert.ok(analysis.includes("日主"));
+  const kept = filterParagraphs([
+    { themeKey: "a", text: "同一结论只保留一次。", evidence: ["依据"] },
+    { themeKey: "a", text: "同一结论只保留一次。", evidence: ["依据"] },
+    { themeKey: "b", text: "此运五行与当前喜用方向有交集，原局优势较容易被引出。", evidence: ["依据"] }
+  ], new Set());
+  assert.equal(kept.length, 1);
+});
+
+check("大运与未来十年流年存在实质差异", () => {
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu" });
+  const dayunTexts = chart.report.dayun.map((item) => item.paragraphs.join(""));
+  assert.equal(new Set(dayunTexts).size, dayunTexts.length);
+  const dayunLeads = chart.report.dayun.map((item) => item.conclusion.replaceAll(item.ganzhi, ""));
+  assert.ok(new Set(dayunLeads).size >= 6);
+  const liunianTexts = chart.report.liunian.map((item) => item.paragraphs.join("").replaceAll(String(item.year), "").replaceAll(item.ganzhi, ""));
+  assert.equal(new Set(liunianTexts).size, liunianTexts.length);
 });
 
 if (failures.length) {

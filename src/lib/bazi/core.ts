@@ -8,6 +8,7 @@ import type {
   WuXingCount,
   YinYang
 } from "./types";
+import { analyzeGanzhiRelations } from "./relations";
 
 export const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
 export const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
@@ -165,31 +166,6 @@ const RESTRAIN: Record<WuXing, WuXing> = {
   water: "fire"
 };
 
-const STEM_HE = [["甲", "己"], ["乙", "庚"], ["丙", "辛"], ["丁", "壬"], ["戊", "癸"]];
-const STEM_CHONG = [["甲", "庚"], ["乙", "辛"], ["丙", "壬"], ["丁", "癸"]];
-const BRANCH_HE = [["子", "丑"], ["寅", "亥"], ["卯", "戌"], ["辰", "酉"], ["巳", "申"], ["午", "未"]];
-const BRANCH_CHONG = [["子", "午"], ["丑", "未"], ["寅", "申"], ["卯", "酉"], ["辰", "戌"], ["巳", "亥"]];
-const BRANCH_HAI = [["子", "未"], ["丑", "午"], ["寅", "巳"], ["卯", "辰"], ["申", "亥"], ["酉", "戌"]];
-const BRANCH_PO = [["子", "酉"], ["卯", "午"], ["辰", "丑"], ["未", "戌"], ["寅", "亥"], ["巳", "申"]];
-const BRANCH_XING_GROUPS = [
-  ["寅", "巳", "申"],
-  ["丑", "戌", "未"],
-  ["子", "卯"]
-];
-const BRANCH_SELF_XING = ["辰", "午", "酉", "亥"];
-const BRANCH_SANHE = [
-  ["申", "子", "辰"],
-  ["亥", "卯", "未"],
-  ["寅", "午", "戌"],
-  ["巳", "酉", "丑"]
-];
-const BRANCH_SANHUI = [
-  ["寅", "卯", "辰"],
-  ["巳", "午", "未"],
-  ["申", "酉", "戌"],
-  ["亥", "子", "丑"]
-];
-
 export function jiaziTable() {
   return Array.from({ length: 60 }, (_, index) => {
     const stem = STEMS[index % 10];
@@ -315,135 +291,8 @@ export function countWuXing(pillars: Array<VisiblePillar | null | undefined>): W
   });
 }
 
-function pairHit(pairs: string[][], a: string, b: string) {
-  return pairs.some(([left, right]) => (left === a && right === b) || (left === b && right === a));
-}
-
 export function analyzeRelations(pillars: Array<VisiblePillar | null | undefined>): GanzhiRelation[] {
-  const visible = pillars.filter((item): item is VisiblePillar => Boolean(item && item.stem && item.branch));
-  const relations: GanzhiRelation[] = [];
-
-  for (let i = 0; i < visible.length; i += 1) {
-    for (let j = i + 1; j < visible.length; j += 1) {
-      const left = visible[i];
-      const right = visible[j];
-      if (pairHit(STEM_HE, left.stem, right.stem)) {
-        relations.push({
-          type: "合",
-          scope: "天干",
-          members: [left.stem, right.stem],
-          pillars: [left.label, right.label],
-          detail: `${left.label}${left.stem}与${right.label}${right.stem}构成天干五合。`
-        });
-      }
-      if (pairHit(STEM_CHONG, left.stem, right.stem)) {
-        relations.push({
-          type: "冲",
-          scope: "天干",
-          members: [left.stem, right.stem],
-          pillars: [left.label, right.label],
-          detail: `${left.label}${left.stem}与${right.label}${right.stem}构成天干相冲。`
-        });
-      }
-      if (pairHit(BRANCH_HE, left.branch, right.branch)) {
-        relations.push({
-          type: "合",
-          scope: "地支",
-          members: [left.branch, right.branch],
-          pillars: [left.label, right.label],
-          detail: `${left.label}${left.branch}与${right.label}${right.branch}构成地支六合。`
-        });
-      }
-      if (pairHit(BRANCH_CHONG, left.branch, right.branch)) {
-        relations.push({
-          type: "冲",
-          scope: "地支",
-          members: [left.branch, right.branch],
-          pillars: [left.label, right.label],
-          detail: `${left.label}${left.branch}与${right.label}${right.branch}构成地支六冲。`
-        });
-      }
-      if (pairHit(BRANCH_HAI, left.branch, right.branch)) {
-        relations.push({
-          type: "害",
-          scope: "地支",
-          members: [left.branch, right.branch],
-          pillars: [left.label, right.label],
-          detail: `${left.label}${left.branch}与${right.label}${right.branch}构成地支六害。`
-        });
-      }
-      if (pairHit(BRANCH_PO, left.branch, right.branch)) {
-        relations.push({
-          type: "破",
-          scope: "地支",
-          members: [left.branch, right.branch],
-          pillars: [left.label, right.label],
-          detail: `${left.label}${left.branch}与${right.label}${right.branch}构成地支相破。`
-        });
-      }
-      if (
-        (left.branch === "子" && right.branch === "卯") ||
-        (left.branch === "卯" && right.branch === "子")
-      ) {
-        relations.push({
-          type: "刑",
-          scope: "地支",
-          members: [left.branch, right.branch],
-          pillars: [left.label, right.label],
-          detail: `${left.label}${left.branch}与${right.label}${right.branch}构成子卯相刑。`
-        });
-      }
-      if (left.branch === right.branch && BRANCH_SELF_XING.includes(left.branch)) {
-        relations.push({
-          type: "刑",
-          scope: "地支",
-          members: [left.branch, right.branch],
-          pillars: [left.label, right.label],
-          detail: `${left.label}与${right.label}同见${left.branch}，构成自刑。`
-        });
-      }
-    }
-  }
-
-  const branches = visible.map((item) => item.branch);
-  BRANCH_XING_GROUPS.forEach((group) => {
-    if (group.length === 3 && group.every((item) => branches.includes(item))) {
-      relations.push({
-        type: "刑",
-        scope: "地支",
-        members: group,
-        pillars: visible.filter((item) => group.includes(item.branch)).map((item) => item.label),
-        detail: `命盘地支见${group.join("、")}，构成三刑。`
-      });
-    }
-  });
-  BRANCH_SANHE.forEach((group) => {
-    const hit = group.filter((item) => branches.includes(item));
-    if (hit.length >= 2) {
-      relations.push({
-        type: hit.length === 3 ? "三合" : "合",
-        scope: "地支",
-        members: hit,
-        pillars: visible.filter((item) => hit.includes(item.branch)).map((item) => item.label),
-        detail: hit.length === 3
-          ? `命盘地支成${group.join("")}三合。`
-          : `命盘地支见${hit.join("、")}，为${group.join("")}三合中的半合或拱合，是否成化仍待旺衰规则确认。`
-      });
-    }
-  });
-  BRANCH_SANHUI.forEach((group) => {
-    if (group.every((item) => branches.includes(item))) {
-      relations.push({
-        type: "会",
-        scope: "地支",
-        members: group,
-        pillars: visible.filter((item) => group.includes(item.branch)).map((item) => item.label),
-        detail: `命盘地支成${group.join("")}三会。`
-      });
-    }
-  });
-
-  return relations;
+  return analyzeGanzhiRelations(pillars);
 }
 
 export function collectTenGods(

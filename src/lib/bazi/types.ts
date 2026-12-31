@@ -106,12 +106,17 @@ export type TenGodStat = {
   relationToDayMaster: string;
 };
 
+export type RelationHua = "合化" | "合而不化" | "成局" | "成局未化" | "半合" | "拱合" | "未成会";
+
 export type GanzhiRelation = {
-  type: "合" | "冲" | "刑" | "害" | "破" | "会" | "三合";
+  type: "合" | "冲" | "刑" | "害" | "破" | "会" | "三合" | "半合" | "拱合";
   scope: "天干" | "地支";
   members: string[];
   pillars: string[];
   detail: string;
+  comboKind?: "五合" | "六合" | "三合" | "生地半合" | "墓地半合" | "拱合" | "三会" | "自刑" | "三刑" | "相刑";
+  hua?: RelationHua;
+  huaElement?: WuXing;
 };
 
 export type LiunianItem = {
@@ -243,6 +248,7 @@ export type RenderedRule = {
   themeKey: string;
   title: string;
   conclusion: string;
+  paragraphs?: string[];
   evidence: string[];
   analysis: string[];
   caution: string[];
@@ -258,6 +264,8 @@ export type ReportChapter = {
   id: string;
   title: string;
   conclusion: string;
+  lead: string;
+  paragraphs: string[];
   evidence: string[];
   theory: string[];
   analysis: string[];
@@ -276,6 +284,7 @@ export type LiunianReport = {
   loveFamily: string;
   caution: string;
   analysis: string[];
+  paragraphs: string[];
   ruleIds: string[];
 };
 
@@ -290,6 +299,7 @@ export type DayunReport = {
   conclusion: string;
   evidence: string[];
   analysis: string[];
+  paragraphs: string[];
   ruleIds: string[];
 };
 
@@ -308,9 +318,11 @@ export type BaziReport = {
     dayMasterElement: string;
     dayMasterYinYang: string;
     strengthLevel: string;
+    pattern: string;
     structure: string;
     xiyong: string;
     highlight: string;
+    brief: string;
   };
   personality: ReportBlock[];
   domains: ReportBlock[];
