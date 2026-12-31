@@ -10,10 +10,8 @@ import { PENDING_RULES } from "../lib/bazi/rules";
 import type { BaziChartResult, BaziProfile, SavedBaziRecord } from "../lib/bazi/types";
 import { $, $all, genderLabel } from "./bazi/dom";
 import {
-  firstCityIfSingle,
   hideSearchHits,
   loadCityDataset,
-  locationFromSelection,
   parseHitToken,
   renderLocationControls,
   renderSearchHits
@@ -283,7 +281,9 @@ export function initBaziApp() {
     renderRules();
     renderLocationControls(profile.location || null);
     const placeSearch = $("#bz-place-search") as HTMLInputElement | null;
-    if (placeSearch && !profile.location) placeSearch.value = "";
+    if (placeSearch && formatBirthplace(profile.location) !== "未填写" && document.activeElement !== placeSearch) {
+      placeSearch.value = formatBirthplace(profile.location);
+    }
     const unknown = $("#bz-hour-unknown") as HTMLInputElement | null;
     if (unknown) unknown.checked = profile.hourUnknown;
     const hourStatus = $("#bz-hour-status");
@@ -511,61 +511,50 @@ export function initBaziApp() {
       fillForm();
     });
 
-    $("#bz-place-country")?.addEventListener("change", () => {
-      const countryId = ($("#bz-place-country") as HTMLSelectElement | null)?.value || "";
-      profile.location = countryId
-        ? { country: "", countryId, province: "", provinceId: "", city: "", label: "" }
-        : null;
-      if (profile.location) {
-        const country = ($("#bz-place-country") as HTMLSelectElement | null)?.selectedOptions[0]?.textContent || "";
-        profile.location.country = country;
-        profile.location.label = country;
-      }
-      fillForm();
+    const ensureCityDataset = () => {
+      loadCityDataset().catch((error) => {
+        const status = $("#bz-place-status");
+        const errorNode = $("#bz-error-place");
+        if (status) status.textContent = "出生地数据未能加载，仍可继续排盘。";
+        if (errorNode) errorNode.textContent = error instanceof Error ? error.message : "出生地数据加载失败。";
+      });
+    };
+
+    $("#bz-place-search")?.addEventListener("focus", () => {
+      ensureCityDataset();
     });
 
-    $("#bz-place-region")?.addEventListener("change", () => {
-      const countryId = ($("#bz-place-country") as HTMLSelectElement | null)?.value || "";
-      const regionId = ($("#bz-place-region") as HTMLSelectElement | null)?.value || "";
-      if (!countryId || !regionId) {
-        if (profile.location) {
-          profile.location.province = "";
-          profile.location.provinceId = "";
-          profile.location.city = "";
-          profile.location.label = profile.location.country || "";
-        }
-        fillForm();
-        return;
-      }
-      const single = firstCityIfSingle(countryId, regionId);
-      if (single) {
-        profile.location = single;
-      } else {
-        const country = ($("#bz-place-country") as HTMLSelectElement | null)?.selectedOptions[0]?.textContent || "";
-        const region = ($("#bz-place-region") as HTMLSelectElement | null)?.selectedOptions[0]?.textContent || "";
-        profile.location = {
-          country,
-          countryId,
-          province: region,
-          provinceId: regionId,
-          city: "",
-          label: `${country} · ${region}`
-        };
-      }
-      fillForm();
-    });
-
-    $("#bz-place-city")?.addEventListener("change", () => {
-      const countryId = ($("#bz-place-country") as HTMLSelectElement | null)?.value || "";
-      const regionId = ($("#bz-place-region") as HTMLSelectElement | null)?.value || "";
-      const cityIndex = ($("#bz-place-city") as HTMLSelectElement | null)?.value || "";
-      profile.location = cityIndex === "" ? profile.location : locationFromSelection(countryId, regionId, Number(cityIndex));
-      fillForm();
+    $("#bz-place-search")?.addEventListener("keydown", (event) => {
+      if ((event as KeyboardEvent).key === "Escape") hideSearchHits();
     });
 
     $("#bz-place-search")?.addEventListener("input", () => {
       const input = $("#bz-place-search") as HTMLInputElement | null;
-      renderSearchHits(input?.value || "");
+      const query = input?.value || "";
+      const selected = formatBirthplace(profile.location);
+      if (selected !== "未填写" && query.trim() !== selected) {
+        profile.location = null;
+        renderLocationControls(null);
+        renderPreview();
+        persistDraft();
+      }
+      ensureCityDataset();
+      loadCityDataset()
+        .then(() => {
+          const current = ($("#bz-place-search") as HTMLInputElement | null)?.value || "";
+          renderSearchHits(current);
+        })
+        .catch(() => {
+          /* load error already surfaced */
+        });
+    });
+
+    $("#bz-place-clear")?.addEventListener("click", () => {
+      profile.location = null;
+      const search = $("#bz-place-search") as HTMLInputElement | null;
+      if (search) search.value = "";
+      hideSearchHits();
+      fillForm();
     });
 
     $("#bz-place-suggest")?.addEventListener("click", (event) => {
@@ -575,9 +564,15 @@ export function initBaziApp() {
       if (!next) return;
       profile.location = next;
       const search = $("#bz-place-search") as HTMLInputElement | null;
-      if (search) search.value = next.city;
+      if (search) search.value = formatBirthplace(next);
       hideSearchHits();
       fillForm();
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("#bz-place-search") || target?.closest("#bz-place-suggest") || target?.closest("#bz-place-clear")) return;
+      hideSearchHits();
     });
 
     $("#bz-rules-toggle")?.addEventListener("click", () => {
@@ -616,6 +611,9 @@ export function initBaziApp() {
     $("#bz-reset")?.addEventListener("click", () => {
       openModal("重置后已填写的出生资料将清空。是否确认？", () => {
         profile = createEmptyProfile();
+        const search = $("#bz-place-search") as HTMLInputElement | null;
+        if (search) search.value = "";
+        hideSearchHits();
         fillForm();
         showToast("资料已重置。");
       });
@@ -751,22 +749,7 @@ export function initBaziApp() {
   restoreDraft();
   bind();
   refreshNav = bindResultNav();
-  loadCityDataset()
-    .then(() => {
-      renderLocationControls(profile.location || null);
-      const status = $("#bz-place-status");
-      if (status && !profile.location?.city) {
-        status.textContent = profile.location?.label
-          ? `已选出生地：${formatBirthplace(profile.location)}`
-          : "已选出生地：未填写";
-      }
-    })
-    .catch((error) => {
-      const status = $("#bz-place-status");
-      const errorNode = $("#bz-error-place");
-      if (status) status.textContent = "出生地数据未能加载，仍可继续排盘。";
-      if (errorNode) errorNode.textContent = error instanceof Error ? error.message : "出生地数据加载失败。";
-    });
+  renderLocationControls(profile.location || null);
   const hash = location.hash.replace("#", "");
   if (hash === "result" && result) {
     renderView("result");

@@ -119,31 +119,14 @@ import "../../../styles/bazi.css";
                   <span>04</span>
                   <h3>出生地</h3>
                 </header>
-                <p class="bz-help">选填。可按国家/地区、省/州、市选择，也可输入中文或英文城市名搜索。未选择时记为未填写。</p>
+                <p class="bz-help">选填。输入中文或英文市名搜索并选择。未选择时记为未填写。</p>
                 <div class="bz-field">
                   <label for="bz-place-search">搜索城市</label>
-                  <input id="bz-place-search" type="search" maxlength="40" placeholder="如深圳、洛杉矶、Los Angeles、东京、首尔、曼谷、胡志明、台北" autocomplete="off" />
+                  <div class="bz-place-search">
+                    <input id="bz-place-search" type="text" maxlength="40" placeholder="如深圳、洛杉矶、Los Angeles、东京、首尔、曼谷、胡志明、台北" autocomplete="off" />
+                    <button class="bz-text-link" type="button" id="bz-place-clear" hidden>清空</button>
+                  </div>
                   <div class="bz-suggest" id="bz-place-suggest" hidden></div>
-                </div>
-                <div class="bz-place-grid">
-                  <div class="bz-field">
-                    <label for="bz-place-country">国家/地区</label>
-                    <select id="bz-place-country" class="bz-select">
-                      <option value="">请选择国家/地区</option>
-                    </select>
-                  </div>
-                  <div class="bz-field">
-                    <label for="bz-place-region">省/州</label>
-                    <select id="bz-place-region" class="bz-select" disabled>
-                      <option value="">请先选择国家/地区</option>
-                    </select>
-                  </div>
-                  <div class="bz-field">
-                    <label for="bz-place-city">市</label>
-                    <select id="bz-place-city" class="bz-select" disabled>
-                      <option value="">请先选择省/州</option>
-                    </select>
-                  </div>
                 </div>
                 <p class="bz-help" id="bz-place-status">已选出生地：未填写</p>
                 <p class="bz-error" id="bz-error-place"></p>

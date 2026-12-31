@@ -33,7 +33,7 @@ const { PENDING_RULES, allRulesPending } = await import("../src/lib/bazi/rules.t
 const { lunarToSolar, solarToLunar, validateLunarDate } = await import("../src/lib/bazi/lunar.ts");
 const { detectSanheAndBanhe, detectSanhui, hiddenStemTenGods, twelveStage } = await import("../src/lib/bazi/lookups.ts");
 const { buildDisplayModel } = await import("../src/lib/bazi/analysis.ts");
-const { formatBirthplace, normalizeBirthplace } = await import("../src/lib/bazi/location.ts");
+const { cityMatchRank, cityNameMatches, formatBirthplace, normalizeBirthplace } = await import("../src/lib/bazi/location.ts");
 const { readFileSync } = await import("node:fs");
 
 const failures = [];
@@ -202,18 +202,33 @@ check("出生地选填，旧记录地点字段可兼容展示", () => {
   };
   assert.equal(engine.validate(selected).length, 0);
   const previewSelected = engine.previewSummary(selected);
-  assert.equal(previewSelected.lines.some((line) => line.includes("中国 · 广东省 · 深圳市")), true);
+  assert.equal(previewSelected.lines.some((line) => line.includes("出生地：深圳市")), true);
+  assert.equal(previewSelected.lines.some((line) => line.includes("中国") || line.includes("广东省")), false);
   const model = buildDisplayModel(selected, engine.assembleDemoChart(selected));
-  assert.equal(model.overview.placeText, "中国 · 广东省 · 深圳市");
+  assert.equal(model.overview.placeText, "深圳市");
 
   const legacy = {
     ...profile,
     location: { province: "北京市", city: "北京市", district: "东城区", label: "北京市 东城区" }
   };
   assert.equal(engine.validate(legacy).length, 0);
-  assert.equal(formatBirthplace(normalizeBirthplace(legacy.location)), "北京市 东城区");
+  assert.equal(formatBirthplace(normalizeBirthplace(legacy.location)), "北京市");
   const chart = engine.assembleDemoChart(legacy);
   assert.equal(chart.pillars.year.stem, "甲");
+});
+
+check("城市搜索只匹配市名，不按国家或省名联想", () => {
+  assert.equal(cityNameMatches("深圳市", "Shenzhen", "深圳"), true);
+  assert.equal(cityNameMatches("深圳市", "Shenzhen", "Shenzhen"), true);
+  assert.equal(cityNameMatches("台北市", "Taipei", "台北"), true);
+  assert.equal(cityNameMatches("洛杉矶", "Los Angeles", "Los Angeles"), true);
+  assert.equal(cityNameMatches("东京", "Tokyo", "东京"), true);
+  assert.equal(cityNameMatches("深圳市", "Shenzhen", "广东"), false);
+  assert.equal(cityNameMatches("深圳市", "Shenzhen", "中国"), false);
+  assert.equal(cityNameMatches("洛杉矶", "Los Angeles", "美国"), false);
+  assert.equal(cityNameMatches("洛杉矶", "Los Angeles", "加利福尼亚"), false);
+  assert.ok(cityMatchRank("洛杉矶", "Los Angeles", "Los Angeles") < cityMatchRank("东洛杉矶", "East Los Angeles", "Los Angeles"));
+  assert.equal(formatBirthplace({ city: "洛杉矶", cityEn: "Los Angeles", province: "加利福尼亚州", country: "美国", label: "美国 · 加利福尼亚州 · 洛杉矶" }), "洛杉矶");
 });
 
 check("时辰不详时预览标明时柱未提供", () => {

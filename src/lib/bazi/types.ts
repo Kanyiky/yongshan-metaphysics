@@ -73,7 +73,7 @@ export type BaziProfile = {
   leapMonth: boolean;
   shichen: string;
   hourUnknown: boolean;
-  /** 出生地选填。旧记录可能只有省市区字段，读取时按已有名称展示。 */
+  /** 出生地选填。展示时只取市名；旧记录中的国家、省市区字段读取时保留但不展示。 */
   location?: BaziLocation | null;
   convertedSolar?: { year: number; month: number; day: number } | null;
   convertedLunar?: { year: number; month: number; day: number; leapMonth: boolean } | null;
