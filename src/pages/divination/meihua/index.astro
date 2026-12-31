@@ -1,0 +1,153 @@
+---
+import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import "../../../styles/meihua.css";
+---
+<GuanxingLayout title="梅花易数 · 观星演命 · 庸善文化" description="以时间或数字起卦，按体用、互变与四时旺衰推演所问之事。">
+  <main class="mh-page" id="mh-page" data-view="home">
+    <div class="mh-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/images/celestial/bg-mobile.webp" type="image/webp" />
+        <img src="/images/celestial/bg-desktop.webp" alt="" width="1344" height="756" />
+      </picture>
+    </div>
+
+    <div class="mh-shell">
+      <section class="mh-view" id="mh-view-home">
+        <header class="mh-entry">
+          <a class="mh-back" href="/divination/">返回观星演命</a>
+          <p class="mh-kicker">观星演命 · 象数</p>
+          <h1>梅花易数</h1>
+          <p class="mh-en">MEIHUA · PLUM BLOSSOM YI</p>
+          <p class="mh-lead">以时间或数字起卦，先定本卦、互卦、变卦，再按体用生克与四时旺衰说明所问之事。</p>
+        </header>
+
+        <form class="mh-form" id="mh-form" novalidate>
+          <section class="mh-block">
+            <header class="mh-block-head"><span>01</span><h2>起卦方式</h2></header>
+            <div class="mh-choice-row" role="tablist" aria-label="起卦方式">
+              <button class="mh-choice is-on" type="button" data-method="time">时间起卦</button>
+              <button class="mh-choice" type="button" data-method="number">数字起卦</button>
+            </div>
+          </section>
+
+          <section class="mh-block" id="mh-time-fields">
+            <header class="mh-block-head"><span>02</span><h2>占问时刻</h2></header>
+            <div class="mh-grid">
+              <label>公历日期<input id="mh-date" type="date" /></label>
+              <label>时间<input id="mh-time" type="time" /></label>
+              <label>时区
+                <select id="mh-timezone">
+                  <option value="Asia/Shanghai">Asia/Shanghai（UTC+8）</option>
+                  <option value="Asia/Hong_Kong">Asia/Hong_Kong</option>
+                  <option value="Asia/Taipei">Asia/Taipei</option>
+                  <option value="Asia/Tokyo">Asia/Tokyo</option>
+                  <option value="Asia/Seoul">Asia/Seoul</option>
+                  <option value="Asia/Singapore">Asia/Singapore</option>
+                  <option value="Asia/Bangkok">Asia/Bangkok</option>
+                  <option value="Europe/London">Europe/London</option>
+                  <option value="Europe/Paris">Europe/Paris</option>
+                  <option value="America/New_York">America/New_York</option>
+                  <option value="America/Los_Angeles">America/Los_Angeles</option>
+                  <option value="Australia/Sydney">Australia/Sydney</option>
+                  <option value="UTC">UTC</option>
+                </select>
+              </label>
+            </div>
+            <button class="mh-text-btn" type="button" id="mh-now">用当前时刻</button>
+            <p class="mh-help">时间起卦先换成农历年月日、年支与时支。夜子时按次日取农历日，年支以春节换年。</p>
+          </section>
+
+          <section class="mh-block" id="mh-number-fields" hidden>
+            <header class="mh-block-head"><span>02</span><h2>三个数字</h2></header>
+            <div class="mh-grid">
+              <label>第一个数字，取上卦<input id="mh-n1" type="text" inputmode="numeric" autocomplete="off" /></label>
+              <label>第二个数字，取下卦<input id="mh-n2" type="text" inputmode="numeric" autocomplete="off" /></label>
+              <label>第三个数字，取动爻<input id="mh-n3" type="text" inputmode="numeric" autocomplete="off" /></label>
+            </div>
+            <p class="mh-help">三个数必须是正整数。除八余零取坤，除六余零取上爻。旺衰仍按下方占问时刻的农历月判断。</p>
+            <div class="mh-grid">
+              <label>占问日期<input id="mh-num-date" type="date" /></label>
+              <label>占问时间<input id="mh-num-time" type="time" /></label>
+              <label>时区
+                <select id="mh-num-timezone">
+                  <option value="Asia/Shanghai">Asia/Shanghai（UTC+8）</option>
+                  <option value="Asia/Hong_Kong">Asia/Hong_Kong</option>
+                  <option value="Asia/Taipei">Asia/Taipei</option>
+                  <option value="Asia/Tokyo">Asia/Tokyo</option>
+                  <option value="Asia/Seoul">Asia/Seoul</option>
+                  <option value="Asia/Singapore">Asia/Singapore</option>
+                  <option value="Asia/Bangkok">Asia/Bangkok</option>
+                  <option value="Europe/London">Europe/London</option>
+                  <option value="Europe/Paris">Europe/Paris</option>
+                  <option value="America/New_York">America/New_York</option>
+                  <option value="America/Los_Angeles">America/Los_Angeles</option>
+                  <option value="Australia/Sydney">Australia/Sydney</option>
+                  <option value="UTC">UTC</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="mh-block">
+            <header class="mh-block-head"><span>03</span><h2>占问主题</h2></header>
+            <div class="mh-topic-row" id="mh-topics" role="radiogroup" aria-label="占问主题"></div>
+            <label class="mh-question">具体问题
+              <textarea id="mh-question" maxlength="80" rows="3" placeholder="可选，写下这次真正要问的事"></textarea>
+            </label>
+          </section>
+
+          <div class="mh-actions">
+            <button class="mh-primary" type="submit" id="mh-submit">开始起卦</button>
+            <button class="mh-text-btn" type="button" id="mh-reset">重置</button>
+          </div>
+          <p class="mh-error" id="mh-error"></p>
+          <p class="mh-help">测算全部由本地规则完成，仅供传统文化研究参考。</p>
+        </form>
+
+        <section class="mh-records" aria-labelledby="mh-records-title">
+          <h2 id="mh-records-title">本地记录</h2>
+          <div id="mh-record-empty" class="mh-empty">尚无记录。完成起卦后会保存在此设备。</div>
+          <div id="mh-record-list"></div>
+        </section>
+      </section>
+
+      <section class="mh-view" id="mh-view-result" hidden>
+        <div class="mh-result-head">
+          <button class="mh-back" type="button" id="mh-result-home">返回梅花易数</button>
+          <div>
+            <h1>卦象与报告</h1>
+            <p class="mh-en">CAST · TIYONG · CHANGE</p>
+          </div>
+        </div>
+
+        <section class="mh-cast-board" id="mh-cast-board"></section>
+        <section class="mh-hex-board" id="mh-hex-board"></section>
+        <section class="mh-ty-board" id="mh-ty-board"></section>
+
+        <nav class="mh-section-nav" id="mh-section-nav" role="tablist" aria-label="报告章节">
+          <button type="button" role="tab" data-chapter="01" class="is-on" aria-selected="true"><span>01</span>起卦信息</button>
+          <button type="button" role="tab" data-chapter="02" aria-selected="false"><span>02</span>卦象总览</button>
+          <button type="button" role="tab" data-chapter="03" aria-selected="false"><span>03</span>体用分析</button>
+          <button type="button" role="tab" data-chapter="04" aria-selected="false"><span>04</span>卦象变化</button>
+          <button type="button" role="tab" data-chapter="05" aria-selected="false"><span>05</span>事项分析</button>
+          <button type="button" role="tab" data-chapter="06" aria-selected="false"><span>06</span>综合判断</button>
+        </nav>
+
+        <article class="mh-chapter" id="mh-chapter"></article>
+        <p class="mh-disclaimer" id="mh-disclaimer"></p>
+
+        <div class="mh-actions">
+          <button class="mh-primary" type="button" id="mh-print">打印完整报告</button>
+          <button class="mh-text-btn" type="button" id="mh-recalc">重新计算并核对</button>
+        </div>
+        <p class="mh-help" id="mh-recalc-status"></p>
+      </section>
+    </div>
+
+    <article class="mh-print-doc" id="mh-print-doc" hidden></article>
+  </main>
+</GuanxingLayout>
+<script>
+  import { initMeihuaApp } from "../../../scripts/meihua-app";
+  initMeihuaApp();
+</script>

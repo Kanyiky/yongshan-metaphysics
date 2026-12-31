@@ -7,7 +7,10 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:meihua": "node scripts/test-meihua-engine.mjs",
+    "test:bazi": "node scripts/test-bazi-engine.mjs",
+    "validate:zhouyi": "node scripts/validate-zhouyi.mjs"
   },
   "repository": {
     "type": "git",
