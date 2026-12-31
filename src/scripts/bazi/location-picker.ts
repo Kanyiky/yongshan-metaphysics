@@ -1,5 +1,6 @@
 import type { BaziLocation } from "../../lib/bazi/types";
-import { formatBirthplace } from "../../lib/bazi/location";
+import { cityMatchRank, cityNameMatches, displayCityName, formatBirthplace } from "../../lib/bazi/location";
+import { escapeHtml } from "../../data/bazi/constants";
 import { $ } from "./dom";
 
 type CityTuple = [string, string, number?, number?];
@@ -14,8 +15,9 @@ type SearchHit = {
   countryId: string;
   regionId: string;
   cityIndex: number;
+  cityZh: string;
+  cityEn: string;
   label: string;
-  haystack: string;
 };
 
 const DATA_URL = "/data/bazi-cities.json";
@@ -32,31 +34,23 @@ function regionById(countryId: string, regionId: string) {
   return countryById(countryId)?.[3].find((item) => item[0] === regionId) || null;
 }
 
-function fillSelect(select: HTMLSelectElement | null, placeholder: string, options: Array<{ value: string; label: string }>, current: string) {
-  if (!select) return;
-  select.innerHTML = [`<option value="">${placeholder}</option>`]
-    .concat(options.map((item) => `<option value="${item.value}">${item.label}</option>`))
-    .join("");
-  select.value = options.some((item) => item.value === current) ? current : "";
-}
-
-function cityLabel(city: CityTuple) {
-  return city[0] && city[1] && city[0] !== city[1] ? `${city[0]} · ${city[1]}` : (city[0] || city[1]);
-}
-
 function buildSearchIndex() {
   searchIndex = [];
   if (!dataset) return;
   dataset.countries.forEach((country) => {
     country[3].forEach((region) => {
       region[3].forEach((city, cityIndex) => {
-        const label = `${country[1]} · ${region[1]} · ${city[0] || city[1]}`;
+        const cityZh = city[0] || "";
+        const cityEn = city[1] || "";
+        const label = displayCityName(cityZh, cityEn);
+        if (!label) return;
         searchIndex.push({
           countryId: country[0],
           regionId: region[0],
           cityIndex,
-          label,
-          haystack: `${country[1]} ${country[2]} ${region[1]} ${region[2]} ${city[0]} ${city[1]}`.toLowerCase()
+          cityZh,
+          cityEn,
+          label
         });
       });
     });
@@ -73,6 +67,9 @@ export async function loadCityDataset() {
       dataset = parsed;
       buildSearchIndex();
       return parsed;
+    }).catch((error) => {
+      loadPromise = null;
+      throw error;
     });
   }
   return loadPromise;
@@ -83,78 +80,56 @@ export function locationFromSelection(countryId: string, regionId: string, cityI
   const region = regionById(countryId, regionId);
   const city = region?.[3][cityIndex];
   if (!country || !region || !city) return null;
-  const cityName = city[0] || city[1];
-  const label = [country[1], region[1], cityName].filter(Boolean).join(" · ");
+  const cityName = displayCityName(city[0], city[1]);
   return {
     country: country[1],
     countryId: country[0],
     province: region[1],
     provinceId: region[0],
-    city: cityName,
+    city: city[0] || cityName,
     cityEn: city[1] || "",
     lat: typeof city[2] === "number" ? city[2] : null,
     lng: typeof city[3] === "number" ? city[3] : null,
-    label
+    label: cityName
   };
 }
 
 export function renderLocationControls(location: BaziLocation | null) {
-  const countrySelect = $("#bz-place-country") as HTMLSelectElement | null;
-  const regionSelect = $("#bz-place-region") as HTMLSelectElement | null;
-  const citySelect = $("#bz-place-city") as HTMLSelectElement | null;
   const status = $("#bz-place-status");
-  if (!dataset) {
-    if (status) status.textContent = "出生地数据加载中…";
-    return;
+  const input = $("#bz-place-search") as HTMLInputElement | null;
+  const clearBtn = $("#bz-place-clear") as HTMLButtonElement | null;
+  const selected = formatBirthplace(location);
+  const hasCity = selected !== "未填写";
+  if (input && hasCity && document.activeElement !== input) {
+    input.value = selected;
   }
-
-  fillSelect(
-    countrySelect,
-    "请选择国家/地区",
-    dataset.countries.map((item) => ({ value: item[0], label: item[1] })),
-    location?.countryId || ""
-  );
-
-  const country = location?.countryId ? countryById(location.countryId) : null;
-  fillSelect(
-    regionSelect,
-    country ? "请选择省/州" : "请先选择国家/地区",
-    (country?.[3] || []).map((item) => ({ value: item[0], label: item[1] })),
-    location?.provinceId || ""
-  );
-  if (regionSelect) regionSelect.disabled = !country;
-
-  const region = location?.countryId && location.provinceId ? regionById(location.countryId, location.provinceId) : null;
-  fillSelect(
-    citySelect,
-    region ? "请选择城市" : "请先选择省/州",
-    (region?.[3] || []).map((item, index) => ({ value: String(index), label: cityLabel(item) })),
-    location && region
-      ? String(region[3].findIndex((city) => (city[0] || city[1]) === location.city && (!location.cityEn || city[1] === location.cityEn)))
-      : ""
-  );
-  if (citySelect) {
-    citySelect.disabled = !region;
-    if (location && region && citySelect.value === "") {
-      const fallback = region[3].findIndex((city) => (city[0] || city[1]) === location.city);
-      if (fallback >= 0) citySelect.value = String(fallback);
-    }
-  }
-
+  if (clearBtn) clearBtn.hidden = !hasCity;
   if (status) {
-    status.textContent = location?.city ? `已选出生地：${formatBirthplace(location)}` : "已选出生地：未填写";
+    status.textContent = hasCity ? `已选出生地：${selected}` : "已选出生地：未填写";
   }
 }
 
 export function searchCities(query: string, limit = 12) {
-  const needle = query.trim().toLowerCase();
+  const needle = query.trim();
   if (!needle) return [];
+  const ranked: Array<SearchHit & { rank: number; order: number }> = [];
+  searchIndex.forEach((item, order) => {
+    if (!cityNameMatches(item.cityZh, item.cityEn, needle)) return;
+    ranked.push({
+      ...item,
+      rank: cityMatchRank(item.cityZh, item.cityEn, needle),
+      order
+    });
+  });
+  ranked.sort((a, b) => a.rank - b.rank || a.label.length - b.label.length || a.order - b.order);
   const hits: SearchHit[] = [];
-  for (const item of searchIndex) {
-    if (item.haystack.includes(needle)) {
-      hits.push(item);
-      if (hits.length >= limit) break;
-    }
+  const seen = new Set<string>();
+  for (const item of ranked) {
+    const key = item.label.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hits.push(item);
+    if (hits.length >= limit) break;
   }
   return hits;
 }
@@ -162,16 +137,16 @@ export function searchCities(query: string, limit = 12) {
 export function renderSearchHits(query: string) {
   const box = $("#bz-place-suggest");
   if (!box) return;
-  const hits = searchCities(query);
   if (!query.trim()) {
     box.hidden = true;
     box.innerHTML = "";
     return;
   }
+  const hits = searchCities(query);
   box.hidden = false;
   box.innerHTML = hits.length
-    ? hits.map((item) => `<button type="button" data-place-hit="${item.countryId}|${item.regionId}|${item.cityIndex}">${item.label}</button>`).join("")
-    : `<p class="bz-help">没有匹配的城市，请改用下拉选择。</p>`;
+    ? hits.map((item) => `<button type="button" data-place-hit="${escapeHtml(item.countryId)}|${escapeHtml(item.regionId)}|${item.cityIndex}">${escapeHtml(item.label)}</button>`).join("")
+    : `<p class="bz-help">没有匹配的城市，请换一个市名再试。</p>`;
 }
 
 export function hideSearchHits() {
@@ -183,10 +158,4 @@ export function hideSearchHits() {
 export function parseHitToken(token: string) {
   const [countryId, regionId, cityIndex] = token.split("|");
   return locationFromSelection(countryId, regionId, Number(cityIndex));
-}
-
-export function firstCityIfSingle(countryId: string, regionId: string) {
-  const region = regionById(countryId, regionId);
-  if (region && region[3].length === 1) return locationFromSelection(countryId, regionId, 0);
-  return null;
 }
