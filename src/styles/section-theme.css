@@ -1,0 +1,151 @@
+/* 一级板块主题色：统一品牌底色 + 板块强调色。首页保持品牌默认态。 */
+
+:root {
+  --section-accent: #bba27d;
+  --section-accent-bright: #d6c3a2;
+  --section-accent-soft: #c4b08a;
+  --section-accent-rgb: 187, 162, 125;
+  --section-accent-border: rgba(187, 162, 125, 0.28);
+  --section-accent-line: rgba(187, 162, 125, 0.16);
+  --section-accent-glow: rgba(187, 162, 125, 0.16);
+  --section-accent-fill: rgba(187, 162, 125, 0.12);
+  --section-accent-on-solid: #1a140c;
+  --section-study: #b99565;
+  --section-divination: #7fa6c1;
+  --section-archive: #83a38c;
+}
+
+html[data-section="study"] {
+  --section-accent: #b99565;
+  --section-accent-bright: #d4b888;
+  --section-accent-soft: #c9ab7d;
+  --section-accent-rgb: 185, 149, 101;
+  --section-accent-border: rgba(185, 149, 101, 0.34);
+  --section-accent-line: rgba(185, 149, 101, 0.16);
+  --section-accent-glow: rgba(185, 149, 101, 0.16);
+  --section-accent-fill: rgba(185, 149, 101, 0.12);
+  --section-accent-on-solid: #1a140c;
+  --gold: var(--section-accent);
+  --gold-light: var(--section-accent-bright);
+}
+
+html[data-section="divination"] {
+  --section-accent: #7fa6c1;
+  --section-accent-bright: #a8c4d6;
+  --section-accent-soft: #9bb8cc;
+  --section-accent-rgb: 127, 166, 193;
+  --section-accent-border: rgba(127, 166, 193, 0.38);
+  --section-accent-line: rgba(127, 166, 193, 0.18);
+  --section-accent-glow: rgba(127, 166, 193, 0.18);
+  --section-accent-fill: rgba(127, 166, 193, 0.14);
+  --section-accent-on-solid: #0c1824;
+  --gold: var(--section-accent);
+  --gold-light: var(--section-accent-bright);
+  --gx-bronze: var(--section-accent);
+  --bz-gold: var(--section-accent);
+  --bz-gold-soft: var(--section-accent-soft);
+  --bz-gold-line: var(--section-accent-border);
+  --mh-gold: var(--section-accent);
+  --mh-gold-soft: var(--section-accent-soft);
+  --mh-line: var(--section-accent-border);
+}
+
+html[data-section="archive"] {
+  --section-accent: #83a38c;
+  --section-accent-bright: #a8c4b0;
+  --section-accent-soft: #9bb5a3;
+  --section-accent-rgb: 131, 163, 140;
+  --section-accent-border: rgba(131, 163, 140, 0.34);
+  --section-accent-line: rgba(131, 163, 140, 0.16);
+  --section-accent-glow: rgba(131, 163, 140, 0.16);
+  --section-accent-fill: rgba(131, 163, 140, 0.12);
+  --section-accent-on-solid: #101814;
+  --gold: var(--section-accent);
+  --gold-light: var(--section-accent-bright);
+}
+
+html[data-section] .inner-nav a,
+html[data-section] .zhouyi-subnav a,
+html[data-section] .zhouyi-btn,
+html[data-section] .gx-brand-page,
+html[data-section] .gx-back,
+html[data-section] .bz-primary,
+html[data-section] .mh-primary,
+html[data-section] .mh-choice,
+html[data-section] .mh-topic,
+html[data-section] .bz-choice,
+html[data-section] .bz-section-nav button {
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+html[data-section] .inner-topbar {
+  border-bottom-color: var(--section-accent-line);
+}
+
+html[data-section] .inner-nav a:hover,
+html[data-section] .inner-nav a.active {
+  color: var(--section-accent-bright);
+}
+
+html[data-section] .subpage-hero {
+  border-bottom-color: var(--section-accent-line);
+}
+
+html[data-section] .subpage-hero .eyebrow,
+html[data-section] .content-heading .eyebrow {
+  color: rgba(var(--section-accent-rgb), 0.72);
+}
+
+html[data-section] .eyebrow-line {
+  background: linear-gradient(90deg, var(--section-accent), transparent);
+}
+
+html[data-section] .subpage-index,
+html[data-section] .path-index,
+html[data-section] .path-info small,
+html[data-section] .path-status {
+  color: rgba(var(--section-accent-rgb), 0.7);
+}
+
+html[data-section] .path-list,
+html[data-section] .book-list {
+  border-top-color: var(--section-accent-border);
+}
+
+html[data-section] .path-row,
+html[data-section] .book-row {
+  border-bottom-color: var(--section-accent-line);
+}
+
+html[data-section] .path-row:hover,
+html[data-section] .book-row:hover {
+  background: var(--section-accent-fill);
+}
+
+html[data-section] .gx-brand-page {
+  color: var(--section-accent-soft);
+}
+
+html[data-section] .gx-brand-mark {
+  color: var(--section-accent);
+}
+
+/* 首页保持品牌默认视觉，仅在三个入口纹章上轻度呼应板块主题色 */
+.home .portal-study .portal-emblem,
+.home .emblem-study {
+  color: var(--section-study);
+}
+
+.home .portal-divination .portal-emblem,
+.home .emblem-divination {
+  color: var(--section-divination);
+}
+
+.home .portal-library .portal-emblem,
+.home .emblem-library {
+  color: var(--section-archive);
+}
