@@ -3,6 +3,7 @@
  * 只补充十二长生、半合分类、三会核对与天干生克等阅读辅助。
  */
 import { BRANCHES, BRANCH_META, HIDDEN_STEMS, STEM_META, hiddenStemsOf, tenGod } from "./core";
+import { SANHE_GROUPS, SANHUI_GROUPS, classifySanheHit } from "./relations";
 import type { HiddenStem, PillarKey, TenGodName, WuXing } from "./types";
 
 export const TWELVE_STAGES = [
@@ -24,20 +25,6 @@ const CHANGSHENG_START: Record<string, string> = {
   壬: "申",
   癸: "卯"
 };
-
-const SANHE_GROUPS = [
-  { name: "申子辰", members: ["申", "子", "辰"], element: "water" as WuXing, birth: "申", peak: "子", tomb: "辰" },
-  { name: "亥卯未", members: ["亥", "卯", "未"], element: "wood" as WuXing, birth: "亥", peak: "卯", tomb: "未" },
-  { name: "寅午戌", members: ["寅", "午", "戌"], element: "fire" as WuXing, birth: "寅", peak: "午", tomb: "戌" },
-  { name: "巳酉丑", members: ["巳", "酉", "丑"], element: "metal" as WuXing, birth: "巳", peak: "酉", tomb: "丑" }
-];
-
-const SANHUI_GROUPS = [
-  { name: "寅卯辰", members: ["寅", "卯", "辰"], element: "wood" as WuXing },
-  { name: "巳午未", members: ["巳", "午", "未"], element: "fire" as WuXing },
-  { name: "申酉戌", members: ["申", "酉", "戌"], element: "metal" as WuXing },
-  { name: "亥子丑", members: ["亥", "子", "丑"], element: "water" as WuXing }
-];
 
 const GENERATE: Record<WuXing, WuXing> = {
   wood: "fire",
@@ -136,19 +123,16 @@ export function detectSanheAndBanhe(pillars: Array<VisiblePillarRef | null | und
       });
       return;
     }
-    const hasBirth = present.includes(group.birth);
-    const hasPeak = present.includes(group.peak);
-    const hasTomb = present.includes(group.tomb);
-    let kind: HalfComboHit["kind"] = "拱合";
-    if (hasBirth && hasPeak) kind = "生地半合";
-    else if (hasPeak && hasTomb) kind = "墓地半合";
+    const kind = classifySanheHit(present, group);
     hits.push({
       group: group.name,
       kind,
       members: present,
       pillars: labels,
       element: group.element,
-      detail: `地支见${present.join("、")}，属${group.name}${kind}。是否成化仍待旺衰规则确认。`
+      detail: kind === "拱合"
+        ? `地支见${present.join("、")}，属${group.name}拱合，缺帝旺${group.peak}，不成三合局。`
+        : `地支见${present.join("、")}，属${group.name}${kind}，未成三合局。`
     });
   });
 

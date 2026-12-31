@@ -7,16 +7,16 @@ export const overviewRules: BaziRule[] = [
     priority: "core",
     themeKey: "overview-structure",
     match: (ctx) => Boolean(ctx.chart.pillars.day.stem),
-    render: (ctx) => ({
-      title: "命局核心概括",
-      conclusion: `${ctx.analysis.structure.summary}日主${ctx.analysis.strength.level}。喜用取向：${ctx.analysis.xiyong.yong}。`,
-      evidence: [
-        `日主${ctx.chart.dayMaster}，月令${ctx.chart.pillars.month.branch}。`,
-        ctx.analysis.strength.conclusion,
-        ctx.analysis.pattern.conclusion
-      ],
-      analysis: [ctx.analysis.structure.contradiction, ctx.analysis.xiyong.uncertain ? ctx.analysis.xiyong.conflictNote : ctx.analysis.xiyong.conclusion],
-      caution: ctx.chart.hourUnknown ? ["出生时辰不详，时柱未提供，总览不补造时柱。"] : []
-    })
+    render: (ctx) => {
+      const text = `日主${ctx.chart.dayMaster}，旺衰${ctx.analysis.strength.level}，格局${ctx.analysis.pattern.established ? ctx.analysis.pattern.name : ctx.analysis.pattern.status}。总览只给骨架，细节放到后章。`;
+      return {
+        title: "命局核心概括",
+        conclusion: text,
+        paragraphs: [text],
+        evidence: [`日主${ctx.chart.dayMaster}，月令${ctx.chart.pillars.month.branch}。`],
+        analysis: [text],
+        caution: []
+      };
+    }
   }
 ];

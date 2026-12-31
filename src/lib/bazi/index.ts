@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./rules";
 export * from "./core";
+export * from "./relations";
 export * from "./calendar";
 export * from "./lunar";
 export * from "./lookups";

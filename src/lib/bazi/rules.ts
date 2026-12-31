@@ -3,7 +3,7 @@
  * 本文件只声明本系统实际采用的排盘与判断口径，不混用其他流派。
  */
 
-export const BAZI_ALGORITHM_VERSION = "bazi-engine-3.0.0";
+export const BAZI_ALGORITHM_VERSION = "bazi-engine-4.0.0";
 export const BAZI_RULE_VERSION = "ziping-standard-v1";
 export const BAZI_RULE_SET_VERSION = "ziping-standard-v1";
 
@@ -25,7 +25,12 @@ export const ZIPING_STANDARD_V1 = {
   strength: "日主旺衰以月令为纲，再参通根、透干、印比生扶与财官食伤克泄耗。五行个数不等于实际力量。",
   pattern: "正格按月令藏干透出取用。藏干不透、多透混杂或成格条件不足时，不强行定格。",
   xiyong: "喜用神分别从扶抑、调候、通关、病药推演。方法分歧时保留不确定性，不强行给出唯一答案。",
-  wuxingMissing: "某五行表层个数为零，不等于必须补充该五行。是否取用仍看喜忌。"
+  wuxingMissing: "某五行表层个数为零，不等于必须补充该五行。是否取用仍看喜忌。",
+  stemHeChong: "天干只取五合：甲己、乙庚、丙辛、丁壬、戊癸。天干相冲只取甲庚、乙辛、丙壬、丁癸。戊己土不参与天干相冲。五合与相冲不得混称。",
+  branchHeHua: "地支六合先记合绊。合化须同时满足：月令为化神当令或得生、化神透干、合支未被六冲拆开。否则只称六合、合而不化。午未合化从土。",
+  sanheBanhe: "三支齐全称三合局。生地半合为长生+帝旺，墓地半合为帝旺+墓库，拱合为长生+墓库而缺帝旺。拱合不成局，不得写成三合。三合成局后，再按月令与透干判断是否合化。",
+  xing: "刑取子卯相刑；寅巳申、丑戌未可两见成刑，三见成三刑；自刑仅辰辰、午午、酉酉、亥亥，同支多见只记一次。",
+  jianluYueren: "建禄取日干临官之月，月刃取阳干帝旺之月。不以月令本气是否比劫直接定禄刃。阴干帝旺之月不称月刃。"
 } as const;
 
 export const SHICHEN_CLOCK: Record<string, { hour: number; minute: number; branch: string; label: string }> = {

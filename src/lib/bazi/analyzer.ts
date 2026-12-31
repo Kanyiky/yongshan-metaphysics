@@ -3,7 +3,8 @@
  * 只根据第一层排出的真实命盘做定量与定性判断，不生成最终报告排版。
  */
 import { BRANCH_META, HIDDEN_STEMS, STEM_META, WUXING_META, tenGod } from "./core";
-import { seasonalState } from "./lookups";
+import { seasonalState, twelveStage } from "./lookups";
+import { isYangStem } from "./rules";
 import type {
   BaziAnalysis,
   BaziPillar,
@@ -49,11 +50,13 @@ function yinElementOf(element: WuXing): WuXing {
 
 function monthCommandScore(dayElement: WuXing, monthBranch: string) {
   const monthElement = BRANCH_META[monthBranch].element;
-  if (monthElement === dayElement) return { score: 32, deLing: true, detail: `月支${monthBranch}与日主同气，日主得令。` };
-  if (GENERATE[monthElement] === dayElement) return { score: 18, deLing: true, detail: `月支${monthBranch}生日主，日主得月令生扶。` };
-  if (GENERATE[dayElement] === monthElement) return { score: -12, deLing: false, detail: `月支${monthBranch}为日主所生，日主泄于月令。` };
-  if (RESTRAIN[dayElement] === monthElement) return { score: -16, deLing: false, detail: `月支${monthBranch}为日主所克，日主耗于月令。` };
-  return { score: -24, deLing: false, detail: `月支${monthBranch}克制日主，日主不得令。` };
+  const season = seasonalState(dayElement, monthBranch);
+  const deLing = season === "旺" || season === "相";
+  if (monthElement === dayElement) return { score: 32, deLing, detail: `月支${monthBranch}与日主同气，月令状态${season}，日主得令。` };
+  if (GENERATE[monthElement] === dayElement) return { score: 18, deLing, detail: `月支${monthBranch}生日主，月令状态${season}，日主得月令生扶。` };
+  if (GENERATE[dayElement] === monthElement) return { score: -12, deLing, detail: `月支${monthBranch}为日主所生，月令状态${season}，日主泄于月令。` };
+  if (RESTRAIN[dayElement] === monthElement) return { score: -16, deLing, detail: `月支${monthBranch}为日主所克，月令状态${season}，日主耗于月令。` };
+  return { score: -24, deLing, detail: `月支${monthBranch}克制日主，月令状态${season}，日主不得令。` };
 }
 
 function rootScore(dayElement: WuXing, pillars: BaziPillar[]) {
@@ -106,7 +109,8 @@ function hiddenSupportDrain(dayStem: string, dayElement: WuXing, pillars: BaziPi
     pillar.hiddenStems.forEach((hidden) => {
       const element = STEM_META[hidden.stem].element;
       const weight = HIDDEN_WEIGHT[hidden.role];
-      if (element === dayElement || GENERATE[element] === dayElement) support += 4 * weight;
+      if (element === dayElement) return;
+      if (GENERATE[element] === dayElement) support += 4 * weight;
       else drain += 3.5 * weight;
     });
   });
@@ -114,13 +118,18 @@ function hiddenSupportDrain(dayStem: string, dayElement: WuXing, pillars: BaziPi
 }
 
 function classifyStrength(score: number, support: number, drain: number): { level: StrengthLevel; special: string } {
-  if (support >= 48 && drain <= 12) return { level: "偏旺", special: "生扶明显集中，接近专旺观察范围，仍按偏旺处理，不直接改作从格。" };
-  if (drain >= 48 && support <= 12) return { level: "偏弱", special: "克泄耗明显集中，日主偏弱。是否从弱仍需看有无根气，此处不强行改作从格。" };
-  if (score >= 22) return { level: "偏旺", special: "" };
-  if (score >= 10) return { level: "中和偏旺", special: "" };
-  if (score >= -8) return { level: "中和", special: "" };
-  if (score >= -20) return { level: "中和偏弱", special: "" };
-  return { level: "偏弱", special: "" };
+  let level: StrengthLevel = "偏弱";
+  if (score >= 22) level = "偏旺";
+  else if (score >= 10) level = "中和偏旺";
+  else if (score >= -8) level = "中和";
+  else if (score >= -20) level = "中和偏弱";
+  let special = "";
+  if (level === "偏旺" && support >= 48 && drain <= 12) {
+    special = "生扶明显集中，接近专旺观察范围，仍按偏旺处理，不直接改作从格。";
+  } else if ((level === "偏弱" || level === "中和偏弱") && drain >= 48 && support <= 12) {
+    special = "克泄耗明显集中，日主偏弱。是否从弱仍需看有无根气，此处不强行改作从格。";
+  }
+  return { level, special };
 }
 
 export function analyzeStrength(input: AnalyzerInput): StrengthAnalysis {
@@ -130,7 +139,7 @@ export function analyzeStrength(input: AnalyzerInput): StrengthAnalysis {
   const roots = rootScore(dayElement, pillars);
   const revealed = revealScore(input.dayStem, dayElement, pillars);
   const hidden = hiddenSupportDrain(input.dayStem, dayElement, pillars);
-  const supportScore = month.score > 0 ? month.score : 0 + roots.score + revealed.support + hidden.support;
+  const supportScore = (month.score > 0 ? month.score : 0) + roots.score + revealed.support + hidden.support;
   const drainScore = (month.score < 0 ? -month.score : 0) + revealed.drain + hidden.drain;
   const score = month.score + roots.score + revealed.support + hidden.support - revealed.drain - hidden.drain;
   const classified = classifyStrength(score, supportScore, drainScore);
@@ -162,10 +171,11 @@ function relationGrade(relation: GanzhiRelation, pillars: BaziPillar[]): KeyRela
   const touchesMonth = relation.pillars.includes("月柱");
   const touchesDay = relation.pillars.includes("日柱");
   if (relation.type === "冲" && (touchesMonth || touchesDay)) return "core";
-  if ((relation.type === "三合" || relation.type === "会") && relation.members.length === 3) return "core";
+  if ((relation.type === "三合" || relation.type === "会") && relation.members.length >= 3) return "core";
   if (relation.type === "刑" && (touchesMonth || touchesDay)) return "high";
-  if (relation.type === "合" && (touchesMonth || touchesDay)) return "high";
+  if ((relation.type === "合" || relation.type === "半合") && (touchesMonth || touchesDay)) return "high";
   if (relation.type === "冲" || relation.type === "刑") return "high";
+  if (relation.type === "拱合") return "medium";
   if (relation.type === "害" || relation.type === "破") return "low";
   return "medium";
 }
@@ -243,8 +253,10 @@ export function analyzePattern(input: AnalyzerInput, strength: StrengthAnalysis)
     revealedHidden.length ? `月令藏干透出：${revealedHidden.map((item) => `${item.stem}${item.tenGod}`).join("、")}。` : "月令藏干未在年、月、时干透出。"
   ];
 
-  if (monthMain && (tenGod(input.dayStem, monthMain.stem) === "比肩" || tenGod(input.dayStem, monthMain.stem) === "劫财")) {
-    const jianlu = tenGod(input.dayStem, monthMain.stem) === "比肩";
+  const monthStage = twelveStage(input.dayStem, input.pillars.month.branch);
+  const jianlu = monthStage === "临官";
+  const yueren = monthStage === "帝旺" && isYangStem(input.dayStem);
+  if (jianlu || yueren) {
     if (strength.level === "偏弱") {
       return {
         name: "格局未定",
@@ -253,9 +265,9 @@ export function analyzePattern(input: AnalyzerInput, strength: StrengthAnalysis)
         monthMain: monthMain.stem,
         revealed: revealedHidden.map((item) => item.stem),
         forming: [],
-        breaking: ["月令虽与日主同气，但日主偏弱，禄刃条件不足。"],
+        breaking: ["月令虽临禄刃之地，但日主偏弱，禄刃条件不足。"],
         rescue: [],
-        conclusion: "月令与日主同气，但日主力量不足，不强行定为建禄或月刃。",
+        conclusion: "月令虽临禄刃之地，但日主力量不足，不强行定为建禄或月刃。",
         evidence
       };
     }
@@ -265,7 +277,7 @@ export function analyzePattern(input: AnalyzerInput, strength: StrengthAnalysis)
       established: true,
       monthMain: monthMain.stem,
       revealed: revealedHidden.map((item) => item.stem),
-      forming: [`月令本气为日主${jianlu ? "禄" : "刃"}地。`],
+      forming: [`月令十二长生为${monthStage}，属日主${jianlu ? "禄" : "刃"}地。`],
       breaking: strength.drainScore < 8 ? ["克泄不足时，禄刃容易转为气势偏枯。"] : [],
       rescue: ["宜看食伤泄秀或财官是否出现，使旺气有所归。"],
       conclusion: `月令为日主${jianlu ? "建禄" : "月刃"}，日主${strength.level}，按子平正格取${jianlu ? "建禄" : "月刃"}。`,
@@ -355,9 +367,8 @@ export function computeWuXingPower(input: AnalyzerInput): WuXingPower[] {
     const surface = input.wuxing.find((item) => item.key === key)?.count || 0;
     const season = seasonalState(key, monthBranch);
     const power = Number(scores[key].toFixed(2));
-    const constrained = RESTRAIN[(Object.keys(RESTRAIN) as WuXing[]).find((item) => RESTRAIN[item] === key) as WuXing] === key
-      ? scores[(Object.keys(RESTRAIN) as WuXing[]).find((item) => RESTRAIN[item] === key) as WuXing] > power
-      : false;
+    const restrainer = (Object.keys(RESTRAIN) as WuXing[]).find((item) => RESTRAIN[item] === key) as WuXing;
+    const constrained = Boolean(restrainer) && scores[restrainer] > power;
     const generator = (Object.keys(GENERATE) as WuXing[]).find((item) => GENERATE[item] === key) as WuXing;
     const flowing = scores[generator] > 0.8 && power > 0.8;
     let state = "平";
@@ -466,8 +477,7 @@ export function analyzeXiYong(input: AnalyzerInput, strength: StrengthAnalysis, 
   const conflict = Boolean(
     tiaohouNeed.length &&
     fuyiDirection.length &&
-    tiaohouNeed.every((item) => !fuyiDirection.includes(item)) &&
-    (strength.level.includes("旺") || strength.level.includes("弱"))
+    tiaohouNeed.every((item) => !fuyiDirection.includes(item))
   );
 
   const yong = conflict
