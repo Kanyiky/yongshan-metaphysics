@@ -81,7 +81,7 @@ export const PENDING_RULES: BaziRuleRecord[] = [
       { id: "longitude-only", label: "仅经度差", summary: "按当地经度相对东经 120 度校正。" },
       { id: "longitude-equation", label: "经度差加均时差", summary: "同时计入地球公转引起的均时差。" }
     ],
-    note: "当前排盘不采集地区信息。真太阳时换算待规则确认前不会启用。"
+    note: "页面可记录出生地名称；若数据源提供真实经纬度也会一并保存。真太阳时换算待规则确认前不会启用。"
   },
   {
     id: "birthTimezone",
@@ -92,7 +92,7 @@ export const PENDING_RULES: BaziRuleRecord[] = [
       { id: "beijing-civil", label: "统一北京时间", summary: "中国大陆常用做法，以东八区民用时记录。" },
       { id: "local-civil", label: "当地民用时", summary: "按当地当时法定时区记录，再决定是否换算。" }
     ],
-    note: "时区规则待确认。当前排盘不依赖地区信息。"
+    note: "时区规则待确认。当前排盘记录出生地，但不按当地时区改写时辰。"
   },
   {
     id: "dayunDirection",

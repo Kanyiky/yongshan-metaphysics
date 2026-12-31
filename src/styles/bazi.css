@@ -32,7 +32,8 @@
 }
 
 .bz-page button,
-.bz-page input { font-family: var(--font-sans); }
+.bz-page input,
+.bz-page select { font-family: var(--font-sans); }
 
 .bz-sr {
   position: absolute;
@@ -186,8 +187,7 @@
 
 .bz-basic-row,
 .bz-choice-row,
-.bz-date-board,
-.bz-shichen-grid {
+.bz-date-board {
   display: grid;
   gap: 12px;
 }
@@ -195,7 +195,6 @@
 .bz-basic-row { margin-top: 14px; }
 .bz-choice-row { grid-template-columns: 1fr 1fr; }
 .bz-date-board { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
-.bz-shichen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
 
 .bz-field label,
 .bz-legend,
@@ -206,10 +205,11 @@
   font-size: 13px;
 }
 
-.bz-field input {
+.bz-field input,
+.bz-select {
   width: 100%;
   min-height: 46px;
-  padding: 0 2px 2px;
+  padding: 0 22px 2px 2px;
   border: 0;
   border-bottom: 1px solid rgba(185, 154, 99, 0.28);
   background: transparent;
@@ -217,15 +217,84 @@
   font-size: 15px;
 }
 
-.bz-field input:focus {
+.bz-field input { padding-right: 2px; }
+
+.bz-select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--bz-gold-soft) 50%),
+    linear-gradient(135deg, var(--bz-gold-soft) 50%, transparent 50%);
+  background-position:
+    calc(100% - 12px) calc(50% - 2px),
+    calc(100% - 7px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.bz-select:disabled,
+.bz-field input:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.bz-select option {
+  color: #1b2430;
+  background: #f4efe4;
+}
+
+.bz-field input:focus,
+.bz-select:focus {
   outline: none;
   border-bottom-color: rgba(196, 176, 138, 0.92);
 }
 
+.bz-hour-field { margin-top: 14px; }
+
+.bz-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  min-height: 42px;
+  color: var(--bz-muted);
+  cursor: pointer;
+}
+
+.bz-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--bz-gold);
+}
+
+.bz-check:has(input:checked) { color: var(--bz-text); }
+
+.bz-place-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.bz-suggest {
+  display: grid;
+  margin-top: 6px;
+  border-bottom: 1px solid rgba(185, 154, 99, 0.22);
+}
+
+.bz-suggest button {
+  min-height: 40px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(142, 160, 184, 0.12);
+  background: transparent;
+  color: var(--bz-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bz-suggest .bz-help { margin: 8px 0; }
+
 .bz-choice,
 .bz-date-cell,
-.bz-shichen,
-.bz-unknown,
 .bz-fold,
 .bz-ghost,
 .bz-primary {
@@ -235,8 +304,6 @@
 
 .bz-choice,
 .bz-date-cell,
-.bz-shichen,
-.bz-unknown,
 .bz-fold {
   border: 0;
   border-bottom: 1px solid rgba(142, 160, 184, 0.22);
@@ -245,17 +312,14 @@
 }
 
 .bz-choice.is-on,
-.bz-date-cell.is-filled,
-.bz-shichen.is-on,
-.bz-unknown.is-on {
+.bz-date-cell.is-filled {
   color: var(--bz-text);
   border-bottom-color: rgba(196, 176, 138, 0.9);
   background: rgba(185, 154, 99, 0.1);
   box-shadow: 0 0 16px rgba(196, 176, 138, 0.1);
 }
 
-.bz-date-cell,
-.bz-shichen {
+.bz-date-cell {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -264,18 +328,13 @@
   text-align: left;
 }
 
-.bz-date-cell strong,
-.bz-shichen strong {
+.bz-date-cell strong {
   color: var(--bz-text);
   font-family: var(--font-serif);
   font-size: 16px;
   font-weight: 500;
 }
 
-.bz-shichen span { color: var(--bz-muted); font-size: 11px; }
-.bz-shichen:disabled { opacity: 0.38; cursor: not-allowed; }
-
-.bz-unknown,
 .bz-fold {
   width: 100%;
   margin-top: 12px;
@@ -691,6 +750,7 @@
     background: linear-gradient(180deg, transparent, rgba(185, 154, 99, 0.42), transparent);
   }
   .bz-basic-row { grid-template-columns: 1.2fr 0.8fr; align-items: end; }
+  .bz-place-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bz-preview { position: sticky; top: 20px; }
   .bz-overview { grid-template-columns: 0.8fr 1.2fr; align-items: start; }
   .bz-split { grid-template-columns: 1fr 1fr; }
@@ -701,7 +761,6 @@
   .bz-record { grid-template-columns: 1fr; }
   .bz-wx-head,
   .bz-wx-row { grid-template-columns: 32px repeat(4, minmax(52px, 1fr)); font-size: 12px; }
-  .bz-shichen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 420px) {

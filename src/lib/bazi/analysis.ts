@@ -4,6 +4,7 @@ import {
   tenGodKnowledge
 } from "../../data/bazi/knowledge";
 import { BRANCH_META, STEM_META, WUXING_META, formatShichen, tenGod } from "./core";
+import { formatBirthplace } from "./location";
 import {
   detectSanheAndBanhe,
   detectSanhui,
@@ -42,6 +43,7 @@ export type BaziDisplayModel = {
     name: string;
     dateText: string;
     timeText: string;
+    placeText: string;
     genderText: string;
     dayMaster: string;
     coreFeature: string;
@@ -183,6 +185,7 @@ function formatDate(profile: BaziProfile) {
 }
 
 function formatTime(profile: BaziProfile) {
+  if (profile.hourUnknown) return "时辰不详，时柱未提供";
   return formatShichen(profile.shichen, profile.hourUnknown);
 }
 
@@ -580,6 +583,7 @@ export function buildDisplayModel(profile: BaziProfile, chart: BaziChartResult):
       name: profile.name || "未填写",
       dateText: formatDate(profile),
       timeText: formatTime(profile),
+      placeText: formatBirthplace(profile.location),
       genderText: genderText(profile.gender),
       dayMaster: chart.dayMaster,
       coreFeature: `${dayElementName}日主，月令${monthBranch}，${chart.relations.length ? `见${chart.relations.length}条干支关系` : "未见突出合冲"}`,
@@ -640,7 +644,7 @@ export function buildDisplayModel(profile: BaziProfile, chart: BaziChartResult):
         { name: "十二长生查表", status: "已实现", note: "按通行阴阳顺逆表，土随火。" },
         { name: "地支半合、三会核对", status: "已实现", note: "只记录组合事实，不论成化。" },
         { name: "四柱真实排盘", status: "尚未实现", note: "年柱、月柱、日柱、时柱边界规则待确认，当前输出演示命盘。" },
-        { name: "真太阳时与出生地校正", status: "尚未实现", note: "无可靠经纬度与时区库，页面不采集出生地。" },
+        { name: "真太阳时与出生地校正", status: "尚未实现", note: "页面可记录所选出生地；真太阳时换算仍待确认，当前排盘不按经度或均时差校正。" },
         { name: "大运顺逆与起运", status: "尚未实现", note: "时间轴为演示数据。" },
         { name: "日主旺衰定论", status: "部分实现", note: "已列出判断依据，未给出强弱势结论。" },
         { name: "格局命名与成破", status: "尚未实现", note: "页面标明格局判断存在分歧 / 规则待确认。" },

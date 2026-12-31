@@ -1,14 +1,23 @@
 import { BAZI_DRAFT_KEY, BAZI_STORAGE_KEY, YEAR_END, YEAR_START, escapeHtml, formatSavedAt } from "../data/bazi/constants";
 import {
-  SHICHEN_LIST,
   daysInSolarMonth,
   formatShichen
 } from "../lib/bazi/core";
 import { baziEngine, createEmptyProfile } from "../lib/bazi/engine";
+import { formatBirthplace, normalizeBirthplace } from "../lib/bazi/location";
 import { LUNAR_DAYS, LUNAR_MONTHS, formatLunarDate, formatSolarDate, lunarYearLeapMonth } from "../lib/bazi/lunar";
 import { PENDING_RULES } from "../lib/bazi/rules";
 import type { BaziChartResult, BaziProfile, SavedBaziRecord } from "../lib/bazi/types";
 import { $, $all, genderLabel } from "./bazi/dom";
+import {
+  firstCityIfSingle,
+  hideSearchHits,
+  loadCityDataset,
+  locationFromSelection,
+  parseHitToken,
+  renderLocationControls,
+  renderSearchHits
+} from "./bazi/location-picker";
 import { buildPrintDoc } from "./bazi/print-doc";
 import { bindResultNav, createResultUiState, renderResultView } from "./bazi/result-view";
 
@@ -52,7 +61,8 @@ function normalizeProfile(raw: Partial<BaziProfile> | BaziProfile): BaziProfile 
     calendar: raw.calendar === "lunar" ? "lunar" : "solar",
     leapMonth: Boolean(raw.leapMonth),
     shichen: raw.shichen || "",
-    hourUnknown: Boolean(raw.hourUnknown)
+    hourUnknown: Boolean(raw.hourUnknown),
+    location: normalizeBirthplace(raw.location)
   };
 }
 
@@ -178,19 +188,10 @@ export function initBaziApp() {
   }
 
   function renderShichen() {
-    const grid = $("#bz-shichen-grid");
-    if (grid && !grid.childElementCount) {
-      grid.innerHTML = SHICHEN_LIST.map((item) => `
-        <button class="bz-shichen" type="button" data-shichen="${item.id}">
-          <strong>${item.name}</strong>
-          <span>${item.range}</span>
-        </button>
-      `).join("");
-    }
-    $all("[data-shichen]").forEach((btn) => {
-      btn.classList.toggle("is-on", btn.dataset.shichen === profile.shichen && !profile.hourUnknown);
-      (btn as HTMLButtonElement).disabled = profile.hourUnknown;
-    });
+    const select = $("#bz-shichen") as HTMLSelectElement | null;
+    if (!select) return;
+    select.disabled = profile.hourUnknown;
+    select.value = profile.hourUnknown ? "" : (profile.shichen || "");
   }
 
   function renderDateBoard() {
@@ -259,12 +260,15 @@ export function initBaziApp() {
     if (title) title.textContent = preview.ready ? "资料已齐 · 四柱待排" : "四柱待定";
     const dateReady = profile.year !== "" && profile.month !== "" && profile.day !== "";
     const dateText = dateReady ? formatProfileDate(profile) : "未填写";
-    const timeText = profile.hourUnknown ? "时辰不详，时柱留空" : formatShichen(profile.shichen, profile.hourUnknown);
+    const timeText = profile.hourUnknown ? "时辰不详，时柱未提供" : formatShichen(profile.shichen, profile.hourUnknown);
+    const hourPillar = $("#bz-preview-hour");
+    if (hourPillar) hourPillar.textContent = profile.hourUnknown ? "未提供" : "待定";
     body.innerHTML = `
       <div><dt>称呼</dt><dd>${escapeHtml(profile.name || "未填写")}</dd></div>
       <div><dt>性别</dt><dd>${genderLabel(profile.gender)}</dd></div>
       <div><dt>历法与日期</dt><dd>${profile.calendar === "lunar" ? "农历" : "公历"} · ${dateText}</dd></div>
       <div><dt>出生时辰</dt><dd>${timeText}</dd></div>
+      <div><dt>出生地</dt><dd>${escapeHtml(formatBirthplace(profile.location))}</dd></div>
       <p class="bz-preview-note">${escapeHtml(preview.lines[preview.lines.length - 1] || "")}</p>
     `;
   }
@@ -277,9 +281,11 @@ export function initBaziApp() {
     renderDateBoard();
     renderShichen();
     renderRules();
-    const unknown = $("#bz-hour-unknown");
-    unknown?.classList.toggle("is-on", profile.hourUnknown);
-    unknown?.setAttribute("aria-pressed", profile.hourUnknown ? "true" : "false");
+    renderLocationControls(profile.location || null);
+    const placeSearch = $("#bz-place-search") as HTMLInputElement | null;
+    if (placeSearch && !profile.location) placeSearch.value = "";
+    const unknown = $("#bz-hour-unknown") as HTMLInputElement | null;
+    if (unknown) unknown.checked = profile.hourUnknown;
     const hourStatus = $("#bz-hour-status");
     if (hourStatus) hourStatus.hidden = !profile.hourUnknown;
     const calendarNote = $("#bz-calendar-note");
@@ -336,7 +342,7 @@ export function initBaziApp() {
       item.innerHTML = `
         <div>
           <strong>${escapeHtml(record.profile.name || "未填写称呼")}</strong>
-          <span>${genderLabel(record.profile.gender)} · ${formatProfileDate(normalizeProfile(record.profile))} · ${formatShichen(record.profile.shichen, record.profile.hourUnknown)}</span>
+          <span>${genderLabel(record.profile.gender)} · ${formatProfileDate(normalizeProfile(record.profile))} · ${formatShichen(record.profile.shichen, record.profile.hourUnknown)} · ${escapeHtml(formatBirthplace(normalizeBirthplace(record.profile.location)))}</span>
           <em>最近排盘 ${formatSavedAt(record.savedAt)} · ${pillarSummary(record.result)}</em>
         </div>
         <button class="bz-text-link" type="button" data-open-record="${record.id}">打开</button>
@@ -491,16 +497,86 @@ export function initBaziApp() {
       }
     });
 
-    $("#bz-shichen-grid")?.addEventListener("click", (event) => {
-      const btn = (event.target as HTMLElement).closest("[data-shichen]") as HTMLElement | null;
-      if (!btn || profile.hourUnknown) return;
-      profile.shichen = btn.dataset.shichen || "";
+    $("#bz-shichen")?.addEventListener("change", () => {
+      if (profile.hourUnknown) return;
+      const select = $("#bz-shichen") as HTMLSelectElement | null;
+      profile.shichen = select?.value || "";
       fillForm();
     });
 
-    $("#bz-hour-unknown")?.addEventListener("click", () => {
-      profile.hourUnknown = !profile.hourUnknown;
+    $("#bz-hour-unknown")?.addEventListener("change", () => {
+      const unknown = $("#bz-hour-unknown") as HTMLInputElement | null;
+      profile.hourUnknown = Boolean(unknown?.checked);
       if (profile.hourUnknown) profile.shichen = "";
+      fillForm();
+    });
+
+    $("#bz-place-country")?.addEventListener("change", () => {
+      const countryId = ($("#bz-place-country") as HTMLSelectElement | null)?.value || "";
+      profile.location = countryId
+        ? { country: "", countryId, province: "", provinceId: "", city: "", label: "" }
+        : null;
+      if (profile.location) {
+        const country = ($("#bz-place-country") as HTMLSelectElement | null)?.selectedOptions[0]?.textContent || "";
+        profile.location.country = country;
+        profile.location.label = country;
+      }
+      fillForm();
+    });
+
+    $("#bz-place-region")?.addEventListener("change", () => {
+      const countryId = ($("#bz-place-country") as HTMLSelectElement | null)?.value || "";
+      const regionId = ($("#bz-place-region") as HTMLSelectElement | null)?.value || "";
+      if (!countryId || !regionId) {
+        if (profile.location) {
+          profile.location.province = "";
+          profile.location.provinceId = "";
+          profile.location.city = "";
+          profile.location.label = profile.location.country || "";
+        }
+        fillForm();
+        return;
+      }
+      const single = firstCityIfSingle(countryId, regionId);
+      if (single) {
+        profile.location = single;
+      } else {
+        const country = ($("#bz-place-country") as HTMLSelectElement | null)?.selectedOptions[0]?.textContent || "";
+        const region = ($("#bz-place-region") as HTMLSelectElement | null)?.selectedOptions[0]?.textContent || "";
+        profile.location = {
+          country,
+          countryId,
+          province: region,
+          provinceId: regionId,
+          city: "",
+          label: `${country} · ${region}`
+        };
+      }
+      fillForm();
+    });
+
+    $("#bz-place-city")?.addEventListener("change", () => {
+      const countryId = ($("#bz-place-country") as HTMLSelectElement | null)?.value || "";
+      const regionId = ($("#bz-place-region") as HTMLSelectElement | null)?.value || "";
+      const cityIndex = ($("#bz-place-city") as HTMLSelectElement | null)?.value || "";
+      profile.location = cityIndex === "" ? profile.location : locationFromSelection(countryId, regionId, Number(cityIndex));
+      fillForm();
+    });
+
+    $("#bz-place-search")?.addEventListener("input", () => {
+      const input = $("#bz-place-search") as HTMLInputElement | null;
+      renderSearchHits(input?.value || "");
+    });
+
+    $("#bz-place-suggest")?.addEventListener("click", (event) => {
+      const btn = (event.target as HTMLElement).closest("[data-place-hit]") as HTMLElement | null;
+      if (!btn?.dataset.placeHit) return;
+      const next = parseHitToken(btn.dataset.placeHit);
+      if (!next) return;
+      profile.location = next;
+      const search = $("#bz-place-search") as HTMLInputElement | null;
+      if (search) search.value = next.city;
+      hideSearchHits();
       fillForm();
     });
 
@@ -675,6 +751,22 @@ export function initBaziApp() {
   restoreDraft();
   bind();
   refreshNav = bindResultNav();
+  loadCityDataset()
+    .then(() => {
+      renderLocationControls(profile.location || null);
+      const status = $("#bz-place-status");
+      if (status && !profile.location?.city) {
+        status.textContent = profile.location?.label
+          ? `已选出生地：${formatBirthplace(profile.location)}`
+          : "已选出生地：未填写";
+      }
+    })
+    .catch((error) => {
+      const status = $("#bz-place-status");
+      const errorNode = $("#bz-error-place");
+      if (status) status.textContent = "出生地数据未能加载，仍可继续排盘。";
+      if (errorNode) errorNode.textContent = error instanceof Error ? error.message : "出生地数据加载失败。";
+    });
   const hash = location.hash.replace("#", "");
   if (hash === "result" && result) {
     renderView("result");

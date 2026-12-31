@@ -51,9 +51,15 @@ export type BaziRuleRecord = {
 export type BaziEngineConfig = Record<RuleId, PendingRule>;
 
 export type BaziLocation = {
+  country?: string;
+  countryId?: string;
   province: string;
+  provinceId?: string;
   city: string;
-  district: string;
+  cityEn?: string;
+  district?: string;
+  lat?: number | null;
+  lng?: number | null;
   label: string;
 };
 
@@ -67,7 +73,7 @@ export type BaziProfile = {
   leapMonth: boolean;
   shichen: string;
   hourUnknown: boolean;
-  /** 旧版本地记录可能仍带出生地；新流程不再采集，读取时忽略即可。 */
+  /** 出生地选填。旧记录可能只有省市区字段，读取时按已有名称展示。 */
   location?: BaziLocation | null;
   convertedSolar?: { year: number; month: number; day: number } | null;
   convertedLunar?: { year: number; month: number; day: number; leapMonth: boolean } | null;
