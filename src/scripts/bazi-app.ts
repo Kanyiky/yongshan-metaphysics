@@ -6,7 +6,6 @@ import {
 import { baziEngine, createEmptyProfile } from "../lib/bazi/engine";
 import { formatBirthplace, normalizeBirthplace } from "../lib/bazi/location";
 import { LUNAR_DAYS, LUNAR_MONTHS, formatLunarDate, formatSolarDate, lunarYearLeapMonth } from "../lib/bazi/lunar";
-import { PENDING_RULES } from "../lib/bazi/rules";
 import type { BaziChartResult, BaziProfile, SavedBaziRecord } from "../lib/bazi/types";
 import { $, $all, genderLabel } from "./bazi/dom";
 import {
@@ -227,29 +226,6 @@ export function initBaziApp() {
     }
   }
 
-  function renderRules() {
-    const board = $("#bz-rule-board");
-    if (!board || board.childElementCount) return;
-    const rows = [
-      ["真太阳时", "尚未接入", "当前不按出生地经度或均时差校正。"],
-      ["子时换日", "待确认", "夜半子时是否提前更换日柱，规则尚未选定。"],
-      ["年柱分界", "待确认", "立春换年或正月初一换年，尚未选定。"],
-      ["月柱分界", "待确认", "十二节交接时刻如何取用，尚未选定。"],
-      ["大运起运折算", "待确认", "三天折一年或细推时辰，尚未选定。"]
-    ];
-    board.innerHTML = rows.map(([name, status, note]) => `
-      <div>
-        <dt>${name}</dt>
-        <dd><strong>${status}</strong><span>${note}</span></dd>
-      </div>
-    `).join("") + PENDING_RULES.filter((rule) => !["trueSolarTime", "ziHourDayChange", "yearPillarBoundary", "monthPillarJieqi", "dayunStartAge"].includes(rule.id)).map((rule) => `
-      <div>
-        <dt>${rule.name}</dt>
-        <dd><strong>待确认</strong><span>${rule.note}</span></dd>
-      </div>
-    `).join("");
-  }
-
   function renderPreview() {
     const title = $("#bz-preview-title");
     const body = $("#bz-preview-body");
@@ -278,7 +254,6 @@ export function initBaziApp() {
     $all("[data-calendar]").forEach((btn) => btn.classList.toggle("is-on", btn.dataset.calendar === profile.calendar));
     renderDateBoard();
     renderShichen();
-    renderRules();
     renderLocationControls(profile.location || null);
     const placeSearch = $("#bz-place-search") as HTMLInputElement | null;
     if (placeSearch && formatBirthplace(profile.location) !== "未填写" && document.activeElement !== placeSearch) {
@@ -288,12 +263,6 @@ export function initBaziApp() {
     if (unknown) unknown.checked = profile.hourUnknown;
     const hourStatus = $("#bz-hour-status");
     if (hourStatus) hourStatus.hidden = !profile.hourUnknown;
-    const calendarNote = $("#bz-calendar-note");
-    if (calendarNote) {
-      calendarNote.textContent = profile.calendar === "lunar"
-        ? "当前为农历。切换回公历前，如已填写日期，将先展示转换结果并请你确认。"
-        : "当前为公历。切换历法时，如已填写日期，将先展示转换结果并请你确认。";
-    }
     renderPreview();
     persistDraft();
   }
@@ -573,15 +542,6 @@ export function initBaziApp() {
       const target = event.target as HTMLElement | null;
       if (target?.closest("#bz-place-search") || target?.closest("#bz-place-suggest") || target?.closest("#bz-place-clear")) return;
       hideSearchHits();
-    });
-
-    $("#bz-rules-toggle")?.addEventListener("click", () => {
-      const panel = $("#bz-rules-panel");
-      const toggle = $("#bz-rules-toggle");
-      if (!panel || !toggle) return;
-      const open = panel.hidden;
-      panel.hidden = !open;
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
     $("#bz-submit")?.addEventListener("click", () => {
