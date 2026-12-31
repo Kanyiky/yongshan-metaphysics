@@ -105,7 +105,8 @@ export function renderLocationControls(location: BaziLocation | null) {
   }
   if (clearBtn) clearBtn.hidden = !hasCity;
   if (status) {
-    status.textContent = hasCity ? `已选出生地：${selected}` : "已选出生地：未填写";
+    status.hidden = !hasCity;
+    status.textContent = hasCity ? `已选出生地：${selected}` : "";
   }
 }
 

@@ -2,27 +2,29 @@
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
 import BaziHeroVisual from "../../../components/bazi/BaziHeroVisual.astro";
 import BaziChartPreview from "../../../components/bazi/BaziChartPreview.astro";
+import "../../../styles/divination-form.css";
 import "../../../styles/bazi.css";
 ---
 <GuanxingLayout title="八字命理 · 观星演命 · 庸善文化" description="以出生时间为基础，按子平标准体系推演四柱命局。">
-  <main class="bz-page" id="bz-page" data-view="home">
+  <main class="bz-page df-page" id="bz-page" data-view="home">
     <div class="bz-scene" aria-hidden="true">
       <picture>
         <source media="(max-width: 760px)" srcset="/images/celestial/bg-mobile.webp" type="image/webp" />
         <img src="/images/celestial/bg-desktop.webp" alt="" width="1344" height="756" />
       </picture>
     </div>
+    <div class="df-scene-mask" aria-hidden="true"></div>
 
-    <div class="bz-shell">
+    <div class="bz-shell df-shell">
       <section class="bz-view" id="bz-view-home">
-        <header class="bz-entry">
+        <header class="bz-entry df-entry">
           <a class="bz-back" href="/divination/">返回观星演命</a>
           <div class="bz-entry-stage">
             <div class="bz-entry-copy">
-              <p class="bz-kicker">观星演命 · 四柱</p>
-              <h1>八字命理</h1>
+              <p class="bz-kicker df-kicker">观星演命 · 四柱</p>
+              <h1 class="df-title">八字命理</h1>
               <p class="bz-en-kicker en-section">BAZI · FOUR PILLARS OF DESTINY</p>
-              <p class="bz-lead">以出生时间为基础，推演四柱命局，解析五行生克与岁运变化。</p>
+              <p class="df-guide">填写出生资料，生成个人八字命盘。</p>
             </div>
             <BaziHeroVisual />
           </div>
@@ -30,62 +32,55 @@ import "../../../styles/bazi.css";
 
         <section class="bz-form-section" id="form" aria-labelledby="bz-form-title">
           <div class="bz-form-stage">
-            <form class="bz-form" id="bz-form" novalidate>
+            <form class="bz-form df-workspace df-form" id="bz-form" novalidate>
               <h2 id="bz-form-title" class="bz-sr">出生资料</h2>
 
-              <section class="bz-section">
-                <header class="bz-section-head">
-                  <span>01</span>
-                  <h3>基本资料</h3>
-                </header>
-                <div class="bz-basic-row">
-                  <div class="bz-field">
-                    <input id="bz-name" type="text" maxlength="20" placeholder="可选，便于保存记录" aria-label="姓名或称呼" />
-                  </div>
-                  <div class="bz-field">
-                    <div class="bz-choice-row" role="radiogroup" aria-label="性别">
-                      <button class="bz-choice" type="button" data-gender="male">男</button>
-                      <button class="bz-choice" type="button" data-gender="female">女</button>
+              <div class="df-field bz-name-field">
+                <label class="df-label" for="bz-name">称呼 <span class="df-optional">可选</span></label>
+                <input class="df-control" id="bz-name" type="text" maxlength="20" placeholder="便于保存记录" aria-label="姓名或称呼" />
+              </div>
+
+              <div class="df-grid-2">
+                <div class="df-field">
+                  <div class="df-label-row">
+                    <span class="df-label">出生日期</span>
+                    <div class="bz-calendar-bar df-seg" role="tablist" aria-label="历法选择">
+                      <button class="bz-cal df-seg-btn is-on" type="button" data-calendar="solar">公历</button>
+                      <button class="bz-cal df-seg-btn" type="button" data-calendar="lunar">农历</button>
                     </div>
-                    <p class="bz-error" id="bz-error-gender"></p>
                   </div>
+                  <div class="bz-date-board" id="bz-date-board">
+                    <button class="bz-date-cell" type="button" data-picker="year">
+                      <span id="bz-year-label">年</span>
+                      <strong id="bz-year-value">请选择</strong>
+                    </button>
+                    <button class="bz-date-cell" type="button" data-picker="month">
+                      <span id="bz-month-label">月</span>
+                      <strong id="bz-month-value">请选择</strong>
+                    </button>
+                    <button class="bz-date-cell" type="button" data-picker="day">
+                      <span id="bz-day-label">日</span>
+                      <strong id="bz-day-value">请选择</strong>
+                    </button>
+                  </div>
+                  <p class="bz-help df-help" id="bz-date-status" hidden></p>
+                  <p class="bz-error df-error" id="bz-error-date"></p>
                 </div>
-              </section>
 
-              <section class="bz-section">
-                <header class="bz-section-head">
-                  <span>02</span>
-                  <h3>出生日期</h3>
-                </header>
-                <div class="bz-calendar-bar" role="tablist" aria-label="历法选择">
-                  <button class="bz-cal is-on" type="button" data-calendar="solar">公历</button>
-                  <button class="bz-cal" type="button" data-calendar="lunar">农历</button>
+                <div class="df-field">
+                  <span class="df-label">性别</span>
+                  <div class="bz-choice-row df-seg" role="radiogroup" aria-label="性别">
+                    <button class="bz-choice df-seg-btn" type="button" data-gender="male">男</button>
+                    <button class="bz-choice df-seg-btn" type="button" data-gender="female">女</button>
+                  </div>
+                  <p class="bz-error df-error" id="bz-error-gender"></p>
                 </div>
-                <div class="bz-date-board" id="bz-date-board">
-                  <button class="bz-date-cell" type="button" data-picker="year">
-                    <span id="bz-year-label">年</span>
-                    <strong id="bz-year-value">请选择</strong>
-                  </button>
-                  <button class="bz-date-cell" type="button" data-picker="month">
-                    <span id="bz-month-label">月</span>
-                    <strong id="bz-month-value">请选择</strong>
-                  </button>
-                  <button class="bz-date-cell" type="button" data-picker="day">
-                    <span id="bz-day-label">日</span>
-                    <strong id="bz-day-value">请选择</strong>
-                  </button>
-                </div>
-                <p class="bz-help" id="bz-date-status" hidden></p>
-                <p class="bz-error" id="bz-error-date"></p>
-              </section>
+              </div>
 
-              <section class="bz-section">
-                <header class="bz-section-head">
-                  <span>03</span>
-                  <h3>出生时辰</h3>
-                </header>
-                <div class="bz-field bz-hour-field">
-                  <select id="bz-shichen" class="bz-select" aria-label="出生时辰">
+              <div class="df-grid-2">
+                <div class="df-field bz-hour-field">
+                  <label class="df-label" for="bz-shichen">出生时辰</label>
+                  <select id="bz-shichen" class="bz-select df-control" aria-label="出生时辰">
                     <option value="">请选择出生时辰</option>
                     <option value="zi">子时（23:00–00:59）</option>
                     <option value="chou">丑时（01:00–02:59）</option>
@@ -100,55 +95,47 @@ import "../../../styles/bazi.css";
                     <option value="xu">戌时（19:00–20:59）</option>
                     <option value="hai">亥时（21:00–22:59）</option>
                   </select>
+                  <label class="bz-check df-check" for="bz-hour-unknown">
+                    <input id="bz-hour-unknown" type="checkbox" />
+                    <span>出生时辰不详</span>
+                  </label>
+                  <p class="bz-help df-help" id="bz-hour-status" hidden>已选择时辰不详。时辰下拉框已停用，结果页时柱将标明未提供。</p>
+                  <p class="bz-error df-error" id="bz-error-time"></p>
                 </div>
-                <label class="bz-check" for="bz-hour-unknown">
-                  <input id="bz-hour-unknown" type="checkbox" />
-                  <span>出生时辰不详</span>
-                </label>
-                <p class="bz-help" id="bz-hour-status" hidden>已选择时辰不详。时辰下拉框已停用，结果页时柱将标明未提供。</p>
-                <p class="bz-error" id="bz-error-time"></p>
-              </section>
 
-              <section class="bz-section">
-                <header class="bz-section-head">
-                  <span>04</span>
-                  <h3>出生地</h3>
-                </header>
-                <div class="bz-field">
+                <div class="df-field">
+                  <label class="df-label" for="bz-place-search">出生地点</label>
                   <div class="bz-place-search">
-                    <input id="bz-place-search" type="text" maxlength="40" placeholder="如深圳、洛杉矶、Los Angeles、东京、首尔、曼谷、胡志明、台北" autocomplete="off" aria-label="搜索城市" />
+                    <input class="df-control" id="bz-place-search" type="text" maxlength="40" placeholder="搜索城市，如深圳、东京" autocomplete="off" aria-label="搜索城市" />
                     <button class="bz-text-link" type="button" id="bz-place-clear" hidden>清空</button>
                   </div>
                   <div class="bz-suggest" id="bz-place-suggest" hidden></div>
+                  <p class="bz-help df-help" id="bz-place-status" hidden>已选出生地：未填写</p>
+                  <p class="bz-error df-error" id="bz-error-place"></p>
                 </div>
-                <p class="bz-help" id="bz-place-status">已选出生地：未填写</p>
-                <p class="bz-error" id="bz-error-place"></p>
-              </section>
-
-              <div class="bz-form-actions">
-                <button class="bz-primary" type="button" id="bz-submit">开始排盘</button>
-                <button class="bz-text-link" type="button" id="bz-reset">重置资料</button>
               </div>
-              <p class="bz-help bz-submit-note">测算结果基于传统子平命理规则生成，仅供传统文化研究参考。</p>
-              <p class="bz-error" id="bz-error-submit"></p>
+
+              <div class="bz-form-actions df-actions">
+                <button class="bz-primary df-primary" type="button" id="bz-submit">开始排盘</button>
+                <button class="df-quiet" type="button" id="bz-reset">重置</button>
+              </div>
+              <p class="bz-error df-error" id="bz-error-submit"></p>
             </form>
 
-            <div class="bz-form-axis" aria-hidden="true"></div>
             <BaziChartPreview />
           </div>
         </section>
 
-        <section class="bz-records" id="records" aria-labelledby="bz-records-title">
-          <div class="bz-records-head">
-            <span class="bz-seal" aria-hidden="true">录</span>
-            <h2 id="bz-records-title">我的排盘记录</h2>
+        <details class="bz-records df-workspace df-fold" id="records" aria-labelledby="bz-records-title">
+          <summary id="bz-records-title">我的排盘记录</summary>
+          <div class="df-fold-body">
+            <div class="bz-record-empty" id="bz-record-empty">
+              <span class="bz-empty-mark" aria-hidden="true"></span>
+              <p>暂无排盘记录。完成排盘并保存后，可在此重新打开。</p>
+            </div>
+            <div class="bz-record-list" id="bz-record-list"></div>
           </div>
-          <div class="bz-record-empty" id="bz-record-empty">
-            <span class="bz-empty-mark" aria-hidden="true"></span>
-            <p>暂无排盘记录。完成排盘并保存后，可在此重新打开。</p>
-          </div>
-          <div class="bz-record-list" id="bz-record-list"></div>
-        </section>
+        </details>
       </section>
 
       <section class="bz-view" id="bz-view-result" hidden>

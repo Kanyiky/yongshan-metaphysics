@@ -1,11 +1,17 @@
-import { TOPICS, topicLabel } from "../lib/meihua/casting";
-import { utcToZonedCivil } from "../lib/meihua/calendar";
+import { TOPICS, topicLabel, parsePositiveInteger } from "../lib/meihua/casting";
+import { resolveCastingLunar, utcToZonedCivil } from "../lib/meihua/calendar";
 import { divine } from "../lib/meihua/engine";
 import { validateQuestion } from "../lib/meihua/question-validator";
 import { readRecords, saveReading, verifyRecord } from "../lib/meihua/storage";
 import type { CastInput, CastMethod, MeihuaReading, SavedMeihuaRecord, TopicId, Yao } from "../lib/meihua/types";
+import { autosizeTextarea, detectLocalTimeZone, setFieldError } from "./divination-form";
 
 const YAO_NAMES = ["初", "二", "三", "四", "五", "上"];
+const PRIMARY_TOPICS: TopicId[] = ["career", "wealth", "love", "marriage", "study", "other"];
+const MORE_TOPICS: TopicId[] = ["cooperation", "travel", "job", "business"];
+
+let customTime = false;
+let selectedTopic: TopicId | "" = "";
 
 function $(id: string) {
   return document.getElementById(id);
@@ -20,19 +26,26 @@ function currentMethod(): CastMethod {
 }
 
 function currentTopic(): TopicId | "" {
-  return (document.querySelector<HTMLButtonElement>(".mh-topic.is-on")?.dataset.topic as TopicId) || "";
+  return selectedTopic;
+}
+
+function localTimeZone() {
+  return detectLocalTimeZone();
+}
+
+function readCivilNow() {
+  return utcToZonedCivil(Date.now(), localTimeZone());
 }
 
 function fillNow() {
-  const timeZone = (($("mh-timezone") as HTMLSelectElement | null)?.value) || "Asia/Shanghai";
-  const now = utcToZonedCivil(Date.now(), timeZone);
+  const now = readCivilNow();
   const date = `${now.year}-${pad(now.month)}-${pad(now.day)}`;
   const time = `${pad(now.hour)}:${pad(now.minute)}`;
-  (($("mh-date") as HTMLInputElement).value = date);
-  (($("mh-time") as HTMLInputElement).value = time);
-  (($("mh-num-date") as HTMLInputElement).value = date);
-  (($("mh-num-time") as HTMLInputElement).value = time);
-  (($("mh-num-timezone") as HTMLSelectElement).value = timeZone);
+  const dateInput = $("mh-date") as HTMLInputElement | null;
+  const timeInput = $("mh-time") as HTMLInputElement | null;
+  if (dateInput) dateInput.value = date;
+  if (timeInput) timeInput.value = time;
+  renderMoment();
 }
 
 function parseDateTime(dateValue: string, timeValue: string) {
@@ -48,34 +61,116 @@ function parseDateTime(dateValue: string, timeValue: string) {
   };
 }
 
-function collectInput(): CastInput | { error: string } {
-  const topic = currentTopic();
-  if (!topic) return { error: "请先选择占问主题。" };
+function activeCivil() {
+  if (customTime) {
+    return parseDateTime(($("mh-date") as HTMLInputElement).value, ($("mh-time") as HTMLInputElement).value);
+  }
+  return readCivilNow();
+}
+
+function renderMoment() {
+  const civil = activeCivil() || readCivilNow();
+  const zone = localTimeZone();
+  const moment = $("mh-now-label");
+  const lunar = $("mh-lunar-label");
+  if (moment) {
+    moment.textContent = customTime
+      ? `自定义起卦时刻：${civil.year}年${civil.month}月${civil.day}日 ${pad(civil.hour)}:${pad(civil.minute)} · ${zone}`
+      : `当前起卦时刻：${civil.year}年${civil.month}月${civil.day}日 ${pad(civil.hour)}:${pad(civil.minute)} · 本地时区`;
+  }
+  if (lunar) {
+    try {
+      const resolved = resolveCastingLunar(civil);
+      lunar.textContent = `农历核对：${resolved.lunar.lunarText}${resolved.ziHourCrossed ? "（夜子时按次日取农历日）" : ""}`;
+    } catch {
+      lunar.textContent = "";
+    }
+  }
+}
+
+function clearFieldErrors() {
+  ["mh-error-n1", "mh-error-n2", "mh-error-n3", "mh-error-topic", "mh-error-question", "mh-error-time", "mh-error"].forEach((id) => {
+    const node = $(id);
+    if (node) node.textContent = "";
+  });
+  ["mh-n1", "mh-n2", "mh-n3", "mh-question", "mh-date", "mh-time"].forEach((id) => {
+    $(id)?.classList.remove("is-invalid");
+  });
+}
+
+function composedQuestion() {
   const question = (($("mh-question") as HTMLTextAreaElement).value || "").trim();
-  const checked = validateQuestion(question, topic);
-  if (!checked.ok) return { error: checked.message };
+  const custom = (($("mh-topic-custom") as HTMLInputElement | null)?.value || "").trim();
+  if (selectedTopic === "other" && custom) {
+    return question ? `${custom}。${question}` : custom;
+  }
+  return question;
+}
+
+function collectInput(): CastInput | { error: string; field?: string } {
+  clearFieldErrors();
+  let firstError = "";
+  const topic = currentTopic();
+  if (!topic) {
+    setFieldError("mh-error-topic", null, "请先选择占问主题。");
+    firstError = "请先选择占问主题。";
+  }
+  const question = composedQuestion();
+  let acceptedQuestion = question;
+  if (topic) {
+    const checked = validateQuestion(question, topic);
+    if (!checked.ok) {
+      setFieldError("mh-error-question", $("mh-question"), checked.message);
+      if (!firstError) firstError = checked.message;
+    } else {
+      acceptedQuestion = checked.question;
+    }
+  }
+  const timeZone = localTimeZone();
   if (currentMethod() === "time") {
-    const parsed = parseDateTime(($("mh-date") as HTMLInputElement).value, ($("mh-time") as HTMLInputElement).value);
-    if (!parsed) return { error: "请填写完整的公历日期和时间。" };
+    if (!customTime) fillNow();
+    const parsed = customTime
+      ? parseDateTime(($("mh-date") as HTMLInputElement).value, ($("mh-time") as HTMLInputElement).value)
+      : readCivilNow();
+    if (!parsed) {
+      const more = $("mh-time-more") as HTMLDetailsElement | null;
+      if (more) more.open = true;
+      setFieldError("mh-error-time", $("mh-date"), "请填写完整的公历日期和时间。");
+      if (!firstError) firstError = "请填写完整的公历日期和时间。";
+    }
+    if (firstError || !parsed || !topic) return { error: firstError || "请先完成必填资料。", field: "time" };
     return {
       method: "time",
       ...parsed,
-      timeZone: ($("mh-timezone") as HTMLSelectElement).value,
+      timeZone,
       topic,
-      question
+      question: acceptedQuestion
     };
   }
-  const parsed = parseDateTime(($("mh-num-date") as HTMLInputElement).value, ($("mh-num-time") as HTMLInputElement).value);
-  if (!parsed) return { error: "数字起卦仍需填写占问日期和时间，以便判断旺衰。" };
+  const numbers = [
+    { id: "mh-n1", errorId: "mh-error-n1", label: "上卦数字" },
+    { id: "mh-n2", errorId: "mh-error-n2", label: "下卦数字" },
+    { id: "mh-n3", errorId: "mh-error-n3", label: "动爻数字" }
+  ] as const;
+  numbers.forEach((item) => {
+    const parsedNumber = parsePositiveInteger(($(item.id) as HTMLInputElement).value);
+    if (!parsedNumber.ok) {
+      const message = `${item.label}无效：${parsedNumber.message}`;
+      setFieldError(item.errorId, $(item.id), message);
+      if (!firstError) firstError = message;
+    }
+  });
+  if (firstError || !topic) return { error: firstError || "请先完成必填资料。", field: "number" };
+  const parsed = readCivilNow();
   return {
     method: "number",
     n1: ($("mh-n1") as HTMLInputElement).value,
     n2: ($("mh-n2") as HTMLInputElement).value,
     n3: ($("mh-n3") as HTMLInputElement).value,
     ...parsed,
-    timeZone: ($("mh-num-timezone") as HTMLSelectElement).value,
+    timeZone,
     topic,
-    question
+    question: acceptedQuestion
   };
 }
 
@@ -197,15 +292,46 @@ function openRecord(id: string) {
   if (record) showResult(record.reading);
 }
 
-export function initMeihuaApp() {
+function renderTopicControls() {
   const topics = $("mh-topics");
+  const more = $("mh-topic-more") as HTMLSelectElement | null;
   if (topics) {
-    topics.innerHTML = TOPICS.map(
-      (item) => `<button class="mh-topic" type="button" data-topic="${item.id}">${item.label}</button>`
-    ).join("");
+    topics.innerHTML = PRIMARY_TOPICS.map((id) => {
+      const item = TOPICS.find((topic) => topic.id === id);
+      return `<button class="mh-topic df-chip" type="button" data-topic="${id}">${item?.label || id}</button>`;
+    }).join("");
   }
+  if (more) {
+    more.innerHTML =
+      `<option value="">合作、出行、求职、经营</option>` +
+      MORE_TOPICS.map((id) => {
+        const item = TOPICS.find((topic) => topic.id === id);
+        return `<option value="${id}">${item?.label || id}</option>`;
+      }).join("");
+  }
+}
+
+function syncTopicUi() {
+  document.querySelectorAll<HTMLButtonElement>(".mh-topic").forEach((item) => {
+    item.classList.toggle("is-on", item.dataset.topic === selectedTopic);
+  });
+  const more = $("mh-topic-more") as HTMLSelectElement | null;
+  if (more) more.value = MORE_TOPICS.includes(selectedTopic as TopicId) ? selectedTopic : "";
+  const customWrap = $("mh-topic-custom-wrap");
+  if (customWrap) customWrap.hidden = selectedTopic !== "other";
+}
+
+function syncQuestionScope() {
+  const question = (($("mh-question") as HTMLTextAreaElement | null)?.value || "").trim();
+  const scope = $("mh-question-scope");
+  if (scope) scope.hidden = Boolean(question);
+}
+
+export function initMeihuaApp() {
+  renderTopicControls();
   fillNow();
   renderRecords();
+  syncQuestionScope();
 
   document.querySelectorAll<HTMLButtonElement>("[data-method]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -219,19 +345,43 @@ export function initMeihuaApp() {
 
   $("mh-topics")?.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>(".mh-topic");
-    if (!button) return;
-    document.querySelectorAll(".mh-topic").forEach((item) => item.classList.remove("is-on"));
-    button.classList.add("is-on");
+    if (!button?.dataset.topic) return;
+    selectedTopic = button.dataset.topic as TopicId;
+    syncTopicUi();
+    setFieldError("mh-error-topic", null, "");
   });
 
-  $("mh-now")?.addEventListener("click", fillNow);
+  $("mh-topic-more")?.addEventListener("change", () => {
+    const more = $("mh-topic-more") as HTMLSelectElement;
+    selectedTopic = (more.value as TopicId) || "";
+    syncTopicUi();
+    setFieldError("mh-error-topic", null, "");
+  });
+
+  const markCustomTime = () => {
+    customTime = true;
+    renderMoment();
+  };
+  $("mh-date")?.addEventListener("change", markCustomTime);
+  $("mh-time")?.addEventListener("change", markCustomTime);
+  $("mh-time-more")?.addEventListener("toggle", () => {
+    const more = $("mh-time-more") as HTMLDetailsElement;
+    if (more.open && !customTime) fillNow();
+  });
+
+  const question = $("mh-question") as HTMLTextAreaElement | null;
+  question?.addEventListener("input", () => {
+    autosizeTextarea(question);
+    syncQuestionScope();
+    setFieldError("mh-error-question", question, "");
+  });
 
   $("mh-form")?.addEventListener("submit", (event) => {
     event.preventDefault();
     const error = $("mh-error");
     const input = collectInput();
     if ("error" in input) {
-      if (error) error.textContent = input.error;
+      if (error) error.textContent = "";
       return;
     }
     const result = divine(input);
@@ -246,10 +396,22 @@ export function initMeihuaApp() {
 
   $("mh-reset")?.addEventListener("click", () => {
     ($("mh-form") as HTMLFormElement).reset();
-    document.querySelectorAll(".mh-topic").forEach((item) => item.classList.remove("is-on"));
+    selectedTopic = "";
+    customTime = false;
+    const more = $("mh-time-more") as HTMLDetailsElement | null;
+    if (more) more.open = false;
+    syncTopicUi();
     fillNow();
-    const error = $("mh-error");
-    if (error) error.textContent = "";
+    clearFieldErrors();
+    const questionBox = $("mh-question") as HTMLTextAreaElement | null;
+    if (questionBox) {
+      questionBox.style.height = "";
+      autosizeTextarea(questionBox);
+    }
+    syncQuestionScope();
+    document.querySelectorAll("[data-method]").forEach((item) => item.classList.toggle("is-on", (item as HTMLElement).dataset.method === "time"));
+    ($("mh-time-fields") as HTMLElement).hidden = false;
+    ($("mh-number-fields") as HTMLElement).hidden = true;
   });
 
   $("mh-result-home")?.addEventListener("click", showHome);
