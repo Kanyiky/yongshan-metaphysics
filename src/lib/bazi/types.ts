@@ -1,5 +1,3 @@
-export type PendingRule = "pending";
-
 export type CalendarType = "solar" | "lunar";
 export type Gender = "male" | "female";
 export type WuXing = "wood" | "fire" | "earth" | "metal" | "water";
@@ -18,37 +16,25 @@ export type TenGodName =
   | "偏印"
   | "日主";
 
-export type RuleId =
-  | "yearPillarBoundary"
-  | "monthPillarJieqi"
-  | "dayPillarEpoch"
-  | "earlyLateZi"
-  | "ziHourDayChange"
-  | "hourBoundary"
-  | "trueSolarTime"
-  | "birthTimezone"
-  | "dayunDirection"
-  | "dayunStartAge"
-  | "dayMasterStrength"
-  | "patternJudgement"
-  | "wuxingStrength";
-
-export type BaziRuleOption = {
-  id: string;
-  label: string;
-  summary: string;
-};
-
-export type BaziRuleRecord = {
-  id: RuleId;
-  name: string;
-  status: PendingRule;
-  question: string;
-  options: BaziRuleOption[];
-  note: string;
-};
-
-export type BaziEngineConfig = Record<RuleId, PendingRule>;
+export type StrengthLevel = "偏旺" | "中和偏旺" | "中和" | "中和偏弱" | "偏弱";
+export type RulePriority = "core" | "high" | "medium" | "low" | "uncertain" | "invalid";
+export type RuleDomain =
+  | "overview"
+  | "strength"
+  | "structure"
+  | "pattern"
+  | "wuxing"
+  | "xiyong"
+  | "personality"
+  | "study"
+  | "career"
+  | "wealth"
+  | "love"
+  | "family"
+  | "health"
+  | "dayun"
+  | "liunian"
+  | "summary";
 
 export type BaziLocation = {
   country?: string;
@@ -73,7 +59,6 @@ export type BaziProfile = {
   leapMonth: boolean;
   shichen: string;
   hourUnknown: boolean;
-  /** 出生地选填。展示时只取市名；旧记录中的国家、省市区字段读取时保留但不展示。 */
   location?: BaziLocation | null;
   convertedSolar?: { year: number; month: number; day: number } | null;
   convertedLunar?: { year: number; month: number; day: number; leapMonth: boolean } | null;
@@ -134,6 +119,9 @@ export type LiunianItem = {
   ganzhi: string;
   age: number;
   stemTenGod: TenGodName | "未知";
+  branchTenGod: TenGodName | "未知";
+  dayunId: string;
+  dayunGanzhi: string;
   branchRelation: string;
   natalRelation: string;
   dayunRelation: string;
@@ -141,21 +129,129 @@ export type LiunianItem = {
 
 export type DayunStage = {
   id: string;
+  index: number;
   ganzhi: string;
+  stem: string;
+  branch: string;
   startAge: number;
+  startAgeText: string;
   startYear: number;
   endYear: number;
   status: "past" | "current" | "future";
   stemTenGod: TenGodName | "未知";
+  branchTenGod: TenGodName | "未知";
   branchRelation: string;
   natalRelation: string;
+  weight: "focus" | "normal" | "mild";
   liunian: LiunianItem[];
 };
 
-export type ReportSection = {
-  heading: string;
-  body: string[];
-  collapsible?: boolean;
+export type StrengthFactor = {
+  key: string;
+  label: string;
+  score: number;
+  detail: string;
+};
+
+export type StrengthAnalysis = {
+  level: StrengthLevel;
+  score: number;
+  special: string;
+  deLing: boolean;
+  rooted: boolean;
+  factors: StrengthFactor[];
+  supportScore: number;
+  drainScore: number;
+  conclusion: string;
+  evidence: string[];
+};
+
+export type PatternAnalysis = {
+  name: string;
+  status: "成格" | "格局未定" | "条件不足";
+  established: boolean;
+  monthMain: string;
+  revealed: string[];
+  forming: string[];
+  breaking: string[];
+  rescue: string[];
+  conclusion: string;
+  evidence: string[];
+};
+
+export type WuXingPower = {
+  key: WuXing;
+  name: string;
+  surfaceCount: number;
+  power: number;
+  state: string;
+  constrained: boolean;
+  flowing: boolean;
+  missingSurface: boolean;
+  note: string;
+};
+
+export type KeyRelation = GanzhiRelation & {
+  grade: "core" | "high" | "medium" | "low";
+  reason: string;
+};
+
+export type XiYongMethod = {
+  id: "fuyi" | "tiaohou" | "tongguan" | "bingyao";
+  title: string;
+  direction: WuXing[];
+  avoid: WuXing[];
+  conclusion: string;
+  evidence: string[];
+};
+
+export type XiYongAnalysis = {
+  yong: string;
+  xi: string;
+  ji: string;
+  tiaohou: string;
+  tongguan: string;
+  uncertain: boolean;
+  conflictNote: string;
+  methods: XiYongMethod[];
+  conclusion: string;
+  evidence: string[];
+};
+
+export type StructureAnalysis = {
+  summary: string;
+  combinations: string[];
+  flow: string;
+  contradiction: string;
+  keyRelations: KeyRelation[];
+  evidence: string[];
+};
+
+export type BaziAnalysis = {
+  strength: StrengthAnalysis;
+  structure: StructureAnalysis;
+  pattern: PatternAnalysis;
+  wuxingPower: WuXingPower[];
+  xiyong: XiYongAnalysis;
+  climate: string;
+};
+
+export type RenderedRule = {
+  ruleId: string;
+  domain: RuleDomain;
+  priority: RulePriority;
+  themeKey: string;
+  title: string;
+  conclusion: string;
+  evidence: string[];
+  analysis: string[];
+  caution: string[];
+};
+
+export type ReportBlock = {
+  id: string;
+  title: string;
+  items: RenderedRule[];
 };
 
 export type ReportChapter = {
@@ -166,25 +262,83 @@ export type ReportChapter = {
   theory: string[];
   analysis: string[];
   relations: string[];
+  blocks?: ReportBlock[];
+};
+
+export type LiunianReport = {
+  year: number;
+  ganzhi: string;
+  stemTenGod: string;
+  dayunGanzhi: string;
+  relations: string[];
+  career: string;
+  wealth: string;
+  loveFamily: string;
+  caution: string;
+  analysis: string[];
+  ruleIds: string[];
+};
+
+export type DayunReport = {
+  id: string;
+  ganzhi: string;
+  startAgeText: string;
+  startYear: number;
+  endYear: number;
+  stemTenGod: string;
+  weight: "focus" | "normal" | "mild";
+  conclusion: string;
+  evidence: string[];
+  analysis: string[];
+  ruleIds: string[];
 };
 
 export type BaziReport = {
+  algorithmVersion: string;
+  ruleSetVersion: string;
   chapters: ReportChapter[];
+  overview: {
+    solarText: string;
+    lunarText: string;
+    shichenText: string;
+    placeText: string;
+    genderText: string;
+    shengxiao: string;
+    dayMaster: string;
+    dayMasterElement: string;
+    dayMasterYinYang: string;
+    strengthLevel: string;
+    structure: string;
+    xiyong: string;
+    highlight: string;
+  };
+  personality: ReportBlock[];
+  domains: ReportBlock[];
+  dayun: DayunReport[];
+  liunian: LiunianReport[];
+  summary: string[];
   disclaimer: string;
   limitations: string[];
 };
 
 export type BaziChartResult = {
-  isDemo: true;
-  engineReady: false;
+  isDemo: false;
+  engineReady: true;
   algorithmVersion: string;
   ruleVersion: string;
-  config: BaziEngineConfig;
-  pendingRules: BaziRuleRecord[];
+  ruleSetVersion: string;
   note: string;
   dayMaster: string;
   dayMasterElement: WuXing;
+  dayMasterYinYang: YinYang;
   hourUnknown: boolean;
+  hourEstimated: boolean;
+  shengxiao: string;
+  solar: { year: number; month: number; day: number };
+  lunar: { year: number; month: number; day: number; leapMonth: boolean };
+  solarText: string;
+  lunarText: string;
+  birthDateTime: { year: number; month: number; day: number; hour: number; minute: number };
   pillars: {
     year: BaziPillar;
     month: BaziPillar;
@@ -197,6 +351,13 @@ export type BaziChartResult = {
   relations: GanzhiRelation[];
   dayun: DayunStage[];
   dayunNote: string;
+  dayunForward: boolean;
+  startAgeYears: number;
+  startAgeMonths: number;
+  startAgeDays: number;
+  startSolar: { year: number; month: number; day: number };
+  lichunNote: string;
+  analysis: BaziAnalysis;
   report: BaziReport;
 };
 
@@ -211,5 +372,5 @@ export type SavedBaziRecord = {
   algorithmVersion: string;
   ruleVersion: string;
   profile: BaziProfile;
-  result: BaziChartResult;
+  result: BaziChartResult | Record<string, unknown>;
 };

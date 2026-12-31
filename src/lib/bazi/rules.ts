@@ -1,168 +1,70 @@
-import type { BaziEngineConfig, BaziRuleRecord, RuleId } from "./types";
+/**
+ * 子平标准体系 ziping-standard-v1。
+ * 本文件只声明本系统实际采用的排盘与判断口径，不混用其他流派。
+ */
 
-export const BAZI_ALGORITHM_VERSION = "bazi-core-1.0.0";
-export const BAZI_RULE_VERSION = "bazi-rules-pending-1.0.0";
+export const BAZI_ALGORITHM_VERSION = "bazi-engine-3.0.0";
+export const BAZI_RULE_VERSION = "ziping-standard-v1";
+export const BAZI_RULE_SET_VERSION = "ziping-standard-v1";
 
-export const PENDING_RULES: BaziRuleRecord[] = [
-  {
-    id: "yearPillarBoundary",
-    name: "年柱换年规则",
-    status: "pending",
-    question: "年柱以立春交接换年，还是以农历正月初一换年？",
-    options: [
-      { id: "lichun", label: "立春换年", summary: "多数子平法以立春时刻作为年柱交接。" },
-      { id: "lunar-new-year", label: "正月初一换年", summary: "部分民俗与择日传统以农历新年换年柱。" }
-    ],
-    note: "本模块尚未选定换年边界，因此不会根据出生年份推算真实年柱。"
-  },
-  {
-    id: "monthPillarJieqi",
-    name: "月柱节气边界",
-    status: "pending",
-    question: "月柱是否一律以十二节交接为界，交节时刻如何取用？",
-    options: [
-      { id: "twelve-jie", label: "十二节交接", summary: "寅月起立春，卯月起惊蛰，依此类推。" },
-      { id: "clock-vs-true", label: "交节时刻基准", summary: "交节时刻可用钟表时、地方平时或真太阳时，流派尚未统一。" }
-    ],
-    note: "月柱边界未确认前，演示月柱不代表求测人真实月令。"
-  },
-  {
-    id: "dayPillarEpoch",
-    name: "日柱计算基准",
-    status: "pending",
-    question: "日柱六十甲子以哪一日为基准，跨日时刻如何切分？",
-    options: [
-      { id: "jiazi-epoch", label: "公认甲子日基准", summary: "以连续六十甲子推日柱，但具体公元对照表需与换日规则一并确认。" },
-      { id: "civil-midnight", label: "民用午夜换日", summary: "以 0 时作为日柱切换点。" },
-      { id: "zi-start", label: "子初换日", summary: "以 23 时作为日柱切换点。" }
-    ],
-    note: "日柱基准与换日规则绑定，确认前不输出真实日柱。"
-  },
-  {
-    id: "earlyLateZi",
-    name: "早晚子时",
-    status: "pending",
-    question: "23:00–23:59 与 00:00–00:59 是否分属晚子、早子，日柱与时柱如何配合？",
-    options: [
-      { id: "split-zi", label: "区分早晚子", summary: "晚子属当日夜半前，早子属次日夜半后，日柱处理不同。" },
-      { id: "unified-zi", label: "子时统属", summary: "子时整体按同一套换日规则处理，不再细分早晚。" }
-    ],
-    note: "早晚子时未确认。用户只选时辰，不选分钟；具体切分由后续统一算法处理。"
-  },
-  {
-    id: "ziHourDayChange",
-    name: "子时换日",
-    status: "pending",
-    question: "夜半子时是否提前更换日柱？",
-    options: [
-      { id: "change-at-23", label: "23 时换日", summary: "进入子时即改用次日日柱。" },
-      { id: "change-at-0", label: "0 时换日", summary: "民用日期过 0 时才更换日柱。" }
-    ],
-    note: "子时换日规则待确认，结果页会明确标注该限制。"
-  },
-  {
-    id: "hourBoundary",
-    name: "时辰边界",
-    status: "pending",
-    question: "十二时辰按整点两小时划分，还是按真太阳时或地方平时校正后再入时辰？",
-    options: [
-      { id: "clock-shichen", label: "钟表时辰", summary: "子时 23:00–00:59，丑时 01:00–02:59，依此类推。" },
-      { id: "true-solar-shichen", label: "真太阳时时辰", summary: "先校正真太阳时，再落入十二时辰。" }
-    ],
-    note: "本页只收录十二时辰，不收录分钟。时辰边界算法仍待确认。"
-  },
-  {
-    id: "trueSolarTime",
-    name: "真太阳时",
-    status: "pending",
-    question: "是否启用真太阳时，以及均时差、经度差如何取值？",
-    options: [
-      { id: "disabled", label: "暂不启用", summary: "仅按所选时辰记录，不做经度校正。" },
-      { id: "longitude-only", label: "仅经度差", summary: "按当地经度相对东经 120 度校正。" },
-      { id: "longitude-equation", label: "经度差加均时差", summary: "同时计入地球公转引起的均时差。" }
-    ],
-    note: "页面可记录出生地名称；若数据源提供真实经纬度也会一并保存。真太阳时换算待规则确认前不会启用。"
-  },
-  {
-    id: "birthTimezone",
-    name: "出生时区",
-    status: "pending",
-    question: "历史时区、夏令时与港澳台地区时间如何统一？",
-    options: [
-      { id: "beijing-civil", label: "统一北京时间", summary: "中国大陆常用做法，以东八区民用时记录。" },
-      { id: "local-civil", label: "当地民用时", summary: "按当地当时法定时区记录，再决定是否换算。" }
-    ],
-    note: "时区规则待确认。当前排盘记录出生地，但不按当地时区改写时辰。"
-  },
-  {
-    id: "dayunDirection",
-    name: "大运顺逆",
-    status: "pending",
-    question: "大运顺逆如何由性别与年干阴阳共同决定？",
-    options: [
-      { id: "yang-male-yin-female", label: "阳男阴女顺行", summary: "通行子平：阳年男、阴年女顺排，阴年男、阳年女逆排。" },
-      { id: "other-schools", label: "其他流派口径", summary: "个别师承对阴阳年划分或性别取用另有说明，需另行确认。" }
-    ],
-    note: "顺逆未确认前，大运轴上的干支只作界面演示，不作为真实排运。"
-  },
-  {
-    id: "dayunStartAge",
-    name: "起运计算方式",
-    status: "pending",
-    question: "起运岁数按三天折一年，还是另有时辰折算细则？",
-    options: [
-      { id: "three-days-year", label: "三天折一年", summary: "顺行数至下一节，逆行数至上一节，三日折一岁。" },
-      { id: "hour-detail", label: "细推时辰", summary: "部分师承把余数继续折成月、日、时。" }
-    ],
-    note: "起运规则待确认，演示起运年龄不得当作真实岁数。"
-  },
-  {
-    id: "dayMasterStrength",
-    name: "日主强弱判断体系",
-    status: "pending",
-    question: "日主强弱以月令、通根、透干、生扶克泄中的哪一套权重为准？",
-    options: [
-      { id: "yueling-first", label: "月令为纲", summary: "先看日主是否得令，再参通根与透干。" },
-      { id: "score-system", label: "量化计分", summary: "部分今法对干支藏干赋分后比较强弱。" }
-    ],
-    note: "强弱体系未确认。五行数量只作出现次数统计，绝不把数量最多直接写成最旺。"
-  },
-  {
-    id: "patternJudgement",
-    name: "格局判断规则",
-    status: "pending",
-    question: "格局以月令透干取格，还是兼取专旺、从格等变格条件？",
-    options: [
-      { id: "month-pattern", label: "月令取格", summary: "以月令所藏透出天干确定正格。" },
-      { id: "special-pattern", label: "兼论变格", summary: "在正格之外讨论从格、化气、专旺等条件。" }
-    ],
-    note: "格局规则待确认，报告不会给出格局名称或成破结论。"
-  },
-  {
-    id: "wuxingStrength",
-    name: "五行旺衰判断规则",
-    status: "pending",
-    question: "五行旺衰按四季旺相休囚死，还是另加月令司令与藏干权重？",
-    options: [
-      { id: "seasonal-wangxiang", label: "四季旺相休囚死", summary: "以月令所属季节判断五行当令与否。" },
-      { id: "hidden-weight", label: "藏干加权", summary: "对本气、中气、余气赋予不同权重后再比较。" }
-    ],
-    note: "旺衰规则待确认。页面严格区分五行数量与五行旺衰。"
-  }
-];
+export const ZIPING_STANDARD_V1 = {
+  id: "ziping-standard-v1",
+  name: "子平标准体系",
+  calendar: "公历与农历双向换算，农历闰月按 lunar-typescript 历表处理。",
+  yearPillar: "年柱以立春精确交节时刻换年，不以农历正月初一换年。",
+  monthPillar: "月柱以十二节精确交节时刻为界：立春寅月、惊蛰卯月、清明辰月、立夏巳月、芒种午月、小暑未月、立秋申月、白露酉月、寒露戌月、立冬亥月、大雪子月、小寒丑月。",
+  dayPillar: "日柱按标准干支纪日连续推演。",
+  ziHour: "用户只选十二时辰。子时取所选公历日的 00:30，丑时 02:00，寅时 04:00，卯时 06:00，辰时 08:00，巳时 10:00，午时 12:00，未时 14:00，申时 16:00，酉时 18:00，戌时 20:00，亥时 22:00。日柱以该民用日为准，不以 23:00 提前换日。",
+  trueSolarTime: "本系统以十二时辰标准钟表时间排盘，不做分钟级真太阳时偏移，也不按出生地经度改写时辰。",
+  timezone: "出生时刻按东八区民用钟表时理解。页面记录出生地市名，但不改写时辰。",
+  hourUnknown: "出生时辰不详时只排年、月、日三柱，时柱为 null，展示为未提供。凡依赖时柱的统计与断语一律排除时柱。起运按当日 12:00 估算，并在结果中标明。",
+  shengxiao: "生肖以立春后的年柱地支为准。",
+  dayunDirection: "阳年男命、阴年女命顺排；阴年男命、阳年女命逆排。年干阴阳以立春后的年柱天干为准。",
+  dayunStart: "顺排从出生时刻数到下一个节，逆排数到上一个节。三天折合一岁，一天折合四个月，一时辰折合十天。排出十步大运。",
+  liunian: "流年干支按立春年柱推算。默认展示当前公历年对应的立春年，并可切换查看未来十年。每年独立结合原局与该年所属大运分析。",
+  strength: "日主旺衰以月令为纲，再参通根、透干、印比生扶与财官食伤克泄耗。五行个数不等于实际力量。",
+  pattern: "正格按月令藏干透出取用。藏干不透、多透混杂或成格条件不足时，不强行定格。",
+  xiyong: "喜用神分别从扶抑、调候、通关、病药推演。方法分歧时保留不确定性，不强行给出唯一答案。",
+  wuxingMissing: "某五行表层个数为零，不等于必须补充该五行。是否取用仍看喜忌。"
+} as const;
 
-export const DEFAULT_BAZI_ENGINE_CONFIG: BaziEngineConfig = PENDING_RULES.reduce(
-  (config, rule) => {
-    config[rule.id] = "pending";
-    return config;
-  },
-  {} as BaziEngineConfig
-);
+export const SHICHEN_CLOCK: Record<string, { hour: number; minute: number; branch: string; label: string }> = {
+  zi: { hour: 0, minute: 30, branch: "子", label: "子时" },
+  chou: { hour: 2, minute: 0, branch: "丑", label: "丑时" },
+  yin: { hour: 4, minute: 0, branch: "寅", label: "寅时" },
+  mao: { hour: 6, minute: 0, branch: "卯", label: "卯时" },
+  chen: { hour: 8, minute: 0, branch: "辰", label: "辰时" },
+  si: { hour: 10, minute: 0, branch: "巳", label: "巳时" },
+  wu: { hour: 12, minute: 0, branch: "午", label: "午时" },
+  wei: { hour: 14, minute: 0, branch: "未", label: "未时" },
+  shen: { hour: 16, minute: 0, branch: "申", label: "申时" },
+  you: { hour: 18, minute: 0, branch: "酉", label: "酉时" },
+  xu: { hour: 20, minute: 0, branch: "戌", label: "戌时" },
+  hai: { hour: 22, minute: 0, branch: "亥", label: "亥时" }
+};
 
-export function getPendingRule(id: RuleId) {
-  return PENDING_RULES.find((rule) => rule.id === id) || null;
+export const TWELVE_JIE = [
+  { name: "立春", monthBranch: "寅" },
+  { name: "惊蛰", monthBranch: "卯" },
+  { name: "清明", monthBranch: "辰" },
+  { name: "立夏", monthBranch: "巳" },
+  { name: "芒种", monthBranch: "午" },
+  { name: "小暑", monthBranch: "未" },
+  { name: "立秋", monthBranch: "申" },
+  { name: "白露", monthBranch: "酉" },
+  { name: "寒露", monthBranch: "戌" },
+  { name: "立冬", monthBranch: "亥" },
+  { name: "大雪", monthBranch: "子" },
+  { name: "小寒", monthBranch: "丑" }
+] as const;
+
+export const JIE_NAMES = TWELVE_JIE.map((item) => item.name);
+
+export function isYangStem(stem: string) {
+  return ["甲", "丙", "戊", "庚", "壬"].includes(stem);
 }
 
-export function allRulesPending(config: BaziEngineConfig = DEFAULT_BAZI_ENGINE_CONFIG) {
-  return PENDING_RULES.every((rule) => config[rule.id] === "pending");
+export function dayunForward(yearStem: string, gender: "male" | "female") {
+  const yang = isYangStem(yearStem);
+  return (yang && gender === "male") || (!yang && gender === "female");
 }
