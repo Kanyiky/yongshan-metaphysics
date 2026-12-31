@@ -4,7 +4,7 @@ import BaziHeroVisual from "../../../components/bazi/BaziHeroVisual.astro";
 import BaziChartPreview from "../../../components/bazi/BaziChartPreview.astro";
 import "../../../styles/bazi.css";
 ---
-<GuanxingLayout title="八字命理 · 观星演命 · 庸善文化" description="四柱排盘、五行解析与命局解读。当前为演示数据，13 项核心排盘规则待确认。">
+<GuanxingLayout title="八字命理 · 观星演命 · 庸善文化" description="以出生时间为基础，推演四柱命局。当前为演示数据，13 项核心排盘规则待确认。">
   <main class="bz-page" id="bz-page" data-view="home">
     <div class="bz-scene" aria-hidden="true">
       <picture>
@@ -15,141 +15,103 @@ import "../../../styles/bazi.css";
 
     <div class="bz-shell">
       <section class="bz-view" id="bz-view-home">
-        <div class="bz-home-stage">
-          <div class="bz-home-copy">
-            <a class="bz-back" href="/divination/">返回观星演命</a>
-            <p class="bz-kicker">观星演命 · 四柱</p>
-            <h1>八字命理</h1>
-            <p class="bz-subtitle">四柱排盘 · 五行解析 · 命局解读</p>
-            <p class="bz-lead">以出生年月日时为基础，推演四柱干支、五行关系与大运流年，呈现传统八字命理体系中的命局结构。</p>
-            <ul class="bz-feature-list">
-              <li>按公历或农历收录出生日期，切换历法时先展示转换结果并请你确认。</li>
-              <li>出生时间只选十二时辰，可单独标记时辰不详。</li>
-              <li>命盘、五行、十神、大运与报告分区阅读，保存后可重新打开。</li>
-            </ul>
-            <div class="bz-home-actions">
-              <button class="bz-primary" type="button" id="bz-start">开始排盘</button>
-              <a class="bz-text-link" href="#records" id="bz-goto-records">我的排盘记录</a>
+        <header class="bz-entry">
+          <a class="bz-back" href="/divination/">返回观星演命</a>
+          <div class="bz-entry-stage">
+            <div class="bz-entry-copy">
+              <p class="bz-kicker">观星演命 · 四柱</p>
+              <h1>八字命理</h1>
+              <p class="bz-en-kicker en-section">BAZI · FOUR PILLARS OF DESTINY</p>
+              <p class="bz-lead">以出生时间为基础，推演四柱命局，解析五行生克与岁运变化。</p>
             </div>
+            <BaziHeroVisual />
           </div>
-          <div class="bz-home-axis" aria-hidden="true"></div>
-          <BaziHeroVisual />
-        </div>
+        </header>
 
         <section class="bz-form-section" id="form" aria-labelledby="bz-form-title">
-          <div class="bz-form-head">
-            <div class="bz-page-title">
-              <h2 id="bz-form-title">填写出生资料</h2>
-              <p class="bz-help">请根据实际出生信息填写，资料确认后将生成对应四柱命盘。</p>
-            </div>
-            <span class="bz-head-orbit" aria-hidden="true"></span>
-          </div>
-
           <div class="bz-form-stage">
-          <form class="bz-form" id="bz-form" novalidate>
-            <section class="bz-folio">
-              <header class="bz-folio-head">
-                <span class="bz-folio-index">壹</span>
-                <h2>基本资料</h2>
-              </header>
-              <div class="bz-basic-row">
-                <div class="bz-field">
-                  <label for="bz-name">姓名或称呼</label>
-                  <input id="bz-name" type="text" maxlength="20" placeholder="请输入姓名或称呼" />
-                </div>
-                <div class="bz-field">
-                  <span class="bz-legend" id="bz-gender-legend">性别</span>
-                  <div class="bz-choice-row" role="radiogroup" aria-labelledby="bz-gender-legend">
-                    <button class="bz-choice" type="button" data-gender="male">男</button>
-                    <button class="bz-choice" type="button" data-gender="female">女</button>
+            <form class="bz-form" id="bz-form" novalidate>
+              <h2 id="bz-form-title" class="bz-sr">出生资料</h2>
+
+              <section class="bz-section">
+                <header class="bz-section-head">
+                  <span>01</span>
+                  <h3>基本资料</h3>
+                </header>
+                <div class="bz-basic-row">
+                  <div class="bz-field">
+                    <label for="bz-name">姓名或称呼</label>
+                    <input id="bz-name" type="text" maxlength="20" placeholder="可选，便于保存记录" />
                   </div>
-                  <p class="bz-error" id="bz-error-gender"></p>
-                </div>
-              </div>
-            </section>
-
-            <section class="bz-folio">
-              <header class="bz-folio-head">
-                <span class="bz-folio-index">贰</span>
-                <h2>出生日期</h2>
-              </header>
-              <div class="bz-calendar-bar" role="tablist" aria-label="历法选择">
-                <button class="bz-cal is-on" type="button" data-calendar="solar">公历</button>
-                <button class="bz-cal" type="button" data-calendar="lunar">农历</button>
-              </div>
-              <p class="bz-help" id="bz-calendar-note">当前为公历。切换历法时，如已填写日期，将先展示转换结果并请你确认。</p>
-              <div class="bz-date-row">
-                <label>
-                  <span id="bz-year-label">年</span>
-                  <select id="bz-year"><option value="">请选择</option></select>
-                </label>
-                <label>
-                  <span id="bz-month-label">月</span>
-                  <select id="bz-month"><option value="">请选择</option></select>
-                </label>
-                <label>
-                  <span id="bz-day-label">日</span>
-                  <select id="bz-day"><option value="">请选择</option></select>
-                </label>
-              </div>
-              <label class="bz-check" id="bz-leap-wrap" hidden>
-                <input id="bz-leap" type="checkbox" />
-                闰月
-              </label>
-              <p class="bz-error" id="bz-error-date"></p>
-            </section>
-
-            <section class="bz-folio">
-              <header class="bz-folio-head">
-                <span class="bz-folio-index">叁</span>
-                <h2>出生时间</h2>
-              </header>
-              <p class="bz-help">本模块不采集分钟，只选择十二时辰。子时换日、时区与真太阳时由后续统一算法规则处理。</p>
-
-              <div class="bz-shichen-board" id="bz-shichen-board">
-                <div class="bz-shichen-dial" id="bz-shichen-dial">
-                  <svg class="bz-dial-rings" viewBox="0 0 420 420" aria-hidden="true">
-                    <circle cx="210" cy="210" r="198" fill="none" stroke="#c4b08a" stroke-opacity="0.18" />
-                    <circle cx="210" cy="210" r="168" fill="none" stroke="#8ea0b8" stroke-opacity="0.16" />
-                    <circle cx="210" cy="210" r="92" fill="none" stroke="#c4b08a" stroke-opacity="0.22" />
-                    <g stroke="#c4b08a" stroke-opacity="0.28" stroke-width="0.8">
-                      <line x1="210" y1="12" x2="210" y2="24" />
-                      <line x1="309" y1="38" x2="303" y2="49" />
-                      <line x1="382" y1="111" x2="371" y2="117" />
-                      <line x1="408" y1="210" x2="396" y2="210" />
-                      <line x1="382" y1="309" x2="371" y2="303" />
-                      <line x1="309" y1="382" x2="303" y2="371" />
-                      <line x1="210" y1="408" x2="210" y2="396" />
-                      <line x1="111" y1="382" x2="117" y2="371" />
-                      <line x1="38" y1="309" x2="49" y2="303" />
-                      <line x1="12" y1="210" x2="24" y2="210" />
-                      <line x1="38" y1="111" x2="49" y2="117" />
-                      <line x1="111" y1="38" x2="117" y2="49" />
-                    </g>
-                  </svg>
-                  <div class="bz-dial-nodes" id="bz-shichen-ring"></div>
-                  <div class="bz-dial-core">
-                    <span id="bz-dial-name">未选</span>
-                    <em id="bz-dial-range">请选择时辰</em>
+                  <div class="bz-field">
+                    <span class="bz-legend" id="bz-gender-legend">性别</span>
+                    <div class="bz-choice-row" role="radiogroup" aria-labelledby="bz-gender-legend">
+                      <button class="bz-choice" type="button" data-gender="male">男</button>
+                      <button class="bz-choice" type="button" data-gender="female">女</button>
+                    </div>
+                    <p class="bz-error" id="bz-error-gender"></p>
                   </div>
                 </div>
+              </section>
 
-                <div class="bz-shichen-mobile" id="bz-shichen-grid"></div>
+              <section class="bz-section">
+                <header class="bz-section-head">
+                  <span>02</span>
+                  <h3>出生日期</h3>
+                </header>
+                <div class="bz-calendar-bar" role="tablist" aria-label="历法选择">
+                  <button class="bz-cal is-on" type="button" data-calendar="solar">公历</button>
+                  <button class="bz-cal" type="button" data-calendar="lunar">农历</button>
+                </div>
+                <p class="bz-help" id="bz-calendar-note">当前为公历。切换历法时，如已填写日期，将先展示转换结果并请你确认。</p>
+                <div class="bz-date-board" id="bz-date-board">
+                  <button class="bz-date-cell" type="button" data-picker="year">
+                    <span id="bz-year-label">年</span>
+                    <strong id="bz-year-value">请选择</strong>
+                  </button>
+                  <button class="bz-date-cell" type="button" data-picker="month">
+                    <span id="bz-month-label">月</span>
+                    <strong id="bz-month-value">请选择</strong>
+                  </button>
+                  <button class="bz-date-cell" type="button" data-picker="day">
+                    <span id="bz-day-label">日</span>
+                    <strong id="bz-day-value">请选择</strong>
+                  </button>
+                </div>
+                <p class="bz-help" id="bz-date-status" hidden></p>
+                <p class="bz-error" id="bz-error-date"></p>
+              </section>
+
+              <section class="bz-section">
+                <header class="bz-section-head">
+                  <span>03</span>
+                  <h3>出生时辰</h3>
+                </header>
+                <p class="bz-help">只选择十二时辰，不采集分钟。选中后立即显示当前时辰。</p>
+                <div class="bz-shichen-grid" id="bz-shichen-grid"></div>
+                <button class="bz-unknown" type="button" id="bz-hour-unknown" aria-pressed="false">出生时辰不详</button>
+                <p class="bz-help" id="bz-hour-status" hidden>已选择时辰不详。十二时辰选择已停用，结果页时柱将标明未提供。</p>
+                <p class="bz-error" id="bz-error-time"></p>
+              </section>
+
+              <section class="bz-section">
+                <button class="bz-fold" type="button" id="bz-rules-toggle" aria-expanded="false" aria-controls="bz-rules-panel">
+                  <span>排盘规则</span>
+                  <em>默认收起 · 查看当前实际采用的时间处理与规则状态</em>
+                </button>
+                <div class="bz-rules-panel" id="bz-rules-panel" hidden>
+                  <p class="bz-help" id="bz-time-method">当前时间处理：按所选十二时辰记录，不采集分钟；未接入出生地经纬度与时区库；真太阳时尚未启用。页面不提供出生地点输入。</p>
+                  <dl class="bz-rule-board" id="bz-rule-board"></dl>
+                </div>
+              </section>
+
+              <div class="bz-form-actions">
+                <button class="bz-primary" type="button" id="bz-submit">开始排盘</button>
+                <button class="bz-text-link" type="button" id="bz-reset">重置资料</button>
               </div>
-
-              <label class="bz-check">
-                <input id="bz-hour-unknown" type="checkbox" />
-                出生时辰不详
-              </label>
-              <p class="bz-help" id="bz-hour-status" hidden>已选择时辰不详。十二时辰选择已停用，结果页时柱将显示为未知。</p>
-              <p class="bz-error" id="bz-error-time"></p>
-            </section>
-
-            <div class="bz-form-actions">
-              <button class="bz-primary" type="button" id="bz-submit">确认资料并排盘</button>
-              <button class="bz-text-link" type="button" id="bz-reset">重置资料</button>
-            </div>
-          </form>
+              <p class="bz-help bz-submit-note">测算结果基于传统子平命理规则生成，仅供传统文化研究参考。</p>
+              <p class="bz-error" id="bz-error-submit"></p>
+            </form>
 
             <div class="bz-form-axis" aria-hidden="true"></div>
             <BaziChartPreview />
@@ -172,107 +134,42 @@ import "../../../styles/bazi.css";
       <section class="bz-view" id="bz-view-result" hidden>
         <div class="bz-page-head">
           <button class="bz-back" type="button" id="bz-result-home">返回八字命理</button>
-          <h1>四柱命盘</h1>
+          <div>
+            <h1>四柱命盘</h1>
+            <p class="bz-en-kicker en-section">BAZI CHART</p>
+          </div>
         </div>
 
         <div class="bz-status" id="bz-status">
-          <div class="bz-status-row">
-            <strong>演示数据，非真实排盘（13 项核心排盘规则待确认）</strong>
-            <button class="bz-text-btn" type="button" id="bz-toggle-rules">查看待确认规则</button>
-          </div>
-          <ol class="bz-rule-list" id="bz-rule-list" hidden></ol>
+          <strong id="bz-status-note">演示数据，非真实排盘（13 项核心排盘规则待确认）</strong>
         </div>
 
-        <nav class="bz-section-nav" aria-label="命盘章节">
-          <button type="button" data-scroll="#overview">命盘总览</button>
-          <button type="button" data-scroll="#wuxing-gods">五行十神</button>
-          <button type="button" data-scroll="#luck">大运流年</button>
-          <button type="button" data-scroll="#report">命局解读</button>
+        <nav class="bz-section-nav" id="bz-section-nav" aria-label="命盘章节">
+          <button type="button" data-nav="overview" class="is-on">命盘总览</button>
+          <button type="button" data-nav="analysis">命局分析</button>
+          <button type="button" data-nav="xiyong">喜用神</button>
+          <button type="button" data-nav="domains">人生领域</button>
+          <button type="button" data-nav="luck">大运流年</button>
+          <button type="button" data-nav="summary">综合总结</button>
         </nav>
 
-        <section class="bz-block" id="overview">
-          <div class="bz-block-head">
-            <h2>资料摘要</h2>
-            <button class="bz-ghost bz-small" type="button" id="bz-edit">修改资料</button>
-          </div>
-          <dl class="bz-summary" id="bz-summary"></dl>
-        </section>
-
-        <section class="bz-block">
-          <div class="bz-block-head">
-            <h2>四柱命盘</h2>
-            <button class="bz-text-btn" type="button" id="bz-hidden-toggle">展开藏干</button>
-          </div>
-          <div class="bz-table-scroll">
-            <table class="bz-chart">
-              <thead>
-                <tr>
-                  <th>项目</th>
-                  <th>年柱</th>
-                  <th>月柱</th>
-                  <th class="is-day">日柱</th>
-                  <th>时柱</th>
-                </tr>
-              </thead>
-              <tbody id="bz-chart-body"></tbody>
-            </table>
-          </div>
-          <p class="bz-help" id="bz-hour-limit" hidden>因出生时辰不详，暂无法判断时柱及相关分析。</p>
-        </section>
-
-        <section class="bz-split" id="wuxing-gods">
-          <div class="bz-block">
-            <h2>五行分析</h2>
-            <p class="bz-help">下列为五行数量，不是五行旺衰。数量最多不等于最旺。</p>
-            <div id="bz-wuxing"></div>
-            <div class="bz-inline-detail" id="bz-wx-detail" hidden></div>
-          </div>
-          <div class="bz-block">
-            <h2>十神分析</h2>
-            <div class="bz-table-scroll">
-              <table class="bz-data-table" id="bz-tengod-table"></table>
-            </div>
-            <div class="bz-inline-detail" id="bz-god-detail" hidden></div>
-          </div>
-        </section>
-
-        <section class="bz-block" id="luck">
-          <h2>大运与流年</h2>
-          <p class="bz-help" id="bz-dayun-note"></p>
-          <div class="bz-dayun-scroll">
-            <div class="bz-dayun-track" id="bz-dayun-track"></div>
-          </div>
-          <div id="bz-dayun-detail"></div>
-          <div class="bz-table-scroll">
-            <table class="bz-data-table" id="bz-liunian-table"></table>
-          </div>
-          <div class="bz-inline-detail" id="bz-liunian-detail" hidden></div>
-        </section>
-
-        <section class="bz-report" id="report">
-          <h2>命局分析报告</h2>
-          <nav class="bz-report-nav" id="bz-report-nav" aria-label="报告章节"></nav>
-          <article class="bz-report-body" id="bz-report"></article>
-        </section>
-
-        <div class="bz-result-actions">
-          <button class="bz-primary" type="button" id="bz-save">保存命盘</button>
-          <button class="bz-ghost" type="button" id="bz-export">导出报告 (PDF)</button>
-          <button class="bz-ghost" type="button" id="bz-again">重新排盘</button>
-          <a class="bz-ghost" href="/divination/">返回观星演命</a>
-        </div>
+        <div id="bz-result-root"></div>
       </section>
     </div>
 
-    <aside class="bz-drawer" id="bz-drawer" hidden>
-      <div class="bz-drawer-panel">
+    <div class="bz-picker" id="bz-picker" hidden>
+      <div class="bz-picker-panel" role="dialog" aria-modal="true" aria-labelledby="bz-picker-title">
         <div class="bz-block-head">
-          <h2 id="bz-drawer-title">干支详情</h2>
-          <button class="bz-text-btn" type="button" id="bz-drawer-close">关闭</button>
+          <h2 id="bz-picker-title">选择</h2>
+          <button class="bz-text-btn" type="button" id="bz-picker-close">关闭</button>
         </div>
-        <div id="bz-drawer-body"></div>
+        <div class="bz-picker-list" id="bz-picker-list"></div>
       </div>
-    </aside>
+    </div>
+
+    <div class="bz-calc" id="bz-calc" hidden>
+      <p>正在按当前规则整理命盘…</p>
+    </div>
 
     <div class="bz-toast" id="bz-toast" hidden></div>
     <div class="bz-modal" id="bz-modal" hidden>

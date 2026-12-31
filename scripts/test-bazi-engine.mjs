@@ -31,6 +31,8 @@ const { BaziEngine, createEmptyProfile } = await import("../src/lib/bazi/engine.
 const { generateBaziReport } = await import("../src/lib/bazi/report-engine.ts");
 const { PENDING_RULES, allRulesPending } = await import("../src/lib/bazi/rules.ts");
 const { lunarToSolar, solarToLunar, validateLunarDate } = await import("../src/lib/bazi/lunar.ts");
+const { detectSanheAndBanhe, detectSanhui, hiddenStemTenGods, twelveStage } = await import("../src/lib/bazi/lookups.ts");
+const { buildDisplayModel } = await import("../src/lib/bazi/analysis.ts");
 
 const failures = [];
 
@@ -138,7 +140,7 @@ check("公历与农历日期校验", () => {
   assert.deepEqual(solar, { year: 2024, month: 2, day: 10 });
 });
 
-check("报告引擎生成六章且声明待确认规则", () => {
+check("报告引擎生成十三章且声明待确认规则", () => {
   const engine = new BaziEngine();
   const profile = {
     ...createEmptyProfile(),
@@ -151,8 +153,8 @@ check("报告引擎生成六章且声明待确认规则", () => {
   };
   const chart = engine.assembleDemoChart(profile);
   const report = generateBaziReport(profile, chart);
-  assert.equal(report.chapters.length, 6);
-  assert.deepEqual(report.chapters.map((item) => item.id), ["01", "02", "03", "04", "05", "06"]);
+  assert.equal(report.chapters.length, 13);
+  assert.deepEqual(report.chapters.map((item) => item.id), ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]);
   report.chapters.forEach((chapter) => {
     assert.ok(chapter.conclusion);
     assert.ok(chapter.evidence.length);
@@ -199,6 +201,69 @@ check("藏干表与十神统计可复核", () => {
   ]);
   assert.equal(stats.length, 10);
   assert.ok(stats.find((item) => item.name === "七杀")?.count);
+});
+
+check("十二长生按阴阳顺逆查表", () => {
+  assert.equal(twelveStage("甲", "亥"), "长生");
+  assert.equal(twelveStage("甲", "卯"), "帝旺");
+  assert.equal(twelveStage("乙", "午"), "长生");
+  assert.equal(twelveStage("乙", "寅"), "帝旺");
+  assert.equal(twelveStage("丙", "寅"), "长生");
+  assert.equal(twelveStage("戊", "寅"), "长生");
+  assert.equal(twelveStage("庚", "巳"), "长生");
+  assert.equal(twelveStage("壬", "申"), "长生");
+  assert.equal(twelveStage("癸", "卯"), "长生");
+});
+
+check("藏干十神可按日主推导", () => {
+  const hidden = hiddenStemTenGods("寅", "戊");
+  assert.deepEqual(hidden.map((item) => `${item.stem}${item.tenGod}`), ["甲七杀", "丙偏印", "戊比肩"]);
+});
+
+check("三合半合与三会可被检出", () => {
+  const banhe = detectSanheAndBanhe([
+    { key: "year", label: "年柱", stem: "甲", branch: "申" },
+    { key: "month", label: "月柱", stem: "丙", branch: "子" },
+    { key: "day", label: "日柱", stem: "戊", branch: "辰" },
+    { key: "hour", label: "时柱", stem: "庚", branch: "午" }
+  ]);
+  assert.ok(banhe.some((item) => item.kind === "三合" && item.group === "申子辰"));
+  const half = detectSanheAndBanhe([
+    { key: "year", label: "年柱", stem: "甲", branch: "申" },
+    { key: "month", label: "月柱", stem: "丙", branch: "子" },
+    { key: "day", label: "日柱", stem: "戊", branch: "寅" },
+    null
+  ]);
+  assert.ok(half.some((item) => item.kind === "生地半合" && item.members.includes("申") && item.members.includes("子")));
+  const hui = detectSanhui([
+    { key: "year", label: "年柱", stem: "甲", branch: "寅" },
+    { key: "month", label: "月柱", stem: "丙", branch: "卯" },
+    { key: "day", label: "日柱", stem: "戊", branch: "辰" },
+    null
+  ]);
+  assert.ok(hui.some((item) => item.complete && item.group === "寅卯辰"));
+});
+
+check("展示模型在时辰不详时不补造时柱", () => {
+  const engine = new BaziEngine();
+  const profile = {
+    ...createEmptyProfile(),
+    name: "缺时",
+    gender: "male",
+    year: 1990,
+    month: 5,
+    day: 12,
+    hourUnknown: true
+  };
+  const chart = engine.assembleDemoChart(profile);
+  const model = buildDisplayModel(profile, chart);
+  assert.equal(model.pillars.hour, null);
+  assert.equal(model.hourUnknown, true);
+  assert.match(model.overview.timeText, /时辰不详/);
+  assert.equal(model.domains.length, 8);
+  assert.equal(model.xiyong.layers.length, 5);
+  assert.match(model.pattern.name, /规则待确认/);
+  assert.equal(model.xiyong.conclusion.yong, "待确认");
 });
 
 if (failures.length) {

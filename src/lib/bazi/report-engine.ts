@@ -1,32 +1,8 @@
-import {
-  dayMasterKnowledge,
-  knowledgeById,
-  tenGodKnowledge
-} from "../../data/bazi/knowledge";
-import { STEM_META } from "./core";
+import { buildDisplayModel, BAZI_DISPLAY_DISCLAIMER } from "./analysis";
 import { PENDING_RULES } from "./rules";
 import type { BaziChartResult, BaziProfile, BaziReport, ReportChapter } from "./types";
 
-export const REPORT_DISCLAIMER =
-  "本工具依据选定的传统八字命理规则进行历法转换、命盘计算与传统理论分析。不同命理流派在部分计算及判断规则上可能存在差异。相关内容属于传统文化研究与参考，不构成对现实事件的确定性预测。";
-
-function pillarText(chart: BaziChartResult) {
-  const hour = chart.pillars.hour
-    ? `${chart.pillars.hour.stem}${chart.pillars.hour.branch}`
-    : "未知";
-  return `年柱${chart.pillars.year.stem}${chart.pillars.year.branch}，月柱${chart.pillars.month.stem}${chart.pillars.month.branch}，日柱${chart.pillars.day.stem}${chart.pillars.day.branch}，时柱${hour}`;
-}
-
-function pendingLimitations(chart: BaziChartResult) {
-  const items = [
-    "当前命盘为演示数据，非真实排盘。13 项核心排盘规则仍待确认，报告只解释演示结构与已实现的基础算法。",
-    ...PENDING_RULES.map((rule) => `${rule.name}：${rule.note}`)
-  ];
-  if (chart.hourUnknown) {
-    items.unshift("因出生时辰不详，时柱未知，所有依赖时柱的分析暂无法判断。");
-  }
-  return items;
-}
+export const REPORT_DISCLAIMER = BAZI_DISPLAY_DISCLAIMER;
 
 function chapter(
   id: string,
@@ -41,167 +17,46 @@ function chapter(
 }
 
 export function generateBaziReport(profile: BaziProfile, chart: Omit<BaziChartResult, "report">): BaziReport {
-  const dayMeta = STEM_META[chart.pillars.day.stem];
-  const dayKnow = dayMasterKnowledge(chart.pillars.day.stem);
-  const wuxingLines = chart.wuxing.map((item) => `${item.name}出现 ${item.count} 次，来源：${item.sources.join("、") || "无"}`);
-  const visibleGods = chart.tenGods.filter((item) => item.count > 0);
+  const full = { ...chart, report: { chapters: [], disclaimer: REPORT_DISCLAIMER, limitations: [] } } as BaziChartResult;
+  const model = buildDisplayModel(profile, full);
   const hourLimit = chart.hourUnknown
-    ? "因出生时辰不详，暂无法判断时柱相关内容。"
-    : `时柱演示为${chart.pillars.hour?.stem}${chart.pillars.hour?.branch}，仍属演示数据。`;
-  const limitations = pendingLimitations({ ...chart, report: { chapters: [], disclaimer: REPORT_DISCLAIMER, limitations: [] } });
+    ? "因出生时辰不详，时柱未提供，相关分析标明资料缺失。"
+    : "时柱已列入当前命盘。";
 
   const chapters: ReportChapter[] = [
-    chapter(
-      "01",
-      "命局总览",
-      "本页展示的是演示命盘结构，用于核对四柱表格、十神、藏干与纳音的阅读层次，不能当作求测人的真实命局。",
-      [
-        `称呼：${profile.name || "未填写"}；性别：${profile.gender === "male" ? "男" : profile.gender === "female" ? "女" : "未选择"}。`,
-        pillarText(chart),
-        `日主演示为${chart.dayMaster}。`,
-        hourLimit
-      ],
-      [
-        knowledgeById("chart-month")?.body || "",
-        knowledgeById("nayin")?.body || "",
-        "四柱分年、月、日、时，日柱天干为日主，是传统观察的中心。"
-      ],
-      [
-        "总览只陈述已经列出的干支、十神与纳音，不推断格局名称或吉凶。",
-        chart.relations.length
-          ? `演示命盘中可见的干支关系包括：${chart.relations.map((item) => item.detail).join("")}`
-          : "演示命盘中未检出需要特别列出的合冲刑害破。",
-        "年柱、月柱、日柱的真实推算依赖换年、节气与日柱基准，这些规则仍待确认。"
-      ],
-      [
-        "总览中的四柱将作为后文五行、十神与大运章节的共同依据。",
-        "若时柱未知，后文凡涉及时柱的句子都会重复标注限制，避免把缺失值写成零或补造干支。"
-      ]
-    ),
-    chapter(
-      "02",
-      "日主分析",
-      `演示日主为${chart.dayMaster}。日主强弱判断体系仍待确认，本章不给出强、弱或从格结论。`,
-      [
-        `日柱天干为${chart.pillars.day.stem}，五行属${dayMeta?.elementName || "未知"}，阴阳为${dayMeta?.yinyang === "yang" ? "阳" : "阴"}。`,
-        `日支为${chart.pillars.day.branch}，藏干为${chart.pillars.day.hiddenStems.map((item) => `${item.stem}${item.role}`).join("、")}。`,
-        hourLimit
-      ],
-      [
-        dayKnow?.body || "",
-        knowledgeById("chart-strength")?.body || "",
-        knowledgeById("chart-root")?.body || "",
-        knowledgeById("chart-appear")?.body || ""
-      ],
-      [
-        `以${chart.pillars.day.stem}为日主时，其余可见天干的十神已在命盘表中列出。`,
-        "通根与透干可以在藏干展开后继续观察，但根之深浅与是否得令，须待月令边界和旺衰规则确认。",
-        knowledgeById("chart-support")?.body || "",
-        knowledgeById("chart-drain")?.body || ""
-      ],
-      [
-        "日主是十神命名的参照，五行数量统计并不直接等于日主强弱。",
-        "大运章节若出现生扶或克泄日主的演示干支，也只说明阅读方法，不构成岁运判断。"
-      ]
-    ),
-    chapter(
-      "03",
-      "五行分析",
-      "本章给出演示命盘中天干与地支的五行出现次数，并明确区分数量与旺衰。旺衰规则待确认，不以数量最多视为最旺。",
-      wuxingLines,
-      [
-        knowledgeById("wuxing-generate")?.body || "",
-        knowledgeById("wuxing-restrain")?.body || "",
-        knowledgeById("chart-wuxing-strength")?.body || ""
-      ],
-      [
-        chart.wuxingStrengthNote,
-        `生克流向可按${chart.wuxing.map((item) => item.generate).join("、")}与${chart.wuxing.map((item) => item.restrain).join("、")}对照。`,
-        chart.hourUnknown
-          ? "时柱未知，五行数量已排除时柱天干与地支，不把缺失时柱计为零次以外的任何补值。"
-          : "五行数量统计包含年、月、日、时四柱的天干与地支，藏干另在展开项中列出，不混入本次计数。"
-      ],
-      [
-        "五行来源可以回到四柱表逐字核对。",
-        "十神由日主与五行生克共同推出，因此五行章与十神章应对照阅读。"
-      ]
-    ),
-    chapter(
-      "04",
-      "十神解析",
-      "十神以演示日主为参照推出。本章说明分布与传统含义，不把十神写成性格或际遇的确定结论。",
-      visibleGods.length
-        ? visibleGods.map((item) => `${item.name}共 ${item.count} 处：${item.positions.join("、")}`)
-        : ["当前可见柱中未统计到其他十神。"],
-      [
-        knowledgeById("hidden-stems")?.body || "",
-        knowledgeById("chart-god-combo")?.body || "",
-        ...visibleGods.slice(0, 4).map((item) => tenGodKnowledge(item.name)?.body || "")
-      ],
-      [
-        ...chart.tenGods.map((item) => `${item.name}：${item.relationToDayMaster}${item.combinations.length ? item.combinations.join("") : ""}`),
-        hourLimit
-      ],
-      [
-        "十神位置来自四柱天干与藏干，可在命盘表中复核。",
-        "若后续确认格局规则，十神组合才会进入更具体的结构讨论；当前停留在分布说明。"
-      ]
-    ),
-    chapter(
-      "05",
-      "大运走势",
-      "大运顺逆与起运计算方式仍待确认。时间轴上的阶段、年龄与流年干支均为演示数据，只用于核对交互与表格结构。",
-      [
-        chart.dayunNote,
-        `演示阶段共 ${chart.dayun.length} 步：${chart.dayun.map((item) => `${item.ganzhi}（${item.startYear}–${item.endYear}）`).join("、")}。`,
-        hourLimit
-      ],
-      [
-        knowledgeById("luck-dayun")?.body || "",
-        knowledgeById("luck-liunian")?.body || "",
-        knowledgeById("luck-hour-unknown")?.body || ""
-      ],
-      [
-        "阅读大运时，可先看该步干支，再看天干十神，最后对照地支与原局的合冲刑害。",
-        "流年表列出十年干支及其与原局、大运的关系说明，便于逐行核对，不讨论具体年份得失。",
-        "起运年龄在规则确认前不得当作真实交运岁数。"
-      ],
-      [
-        "大运天干十神仍以演示日主为参照，算法与原局十神相同。",
-        "综合解读会再次提醒：岁运文字属于传统文化阅读框架，不是现实事件预测。"
-      ]
-    ),
-    chapter(
-      "06",
-      "综合解读",
-      "综合来看，当前系统已经能够稳定展示资料摘要、四柱表、五行数量、十神分布与大运流年阅读结构；真实排盘仍待 13 项规则确认。",
-      [
-        pillarText(chart),
-        `五行数量：${chart.wuxing.map((item) => `${item.name}${item.count}`).join("、")}。`,
-        `已记录待确认规则 ${PENDING_RULES.length} 项。`,
-        hourLimit
-      ],
-      [
-        "传统命理阅读通常先定日主，再看月令、五行与十神，最后把大运流年放回原局。",
-        knowledgeById("yinyang-wuxing")?.body || "",
-        "不同流派在换年、早晚子时、真太阳时与格局取用上可能不同，故本报告保留待确认清单。"
-      ],
-      [
-        "可先核对出生资料是否与摘要一致，再按命盘、五行、十神、大运、报告的顺序阅读。",
-        "任何看起来像结论的句子，都只描述演示结构或传统术语，不构成对现实事件的确定性预测。",
-        ...limitations.slice(0, 4)
-      ],
-      [
-        "保存命盘时会一并写入本报告、算法版本与规则版本，再次打开时读取原保存内容，不重新生成。",
-        REPORT_DISCLAIMER
-      ]
-    )
+    chapter("01", "命盘总览", model.overview.coreFeature, [
+      `称呼：${model.overview.name}`,
+      `日期：${model.overview.dateText}`,
+      `时辰：${model.overview.timeText}`,
+      `日主：${model.overview.dayMaster}`
+    ], [model.demoNote], [hourLimit], ["总览与后文章节共用同一份命盘。"]),
+    chapter("02", "四柱排盘", "四柱表列出天干、十神、地支、藏干、藏干十神、纳音与十二长生。", [
+      `${model.pillars.year.stem}${model.pillars.year.branch}`,
+      `${model.pillars.month.stem}${model.pillars.month.branch}`,
+      `${model.pillars.day.stem}${model.pillars.day.branch}`,
+      model.pillars.hour ? `${model.pillars.hour.stem}${model.pillars.hour.branch}` : "时柱未提供"
+    ], ["十二长生按通行阴阳顺逆表查阅。"], [hourLimit], ["点击干支可阅读取象，不改变排盘结果。"]),
+    chapter("03", "五行结构", "表层数量、藏干分布与综合力量参考值分开列出。", model.wuxingRows.map((item) => `${item.name}表层${item.surface}，藏干${item.hidden}，参考值${item.reference}`), [chart.wuxingStrengthNote], ["数量最多不等于最旺。"], ["五行来源可回到四柱表核对。"]),
+    chapter("04", "十神分布", "十神以日主为参照，列出位置、透干与藏干。", model.tenGods.filter((item) => item.count > 0).map((item) => `${item.name}${item.count}`), ["十神只说明与日主的生克阴阳关系。"], [hourLimit], ["十神章与四柱表一致。"]),
+    chapter("05", "日主旺衰", model.strength.conclusion, model.strength.items.map((item) => `${item.label}：${item.value}`), model.strength.evidence, ["结论与依据分开阅读。"], ["旺衰规则待确认。"]),
+    chapter("06", "格局分析", model.pattern.name, model.pattern.evidence, [model.pattern.monthRelation], model.pattern.factors, [model.pattern.special]),
+    chapter("07", "干支关系", model.relations.length ? `共记录 ${model.relations.length} 条关系。` : "当前命盘未检出需要列出的干支关系。", model.relations.map((item) => item.detail), ["合化与刑冲有力与否仍待旺衰规则。"], [hourLimit], ["关系清单与四柱干支一致。"]),
+    chapter("08", "喜用神分析", model.xiyong.conclusion.note, model.xiyong.layers.map((item) => `${item.id} ${item.title}：${item.direction}`), ["扶抑、调候、通关、病药分列。"], ["不强行给出唯一用神。"], ["取用结论待规则确认。"]),
+    chapter("09", "人生领域分析", "八个领域均按结论、依据、解释、注意与建议组织。", model.domains.map((item) => item.title), ["健康一节只作五行文化参考。"], [hourLimit], ["全部领域共用同一命盘。"]),
+    chapter("10", "大运详解", chart.dayunNote, chart.dayun.map((item) => `${item.ganzhi} ${item.startYear}-${item.endYear}`), ["大运顺逆与起运规则待确认。"], ["轴上干支为演示数据。"], ["大运十神仍以当前日主为参照。"]),
+    chapter("11", "流年分析", "流年与当前选中大运联动展示。", [model.overview.currentLiunian], ["流年干支在规则确认前不作岁运判断。"], [hourLimit], ["流年阅读回到原局与大运。"]),
+    chapter("12", "综合命理总结", model.summary[0].body, model.summary.map((item) => item.title), ["总结语言保持克制。"], model.summary.map((item) => item.body), ["总结不超出前文已列依据。"]),
+    chapter("13", "测算依据与规则说明", "已实现、部分实现与尚未实现的能力分开列出。", model.rules.implemented.map((item) => `${item.name}：${item.status}`), PENDING_RULES.map((rule) => `${rule.name}：${rule.note}`), [model.rules.historyNote], [REPORT_DISCLAIMER])
   ];
 
   return {
     chapters,
     disclaimer: REPORT_DISCLAIMER,
-    limitations
+    limitations: [
+      model.demoNote,
+      hourLimit,
+      ...PENDING_RULES.map((rule) => `${rule.name}：${rule.note}`)
+    ]
   };
 }
 
