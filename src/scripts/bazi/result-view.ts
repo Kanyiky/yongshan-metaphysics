@@ -97,6 +97,7 @@ export function renderResultView(profile: BaziProfile, chart: BaziChartResult, s
           <div><dt>称呼</dt><dd>${escapeHtml(model.overview.name)}</dd></div>
           <div><dt>出生日期</dt><dd>${escapeHtml(model.overview.dateText)}</dd></div>
           <div><dt>出生时辰</dt><dd>${escapeHtml(model.overview.timeText)}</dd></div>
+          <div><dt>出生地</dt><dd>${escapeHtml(model.overview.placeText)}</dd></div>
           <div><dt>性别</dt><dd>${model.overview.genderText}</dd></div>
           <div><dt>当前大运</dt><dd>${escapeHtml(model.overview.currentDayun)}</dd></div>
           <div><dt>当前流年</dt><dd>${escapeHtml(model.overview.currentLiunian)}</dd></div>

@@ -33,6 +33,8 @@ const { PENDING_RULES, allRulesPending } = await import("../src/lib/bazi/rules.t
 const { lunarToSolar, solarToLunar, validateLunarDate } = await import("../src/lib/bazi/lunar.ts");
 const { detectSanheAndBanhe, detectSanhui, hiddenStemTenGods, twelveStage } = await import("../src/lib/bazi/lookups.ts");
 const { buildDisplayModel } = await import("../src/lib/bazi/analysis.ts");
+const { formatBirthplace, normalizeBirthplace } = await import("../src/lib/bazi/location.ts");
+const { readFileSync } = await import("node:fs");
 
 const failures = [];
 
@@ -169,7 +171,7 @@ check("报告引擎生成十三章且声明待确认规则", () => {
   assert.match(chart.note, /演示数据，非真实排盘/);
 });
 
-check("校验不再要求出生地，旧记录中的地点字段可忽略", () => {
+check("出生地选填，旧记录地点字段可兼容展示", () => {
   const engine = new BaziEngine();
   const profile = {
     ...createEmptyProfile(),
@@ -180,16 +182,77 @@ check("校验不再要求出生地，旧记录中的地点字段可忽略", () =
     shichen: "wu"
   };
   assert.equal(engine.validate(profile).length, 0);
+  const previewEmpty = engine.previewSummary(profile);
+  assert.equal(previewEmpty.ready, true);
+  assert.equal(previewEmpty.lines.some((line) => line.includes("出生地：未填写")), true);
+
+  const selected = {
+    ...profile,
+    location: {
+      country: "中国",
+      countryId: "CN",
+      province: "广东省",
+      provinceId: "44",
+      city: "深圳市",
+      cityEn: "Shenzhen",
+      lat: 22.54457,
+      lng: 114.05454,
+      label: "中国 · 广东省 · 深圳市"
+    }
+  };
+  assert.equal(engine.validate(selected).length, 0);
+  const previewSelected = engine.previewSummary(selected);
+  assert.equal(previewSelected.lines.some((line) => line.includes("中国 · 广东省 · 深圳市")), true);
+  const model = buildDisplayModel(selected, engine.assembleDemoChart(selected));
+  assert.equal(model.overview.placeText, "中国 · 广东省 · 深圳市");
+
   const legacy = {
     ...profile,
     location: { province: "北京市", city: "北京市", district: "东城区", label: "北京市 东城区" }
   };
   assert.equal(engine.validate(legacy).length, 0);
-  const preview = engine.previewSummary(profile);
-  assert.equal(preview.ready, true);
-  assert.equal(preview.lines.some((line) => line.includes("出生地点") || line.includes("地点")), false);
+  assert.equal(formatBirthplace(normalizeBirthplace(legacy.location)), "北京市 东城区");
   const chart = engine.assembleDemoChart(legacy);
   assert.equal(chart.pillars.year.stem, "甲");
+});
+
+check("时辰不详时预览标明时柱未提供", () => {
+  const engine = new BaziEngine();
+  const profile = {
+    ...createEmptyProfile(),
+    gender: "female",
+    year: 1991,
+    month: 3,
+    day: 8,
+    hourUnknown: true
+  };
+  const preview = engine.previewSummary(profile);
+  assert.equal(preview.lines.some((line) => line.includes("时柱未提供")), true);
+  const model = buildDisplayModel(profile, engine.assembleDemoChart(profile));
+  assert.match(model.overview.timeText, /时柱未提供/);
+});
+
+check("出生地静态数据覆盖七个国家或地区并精确到市", () => {
+  const data = JSON.parse(readFileSync(new URL("../public/data/bazi-cities.json", import.meta.url), "utf8"));
+  const byId = Object.fromEntries(data.countries.map((item) => [item[0], item]));
+  assert.deepEqual(Object.keys(byId).sort(), ["CN", "JP", "KR", "TH", "TW", "US", "VN"]);
+  assert.equal(byId.CN[3].length, 33);
+  assert.equal(byId.TW[3].length, 22);
+  assert.equal(byId.US[3].length, 51);
+  assert.equal(byId.JP[3].length, 47);
+  assert.equal(byId.KR[3].length, 17);
+  assert.equal(byId.VN[3].length, 63);
+  assert.equal(byId.TH[3].length, 77);
+  const citiesOf = (country) => country[3].flatMap((region) => region[3]);
+  assert.ok(citiesOf(byId.CN).some((city) => city[0] === "深圳市"));
+  assert.ok(citiesOf(byId.US).some((city) => city[1] === "Los Angeles"));
+  assert.ok(citiesOf(byId.TW).some((city) => city[0] === "台北市"));
+  assert.ok(citiesOf(byId.JP).some((city) => city[0] === "东京" || city[1] === "Tokyo"));
+  assert.ok(citiesOf(byId.KR).some((city) => city[0] === "首尔" || city[1] === "Seoul"));
+  assert.ok(citiesOf(byId.VN).some((city) => city[0].includes("胡志明")));
+  assert.ok(citiesOf(byId.TH).some((city) => city[0] === "曼谷" || city[1] === "Bangkok"));
+  const bytes = readFileSync(new URL("../public/data/bazi-cities.json", import.meta.url)).byteLength;
+  assert.ok(bytes < 2.5 * 1024 * 1024);
 });
 
 check("藏干表与十神统计可复核", () => {

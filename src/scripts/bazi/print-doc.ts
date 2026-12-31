@@ -14,7 +14,7 @@ export function buildPrintDoc(profile: BaziProfile, result: BaziChartResult) {
     <h1>八字命理报告</h1>
     <p>${escapeHtml(model.demoNote)}</p>
     <h2>01 命盘总览</h2>
-    <p>称呼：${escapeHtml(model.overview.name)}　性别：${model.overview.genderText}　日期：${escapeHtml(model.overview.dateText)}　时辰：${escapeHtml(formatShichen(profile.shichen, profile.hourUnknown))}　日主：${model.overview.dayMaster}</p>
+    <p>称呼：${escapeHtml(model.overview.name)}　性别：${model.overview.genderText}　日期：${escapeHtml(model.overview.dateText)}　时辰：${escapeHtml(model.overview.timeText)}　出生地：${escapeHtml(model.overview.placeText)}　日主：${model.overview.dayMaster}</p>
     <h2>02 四柱排盘</h2>
     <table>
       <tr><th>项目</th><th>年柱</th><th>月柱</th><th>日柱</th><th>时柱</th></tr>

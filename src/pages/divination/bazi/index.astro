@@ -87,11 +87,66 @@ import "../../../styles/bazi.css";
                   <span>03</span>
                   <h3>出生时辰</h3>
                 </header>
-                <p class="bz-help">只选择十二时辰，不采集分钟。选中后立即显示当前时辰。</p>
-                <div class="bz-shichen-grid" id="bz-shichen-grid"></div>
-                <button class="bz-unknown" type="button" id="bz-hour-unknown" aria-pressed="false">出生时辰不详</button>
-                <p class="bz-help" id="bz-hour-status" hidden>已选择时辰不详。十二时辰选择已停用，结果页时柱将标明未提供。</p>
+                <p class="bz-help">只选择十二时辰，不采集分钟。</p>
+                <div class="bz-field bz-hour-field">
+                  <label for="bz-shichen">十二时辰</label>
+                  <select id="bz-shichen" class="bz-select">
+                    <option value="">请选择出生时辰</option>
+                    <option value="zi">子时（23:00–00:59）</option>
+                    <option value="chou">丑时（01:00–02:59）</option>
+                    <option value="yin">寅时（03:00–04:59）</option>
+                    <option value="mao">卯时（05:00–06:59）</option>
+                    <option value="chen">辰时（07:00–08:59）</option>
+                    <option value="si">巳时（09:00–10:59）</option>
+                    <option value="wu">午时（11:00–12:59）</option>
+                    <option value="wei">未时（13:00–14:59）</option>
+                    <option value="shen">申时（15:00–16:59）</option>
+                    <option value="you">酉时（17:00–18:59）</option>
+                    <option value="xu">戌时（19:00–20:59）</option>
+                    <option value="hai">亥时（21:00–22:59）</option>
+                  </select>
+                </div>
+                <label class="bz-check" for="bz-hour-unknown">
+                  <input id="bz-hour-unknown" type="checkbox" />
+                  <span>出生时辰不详</span>
+                </label>
+                <p class="bz-help" id="bz-hour-status" hidden>已选择时辰不详。时辰下拉框已停用，结果页时柱将标明未提供。</p>
                 <p class="bz-error" id="bz-error-time"></p>
+              </section>
+
+              <section class="bz-section">
+                <header class="bz-section-head">
+                  <span>04</span>
+                  <h3>出生地</h3>
+                </header>
+                <p class="bz-help">选填。可按国家/地区、省/州、市选择，也可输入中文或英文城市名搜索。未选择时记为未填写。</p>
+                <div class="bz-field">
+                  <label for="bz-place-search">搜索城市</label>
+                  <input id="bz-place-search" type="search" maxlength="40" placeholder="如深圳、洛杉矶、Los Angeles、东京、首尔、曼谷、胡志明、台北" autocomplete="off" />
+                  <div class="bz-suggest" id="bz-place-suggest" hidden></div>
+                </div>
+                <div class="bz-place-grid">
+                  <div class="bz-field">
+                    <label for="bz-place-country">国家/地区</label>
+                    <select id="bz-place-country" class="bz-select">
+                      <option value="">请选择国家/地区</option>
+                    </select>
+                  </div>
+                  <div class="bz-field">
+                    <label for="bz-place-region">省/州</label>
+                    <select id="bz-place-region" class="bz-select" disabled>
+                      <option value="">请先选择国家/地区</option>
+                    </select>
+                  </div>
+                  <div class="bz-field">
+                    <label for="bz-place-city">市</label>
+                    <select id="bz-place-city" class="bz-select" disabled>
+                      <option value="">请先选择省/州</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="bz-help" id="bz-place-status">已选出生地：未填写</p>
+                <p class="bz-error" id="bz-error-place"></p>
               </section>
 
               <section class="bz-section">
@@ -100,7 +155,7 @@ import "../../../styles/bazi.css";
                   <em>默认收起 · 查看当前实际采用的时间处理与规则状态</em>
                 </button>
                 <div class="bz-rules-panel" id="bz-rules-panel" hidden>
-                  <p class="bz-help" id="bz-time-method">当前时间处理：按所选十二时辰记录，不采集分钟；未接入出生地经纬度与时区库；真太阳时尚未启用。页面不提供出生地点输入。</p>
+                  <p class="bz-help" id="bz-time-method">当前时间处理：按所选十二时辰记录，不采集分钟。出生地为选填；若所选城市带有数据源经纬度，仅保存真实坐标。真太阳时换算仍待确认，当前尚未启用。</p>
                   <dl class="bz-rule-board" id="bz-rule-board"></dl>
                 </div>
               </section>

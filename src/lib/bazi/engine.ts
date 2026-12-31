@@ -21,6 +21,7 @@ import {
   PENDING_RULES,
   allRulesPending
 } from "./rules";
+import { formatBirthplace } from "./location";
 import type {
   BaziChartResult,
   BaziEngineConfig,
@@ -51,6 +52,7 @@ export function createEmptyProfile(): BaziProfile {
     leapMonth: false,
     shichen: "",
     hourUnknown: false,
+    location: null,
     convertedSolar: null,
     convertedLunar: null
   };
@@ -227,7 +229,7 @@ export class BaziEngine {
         : formatSolarDate(Number(profile.year), Number(profile.month), Number(profile.day)))
       : "未填写";
     const timeText = profile.hourUnknown
-      ? "时辰不详，时柱留空"
+      ? "时辰不详，时柱未提供"
       : formatShichen(profile.shichen, profile.hourUnknown);
     return {
       ready,
@@ -237,6 +239,7 @@ export class BaziEngine {
         `性别：${profile.gender === "male" ? "男" : profile.gender === "female" ? "女" : "未选择"}`,
         `历法与日期：${profile.calendar === "lunar" ? "农历" : "公历"} · ${dateText}`,
         `出生时辰：${timeText}`,
+        `出生地：${formatBirthplace(profile.location)}`,
         ready
           ? "四柱将在确认排盘后展示。当前规则待确认，结果页会标明演示数据。"
           : "出生资料尚未填写完整。正式排盘前不展示任何四柱干支。"

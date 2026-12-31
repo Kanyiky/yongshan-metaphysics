@@ -6,3 +6,4 @@ export * from "./lookups";
 export * from "./engine";
 export * from "./analysis";
 export * from "./report-engine";
+export * from "./location";
