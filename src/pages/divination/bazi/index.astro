@@ -162,14 +162,39 @@ import "../../../styles/bazi.css";
 
         <div class="bz-status" id="bz-status" hidden></div>
 
-        <nav class="bz-section-nav" id="bz-section-nav" aria-label="命盘章节">
-          <button type="button" data-nav="overview" class="is-on">命盘总览</button>
-          <button type="button" data-nav="analysis">命局解析</button>
-          <button type="button" data-nav="personality">性格与个人特征</button>
-          <button type="button" data-nav="domains">人生关键领域</button>
-          <button type="button" data-nav="dayun">大运与人生阶段</button>
-          <button type="button" data-nav="liunian">当前及未来流年</button>
-        </nav>
+        <div class="bz-section-nav" id="bz-section-nav" role="tablist" aria-label="命盘章节">
+          <button type="button" role="tab" id="bz-tab-overview" data-nav="overview" class="is-on" aria-selected="true" aria-controls="sec-overview" tabindex="0">
+            <span class="bz-tab-index" aria-hidden="true">01</span>
+            <span class="bz-tab-label">命盘总览</span>
+          </button>
+          <button type="button" role="tab" id="bz-tab-analysis" data-nav="analysis" aria-selected="false" aria-controls="sec-analysis" tabindex="-1">
+            <span class="bz-tab-index" aria-hidden="true">02</span>
+            <span class="bz-tab-label">命局解析</span>
+          </button>
+          <button type="button" role="tab" id="bz-tab-personality" data-nav="personality" aria-selected="false" aria-controls="sec-personality" tabindex="-1">
+            <span class="bz-tab-index" aria-hidden="true">03</span>
+            <span class="bz-tab-label">性格与个人特征</span>
+          </button>
+          <button type="button" role="tab" id="bz-tab-domains" data-nav="domains" aria-selected="false" aria-controls="sec-domains" tabindex="-1">
+            <span class="bz-tab-index" aria-hidden="true">04</span>
+            <span class="bz-tab-label">人生关键领域</span>
+          </button>
+          <button type="button" role="tab" id="bz-tab-dayun" data-nav="dayun" aria-selected="false" aria-controls="sec-dayun" tabindex="-1">
+            <span class="bz-tab-index" aria-hidden="true">05</span>
+            <span class="bz-tab-label">大运与人生阶段</span>
+          </button>
+          <button type="button" role="tab" id="bz-tab-liunian" data-nav="liunian" aria-selected="false" aria-controls="sec-liunian" tabindex="-1">
+            <span class="bz-tab-index" aria-hidden="true">06</span>
+            <span class="bz-tab-label">当前及未来流年</span>
+          </button>
+        </div>
+
+        <div class="bz-quiet-actions bz-report-actions" id="bz-report-actions">
+          <button class="bz-text-btn" type="button" id="bz-edit">修改资料</button>
+          <button class="bz-text-btn" type="button" id="bz-save">保存命盘</button>
+          <button class="bz-text-btn" type="button" id="bz-export">导出 PDF</button>
+          <button class="bz-text-btn" type="button" id="bz-again">重新排盘</button>
+        </div>
 
         <div id="bz-result-root"></div>
       </section>
