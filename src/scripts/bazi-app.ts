@@ -145,6 +145,10 @@ export function initBaziApp() {
       return;
     }
     const selector = target === "records" ? "#records" : "#form";
+    if (target === "records") {
+      const records = $("#records") as HTMLDetailsElement | null;
+      if (records) records.open = true;
+    }
     $(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
     if (focusForm && target === "form") {
       window.setTimeout(() => {
@@ -401,6 +405,7 @@ export function initBaziApp() {
     $all("[data-gender]").forEach((btn) => {
       btn.addEventListener("click", () => {
         profile.gender = (btn.dataset.gender as BaziProfile["gender"]) || "";
+        setError("#bz-error-gender", "");
         fillForm();
       });
     });
@@ -447,6 +452,7 @@ export function initBaziApp() {
           if (profile.leapMonth && leap !== Number(profile.month)) profile.leapMonth = false;
         }
         closePicker();
+        setError("#bz-error-date", "");
         fillForm();
         return;
       }
@@ -457,6 +463,7 @@ export function initBaziApp() {
         const maxDay = profile.calendar === "lunar" ? 30 : daysInSolarMonth(Number(profile.year) || YEAR_END, Number(profile.month));
         if (profile.day !== "" && Number(profile.day) > maxDay) profile.day = "";
         closePicker();
+        setError("#bz-error-date", "");
         fillForm();
         return;
       }
@@ -464,6 +471,7 @@ export function initBaziApp() {
       if (dayBtn?.dataset.pickDay) {
         profile.day = Number(dayBtn.dataset.pickDay);
         closePicker();
+        setError("#bz-error-date", "");
         fillForm();
       }
     });
@@ -472,6 +480,7 @@ export function initBaziApp() {
       if (profile.hourUnknown) return;
       const select = $("#bz-shichen") as HTMLSelectElement | null;
       profile.shichen = select?.value || "";
+      setError("#bz-error-time", "");
       fillForm();
     });
 
@@ -479,6 +488,7 @@ export function initBaziApp() {
       const unknown = $("#bz-hour-unknown") as HTMLInputElement | null;
       profile.hourUnknown = Boolean(unknown?.checked);
       if (profile.hourUnknown) profile.shichen = "";
+      setError("#bz-error-time", "");
       fillForm();
     });
 

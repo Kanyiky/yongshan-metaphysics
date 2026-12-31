@@ -1,0 +1,378 @@
+/* Shared dark Eastern form system for divination entry pages.
+   Reusable by 八字 / 梅花易数 / future 六爻 pages. */
+
+:root {
+  --df-ink: #07101c;
+  --df-ink-2: #0c1a2c;
+  --df-panel: rgba(8, 18, 32, 0.88);
+  --df-moon: #f6f1e6;
+  --df-moon-2: #ebe3d4;
+  --df-label: #efe6d6;
+  --df-help: #c9d4e2;
+  --df-gold: #d4b87a;
+  --df-gold-strong: #e4c98d;
+  --df-gold-ink: #1b140b;
+  --df-line: rgba(212, 184, 122, 0.4);
+  --df-line-soft: rgba(196, 176, 138, 0.28);
+  --df-danger: #f0b4a8;
+  --df-disabled: #93a0b0;
+  --df-focus: 0 0 0 3px rgba(212, 184, 122, 0.28);
+  --df-radius: 8px;
+  --df-control-h: 44px;
+  --df-shell: 1040px;
+}
+
+.df-page {
+  color: var(--df-moon);
+}
+
+.df-page .df-scene-mask {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 16, 28, 0.42), rgba(7, 16, 28, 0.78) 38%, rgba(7, 16, 28, 0.9)),
+    radial-gradient(ellipse at 50% 0%, rgba(12, 28, 48, 0.2), transparent 52%);
+}
+
+.df-shell {
+  width: min(var(--df-shell), calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.df-entry {
+  padding-top: 4px;
+}
+
+.df-entry h1,
+.df-title {
+  margin: 6px 0 0;
+  color: var(--df-moon);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.df-kicker {
+  margin: 10px 0 0;
+  color: var(--df-gold);
+  letter-spacing: 0.16em;
+  font-size: 13px;
+}
+
+.df-guide {
+  margin: 10px 0 0;
+  max-width: 38em;
+  color: var(--df-help);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.df-workspace {
+  margin-top: 18px;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--df-line-soft);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(12, 26, 44, 0.9), rgba(7, 16, 28, 0.94));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.df-form {
+  display: grid;
+  gap: 16px;
+}
+
+.df-grid-2,
+.df-grid-3 {
+  display: grid;
+  gap: 14px;
+}
+
+.df-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.df-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.df-label,
+.df-field > label,
+.df-label-row .df-label {
+  color: var(--df-label);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.df-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.df-optional {
+  color: var(--df-help);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.df-help,
+.df-moment,
+.df-lunar {
+  margin: 0;
+  color: var(--df-help);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.df-moment {
+  color: var(--df-moon-2);
+  font-size: 15px;
+}
+
+.df-control,
+.df-page input.df-control,
+.df-page select.df-control,
+.df-page textarea.df-control {
+  width: 100%;
+  min-height: var(--df-control-h);
+  padding: 10px 12px;
+  border: 1px solid var(--df-line);
+  border-radius: var(--df-radius);
+  background: var(--df-panel);
+  color: var(--df-moon);
+  font-size: 16px;
+  line-height: 1.4;
+  color-scheme: dark;
+}
+
+.df-page textarea.df-control {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.df-control::placeholder {
+  color: #b7c3d2;
+  opacity: 1;
+}
+
+.df-control:focus,
+.df-page input.df-control:focus,
+.df-page select.df-control:focus,
+.df-page textarea.df-control:focus {
+  outline: none;
+  border-color: var(--df-gold-strong);
+  box-shadow: var(--df-focus);
+}
+
+.df-control:disabled,
+.df-page select.df-control:disabled,
+.df-page input.df-control:disabled {
+  color: var(--df-disabled);
+  border-color: rgba(147, 160, 176, 0.28);
+  background: rgba(10, 18, 30, 0.55);
+  cursor: not-allowed;
+}
+
+.df-control.is-invalid,
+.df-page .is-invalid {
+  border-color: rgba(240, 180, 168, 0.9);
+}
+
+.df-error {
+  min-height: 0;
+  margin: 0;
+  color: var(--df-danger);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.df-error:empty {
+  display: none;
+}
+
+.df-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.df-seg-btn,
+.df-chip,
+.df-page .df-seg-btn,
+.df-page .df-chip {
+  min-height: var(--df-control-h);
+  padding: 8px 14px;
+  border: 1px solid var(--df-line);
+  border-radius: var(--df-radius);
+  background: rgba(12, 26, 44, 0.86);
+  color: var(--df-moon-2);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.df-seg-btn.is-on,
+.df-chip.is-on,
+.df-page .df-seg-btn.is-on,
+.df-page .df-chip.is-on {
+  border-color: var(--df-gold-strong);
+  background: linear-gradient(180deg, rgba(212, 184, 122, 0.28), rgba(212, 184, 122, 0.12));
+  color: #fff8ea;
+  box-shadow: inset 0 0 0 1px rgba(228, 201, 141, 0.2);
+}
+
+.df-seg-btn:focus-visible,
+.df-chip:focus-visible,
+.df-primary:focus-visible,
+.df-quiet:focus-visible,
+.df-fold > summary:focus-visible {
+  outline: 2px solid var(--df-gold-strong);
+  outline-offset: 2px;
+}
+
+.df-primary,
+.df-page .df-primary {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid #edd39a;
+  border-radius: var(--df-radius);
+  background: linear-gradient(180deg, #e0c48a, #c4a15c);
+  color: var(--df-gold-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.df-primary:disabled {
+  opacity: 0.62;
+  cursor: wait;
+}
+
+.df-quiet,
+.df-page .df-quiet {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--df-help);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.df-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 4px;
+}
+
+.df-fold {
+  border-top: 1px solid var(--df-line-soft);
+  padding-top: 4px;
+}
+
+.df-fold > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--df-moon-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.df-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.df-fold > summary::after {
+  content: "展开";
+  margin-left: auto;
+  color: var(--df-gold);
+  font-weight: 500;
+}
+
+.df-fold[open] > summary::after {
+  content: "收起";
+}
+
+.df-fold-body {
+  display: grid;
+  gap: 12px;
+  padding: 4px 0 8px;
+}
+
+.df-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--df-moon-2);
+  cursor: pointer;
+}
+
+.df-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--df-gold);
+}
+
+.df-page input[type="date"]::-webkit-calendar-picker-indicator,
+.df-page input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.86);
+  cursor: pointer;
+}
+
+@media (min-width: 860px) {
+  .df-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .df-workspace {
+    padding: 22px 24px 20px;
+  }
+}
+
+@media (max-width: 859px) {
+  .df-shell {
+    width: calc(100% - 24px);
+  }
+
+  .df-entry h1,
+  .df-title {
+    font-size: 28px;
+  }
+
+  .df-workspace {
+    margin-top: 12px;
+    padding: 16px 14px 14px;
+  }
+
+  .df-grid-3 {
+    gap: 8px;
+  }
+
+  .df-grid-3 .df-control {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .df-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    padding: 10px 0 calc(8px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(7, 16, 28, 0), rgba(7, 16, 28, 0.96) 30%);
+  }
+}
