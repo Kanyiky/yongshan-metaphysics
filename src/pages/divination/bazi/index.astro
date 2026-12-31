@@ -40,12 +40,10 @@ import "../../../styles/bazi.css";
                 </header>
                 <div class="bz-basic-row">
                   <div class="bz-field">
-                    <label for="bz-name">姓名或称呼</label>
-                    <input id="bz-name" type="text" maxlength="20" placeholder="可选，便于保存记录" />
+                    <input id="bz-name" type="text" maxlength="20" placeholder="可选，便于保存记录" aria-label="姓名或称呼" />
                   </div>
                   <div class="bz-field">
-                    <span class="bz-legend" id="bz-gender-legend">性别</span>
-                    <div class="bz-choice-row" role="radiogroup" aria-labelledby="bz-gender-legend">
+                    <div class="bz-choice-row" role="radiogroup" aria-label="性别">
                       <button class="bz-choice" type="button" data-gender="male">男</button>
                       <button class="bz-choice" type="button" data-gender="female">女</button>
                     </div>
@@ -63,7 +61,6 @@ import "../../../styles/bazi.css";
                   <button class="bz-cal is-on" type="button" data-calendar="solar">公历</button>
                   <button class="bz-cal" type="button" data-calendar="lunar">农历</button>
                 </div>
-                <p class="bz-help" id="bz-calendar-note">当前为公历。切换历法时，如已填写日期，将先展示转换结果并请你确认。</p>
                 <div class="bz-date-board" id="bz-date-board">
                   <button class="bz-date-cell" type="button" data-picker="year">
                     <span id="bz-year-label">年</span>
@@ -87,10 +84,8 @@ import "../../../styles/bazi.css";
                   <span>03</span>
                   <h3>出生时辰</h3>
                 </header>
-                <p class="bz-help">只选择十二时辰，不采集分钟。</p>
                 <div class="bz-field bz-hour-field">
-                  <label for="bz-shichen">十二时辰</label>
-                  <select id="bz-shichen" class="bz-select">
+                  <select id="bz-shichen" class="bz-select" aria-label="出生时辰">
                     <option value="">请选择出生时辰</option>
                     <option value="zi">子时（23:00–00:59）</option>
                     <option value="chou">丑时（01:00–02:59）</option>
@@ -119,28 +114,15 @@ import "../../../styles/bazi.css";
                   <span>04</span>
                   <h3>出生地</h3>
                 </header>
-                <p class="bz-help">选填。输入中文或英文市名搜索并选择。未选择时记为未填写。</p>
                 <div class="bz-field">
-                  <label for="bz-place-search">搜索城市</label>
                   <div class="bz-place-search">
-                    <input id="bz-place-search" type="text" maxlength="40" placeholder="如深圳、洛杉矶、Los Angeles、东京、首尔、曼谷、胡志明、台北" autocomplete="off" />
+                    <input id="bz-place-search" type="text" maxlength="40" placeholder="如深圳、洛杉矶、Los Angeles、东京、首尔、曼谷、胡志明、台北" autocomplete="off" aria-label="搜索城市" />
                     <button class="bz-text-link" type="button" id="bz-place-clear" hidden>清空</button>
                   </div>
                   <div class="bz-suggest" id="bz-place-suggest" hidden></div>
                 </div>
                 <p class="bz-help" id="bz-place-status">已选出生地：未填写</p>
                 <p class="bz-error" id="bz-error-place"></p>
-              </section>
-
-              <section class="bz-section">
-                <button class="bz-fold" type="button" id="bz-rules-toggle" aria-expanded="false" aria-controls="bz-rules-panel">
-                  <span>排盘规则</span>
-                  <em>默认收起 · 查看当前实际采用的时间处理与规则状态</em>
-                </button>
-                <div class="bz-rules-panel" id="bz-rules-panel" hidden>
-                  <p class="bz-help" id="bz-time-method">当前时间处理：按所选十二时辰记录，不采集分钟。出生地为选填；若所选城市带有数据源经纬度，仅保存真实坐标。真太阳时换算仍待确认，当前尚未启用。</p>
-                  <dl class="bz-rule-board" id="bz-rule-board"></dl>
-                </div>
               </section>
 
               <div class="bz-form-actions">
