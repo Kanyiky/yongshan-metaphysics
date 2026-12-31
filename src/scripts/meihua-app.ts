@@ -1,6 +1,7 @@
 import { TOPICS, topicLabel } from "../lib/meihua/casting";
 import { utcToZonedCivil } from "../lib/meihua/calendar";
 import { divine } from "../lib/meihua/engine";
+import { validateQuestion } from "../lib/meihua/question-validator";
 import { readRecords, saveReading, verifyRecord } from "../lib/meihua/storage";
 import type { CastInput, CastMethod, MeihuaReading, SavedMeihuaRecord, TopicId, Yao } from "../lib/meihua/types";
 
@@ -51,6 +52,8 @@ function collectInput(): CastInput | { error: string } {
   const topic = currentTopic();
   if (!topic) return { error: "请先选择占问主题。" };
   const question = (($("mh-question") as HTMLTextAreaElement).value || "").trim();
+  const checked = validateQuestion(question, topic);
+  if (!checked.ok) return { error: checked.message };
   if (currentMethod() === "time") {
     const parsed = parseDateTime(($("mh-date") as HTMLInputElement).value, ($("mh-time") as HTMLInputElement).value);
     if (!parsed) return { error: "请填写完整的公历日期和时间。" };
@@ -89,65 +92,34 @@ function yaoHtml(lines: Yao[], movingLine?: number) {
     .join("")}</div>`;
 }
 
-function renderCast(reading: MeihuaReading) {
-  const board = $("mh-cast-board");
-  if (!board) return;
-  if (reading.cast.method === "time") {
-    const cast = reading.cast;
-    board.innerHTML = `
-      <h2>起卦核对</h2>
-      <p>公历 ${cast.solar.year}-${pad(cast.solar.month)}-${pad(cast.solar.day)} ${pad(cast.solar.hour)}:${pad(cast.solar.minute)} · ${cast.timeZone}</p>
-      <p>${cast.lunarText}${cast.lunarLeap ? "（闰月按该月数字计）" : ""} · 年支 ${cast.yearZhi}（${cast.yearZhiNumber}） · 时支 ${cast.hourZhi}（${cast.hourZhiNumber}）</p>
-      <p>上卦和 ${cast.upperSum} → ${cast.upperNumber} ${reading.upper.name}；下卦和 ${cast.lowerSum} → ${cast.lowerNumber} ${reading.lower.name}；动爻 ${cast.movingLine}</p>
-      <p>${cast.ziHourCrossed ? "夜子时已按次日取农历日。" : "本次未按夜子时跨日。"}</p>
-    `;
-    return;
-  }
-  const cast = reading.cast;
-  board.innerHTML = `
-    <h2>起卦核对</h2>
-    <p>原始数字 ${cast.raw.n1}、${cast.raw.n2}、${cast.raw.n3}</p>
-    <p>上卦数 ${cast.upperNumber} ${reading.upper.name}；下卦数 ${cast.lowerNumber} ${reading.lower.name}；动爻 ${cast.movingLine}</p>
-    <p>旺衰所用时刻：${cast.lunarText} · ${cast.timeZone}</p>
-  `;
-}
-
-function renderHexagrams(reading: MeihuaReading) {
-  const board = $("mh-hex-board");
-  if (!board) return;
+function hexBoardHtml(reading: MeihuaReading) {
   const items = [
-    { title: "本卦", note: "当前整体卦象", hex: reading.ben, moving: reading.movingLine },
-    { title: "互卦", note: "内部过程与中间状态", hex: reading.hu, moving: undefined },
-    { title: "变卦", note: "动爻变化后的结果", hex: reading.bian, moving: undefined }
+    { title: "本卦", hex: reading.ben, moving: reading.movingLine },
+    { title: "互卦", hex: reading.hu, moving: undefined },
+    { title: "变卦", hex: reading.bian, moving: undefined }
   ];
-  board.innerHTML = items
+  return `<div class="mh-hex-board">${items
     .map(
       (item) => `
       <article class="mh-hex">
-        <h2>${item.title} · ${item.hex.fullName}</h2>
-        <p>${item.note}</p>
+        <h3>${item.title} · ${item.hex.fullName}</h3>
         ${yaoHtml(item.hex.lines, item.moving)}
         <p>上${item.hex.upper.name}${item.hex.upper.symbol} ${item.hex.upper.element} · 下${item.hex.lower.name}${item.hex.lower.symbol} ${item.hex.lower.element}</p>
       </article>`
     )
-    .join("");
+    .join("")}</div>`;
 }
 
-function renderTiYong(reading: MeihuaReading) {
-  const board = $("mh-ty-board");
-  if (!board) return;
-  const { tiYong, tiStrength, yongStrength } = reading.analysis;
-  board.innerHTML = `
-    <article>
-      <h2>体卦 · ${tiYong.ti.name}${tiYong.ti.symbol}</h2>
-      <p>五行 ${tiYong.ti.element} · 位于${tiYong.tiPosition === "upper" ? "上" : "下"}卦 · ${tiStrength.season}${tiStrength.state}</p>
-      <p>体卦代表占问主体。</p>
-    </article>
-    <article>
-      <h2>用卦 · ${tiYong.yong.name}${tiYong.yong.symbol}</h2>
-      <p>五行 ${tiYong.yong.element} · 位于${tiYong.yongPosition === "upper" ? "上" : "下"}卦 · ${yongStrength.season}${yongStrength.state}</p>
-      <p>用卦代表占问对象或外部作用。动爻为${tiYong.movingLineName}，关系为${tiYong.relation}。</p>
-    </article>
+function chapterBody(reading: MeihuaReading, chapterId: string) {
+  const chapter = reading.report.chapters.find((item) => item.id === chapterId) || reading.report.chapters[0];
+  const paragraphs = chapter.paragraphs.map((text) => `<p>${text}</p>`).join("");
+  if (chapter.id !== "01") {
+    return `<h2>${chapter.id} ${chapter.title}</h2><div class="mh-prose${chapter.id === "02" ? " is-core" : ""}${chapter.id === "05" ? " is-advice" : ""}">${paragraphs}</div>`;
+  }
+  return `
+    <h2>${chapter.id} ${chapter.title}</h2>
+    <div class="mh-facts">${paragraphs}</div>
+    ${hexBoardHtml(reading)}
   `;
 }
 
@@ -155,7 +127,8 @@ function renderChapter(reading: MeihuaReading, chapterId: string) {
   const chapter = reading.report.chapters.find((item) => item.id === chapterId) || reading.report.chapters[0];
   const root = $("mh-chapter");
   if (!root || !chapter) return;
-  root.innerHTML = `<h2>${chapter.id} ${chapter.title}</h2>${chapter.paragraphs.map((text) => `<p>${text}</p>`).join("")}`;
+  root.dataset.chapter = chapter.id;
+  root.innerHTML = chapterBody(reading, chapter.id);
   document.querySelectorAll<HTMLButtonElement>("#mh-section-nav button").forEach((button) => {
     const on = button.dataset.chapter === chapter.id;
     button.classList.toggle("is-on", on);
@@ -170,7 +143,10 @@ function renderPrint(reading: MeihuaReading) {
     <h1>梅花易数报告</h1>
     <p>${reading.ben.fullName} · 互 ${reading.hu.fullName} · 变 ${reading.bian.fullName}</p>
     ${reading.report.chapters
-      .map((chapter) => `<h2>${chapter.id} ${chapter.title}</h2>${chapter.paragraphs.map((text) => `<p>${text}</p>`).join("")}`)
+      .map((chapter) => {
+        const extra = chapter.id === "01" ? hexBoardHtml(reading) : "";
+        return `<h2>${chapter.id} ${chapter.title}</h2>${chapter.paragraphs.map((text) => `<p>${text}</p>`).join("")}${extra}`;
+      })
       .join("")}
     <p>${reading.report.disclaimer}</p>
   `;
@@ -183,9 +159,6 @@ function showResult(reading: MeihuaReading) {
   ($("mh-page") as HTMLElement).dataset.view = "result";
   ($("mh-view-home") as HTMLElement).hidden = true;
   ($("mh-view-result") as HTMLElement).hidden = false;
-  renderCast(reading);
-  renderHexagrams(reading);
-  renderTiYong(reading);
   renderChapter(reading, "01");
   renderPrint(reading);
   const disclaimer = $("mh-disclaimer");

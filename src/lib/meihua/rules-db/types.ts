@@ -22,7 +22,7 @@ export type RuleContext = {
   bian: Hexagram;
   change: HexagramChange;
   tiYong: TiYongSnapshot;
-  analysis: Omit<AnalysisResult, "matchedRuleIds" | "trend" | "trendScore" | "uncertainty"> & {
+  analysis: Omit<AnalysisResult, "matchedRuleIds" | "trend" | "trendScore"> & {
     trend?: AnalysisResult["trend"];
     trendScore?: number;
   };

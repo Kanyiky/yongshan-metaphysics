@@ -30,6 +30,17 @@ export type TiYongRelation =
   | "用克体"
   | "体用比和";
 
+export type QuestionFocus =
+  | "progress"
+  | "choice"
+  | "cooperation"
+  | "timing"
+  | "relationship"
+  | "outcome"
+  | "risk"
+  | "preparation"
+  | "general";
+
 export type Trigram = {
   id: TrigramId;
   number: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
@@ -126,6 +137,10 @@ export type TiYongSnapshot = {
   movingIn: "upper" | "lower";
   ti: Trigram;
   yong: Trigram;
+  /** 本卦原体，一经确定全程作为比较基准 */
+  originalTi: Trigram;
+  /** 本卦原用，一经确定全程保存 */
+  originalYong: Trigram;
   tiPosition: "upper" | "lower";
   yongPosition: "upper" | "lower";
   relation: TiYongRelation;
@@ -147,33 +162,64 @@ export type HexagramChange = {
   bianLines: YaoSix;
 };
 
+/** 某一经卦相对本卦原体的作用。比较基准固定为 originalTi。 */
+export type OriginalTiAction = {
+  actor: Trigram;
+  actorRole: "原用" | "上互" | "下互" | "变出用卦" | "变卦未变之侧";
+  baseline: "originalTi";
+  relation: TiYongRelation;
+  plain: string;
+};
+
+export type InternalGuaRelation = {
+  scope: "互卦内部上下卦关系" | "变卦内部上下卦关系";
+  upper: Trigram;
+  lower: Trigram;
+  /** 以上卦视作一方、下卦视作另一方时的五行关系，不得称为原卦体用 */
+  upperToLower: TiYongRelation;
+  plain: string;
+};
+
 export type RelationShift = {
-  from: string;
-  to: string;
+  from: TiYongRelation;
+  to: TiYongRelation;
   kind: "连续生助" | "由生转克" | "由克转生" | "关系延续" | "关系改向" | "比和延续";
+  note: string;
+};
+
+export type QuestionAcceptance = {
+  topicOnlyMode: boolean;
+  question: string;
+  focuses: QuestionFocus[];
+  reason: "empty" | "topic-only" | "specific";
 };
 
 export type AnalysisResult = {
   tiYong: TiYongSnapshot;
+  originalTi: Trigram;
+  originalYong: Trigram;
   tiStrength: ElementStrength;
   yongStrength: ElementStrength;
-  huTiSide: Trigram;
-  huYongSide: Trigram;
-  bianTiSide: Trigram;
-  bianYongSide: Trigram;
-  huRelationToTi: string;
-  huRelationToYong: string;
-  bianRelationToTi: string;
-  bianRelationToYong: string;
-  shifts: RelationShift[];
+  originalRelation: TiYongRelation;
+  huUpperToOriginalTi: OriginalTiAction;
+  huLowerToOriginalTi: OriginalTiAction;
+  bianNewYong: Trigram;
+  bianUnchangedSide: Trigram;
+  bianNewYongToOriginalTi: OriginalTiAction;
+  huInternal: InternalGuaRelation;
+  bianInternal: InternalGuaRelation;
+  relationShift: RelationShift;
   trend: "较顺" | "偏顺" | "平稳" | "宜慎" | "阻力偏大";
   trendScore: number;
   uncertainty: string[];
   matchedRuleIds: string[];
+  complexity: "simple" | "moderate" | "complex";
 };
 
+export type ReportChapterId = "01" | "02" | "03" | "04" | "05";
+
 export type ReportChapter = {
-  id: "01" | "02" | "03" | "04" | "05" | "06";
+  id: ReportChapterId;
   title: string;
   paragraphs: string[];
 };
@@ -187,6 +233,7 @@ export type MeihuaReading = {
   algorithmVersion: string;
   reportVersion: string;
   input: CastInput;
+  questionCheck: QuestionAcceptance;
   cast: CastDetail;
   upper: Trigram;
   lower: Trigram;
