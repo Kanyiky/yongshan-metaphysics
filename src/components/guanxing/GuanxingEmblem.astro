@@ -11,9 +11,9 @@ type ArtType =
   | "nayin";
 
 const { type } = Astro.props as { type: ArtType };
-const gold = "#E8D4A4";
-const muted = "#C4A56E";
-const highlight = "#F3E6C4";
+const gold = "currentColor";
+const muted = "currentColor";
+const highlight = "currentColor";
 
 const ticks = Array.from({ length: 48 }, (_, i) => {
   const a = (i * Math.PI) / 24 - Math.PI / 2;
@@ -86,9 +86,9 @@ const nayinPentagon = `${nayinNodes.map((node, i) => `${i === 0 ? "M" : "L"}${no
 >
   <defs>
     <linearGradient id={`metal-${type}`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F4E6C0"></stop>
-      <stop offset="48%" stop-color="#C4A066"></stop>
-      <stop offset="100%" stop-color="#F0DDB0"></stop>
+      <stop offset="0%" stop-color="currentColor" stop-opacity="0.95"></stop>
+      <stop offset="48%" stop-color="currentColor" stop-opacity="0.72"></stop>
+      <stop offset="100%" stop-color="currentColor" stop-opacity="0.9"></stop>
     </linearGradient>
   </defs>
 
@@ -174,7 +174,7 @@ const nayinPentagon = `${nayinNodes.map((node, i) => `${i === 0 ? "M" : "L"}${no
           stroke-width="1.15"
         ></ellipse>
       ))}
-      <circle cx="90" cy="90" r="8.6" stroke={gold} stroke-width="1.1" fill="rgba(217, 189, 134, 0.16)"></circle>
+      <circle cx="90" cy="90" r="8.6" stroke={gold} stroke-width="1.1" fill="currentColor" fill-opacity="0.16"></circle>
       <circle cx="90" cy="90" r="3.6" fill={gold}></circle>
     </g>
   )}
@@ -239,7 +239,7 @@ const nayinPentagon = `${nayinNodes.map((node, i) => `${i === 0 ? "M" : "L"}${no
       <path d="M56 68.2V76.6 M70 69.2V75.6 M110 69.2V75.6 M124 68.2V76.6" stroke={muted} stroke-width=".7"></path>
       <circle cx="44.5" cy="72.4" r="2.3" fill={gold}></circle>
       <circle cx="135.5" cy="72.4" r="2.3" fill={gold}></circle>
-      <path d="M90 72.4L84.8 81.6H95.2Z" stroke={gold} stroke-width="1" fill="rgba(217, 189, 134, 0.16)"></path>
+      <path d="M90 72.4L84.8 81.6H95.2Z" stroke={gold} stroke-width="1" fill="currentColor" fill-opacity="0.16"></path>
       <path d="M51.2 72.4L44.6 101.2 M51.2 72.4L57.8 101.2" stroke={muted} stroke-width=".8"></path>
       <path d="M128.8 72.4L122.2 101.2 M128.8 72.4L135.4 101.2" stroke={muted} stroke-width=".8"></path>
       <path d="M39.4 101.2H62.8" stroke={gold} stroke-width="1.15" stroke-linecap="round"></path>

@@ -1,15 +1,18 @@
 ---
 import "../styles/fonts.css";
 import "../styles/guanxing.css";
+import "../styles/section-theme.css";
 import "../styles/en-typography.css";
+import { resolveSiteSection } from "../lib/section-theme";
 
 const {
   title = "观星演命 · 庸善文化",
   description = "观天象，察命理。循传统术数之理，探天地运行之机。"
 } = Astro.props;
+const section = resolveSiteSection(Astro.url.pathname) ?? "divination";
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-section={section}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

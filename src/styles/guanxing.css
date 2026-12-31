@@ -4,7 +4,7 @@
   --gx-card: #14243a;
   --gx-text: #f0ebdd;
   --gx-muted: #aab6c7;
-  --gx-bronze: #b99a63;
+  --gx-bronze: var(--section-accent, #b99a63);
   --gx-line: #34445a;
   --gx-moon: #f3eee3;
   --gx-mist: #b4c0d0;
@@ -223,7 +223,7 @@ body.gx-body {
   align-items: center;
   gap: 16px;
   margin-bottom: 18px;
-  color: #cbb892;
+  color: var(--section-accent-soft);
   font-family: var(--gx-serif);
   font-size: 13px;
   font-weight: 500;
@@ -244,7 +244,7 @@ body.gx-body {
 .celestial-section-title span {
   width: 52px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #9c8152);
+  background: linear-gradient(90deg, transparent, var(--section-accent));
 }
 
 .celestial-section-title span:last-child {
@@ -274,6 +274,7 @@ body.gx-body {
   height: 100%;
   overflow: visible;
   pointer-events: none;
+  color: var(--section-accent-soft);
 }
 
 .gx-astrolabe-bagua,
@@ -309,10 +310,10 @@ body.gx-body {
   text-decoration: none;
   color: #eee4cf;
   overflow: hidden;
-  border: 1px solid rgba(185, 154, 99, 0.28);
+  border: 1px solid rgba(var(--section-accent-rgb), 0.28);
   border-radius: 14px;
   background:
-    radial-gradient(circle at 18% 50%, rgba(185, 154, 99, 0.08), transparent 42%),
+    radial-gradient(circle at 18% 50%, rgba(var(--section-accent-rgb), 0.08), transparent 42%),
     radial-gradient(ellipse at 78% 18%, rgba(78, 108, 156, 0.08), transparent 46%),
     linear-gradient(165deg, rgba(14, 28, 48, 0.4), rgba(7, 16, 30, 0.5));
   backdrop-filter: blur(8px);
@@ -332,7 +333,7 @@ body.gx-body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(108deg, transparent 36%, rgba(217, 189, 134, 0.14) 50%, transparent 64%);
+  background: linear-gradient(108deg, transparent 36%, rgba(var(--section-accent-rgb), 0.14) 50%, transparent 64%);
   transform: translateX(-130%);
   opacity: 0;
 }
@@ -343,7 +344,7 @@ body.gx-body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 16% 78%, rgba(217, 189, 134, 0.07) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 16% 78%, rgba(var(--section-accent-rgb), 0.07) 0 1px, transparent 1.4px),
     radial-gradient(circle at 84% 24%, rgba(170, 182, 199, 0.07) 0 1px, transparent 1.4px),
     radial-gradient(ellipse at 50% 120%, rgba(78, 108, 156, 0.12), transparent 62%);
   opacity: 0.85;
@@ -385,7 +386,7 @@ body.gx-body {
 .celestial-emblem-glow {
   width: calc(100% + 18px);
   height: calc(100% + 18px);
-  background: radial-gradient(circle, rgba(232, 212, 164, 0.34), rgba(196, 165, 110, 0.1) 58%, transparent 76%);
+  background: radial-gradient(circle, rgba(var(--section-accent-rgb), 0.34), rgba(var(--section-accent-rgb), 0.1) 58%, transparent 76%);
   filter: blur(1px);
   pointer-events: none;
   transition: background 0.35s ease, opacity 0.35s ease;
@@ -398,17 +399,17 @@ body.gx-body {
     radial-gradient(circle at 50% 38%, rgba(42, 58, 82, 0.92), rgba(10, 20, 36, 0.94) 72%);
   box-shadow:
     inset 0 0 16px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(243, 230, 196, 0.08);
+    inset 0 1px 0 rgba(var(--section-accent-rgb), 0.08);
 }
 
 .celestial-emblem-ring-outer {
   width: calc(100% - 4px);
   height: calc(100% - 4px);
-  border: 1.2px solid rgba(232, 212, 164, 0.88);
+  border: 1.2px solid rgba(var(--section-accent-rgb), 0.88);
   box-shadow:
-    0 0 0 1px rgba(196, 165, 110, 0.22),
-    0 0 10px rgba(217, 189, 134, 0.16),
-    inset 0 0 10px rgba(232, 212, 164, 0.1);
+    0 0 0 1px rgba(var(--section-accent-rgb), 0.22),
+    0 0 10px rgba(var(--section-accent-rgb), 0.16),
+    inset 0 0 10px rgba(var(--section-accent-rgb), 0.1);
   transform-origin: 50% 50%;
   animation: gx-emblem-orbit 36s linear infinite;
 }
@@ -422,7 +423,7 @@ body.gx-body {
 .celestial-emblem-ring-inner {
   width: calc(100% - 22px);
   height: calc(100% - 22px);
-  border: 0.8px solid rgba(232, 212, 164, 0.7);
+  border: 0.8px solid rgba(var(--section-accent-rgb), 0.7);
 }
 
 .celestial-emblem {
@@ -430,7 +431,8 @@ body.gx-body {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0 7px rgba(232, 212, 164, 0.22));
+  color: var(--section-accent-bright);
+  filter: drop-shadow(0 0 7px rgba(var(--section-accent-rgb), 0.22));
   transition: filter 0.35s ease, opacity 0.35s ease;
 }
 
@@ -559,9 +561,9 @@ body.gx-body {
 @media (hover: hover) and (pointer: fine) {
   .celestial-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(196, 165, 110, 0.46);
+    border-color: rgba(var(--section-accent-rgb), 0.46);
     background:
-      radial-gradient(circle at 18% 50%, rgba(185, 154, 99, 0.14), transparent 46%),
+      radial-gradient(circle at 18% 50%, rgba(var(--section-accent-rgb), 0.14), transparent 46%),
       radial-gradient(ellipse at 78% 18%, rgba(78, 108, 156, 0.14), transparent 48%),
       linear-gradient(165deg, rgba(20, 38, 62, 0.54), rgba(10, 22, 40, 0.64));
     box-shadow:
@@ -574,23 +576,23 @@ body.gx-body {
   }
 
   .celestial-card:hover .celestial-emblem-glow {
-    background: radial-gradient(circle, rgba(243, 230, 196, 0.42), rgba(217, 189, 134, 0.12) 58%, transparent 78%);
+    background: radial-gradient(circle, rgba(var(--section-accent-rgb), 0.42), rgba(var(--section-accent-rgb), 0.12) 58%, transparent 78%);
   }
 
   .celestial-card:hover .celestial-emblem-ring-outer {
-    border-color: rgba(243, 230, 196, 0.96);
+    border-color: rgba(var(--section-accent-rgb), 0.96);
     box-shadow:
-      0 0 0 1px rgba(232, 212, 164, 0.28),
-      0 0 14px rgba(232, 212, 164, 0.22),
-      inset 0 0 12px rgba(243, 230, 196, 0.14);
+      0 0 0 1px rgba(var(--section-accent-rgb), 0.28),
+      0 0 14px rgba(var(--section-accent-rgb), 0.22),
+      inset 0 0 12px rgba(var(--section-accent-rgb), 0.14);
   }
 
   .celestial-card:hover .celestial-emblem-ring-inner {
-    border-color: rgba(243, 230, 196, 0.86);
+    border-color: rgba(var(--section-accent-rgb), 0.86);
   }
 
   .celestial-card:hover .celestial-emblem {
-    filter: drop-shadow(0 0 12px rgba(232, 212, 164, 0.34));
+    filter: drop-shadow(0 0 12px rgba(var(--section-accent-rgb), 0.34));
   }
 }
 
@@ -608,7 +610,7 @@ body.gx-body {
 }
 
 .celestial-card:focus-visible {
-  outline: 2px solid #d4b77c;
+  outline: 2px solid var(--section-accent-bright);
   outline-offset: 4px;
 }
 

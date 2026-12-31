@@ -9,14 +9,14 @@
   --df-moon-2: #ebe3d4;
   --df-label: #efe6d6;
   --df-help: #c9d4e2;
-  --df-gold: #d4b87a;
-  --df-gold-strong: #e4c98d;
-  --df-gold-ink: #1b140b;
-  --df-line: rgba(212, 184, 122, 0.4);
-  --df-line-soft: rgba(196, 176, 138, 0.28);
+  --df-gold: var(--section-accent, #d4b87a);
+  --df-gold-strong: var(--section-accent-bright, #e4c98d);
+  --df-gold-ink: var(--section-accent-on-solid, #1b140b);
+  --df-line: var(--section-accent-border, rgba(212, 184, 122, 0.4));
+  --df-line-soft: var(--section-accent-line, rgba(196, 176, 138, 0.28));
   --df-danger: #f0b4a8;
   --df-disabled: #93a0b0;
-  --df-focus: 0 0 0 3px rgba(212, 184, 122, 0.28);
+  --df-focus: 0 0 0 3px var(--section-accent-glow, rgba(212, 184, 122, 0.28));
   --df-radius: 8px;
   --df-control-h: 44px;
   --df-shell: 1040px;
@@ -224,9 +224,9 @@
 .df-page .df-seg-btn.is-on,
 .df-page .df-chip.is-on {
   border-color: var(--df-gold-strong);
-  background: linear-gradient(180deg, rgba(212, 184, 122, 0.28), rgba(212, 184, 122, 0.12));
+  background: linear-gradient(180deg, rgba(var(--section-accent-rgb), 0.28), rgba(var(--section-accent-rgb), 0.12));
   color: #fff8ea;
-  box-shadow: inset 0 0 0 1px rgba(228, 201, 141, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(var(--section-accent-rgb), 0.2);
 }
 
 .df-seg-btn:focus-visible,
@@ -242,9 +242,9 @@
 .df-page .df-primary {
   min-height: 48px;
   padding: 0 22px;
-  border: 1px solid #edd39a;
+  border: 1px solid var(--df-gold-strong);
   border-radius: var(--df-radius);
-  background: linear-gradient(180deg, #e0c48a, #c4a15c);
+  background: linear-gradient(180deg, var(--df-gold-strong), var(--df-gold));
   color: var(--df-gold-ink);
   font-size: 16px;
   font-weight: 700;

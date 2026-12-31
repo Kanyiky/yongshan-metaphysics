@@ -2,9 +2,9 @@
   --mh-bg: #07101c;
   --mh-text: #f0ebdd;
   --mh-muted: #aab6c7;
-  --mh-gold: #b99a63;
-  --mh-gold-soft: #c4b08a;
-  --mh-line: rgba(185, 154, 99, 0.28);
+  --mh-gold: var(--section-accent, #b99a63);
+  --mh-gold-soft: var(--section-accent-soft, #c4b08a);
+  --mh-line: var(--section-accent-border, rgba(var(--section-accent-rgb), 0.28));
   --mh-panel: rgba(14, 32, 52, 0.5);
 }
 
@@ -109,8 +109,8 @@
 }
 
 .mh-section-nav button.is-on {
-  border-color: rgba(212, 184, 122, 0.95);
-  background: linear-gradient(180deg, rgba(185, 154, 99, 0.24), rgba(185, 154, 99, 0.1));
+  border-color: rgba(var(--section-accent-rgb), 0.95);
+  background: linear-gradient(180deg, rgba(var(--section-accent-rgb), 0.24), rgba(var(--section-accent-rgb), 0.1));
   color: #f7efdc;
 }
 
@@ -118,7 +118,7 @@
   min-height: 44px;
   padding: 10px 18px;
   border: 1px solid var(--mh-line);
-  background: rgba(185, 154, 99, 0.16);
+  background: rgba(var(--section-accent-rgb), 0.16);
   color: var(--mh-text);
 }
 
@@ -188,8 +188,8 @@
 }
 
 .mh-yao-row.is-moving .mh-yao-line {
-  background: #d4b87a;
-  box-shadow: 0 0 10px rgba(212, 184, 122, 0.35);
+  background: var(--section-accent-bright);
+  box-shadow: 0 0 10px rgba(var(--section-accent-rgb), 0.35);
 }
 
 .mh-yao-line {
