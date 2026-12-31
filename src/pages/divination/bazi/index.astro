@@ -4,7 +4,7 @@ import BaziHeroVisual from "../../../components/bazi/BaziHeroVisual.astro";
 import BaziChartPreview from "../../../components/bazi/BaziChartPreview.astro";
 import "../../../styles/bazi.css";
 ---
-<GuanxingLayout title="八字命理 · 观星演命 · 庸善文化" description="以出生时间为基础，推演四柱命局。当前为演示数据，13 项核心排盘规则待确认。">
+<GuanxingLayout title="八字命理 · 观星演命 · 庸善文化" description="以出生时间为基础，按子平标准体系推演四柱命局。">
   <main class="bz-page" id="bz-page" data-view="home">
     <div class="bz-scene" aria-hidden="true">
       <picture>
@@ -160,17 +160,15 @@ import "../../../styles/bazi.css";
           </div>
         </div>
 
-        <div class="bz-status" id="bz-status">
-          <strong id="bz-status-note">演示数据，非真实排盘（13 项核心排盘规则待确认）</strong>
-        </div>
+        <div class="bz-status" id="bz-status" hidden></div>
 
         <nav class="bz-section-nav" id="bz-section-nav" aria-label="命盘章节">
           <button type="button" data-nav="overview" class="is-on">命盘总览</button>
-          <button type="button" data-nav="analysis">命局分析</button>
-          <button type="button" data-nav="xiyong">喜用神</button>
-          <button type="button" data-nav="domains">人生领域</button>
-          <button type="button" data-nav="luck">大运流年</button>
-          <button type="button" data-nav="summary">综合总结</button>
+          <button type="button" data-nav="analysis">命局深度解析</button>
+          <button type="button" data-nav="personality">性格与个人特征</button>
+          <button type="button" data-nav="domains">人生关键领域</button>
+          <button type="button" data-nav="dayun">大运与人生阶段</button>
+          <button type="button" data-nav="liunian">当前及未来流年</button>
         </nav>
 
         <div id="bz-result-root"></div>

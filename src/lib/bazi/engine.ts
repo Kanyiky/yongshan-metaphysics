@@ -1,6 +1,8 @@
 import {
   BRANCH_META,
   STEM_META,
+  STEMS,
+  BRANCHES,
   analyzeRelations,
   collectTenGods,
   countWuXing,
@@ -12,33 +14,40 @@ import {
   tenGod,
   validateSolarDate
 } from "./core";
+import {
+  adjacentJie,
+  convertProfileCalendars,
+  eightCharAt,
+  resolveBirthDateTime,
+  shengxiaoByLichun,
+  yearGanzhiByLichun
+} from "./calendar";
 import { formatLunarDate, formatSolarDate, lunarToSolar, solarToLunar, validateLunarDate } from "./lunar";
+import { formatBirthplace } from "./location";
+import { analyzeChart } from "./analyzer";
 import { generateBaziReport } from "./report-engine";
 import {
   BAZI_ALGORITHM_VERSION,
+  BAZI_RULE_SET_VERSION,
   BAZI_RULE_VERSION,
-  DEFAULT_BAZI_ENGINE_CONFIG,
-  PENDING_RULES,
-  allRulesPending
+  ZIPING_STANDARD_V1,
+  dayunForward
 } from "./rules";
-import { formatBirthplace } from "./location";
 import type {
   BaziChartResult,
-  BaziEngineConfig,
   BaziPillar,
   BaziProfile,
   DayunStage,
+  LiunianItem,
   PillarKey,
   ValidationIssue
 } from "./types";
 
-const DEMO_NOTE = "演示数据，非真实排盘（13 项核心排盘规则待确认）";
-
-const DEMO_GANZHI: Record<PillarKey, { stem: string; branch: string; label: string }> = {
-  year: { stem: "甲", branch: "子", label: "年柱" },
-  month: { stem: "丙", branch: "寅", label: "月柱" },
-  day: { stem: "戊", branch: "辰", label: "日柱" },
-  hour: { stem: "庚", branch: "申", label: "时柱" }
+const PILLAR_LABEL: Record<PillarKey, string> = {
+  year: "年柱",
+  month: "月柱",
+  day: "日柱",
+  hour: "时柱"
 };
 
 export function createEmptyProfile(): BaziProfile {
@@ -58,21 +67,31 @@ export function createEmptyProfile(): BaziProfile {
   };
 }
 
-function buildPillar(key: PillarKey, dayStem: string): BaziPillar {
-  const source = DEMO_GANZHI[key];
-  const stemMeta = STEM_META[source.stem];
-  const branchMeta = BRANCH_META[source.branch];
-  const hidden = hiddenStemsOf(source.branch, dayStem);
-  const branchGodStem = mainHiddenStem(source.branch);
+function jiaziIndex(stem: string, branch: string) {
+  for (let i = 0; i < 60; i += 1) {
+    if (STEMS[i % 10] === stem && BRANCHES[i % 12] === branch) return i;
+  }
+  return 0;
+}
+
+function ganzhiByIndex(index: number) {
+  const normalized = ((index % 60) + 60) % 60;
+  return { stem: STEMS[normalized % 10], branch: BRANCHES[normalized % 12], ganzhi: `${STEMS[normalized % 10]}${BRANCHES[normalized % 12]}` };
+}
+
+function buildPillar(key: PillarKey, stem: string, branch: string, dayStem: string): BaziPillar {
+  const stemMeta = STEM_META[stem];
+  const branchMeta = BRANCH_META[branch];
+  const hidden = hiddenStemsOf(branch, dayStem);
   return {
     key,
-    label: source.label,
-    stem: source.stem,
-    branch: source.branch,
-    stemTenGod: key === "day" ? "日主" : tenGod(dayStem, source.stem),
-    branchTenGod: tenGod(dayStem, branchGodStem),
+    label: PILLAR_LABEL[key],
+    stem,
+    branch,
+    stemTenGod: key === "day" ? "日主" : tenGod(dayStem, stem),
+    branchTenGod: tenGod(dayStem, mainHiddenStem(branch)),
     hiddenStems: hidden,
-    nayin: getNayin(source.stem, source.branch),
+    nayin: getNayin(stem, branch),
     stemElement: stemMeta.element,
     branchElement: branchMeta.element,
     stemYinYang: stemMeta.yinyang,
@@ -81,58 +100,127 @@ function buildPillar(key: PillarKey, dayStem: string): BaziPillar {
   };
 }
 
-function demoDayun(dayStem: string, birthYear: number): DayunStage[] {
-  const stages = [
-    { id: "dy-1", ganzhi: "丁卯", startAge: 4, startYear: birthYear + 4 },
-    { id: "dy-2", ganzhi: "戊辰", startAge: 14, startYear: birthYear + 14 },
-    { id: "dy-3", ganzhi: "己巳", startAge: 24, startYear: birthYear + 24 },
-    { id: "dy-4", ganzhi: "庚午", startAge: 34, startYear: birthYear + 34 },
-    { id: "dy-5", ganzhi: "辛未", startAge: 44, startYear: birthYear + 44 },
-    { id: "dy-6", ganzhi: "壬申", startAge: 54, startYear: birthYear + 54 },
-    { id: "dy-7", ganzhi: "癸酉", startAge: 64, startYear: birthYear + 64 },
-    { id: "dy-8", ganzhi: "甲戌", startAge: 74, startYear: birthYear + 74 }
-  ];
-  const currentYear = new Date().getFullYear();
-  const liunianSeed = ["甲子", "乙丑", "丙寅", "丁卯", "戊辰", "己巳", "庚午", "辛未", "壬申", "癸酉"];
+function addAge(birth: { year: number; month: number; day: number }, years: number, months: number, days: number) {
+  const date = new Date(Date.UTC(birth.year, birth.month - 1, birth.day));
+  date.setUTCFullYear(date.getUTCFullYear() + years);
+  date.setUTCMonth(date.getUTCMonth() + months);
+  date.setUTCDate(date.getUTCDate() + days);
+  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
+}
 
-  return stages.map((stage) => {
-    const endYear = stage.startYear + 9;
-    const status = currentYear < stage.startYear ? "future" : currentYear > endYear ? "past" : "current";
-    const stem = stage.ganzhi[0];
-    const branch = stage.ganzhi[1];
-    return {
-      id: stage.id,
-      ganzhi: stage.ganzhi,
-      startAge: stage.startAge,
-      startYear: stage.startYear,
+function luckWeight(natalBranches: string[], natalStems: string[], stage: { stem: string; branch: string }): DayunStage["weight"] {
+  const chong = [["子", "午"], ["丑", "未"], ["寅", "申"], ["卯", "酉"], ["辰", "戌"], ["巳", "亥"]];
+  const he = [["子", "丑"], ["寅", "亥"], ["卯", "戌"], ["辰", "酉"], ["巳", "申"], ["午", "未"]];
+  const hitChong = natalBranches.some((branch) => chong.some(([a, b]) => (a === branch && b === stage.branch) || (b === branch && a === stage.branch)));
+  const hitHe = natalBranches.some((branch) => he.some(([a, b]) => (a === branch && b === stage.branch) || (b === branch && a === stage.branch)));
+  const stemHe = natalStems.some((stem) => {
+    const pairs = [["甲", "己"], ["乙", "庚"], ["丙", "辛"], ["丁", "壬"], ["戊", "癸"]];
+    return pairs.some(([a, b]) => (a === stem && b === stage.stem) || (b === stem && a === stage.stem));
+  });
+  if (hitChong || (hitHe && stemHe)) return "focus";
+  if (hitHe || stemHe) return "normal";
+  return "mild";
+}
+
+function buildDayun(
+  profile: BaziProfile,
+  birth: { year: number; month: number; day: number; hour: number; minute: number },
+  monthStem: string,
+  monthBranch: string,
+  yearStem: string,
+  dayStem: string,
+  natalStems: string[],
+  natalBranches: string[]
+) {
+  const gender = profile.gender === "female" ? "female" : "male";
+  const forward = dayunForward(yearStem, gender);
+  const { prev, next, birthStamp } = adjacentJie(birth);
+  const target = forward ? next : prev;
+  const deltaMs = target ? Math.abs(target.stamp - birthStamp) : 0;
+  const totalDays = deltaMs / 86400000;
+  const startAgeYears = Math.floor(totalDays / 3);
+  const remainDays = totalDays - startAgeYears * 3;
+  const startAgeMonths = Math.floor(remainDays * 4);
+  const remainMonths = remainDays * 4 - startAgeMonths;
+  const startAgeDays = Math.round(remainMonths * 30);
+  const startSolar = addAge(birth, startAgeYears, startAgeMonths, startAgeDays);
+  const monthIndex = jiaziIndex(monthStem, monthBranch);
+  const currentYear = new Date().getFullYear();
+  const stages: DayunStage[] = [];
+
+  for (let i = 1; i <= 10; i += 1) {
+    const nextIndex = forward ? monthIndex + i : monthIndex - i;
+    const gz = ganzhiByIndex(nextIndex);
+    const startYear = startSolar.year + (i - 1) * 10;
+    const endYear = startYear + 9;
+    const startAge = startAgeYears + (i - 1) * 10;
+    const status = currentYear < startYear ? "future" : currentYear > endYear ? "past" : "current";
+    const hidden = hiddenStemsOf(gz.branch, dayStem);
+    stages.push({
+      id: `dy-${i}`,
+      index: i,
+      ganzhi: gz.ganzhi,
+      stem: gz.stem,
+      branch: gz.branch,
+      startAge,
+      startAgeText: i === 1 ? `${startAgeYears}岁${startAgeMonths}个月起运` : `${startAge}岁起`,
+      startYear,
       endYear,
       status,
-      stemTenGod: tenGod(dayStem, stem),
-      branchRelation: `${branch}与原局地支的合冲刑害，需在真实排盘后逐条核对。当前仅作演示。`,
-      natalRelation: `演示大运${stage.ganzhi}与原局的关系说明，不代表真实岁运。`,
-      liunian: liunianSeed.map((ganzhi, index) => {
-        const year = stage.startYear + index;
-        return {
-          year,
-          ganzhi,
-          age: stage.startAge + index,
-          stemTenGod: tenGod(dayStem, ganzhi[0]),
-          branchRelation: `${ganzhi[1]}与大运地支${branch}的关系待真实排盘后计算。`,
-          natalRelation: `${year}年流年${ganzhi}与原局关系为演示说明。`,
-          dayunRelation: `该年处于演示大运${stage.ganzhi}阶段。`
-        };
-      })
-    };
-  });
+      stemTenGod: tenGod(dayStem, gz.stem),
+      branchTenGod: tenGod(dayStem, mainHiddenStem(gz.branch)),
+      branchRelation: `${gz.branch}藏${hidden.map((item) => item.stem).join("、")}`,
+      natalRelation: "",
+      weight: luckWeight(natalBranches, natalStems, gz),
+      liunian: []
+    });
+  }
+
+  return {
+    forward,
+    startAgeYears,
+    startAgeMonths,
+    startAgeDays,
+    startSolar,
+    targetJie: target,
+    stages
+  };
+}
+
+function lichunYearNumber(year: number, month: number, day: number, hour: number, minute: number) {
+  const ganzhi = eightCharAt({ year, month, day, hour, minute }).lunar.getYearInGanZhiExact();
+  const civil = yearGanzhiByLichun(year);
+  if (ganzhi === civil) return year;
+  return year - 1;
+}
+
+function buildLiunianWindow(
+  birthYearLichun: number,
+  dayStem: string,
+  stages: DayunStage[],
+  fromYear: number
+): LiunianItem[] {
+  const items: LiunianItem[] = [];
+  for (let year = fromYear; year <= fromYear + 10; year += 1) {
+    const ganzhi = yearGanzhiByLichun(year);
+    const stage = stages.find((item) => year >= item.startYear && year <= item.endYear) || stages[stages.length - 1];
+    items.push({
+      year,
+      ganzhi,
+      age: year - birthYearLichun + 1,
+      stemTenGod: tenGod(dayStem, ganzhi[0]),
+      branchTenGod: tenGod(dayStem, mainHiddenStem(ganzhi[1])),
+      dayunId: stage?.id || "",
+      dayunGanzhi: stage?.ganzhi || "",
+      branchRelation: "",
+      natalRelation: "",
+      dayunRelation: stage ? `该年处于大运${stage.ganzhi}。` : "该年大运尚未排定。"
+    });
+  }
+  return items;
 }
 
 export class BaziEngine {
-  readonly config: BaziEngineConfig;
-
-  constructor(config: BaziEngineConfig = DEFAULT_BAZI_ENGINE_CONFIG) {
-    this.config = config;
-  }
-
   validate(profile: BaziProfile): ValidationIssue[] {
     const issues: ValidationIssue[] = [];
     if (!profile.gender) {
@@ -175,42 +263,89 @@ export class BaziEngine {
     };
   }
 
-  assembleDemoChart(profile: BaziProfile): BaziChartResult {
-    if (!allRulesPending(this.config)) {
-      throw new Error("当前引擎仅允许在规则待确认状态下输出演示命盘。");
+  assembleChart(profile: BaziProfile): BaziChartResult {
+    const issues = this.validate(profile);
+    if (issues.length) {
+      throw new Error(issues[0].message);
+    }
+    const converted = convertProfileCalendars(profile);
+    const birth = resolveBirthDateTime(profile);
+    if (!converted || !birth) {
+      throw new Error("出生日期无法换算。");
     }
 
-    const dayStem = DEMO_GANZHI.day.stem;
-    const year = buildPillar("year", dayStem);
-    const month = buildPillar("month", dayStem);
-    const day = buildPillar("day", dayStem);
-    const hour = profile.hourUnknown ? null : buildPillar("hour", dayStem);
+    const { eight, lunar } = eightCharAt(birth);
+    const yearStem = eight.getYearGan();
+    const yearBranch = eight.getYearZhi();
+    const monthStem = eight.getMonthGan();
+    const monthBranch = eight.getMonthZhi();
+    const dayStem = eight.getDayGan();
+    const dayBranch = eight.getDayZhi();
+    const year = buildPillar("year", yearStem, yearBranch, dayStem);
+    const month = buildPillar("month", monthStem, monthBranch, dayStem);
+    const day = buildPillar("day", dayStem, dayBranch, dayStem);
+    const hour = profile.hourUnknown ? null : buildPillar("hour", eight.getTimeGan(), eight.getTimeZhi(), dayStem);
     const visible = [year, month, day, hour];
     const wuxing = countWuXing(visible);
     const tenGods = collectTenGods(dayStem, visible);
     const relations = analyzeRelations(visible);
-    const birthYear = typeof profile.year === "number" ? profile.year : 1990;
-    const dayun = demoDayun(dayStem, birthYear);
+    const natalStems = visible.filter(Boolean).map((item) => item!.stem);
+    const natalBranches = visible.filter(Boolean).map((item) => item!.branch);
+    const dayunPack = buildDayun(profile, birth, monthStem, monthBranch, yearStem, dayStem, natalStems, natalBranches);
+    const lichunYear = lichunYearNumber(birth.year, birth.month, birth.day, birth.hour, birth.minute);
+    const currentYear = new Date().getFullYear();
+    const window = buildLiunianWindow(lichunYear, dayStem, dayunPack.stages, currentYear);
+    dayunPack.stages.forEach((stage) => {
+      stage.liunian = window.filter((item) => item.dayunId === stage.id);
+    });
+
     const dayMeta = STEM_META[dayStem];
+    const analysis = analyzeChart({
+      profile,
+      dayStem,
+      pillars: { year, month, day, hour },
+      hourUnknown: Boolean(profile.hourUnknown),
+      wuxing,
+      tenGods,
+      relations
+    });
+
+    const startNote = profile.hourUnknown
+      ? `时辰不详，起运按当日 12:00 估算。${dayunPack.forward ? "顺排" : "逆排"}，距${dayunPack.targetJie?.name || "相邻节"}折算为 ${dayunPack.startAgeYears} 岁 ${dayunPack.startAgeMonths} 个月。`
+      : `${dayunPack.forward ? "顺排" : "逆排"}大运，出生时刻距${dayunPack.targetJie?.name || "相邻节"}按三天折一岁，起运 ${dayunPack.startAgeYears} 岁 ${dayunPack.startAgeMonths} 个月。`;
 
     const partial = {
-      isDemo: true as const,
-      engineReady: false as const,
+      isDemo: false as const,
+      engineReady: true as const,
       algorithmVersion: BAZI_ALGORITHM_VERSION,
       ruleVersion: BAZI_RULE_VERSION,
-      config: this.config,
-      pendingRules: PENDING_RULES,
-      note: DEMO_NOTE,
+      ruleSetVersion: BAZI_RULE_SET_VERSION,
+      note: `按${ZIPING_STANDARD_V1.name}真实排盘。年柱以立春交节为界，月柱以十二节交节为界。`,
       dayMaster: `${dayStem}${dayMeta.elementName}`,
       dayMasterElement: dayMeta.element,
+      dayMasterYinYang: dayMeta.yinyang,
       hourUnknown: Boolean(profile.hourUnknown),
+      hourEstimated: birth.estimatedHour,
+      shengxiao: shengxiaoByLichun(birth),
+      solar: converted.solar,
+      lunar: converted.lunar,
+      solarText: formatSolarDate(converted.solar.year, converted.solar.month, converted.solar.day),
+      lunarText: formatLunarDate(converted.lunar.year, converted.lunar.month, converted.lunar.day, converted.lunar.leapMonth),
+      birthDateTime: { year: birth.year, month: birth.month, day: birth.day, hour: birth.hour, minute: birth.minute },
       pillars: { year, month, day, hour },
       wuxing,
-      wuxingStrengthNote: "五行数量按可见天干与地支统计。旺衰判断规则待确认，数量最多不等于最旺。",
+      wuxingStrengthNote: "表层个数只统计可见天干地支。实际力量另按月令、藏干与生克加权，个数不等于旺衰。",
       tenGods,
       relations,
-      dayun,
-      dayunNote: "大运顺逆与起运计算方式待确认，以下阶段、年龄与流年干支均为演示数据。"
+      dayun: dayunPack.stages,
+      dayunNote: startNote,
+      dayunForward: dayunPack.forward,
+      startAgeYears: dayunPack.startAgeYears,
+      startAgeMonths: dayunPack.startAgeMonths,
+      startAgeDays: dayunPack.startAgeDays,
+      startSolar: dayunPack.startSolar,
+      lichunNote: `农历${lunar.getYearInChinese()}年，生肖${shengxiaoByLichun(birth)}以立春为准。`,
+      analysis
     };
 
     return {
@@ -241,7 +376,7 @@ export class BaziEngine {
         `出生时辰：${timeText}`,
         `出生地：${formatBirthplace(profile.location)}`,
         ready
-          ? "四柱将在确认排盘后展示。当前规则待确认，结果页会标明演示数据。"
+          ? "四柱将在确认排盘后按子平标准体系排出。"
           : "出生资料尚未填写完整。正式排盘前不展示任何四柱干支。"
       ]
     };

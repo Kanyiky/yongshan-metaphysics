@@ -68,6 +68,18 @@ function pillarSummary(result: BaziChartResult) {
   return `${result.pillars.year.stem}${result.pillars.year.branch} ${result.pillars.month.stem}${result.pillars.month.branch} ${result.pillars.day.stem}${result.pillars.day.branch} ${hour}`;
 }
 
+function isReadyChart(result: SavedBaziRecord["result"] | BaziChartResult | null): result is BaziChartResult {
+  return Boolean(result && (result as BaziChartResult).engineReady && (result as BaziChartResult).pillars && (result as BaziChartResult).report?.chapters?.length === 6);
+}
+
+function chartFromRecord(record: SavedBaziRecord): BaziChartResult {
+  const nextProfile = normalizeProfile(record.profile);
+  if (isReadyChart(record.result) && record.algorithmVersion === record.result.algorithmVersion) {
+    return record.result;
+  }
+  return baziEngine.assembleChart(nextProfile);
+}
+
 function monthOptions(profile: BaziProfile) {
   if (profile.calendar === "solar") {
     return Array.from({ length: 12 }, (_, index) => ({ value: String(index + 1), leap: false, label: `${index + 1}月` }));
@@ -379,16 +391,6 @@ export function initBaziApp() {
     fillForm();
   }
 
-  function shiftDayun(step: number) {
-    if (!result) return;
-    const index = result.dayun.findIndex((item) => item.id === ui.selectedDayun);
-    const next = result.dayun[Math.max(0, Math.min(result.dayun.length - 1, index + step))];
-    if (!next) return;
-    ui.selectedDayun = next.id;
-    ui.selectedLiunian = "";
-    renderResult();
-  }
-
   function bind() {
     $("#bz-name")?.addEventListener("input", () => {
       collectForm();
@@ -558,7 +560,7 @@ export function initBaziApp() {
           profile.convertedSolar = conversion.solar;
           profile.convertedLunar = conversion.lunar;
         }
-        result = baziEngine.assembleDemoChart(profile);
+        result = baziEngine.assembleChart(profile);
         Object.assign(ui, createResultUiState());
         persistDraft();
         if (calc) calc.hidden = true;
@@ -613,7 +615,7 @@ export function initBaziApp() {
         const record = readRecords().find((item) => item.id === openId.dataset.openRecord);
         if (!record) return;
         profile = normalizeProfile(record.profile);
-        result = record.result;
+        result = chartFromRecord(record);
         Object.assign(ui, createResultUiState());
         go("result");
         return;
@@ -631,53 +633,6 @@ export function initBaziApp() {
       if (ganzhiBtn?.dataset.ganzhi) {
         ui.openGanzhi = ui.openGanzhi === ganzhiBtn.dataset.ganzhi ? "" : ganzhiBtn.dataset.ganzhi;
         renderResult();
-        return;
-      }
-      const wxBtn = target.closest("[data-wuxing]") as HTMLElement | null;
-      if (wxBtn?.dataset.wuxing) {
-        ui.openWuxing = ui.openWuxing === wxBtn.dataset.wuxing ? "" : wxBtn.dataset.wuxing;
-        renderResult();
-        return;
-      }
-      const godBtn = target.closest("[data-god]") as HTMLElement | null;
-      if (godBtn?.dataset.god) {
-        ui.openGod = ui.openGod === godBtn.dataset.god ? "" : godBtn.dataset.god;
-        renderResult();
-        return;
-      }
-      const relBtn = target.closest("[data-relation]") as HTMLElement | null;
-      if (relBtn?.dataset.relation) {
-        ui.openRelation = ui.openRelation === relBtn.dataset.relation ? "" : relBtn.dataset.relation;
-        renderResult();
-        return;
-      }
-      const toggle = target.closest("[data-toggle]") as HTMLElement | null;
-      if (toggle?.dataset.toggle === "strength") {
-        ui.strengthOpen = !ui.strengthOpen;
-        renderResult();
-        return;
-      }
-      if (toggle?.dataset.toggle === "pattern") {
-        ui.patternOpen = !ui.patternOpen;
-        renderResult();
-        return;
-      }
-      const domainBtn = target.closest("[data-domain]") as HTMLElement | null;
-      if (domainBtn?.dataset.domain) {
-        ui.openDomain = domainBtn.dataset.domain;
-        renderResult();
-        return;
-      }
-      const dayunBtn = target.closest("[data-dayun]") as HTMLElement | null;
-      if (dayunBtn?.dataset.dayun) {
-        ui.selectedDayun = dayunBtn.dataset.dayun;
-        ui.selectedLiunian = "";
-        renderResult();
-        return;
-      }
-      const shift = target.closest("[data-dayun-shift]") as HTMLElement | null;
-      if (shift?.dataset.dayunShift) {
-        shiftDayun(Number(shift.dataset.dayunShift));
         return;
       }
       const liunianBtn = target.closest("[data-liunian]") as HTMLElement | null;
@@ -700,7 +655,9 @@ export function initBaziApp() {
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (parsed.profile) profile = normalizeProfile(parsed.profile);
-      if (parsed.result?.pillars) result = parsed.result;
+      if (parsed.result?.pillars) {
+        result = isReadyChart(parsed.result) ? parsed.result : baziEngine.assembleChart(profile);
+      }
     } catch {
       /* ignore broken draft */
     }

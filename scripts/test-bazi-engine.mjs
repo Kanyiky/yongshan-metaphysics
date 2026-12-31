@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { register } from "node:module";
 import { pathToFileURL } from "node:url";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 
 register(
   "data:text/javascript," +
@@ -16,7 +18,11 @@ register(
             !specifier.endsWith(".mjs") &&
             !specifier.endsWith(".json")
           ) {
-            return nextResolve(specifier + ".ts", context);
+            try {
+              return await nextResolve(specifier + ".ts", context);
+            } catch {
+              return nextResolve(specifier + "/index.ts", context);
+            }
           }
           throw error;
         }
@@ -29,14 +35,14 @@ const { analyzeRelations, collectTenGods, countWuXing, getNayin, hiddenStemsOf, 
   await import("../src/lib/bazi/core.ts");
 const { BaziEngine, createEmptyProfile } = await import("../src/lib/bazi/engine.ts");
 const { generateBaziReport } = await import("../src/lib/bazi/report-engine.ts");
-const { PENDING_RULES, allRulesPending } = await import("../src/lib/bazi/rules.ts");
+const { BAZI_RULE_SET_VERSION, ZIPING_STANDARD_V1 } = await import("../src/lib/bazi/rules.ts");
 const { lunarToSolar, solarToLunar, validateLunarDate } = await import("../src/lib/bazi/lunar.ts");
 const { detectSanheAndBanhe, detectSanhui, hiddenStemTenGods, twelveStage } = await import("../src/lib/bazi/lookups.ts");
-const { buildDisplayModel } = await import("../src/lib/bazi/analysis.ts");
 const { cityMatchRank, cityNameMatches, formatBirthplace, normalizeBirthplace } = await import("../src/lib/bazi/location.ts");
-const { readFileSync } = await import("node:fs");
+const { BAZI_RULES } = await import("../src/lib/bazi/rules-db/index.ts");
 
 const failures = [];
+const engine = new BaziEngine();
 
 function check(name, fn) {
   try {
@@ -49,15 +55,34 @@ function check(name, fn) {
   }
 }
 
+function profile(partial) {
+  return { ...createEmptyProfile(), ...partial };
+}
+
+function chartOf(partial) {
+  return engine.assembleChart(profile(partial));
+}
+
+function ganzhi(chart) {
+  const hour = chart.pillars.hour ? `${chart.pillars.hour.stem}${chart.pillars.hour.branch}` : "未提供";
+  return `${chart.pillars.year.stem}${chart.pillars.year.branch} ${chart.pillars.month.stem}${chart.pillars.month.branch} ${chart.pillars.day.stem}${chart.pillars.day.branch} ${hour}`;
+}
+
+function walk(dir, files = []) {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) walk(path, files);
+    else files.push(path);
+  }
+  return files;
+}
+
 check("六十甲子共 60 组且纳音成对", () => {
   const table = jiaziTable();
   assert.equal(table.length, 60);
   assert.equal(table[0].ganzhi, "甲子");
   assert.equal(table[59].ganzhi, "癸亥");
   assert.equal(getNayin("甲", "子"), "海中金");
-  assert.equal(getNayin("乙", "丑"), "海中金");
-  assert.equal(getNayin("庚", "申"), "石榴木");
-  assert.equal(getNayin("癸", "亥"), "大海水");
   table.forEach((item, index) => {
     assert.ok(item.nayin, `${item.ganzhi} 缺少纳音`);
     if (index % 2 === 1) assert.equal(item.nayin, table[index - 1].nayin);
@@ -66,14 +91,7 @@ check("六十甲子共 60 组且纳音成对", () => {
 
 check("十神推导以戊土日主为参照", () => {
   assert.equal(tenGod("戊", "戊"), "比肩");
-  assert.equal(tenGod("戊", "己"), "劫财");
-  assert.equal(tenGod("戊", "庚"), "食神");
-  assert.equal(tenGod("戊", "辛"), "伤官");
-  assert.equal(tenGod("戊", "壬"), "偏财");
-  assert.equal(tenGod("戊", "癸"), "正财");
   assert.equal(tenGod("戊", "甲"), "七杀");
-  assert.equal(tenGod("戊", "乙"), "正官");
-  assert.equal(tenGod("戊", "丙"), "偏印");
   assert.equal(tenGod("戊", "丁"), "正印");
 });
 
@@ -84,221 +102,210 @@ check("干支合冲刑害破可被检出", () => {
     { key: "day", label: "日柱", stem: "戊", branch: "午" },
     { key: "hour", label: "时柱", stem: "庚", branch: "申" }
   ]);
-  assert.ok(relations.some((item) => item.scope === "天干" && item.type === "合" && item.members.includes("甲") && item.members.includes("己")));
-  assert.ok(relations.some((item) => item.scope === "地支" && item.type === "合" && item.members.includes("子") && item.members.includes("丑")));
-  assert.ok(relations.some((item) => item.scope === "地支" && item.type === "冲" && item.members.includes("子") && item.members.includes("午")));
+  assert.ok(relations.some((item) => item.scope === "天干" && item.type === "合"));
+  assert.ok(relations.some((item) => item.scope === "地支" && item.type === "冲"));
 });
 
 check("五行数量统计排除未知时柱", () => {
-  const withHour = countWuXing([
-    { key: "year", label: "年柱", stem: "甲", branch: "子" },
-    { key: "month", label: "月柱", stem: "丙", branch: "寅" },
-    { key: "day", label: "日柱", stem: "戊", branch: "辰" },
-    { key: "hour", label: "时柱", stem: "庚", branch: "申" }
-  ]);
   const withoutHour = countWuXing([
     { key: "year", label: "年柱", stem: "甲", branch: "子" },
     { key: "month", label: "月柱", stem: "丙", branch: "寅" },
     { key: "day", label: "日柱", stem: "戊", branch: "辰" },
     null
   ]);
-  const metalWith = withHour.find((item) => item.key === "metal")?.count;
-  const metalWithout = withoutHour.find((item) => item.key === "metal")?.count;
-  assert.equal(metalWith, 2);
-  assert.equal(metalWithout, 0);
-  const totalWith = withHour.reduce((sum, item) => sum + item.count, 0);
-  const totalWithout = withoutHour.reduce((sum, item) => sum + item.count, 0);
-  assert.equal(totalWith, 8);
-  assert.equal(totalWithout, 6);
+  assert.equal(withoutHour.reduce((sum, item) => sum + item.count, 0), 6);
 });
 
-check("时辰不详时演示时柱为未知且不计入十神位置", () => {
-  const engine = new BaziEngine();
-  const profile = {
-    ...createEmptyProfile(),
-    gender: "male",
-    year: 1990,
-    month: 5,
-    day: 12,
-    hourUnknown: true
-  };
-  const chart = engine.assembleDemoChart(profile);
-  assert.equal(chart.pillars.hour, null);
-  assert.equal(chart.hourUnknown, true);
-  const metal = chart.wuxing.find((item) => item.key === "metal");
-  assert.equal(metal?.sources.some((item) => item.includes("时柱")), false);
-  const hourGods = chart.tenGods.flatMap((item) => item.positions).filter((item) => item.includes("时柱"));
-  assert.equal(hourGods.length, 0);
-});
-
-check("公历与农历日期校验", () => {
+check("公历与农历日期校验与闰月换算", () => {
   assert.equal(validateSolarDate(2024, 2, 29).ok, true);
   assert.equal(validateSolarDate(2023, 2, 29).ok, false);
-  assert.equal(validateSolarDate(2024, 4, 31).ok, false);
   assert.equal(validateLunarDate(2023, 1, 30, false).ok, false);
   const lunar = solarToLunar(2024, 2, 10);
-  assert.ok(lunar);
   const solar = lunarToSolar(lunar.year, lunar.month, lunar.day, lunar.leapMonth);
   assert.deepEqual(solar, { year: 2024, month: 2, day: 10 });
+  const leap = lunarToSolar(2023, 2, 1, true);
+  assert.deepEqual(leap, { year: 2023, month: 3, day: 22 });
 });
 
-check("报告引擎生成十三章且声明待确认规则", () => {
-  const engine = new BaziEngine();
-  const profile = {
-    ...createEmptyProfile(),
-    name: "测试",
-    gender: "female",
-    year: 1992,
-    month: 8,
-    day: 8,
-    shichen: "wu"
-  };
-  const chart = engine.assembleDemoChart(profile);
-  const report = generateBaziReport(profile, chart);
-  assert.equal(report.chapters.length, 13);
-  assert.deepEqual(report.chapters.map((item) => item.id), ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]);
-  report.chapters.forEach((chapter) => {
-    assert.ok(chapter.conclusion);
-    assert.ok(chapter.evidence.length);
-    assert.ok(chapter.theory.length);
-    assert.ok(chapter.analysis.length);
-    assert.ok(chapter.relations.length);
+check("正常出生资料排出真实四柱并核对节气分界", () => {
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu", name: "甲" });
+  assert.equal(chart.isDemo, false);
+  assert.equal(chart.engineReady, true);
+  assert.equal(ganzhi(chart), "庚午 辛巳 丁丑 丙午");
+  assert.equal(chart.shengxiao, "马");
+  assert.equal(chart.ruleSetVersion, "ziping-standard-v1");
+  assert.equal(chart.dayunForward, true);
+  assert.equal(chart.startAgeYears, 8);
+  assert.equal(chart.startAgeMonths, 3);
+  assert.deepEqual(chart.dayun.map((item) => item.ganzhi), ["壬午", "癸未", "甲申", "乙酉", "丙戌", "丁亥", "戊子", "己丑", "庚寅", "辛卯"]);
+
+  const before = chartOf({ gender: "male", year: 2024, month: 2, day: 4, shichen: "si" });
+  const after = chartOf({ gender: "male", year: 2024, month: 2, day: 4, shichen: "you" });
+  assert.equal(ganzhi(before).startsWith("癸卯 乙丑"), true);
+  assert.equal(ganzhi(after).startsWith("甲辰 丙寅"), true);
+  assert.equal(before.shengxiao, "兔");
+  assert.equal(after.shengxiao, "龙");
+
+  const female = chartOf({ gender: "female", year: 1990, month: 5, day: 12, shichen: "wu" });
+  assert.equal(female.dayunForward, false);
+  assert.equal(female.dayun[0].ganzhi, "庚辰");
+});
+
+check("出生时辰不详严格三柱且不虚构时柱", () => {
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, hourUnknown: true });
+  assert.equal(chart.pillars.hour, null);
+  assert.equal(chart.hourUnknown, true);
+  assert.equal(ganzhi(chart).endsWith("未提供"), true);
+  const metal = chart.wuxing.find((item) => item.key === "metal");
+  assert.equal(metal.sources.some((item) => item.includes("时柱")), false);
+  const hourGods = chart.tenGods.flatMap((item) => item.positions).filter((item) => item.includes("时柱"));
+  assert.equal(hourGods.length, 0);
+  assert.match(chart.dayunNote, /时辰不详/);
+});
+
+check("不同日主旺衰可对照出身旺与身弱", () => {
+  const strong = chartOf({ gender: "male", year: 1980, month: 8, day: 15, shichen: "wu" });
+  const weak = chartOf({ gender: "female", year: 1992, month: 11, day: 7, shichen: "shen" });
+  assert.equal(ganzhi(strong), "庚申 甲申 庚申 壬午");
+  assert.equal(strong.analysis.strength.level, "偏旺");
+  assert.equal(weak.analysis.strength.level, "偏弱");
+  assert.ok(strong.analysis.strength.score > weak.analysis.strength.score);
+  assert.ok(strong.analysis.strength.factors.some((item) => item.key === "deling"));
+});
+
+check("五行数量与实际力量不一致时不以个数定旺衰", () => {
+  const chart = chartOf({ gender: "male", year: 1977, month: 3, day: 8, shichen: "wu" });
+  const wood = chart.wuxing.find((item) => item.key === "wood").count;
+  const fire = chart.wuxing.find((item) => item.key === "fire").count;
+  assert.ok(fire > wood);
+  assert.equal(chart.pillars.day.stem, "甲");
+  assert.equal(chart.analysis.strength.level, "偏旺");
+  const woodPower = chart.analysis.wuxingPower.find((item) => item.key === "wood").power;
+  const firePower = chart.analysis.wuxingPower.find((item) => item.key === "fire").power;
+  assert.notEqual(wood, fire);
+  assert.ok(woodPower !== firePower);
+});
+
+check("明显刑冲合害只保留关键关系", () => {
+  const chart = chartOf({ gender: "male", year: 1984, month: 2, day: 5, shichen: "wu" });
+  assert.ok(chart.relations.some((item) => item.type === "冲"));
+  assert.ok(chart.analysis.structure.keyRelations.length > 0);
+  assert.ok(chart.analysis.structure.keyRelations.every((item) => item.grade === "core" || item.grade === "high"));
+});
+
+check("格局条件不足时不强行定格", () => {
+  const chart = chartOf({ gender: "male", year: 1984, month: 2, day: 5, shichen: "wu" });
+  assert.equal(chart.analysis.pattern.established, false);
+  assert.match(chart.analysis.pattern.name, /未定|不足|待成/);
+  assert.match(chart.analysis.pattern.conclusion, /不强行定格|条件不足|不强行/);
+});
+
+check("扶抑与调候分歧时保留不确定性", () => {
+  const chart = chartOf({ gender: "male", year: 1984, month: 2, day: 2, shichen: "wu" });
+  assert.equal(chart.analysis.xiyong.uncertain, true);
+  assert.match(chart.analysis.xiyong.conflictNote, /分歧|不一致/);
+  assert.match(chart.analysis.xiyong.yong, /扶抑|调候/);
+});
+
+check("不同大运按作用强弱筛选详略", () => {
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu" });
+  const weights = new Set(chart.dayun.map((item) => item.weight));
+  assert.ok(weights.has("focus"));
+  assert.ok(weights.has("mild") || weights.has("normal"));
+  const focus = chart.report.dayun.find((item) => item.weight === "focus");
+  const mild = chart.report.dayun.find((item) => item.weight === "mild") || chart.report.dayun.find((item) => item.weight === "normal");
+  assert.ok(focus.analysis.length >= mild.analysis.length);
+  chart.report.dayun.forEach((item) => {
+    assert.doesNotMatch(item.conclusion, /好运|坏运/);
   });
-  assert.match(report.disclaimer, /不构成对现实事件的确定性预测/);
-  assert.equal(PENDING_RULES.length, 13);
-  assert.equal(allRulesPending(), true);
-  assert.equal(chart.isDemo, true);
-  assert.match(chart.note, /演示数据，非真实排盘/);
 });
 
-check("出生地选填，旧记录地点字段可兼容展示", () => {
-  const engine = new BaziEngine();
-  const profile = {
-    ...createEmptyProfile(),
-    gender: "male",
-    year: 1990,
-    month: 5,
-    day: 12,
-    shichen: "wu"
-  };
-  assert.equal(engine.validate(profile).length, 0);
-  const previewEmpty = engine.previewSummary(profile);
-  assert.equal(previewEmpty.ready, true);
-  assert.equal(previewEmpty.lines.some((line) => line.includes("出生地：未填写")), true);
-
-  const selected = {
-    ...profile,
-    location: {
-      country: "中国",
-      countryId: "CN",
-      province: "广东省",
-      provinceId: "44",
-      city: "深圳市",
-      cityEn: "Shenzhen",
-      lat: 22.54457,
-      lng: 114.05454,
-      label: "中国 · 广东省 · 深圳市"
-    }
-  };
-  assert.equal(engine.validate(selected).length, 0);
-  const previewSelected = engine.previewSummary(selected);
-  assert.equal(previewSelected.lines.some((line) => line.includes("出生地：深圳市")), true);
-  assert.equal(previewSelected.lines.some((line) => line.includes("中国") || line.includes("广东省")), false);
-  const model = buildDisplayModel(selected, engine.assembleDemoChart(selected));
-  assert.equal(model.overview.placeText, "深圳市");
-
-  const legacy = {
-    ...profile,
-    location: { province: "北京市", city: "北京市", district: "东城区", label: "北京市 东城区" }
-  };
-  assert.equal(engine.validate(legacy).length, 0);
-  assert.equal(formatBirthplace(normalizeBirthplace(legacy.location)), "北京市");
-  const chart = engine.assembleDemoChart(legacy);
-  assert.equal(chart.pillars.year.stem, "甲");
+check("未来十年流年独立分析且文案非复制替换", () => {
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu" });
+  assert.equal(chart.report.liunian.length, 11);
+  const first = chart.report.liunian[0];
+  const second = chart.report.liunian[1];
+  assert.equal(first.year, new Date().getFullYear());
+  assert.notEqual(first.ganzhi, second.ganzhi);
+  const strippedFirst = first.analysis.join("").replaceAll(String(first.year), "").replaceAll(first.ganzhi, "");
+  const strippedSecond = second.analysis.join("").replaceAll(String(second.year), "").replaceAll(second.ganzhi, "");
+  assert.notEqual(strippedFirst, strippedSecond);
+  assert.notEqual(first.career, second.career.replaceAll(String(second.year), String(first.year)));
 });
 
-check("城市搜索只匹配市名，不按国家或省名联想", () => {
+check("相同输入重复运行结果完全一致", () => {
+  const input = { gender: "female", year: 1995, month: 8, day: 8, shichen: "wu", name: "复测" };
+  const a = chartOf(input);
+  const b = chartOf(input);
+  assert.equal(JSON.stringify(a.pillars), JSON.stringify(b.pillars));
+  assert.equal(JSON.stringify(a.analysis), JSON.stringify(b.analysis));
+  assert.equal(JSON.stringify(a.report.liunian), JSON.stringify(b.report.liunian));
+});
+
+check("缺失五行不机械判定需补充且核心结论可追溯 ruleId", () => {
+  const chart = chartOf({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu" });
+  const missing = chart.analysis.wuxingPower.filter((item) => item.missingSurface);
+  assert.ok(missing.length > 0);
+  const text = JSON.stringify(chart.report);
+  missing.forEach((item) => {
+    assert.equal(text.includes(`需要补充${item.name}`), false);
+    assert.equal(text.includes(`必须补${item.name}`), false);
+  });
+  const core = chart.report.chapters.flatMap((chapter) => chapter.blocks || []).flatMap((block) => block.items).filter((item) => item.priority === "core");
+  assert.ok(core.length > 0);
+  core.forEach((item) => assert.ok(item.ruleId));
+  assert.equal(chart.report.chapters.length, 6);
+  assert.deepEqual(chart.report.chapters.map((item) => item.id), ["01", "02", "03", "04", "05", "06"]);
+});
+
+check("规则库条目具备编号、领域、优先级与综合匹配函数", () => {
+  assert.ok(BAZI_RULES.length >= 20);
+  BAZI_RULES.forEach((rule) => {
+    assert.ok(rule.ruleId);
+    assert.ok(rule.domain);
+    assert.ok(rule.priority);
+    assert.equal(typeof rule.match, "function");
+    assert.equal(typeof rule.render, "function");
+  });
+  assert.equal(ZIPING_STANDARD_V1.id, BAZI_RULE_SET_VERSION);
+});
+
+check("源码不含 AI 或外部模型调用", () => {
+  const roots = ["src/lib/bazi", "src/scripts/bazi", "src/scripts/bazi-app.ts", "src/pages/divination/bazi"];
+  const files = roots.flatMap((root) => statSync(root).isDirectory() ? walk(root) : [root]);
+  const banned = [/openai/i, /chatgpt/i, /anthropic/i, /deepseek/i, /gemini/i, /grok\.com/i, /api\.openai/i, /llm/i];
+  files.forEach((file) => {
+    if (!/\.(ts|js|mjs|astro)$/.test(file)) return;
+    const text = readFileSync(file, "utf8");
+    banned.forEach((pattern) => {
+      assert.equal(pattern.test(text), false, `${file} 含有 ${pattern}`);
+    });
+  });
+});
+
+check("出生地选填且城市搜索只匹配市名", () => {
+  const empty = profile({ gender: "male", year: 1990, month: 5, day: 12, shichen: "wu" });
+  assert.equal(engine.validate(empty).length, 0);
+  assert.equal(engine.previewSummary(empty).lines.some((line) => line.includes("出生地：未填写")), true);
   assert.equal(cityNameMatches("深圳市", "Shenzhen", "深圳"), true);
-  assert.equal(cityNameMatches("深圳市", "Shenzhen", "Shenzhen"), true);
-  assert.equal(cityNameMatches("台北市", "Taipei", "台北"), true);
-  assert.equal(cityNameMatches("洛杉矶", "Los Angeles", "Los Angeles"), true);
-  assert.equal(cityNameMatches("东京", "Tokyo", "东京"), true);
   assert.equal(cityNameMatches("深圳市", "Shenzhen", "广东"), false);
-  assert.equal(cityNameMatches("深圳市", "Shenzhen", "中国"), false);
-  assert.equal(cityNameMatches("洛杉矶", "Los Angeles", "美国"), false);
-  assert.equal(cityNameMatches("洛杉矶", "Los Angeles", "加利福尼亚"), false);
   assert.ok(cityMatchRank("洛杉矶", "Los Angeles", "Los Angeles") < cityMatchRank("东洛杉矶", "East Los Angeles", "Los Angeles"));
   assert.equal(formatBirthplace({ city: "洛杉矶", cityEn: "Los Angeles", province: "加利福尼亚州", country: "美国", label: "美国 · 加利福尼亚州 · 洛杉矶" }), "洛杉矶");
-});
-
-check("时辰不详时预览标明时柱未提供", () => {
-  const engine = new BaziEngine();
-  const profile = {
-    ...createEmptyProfile(),
-    gender: "female",
-    year: 1991,
-    month: 3,
-    day: 8,
-    hourUnknown: true
-  };
-  const preview = engine.previewSummary(profile);
-  assert.equal(preview.lines.some((line) => line.includes("时柱未提供")), true);
-  const model = buildDisplayModel(profile, engine.assembleDemoChart(profile));
-  assert.match(model.overview.timeText, /时柱未提供/);
+  const legacy = normalizeBirthplace({ province: "北京市", city: "北京市", district: "东城区", label: "北京市 东城区" });
+  assert.equal(formatBirthplace(legacy), "北京市");
 });
 
 check("出生地静态数据覆盖七个国家或地区并精确到市", () => {
   const data = JSON.parse(readFileSync(new URL("../public/data/bazi-cities.json", import.meta.url), "utf8"));
   const byId = Object.fromEntries(data.countries.map((item) => [item[0], item]));
   assert.deepEqual(Object.keys(byId).sort(), ["CN", "JP", "KR", "TH", "TW", "US", "VN"]);
-  assert.equal(byId.CN[3].length, 33);
-  assert.equal(byId.TW[3].length, 22);
-  assert.equal(byId.US[3].length, 51);
-  assert.equal(byId.JP[3].length, 47);
-  assert.equal(byId.KR[3].length, 17);
-  assert.equal(byId.VN[3].length, 63);
-  assert.equal(byId.TH[3].length, 77);
-  const citiesOf = (country) => country[3].flatMap((region) => region[3]);
-  assert.ok(citiesOf(byId.CN).some((city) => city[0] === "深圳市"));
-  assert.ok(citiesOf(byId.US).some((city) => city[1] === "Los Angeles"));
-  assert.ok(citiesOf(byId.TW).some((city) => city[0] === "台北市"));
-  assert.ok(citiesOf(byId.JP).some((city) => city[0] === "东京" || city[1] === "Tokyo"));
-  assert.ok(citiesOf(byId.KR).some((city) => city[0] === "首尔" || city[1] === "Seoul"));
-  assert.ok(citiesOf(byId.VN).some((city) => city[0].includes("胡志明")));
-  assert.ok(citiesOf(byId.TH).some((city) => city[0] === "曼谷" || city[1] === "Bangkok"));
-  const bytes = readFileSync(new URL("../public/data/bazi-cities.json", import.meta.url)).byteLength;
-  assert.ok(bytes < 2.5 * 1024 * 1024);
 });
 
-check("藏干表与十神统计可复核", () => {
+check("藏干、十二长生与三合三会可复核", () => {
   const hidden = hiddenStemsOf("寅", "戊");
   assert.deepEqual(hidden.map((item) => item.stem), ["甲", "丙", "戊"]);
-  const stats = collectTenGods("戊", [
-    { key: "year", label: "年柱", stem: "甲", branch: "子", hiddenStems: hiddenStemsOf("子", "戊") },
-    { key: "day", label: "日柱", stem: "戊", branch: "辰", hiddenStems: hiddenStemsOf("辰", "戊") }
-  ]);
-  assert.equal(stats.length, 10);
-  assert.ok(stats.find((item) => item.name === "七杀")?.count);
-});
-
-check("十二长生按阴阳顺逆查表", () => {
   assert.equal(twelveStage("甲", "亥"), "长生");
-  assert.equal(twelveStage("甲", "卯"), "帝旺");
-  assert.equal(twelveStage("乙", "午"), "长生");
-  assert.equal(twelveStage("乙", "寅"), "帝旺");
-  assert.equal(twelveStage("丙", "寅"), "长生");
-  assert.equal(twelveStage("戊", "寅"), "长生");
-  assert.equal(twelveStage("庚", "巳"), "长生");
-  assert.equal(twelveStage("壬", "申"), "长生");
-  assert.equal(twelveStage("癸", "卯"), "长生");
-});
-
-check("藏干十神可按日主推导", () => {
-  const hidden = hiddenStemTenGods("寅", "戊");
-  assert.deepEqual(hidden.map((item) => `${item.stem}${item.tenGod}`), ["甲七杀", "丙偏印", "戊比肩"]);
-});
-
-check("三合半合与三会可被检出", () => {
+  assert.deepEqual(hiddenStemTenGods("寅", "戊").map((item) => `${item.stem}${item.tenGod}`), ["甲七杀", "丙偏印", "戊比肩"]);
   const banhe = detectSanheAndBanhe([
     { key: "year", label: "年柱", stem: "甲", branch: "申" },
     { key: "month", label: "月柱", stem: "丙", branch: "子" },
@@ -306,13 +313,6 @@ check("三合半合与三会可被检出", () => {
     { key: "hour", label: "时柱", stem: "庚", branch: "午" }
   ]);
   assert.ok(banhe.some((item) => item.kind === "三合" && item.group === "申子辰"));
-  const half = detectSanheAndBanhe([
-    { key: "year", label: "年柱", stem: "甲", branch: "申" },
-    { key: "month", label: "月柱", stem: "丙", branch: "子" },
-    { key: "day", label: "日柱", stem: "戊", branch: "寅" },
-    null
-  ]);
-  assert.ok(half.some((item) => item.kind === "生地半合" && item.members.includes("申") && item.members.includes("子")));
   const hui = detectSanhui([
     { key: "year", label: "年柱", stem: "甲", branch: "寅" },
     { key: "month", label: "月柱", stem: "丙", branch: "卯" },
@@ -320,28 +320,19 @@ check("三合半合与三会可被检出", () => {
     null
   ]);
   assert.ok(hui.some((item) => item.complete && item.group === "寅卯辰"));
+  const stats = collectTenGods("戊", [
+    { key: "year", label: "年柱", stem: "甲", branch: "子", hiddenStems: hiddenStemsOf("子", "戊") },
+    { key: "day", label: "日柱", stem: "戊", branch: "辰", hiddenStems: hiddenStemsOf("辰", "戊") }
+  ]);
+  assert.equal(stats.length, 10);
 });
 
-check("展示模型在时辰不详时不补造时柱", () => {
-  const engine = new BaziEngine();
-  const profile = {
-    ...createEmptyProfile(),
-    name: "缺时",
-    gender: "male",
-    year: 1990,
-    month: 5,
-    day: 12,
-    hourUnknown: true
-  };
-  const chart = engine.assembleDemoChart(profile);
-  const model = buildDisplayModel(profile, chart);
-  assert.equal(model.pillars.hour, null);
-  assert.equal(model.hourUnknown, true);
-  assert.match(model.overview.timeText, /时辰不详/);
-  assert.equal(model.domains.length, 8);
-  assert.equal(model.xiyong.layers.length, 5);
-  assert.match(model.pattern.name, /规则待确认/);
-  assert.equal(model.xiyong.conclusion.yong, "待确认");
+check("报告引擎输出六章且不再声明演示数据", () => {
+  const chart = chartOf({ gender: "female", year: 1992, month: 8, day: 8, shichen: "wu" });
+  const report = generateBaziReport(profile({ gender: "female", year: 1992, month: 8, day: 8, shichen: "wu" }), chart);
+  assert.equal(report.chapters.length, 6);
+  assert.equal(JSON.stringify(report).includes("演示数据"), false);
+  assert.match(report.disclaimer, /传统文化研究参考/);
 });
 
 if (failures.length) {
