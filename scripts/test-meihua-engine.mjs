@@ -43,10 +43,13 @@ const {
 const { divine } = await import("../src/lib/meihua/engine.ts");
 const { castByTime, castByNumbers, parsePositiveInteger } = await import("../src/lib/meihua/casting.ts");
 const { convertZonedCivilTime, hourToBranch, resolveCastingLunar } = await import("../src/lib/meihua/calendar.ts");
-const { resolveTiYong } = await import("../src/lib/meihua/tiyong.ts");
+const { resolveTiYong, relationToOriginalTi, actionOnOriginalTi } = await import("../src/lib/meihua/tiyong.ts");
 const { relationOf, seasonFromLunarMonth, wangShuaiOf, strengthOf } = await import("../src/lib/meihua/wuxing.ts");
 const { reportPlainText } = await import("../src/lib/meihua/report.ts");
 const { verifyRecord } = await import("../src/lib/meihua/storage.ts");
+const { validateQuestion } = await import("../src/lib/meihua/question-validator.ts");
+const { filterClaims, BANNED_PHRASES } = await import("../src/lib/meihua/filter.ts");
+const { trigramById } = await import("../src/lib/meihua/trigrams.ts");
 
 const failures = [];
 
@@ -375,10 +378,14 @@ check("体用五类关系与互变体用身份保持", () => {
 
   const reading = mustDivine(numberInput({ n1: "2", n2: "6", n3: "2" }));
   assert.equal(reading.analysis.tiYong.ti.name, "兑");
+  assert.equal(reading.analysis.originalTi.name, "兑");
+  assert.equal(reading.analysis.originalYong.name, "坎");
   assert.equal(reading.hu.fullName, "风火家人");
   assert.equal(reading.bian.fullName, "泽地萃");
-  assert.equal(reading.analysis.tiYong.ti.name, "兑");
   assert.equal(reading.change.huUpper.name, reading.hu.upper.name);
+  assert.equal(reading.analysis.huUpperToOriginalTi.baseline, "originalTi");
+  assert.equal(reading.analysis.huLowerToOriginalTi.baseline, "originalTi");
+  assert.equal(reading.analysis.bianNewYongToOriginalTi.baseline, "originalTi");
 });
 
 check("春夏秋冬四季末旺衰真实影响结论", () => {
@@ -416,7 +423,7 @@ check("春夏秋冬四季末旺衰真实影响结论", () => {
   }));
   if (weakKe.analysis.tiYong.relation === "体克用" && ["囚", "死"].includes(weakKe.analysis.tiStrength.state)) {
     assert.notEqual(weakKe.analysis.trend, "较顺");
-    assert.match(reportPlainText(weakKe.report), /囚|死|不能据此直接看作顺利|打折/);
+    assert.match(reportPlainText(weakKe.report), /囚|死|偏弱|打折/);
   }
 });
 
@@ -436,8 +443,9 @@ check("报告确定性、主题隔离、跨章不重复、零 AI 依赖", () => 
   for (const word of ["感情", "婚姻", "健康"]) {
     assert.equal(careerText.includes(word), false, `问事业不应出现${word}`);
   }
-  assert.equal(career.report.chapters.length, 6);
-  assert.deepEqual(career.report.chapters.map((item) => item.title), ["起卦信息", "卦象总览", "体用分析", "卦象变化", "事项分析", "综合判断"]);
+  assert.equal(career.report.chapters.length, 5);
+  assert.deepEqual(career.report.chapters.map((item) => item.title), ["起卦结果", "核心判断", "关键卦理", "具体事项解读", "综合建议"]);
+  assert.equal(career.report.chapters.every((item) => item.paragraphs.length > 0), true);
   assert.equal(careerText.includes("核心结论"), false);
   assert.equal(careerText.includes("注意事项"), false);
 
@@ -468,6 +476,122 @@ check("报告确定性、主题隔离、跨章不重复、零 AI 依赖", () => 
       }
     }
   }
+});
+
+check("标准基准案：数字起卦 6、3、9", () => {
+  const reading = mustDivine(numberInput({
+    n1: "6", n2: "3", n3: "9",
+    year: 2026, month: 12, day: 31, hour: 10, minute: 0,
+    topic: "career", question: "这次项目推进能否顺利完成"
+  }));
+  assert.equal(reading.upper.name, "坎");
+  assert.equal(reading.lower.name, "离");
+  assert.equal(reading.ben.fullName, "水火既济");
+  assert.equal(reading.movingLine, 3);
+  assert.equal(reading.bian.fullName, "水雷屯");
+  assert.equal(reading.hu.fullName, "火水未济");
+  assert.equal(reading.analysis.originalTi.name, "坎");
+  assert.equal(reading.analysis.originalTi.element, "水");
+  assert.equal(reading.analysis.originalYong.name, "离");
+  assert.equal(reading.analysis.originalYong.element, "火");
+  assert.equal(reading.analysis.originalRelation, "体克用");
+  assert.equal(reading.analysis.tiYong.originalTi.name, "坎");
+  assert.equal(reading.analysis.tiYong.originalYong.name, "离");
+  assert.equal(reading.analysis.huUpperToOriginalTi.actor.name, "离");
+  assert.equal(reading.analysis.huUpperToOriginalTi.relation, "体克用");
+  assert.equal(reading.analysis.huLowerToOriginalTi.actor.name, "坎");
+  assert.equal(reading.analysis.huLowerToOriginalTi.relation, "体用比和");
+  assert.equal(reading.analysis.bianNewYong.name, "震");
+  assert.equal(reading.analysis.bianNewYong.element, "木");
+  assert.equal(reading.analysis.bianNewYongToOriginalTi.relation, "体生用");
+  assert.equal(reading.analysis.huInternal.scope, "互卦内部上下卦关系");
+  assert.equal(reading.analysis.bianInternal.scope, "变卦内部上下卦关系");
+  const text = reportPlainText(reading.report);
+  assert.match(text, /上互离火对主体为体克用/);
+  assert.match(text, /下互坎水对主体为体用比和/);
+  assert.match(text, /变出的新作用一方是震木/);
+  assert.equal(text.includes("互卦用侧坎水对原体为体用比和"), false);
+  assert.equal(reading.report.chapters.length, 5);
+});
+
+check("原体基准下的五类体用关系", () => {
+  const cases = [
+    ["用生体", relationOf("火", "木"), numberInput({ n1: "3", n2: "5", n3: "1", topic: "career", question: "职责能否推进" })],
+    ["体生用", relationOf("木", "火"), numberInput({ n1: "5", n2: "3", n3: "1", topic: "career", question: "职责能否推进" })],
+    ["体克用", relationOf("水", "火"), numberInput({ n1: "6", n2: "3", n3: "9", topic: "career", question: "职责能否推进" })],
+    ["用克体", relationOf("木", "金"), numberInput({ n1: "5", n2: "1", n3: "2", topic: "career", question: "职责能否推进" })],
+    ["体用比和", relationOf("金", "金"), numberInput({ n1: "1", n2: "1", n3: "1", topic: "career", question: "职责能否推进" })]
+  ];
+  for (const [expected, actual, input] of cases) {
+    assert.equal(actual, expected);
+    const reading = mustDivine(input);
+    assert.equal(reading.analysis.originalRelation, expected);
+    assert.equal(relationToOriginalTi(reading.analysis.originalTi, reading.analysis.originalYong), expected);
+  }
+  const kan = trigramById("kan");
+  const li = trigramById("li");
+  const zhen = trigramById("zhen");
+  assert.equal(actionOnOriginalTi(kan, li, "原用").relation, "体克用");
+  assert.equal(actionOnOriginalTi(kan, zhen, "变出用卦").relation, "体生用");
+  assert.equal(actionOnOriginalTi(kan, kan, "下互").relation, "体用比和");
+});
+
+check("无效问题拦截与主题留空模式", () => {
+  for (const bad of ["的撒旦撒", "！！！", "asdfgh", "qwerty", "111111", "啊啊啊啊"]) {
+    const checked = validateQuestion(bad, "career");
+    assert.equal(checked.ok, false, `${bad} 应被拦截`);
+    const result = divine(numberInput({ n1: "6", n2: "3", n3: "9", topic: "career", question: bad }));
+    assert.equal(result.ok, false);
+    assert.match(result.message, /重新填写/);
+  }
+  const empty = mustDivine(numberInput({ n1: "6", n2: "3", n3: "9", topic: "career", question: "" }));
+  assert.equal(empty.questionCheck.topicOnlyMode, true);
+  assert.match(reportPlainText(empty.report), /当前未填写具体事件，仅就所选主题给出概括性参考，不针对特定处境/);
+  const topicOnly = mustDivine(numberInput({ n1: "6", n2: "3", n3: "9", topic: "career", question: "事业" }));
+  assert.equal(topicOnly.questionCheck.topicOnlyMode, true);
+  const specific = mustDivine(numberInput({ n1: "6", n2: "3", n3: "9", topic: "career", question: "这次项目推进能否顺利完成" }));
+  assert.equal(specific.questionCheck.topicOnlyMode, false);
+  assert.ok(specific.questionCheck.focuses.includes("progress"));
+});
+
+check("报告去重、禁止旧套话、主题与问题差异、繁简有别", () => {
+  const career = mustDivine(numberInput({ n1: "6", n2: "3", n3: "9", topic: "career", question: "这次项目推进能否顺利完成" }));
+  const love = mustDivine(numberInput({ n1: "6", n2: "3", n3: "9", topic: "love", question: "对方是否愿意继续这段关系" }));
+  const careerChoice = mustDivine(numberInput({ n1: "6", n2: "3", n3: "9", topic: "career", question: "该不该接受这次岗位调整" }));
+  const simple = mustDivine(numberInput({ n1: "8", n2: "16", n3: "6", topic: "study", question: "这次考试准备是否充分" }));
+  const careerText = reportPlainText(career.report);
+  const loveText = reportPlainText(love.report);
+  const simpleText = reportPlainText(simple.report);
+  assert.notEqual(careerText, loveText);
+  assert.notEqual(career.report.chapters[3].paragraphs.join(""), careerChoice.report.chapters[3].paragraphs.join(""));
+  assert.match(career.report.chapters[3].paragraphs.join(""), /事业|职责|推进/);
+  assert.match(love.report.chapters[3].paragraphs.join(""), /关系|回应|互动/);
+  assert.equal(career.report.chapters[3].paragraphs.join("").includes("感情"), false);
+  assert.equal(love.report.chapters[3].paragraphs.join("").includes("事业"), false);
+
+  for (const phrase of BANNED_PHRASES) {
+    assert.equal(careerText.includes(phrase), false, `不应出现套话：${phrase}`);
+    assert.equal(loveText.includes(phrase), false, `不应出现套话：${phrase}`);
+  }
+  const sentences = career.report.chapters.flatMap((chapter) => chapter.paragraphs);
+  assert.equal(new Set(sentences).size, sentences.length);
+  assert.ok(simpleText.length < careerText.length, "简单卦报告应短于复杂卦");
+  assert.ok(simple.report.chapters[2].paragraphs.length <= career.report.chapters[2].paragraphs.length);
+
+  const rejected = filterClaims([
+    {
+      id: "dup",
+      chapter: "02",
+      text: "本卦表示当前整体卦象。",
+      evidenceKeys: ["tiyong.relation"],
+      ruleOk: true,
+      topics: "*",
+      impact: true,
+      claimKey: "banned",
+      polarity: "neutral"
+    }
+  ], { "tiyong.relation": "体克用" }, "career");
+  assert.equal(rejected.accepted.length, 0);
 });
 
 check("教学示例：年支三、月二、日五、时四", () => {

@@ -4,13 +4,17 @@
 import { analyzeReading } from "./analyzer";
 import { castByNumbers, castByTime, trigramsFromCast } from "./casting";
 import { buildHexagramChange, hexagramFromTrigrams } from "./hexagrams";
+import { validateQuestion } from "./question-validator";
 import { buildReport } from "./report";
 import type { CastInput, EngineResult, MeihuaReading, NumberCastInput, TimeCastInput } from "./types";
 
-export const MEIHUA_ALGORITHM_VERSION = "meihua-1.0.0";
-export const MEIHUA_REPORT_VERSION = "meihua-report-1.0.0";
+export const MEIHUA_ALGORITHM_VERSION = "meihua-1.1.0";
+export const MEIHUA_REPORT_VERSION = "meihua-report-2.0.0";
 
 export function divine(input: CastInput): EngineResult {
+  const questionCheck = validateQuestion(input.question || "", input.topic);
+  if (!questionCheck.ok) return { ok: false, message: questionCheck.message };
+
   const cast = input.method === "time" ? castByTime(input as TimeCastInput) : castByNumbers(input as NumberCastInput);
   if (!cast.ok) return cast;
 
@@ -20,7 +24,8 @@ export function divine(input: CastInput): EngineResult {
   const change = buildHexagramChange(upper.id, lower.id, movingLine);
   const analysis = analyzeReading({
     topic: input.topic,
-    question: input.question || "",
+    question: questionCheck.question,
+    questionCheck,
     cast: cast.detail,
     upper,
     lower,
@@ -32,7 +37,8 @@ export function divine(input: CastInput): EngineResult {
   const readingWithoutReport: Omit<MeihuaReading, "report"> = {
     algorithmVersion: MEIHUA_ALGORITHM_VERSION,
     reportVersion: MEIHUA_REPORT_VERSION,
-    input: { ...input, question: input.question || "" },
+    input: { ...input, question: questionCheck.topicOnlyMode ? "" : questionCheck.question },
+    questionCheck,
     cast: cast.detail,
     upper,
     lower,

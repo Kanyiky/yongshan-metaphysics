@@ -3,7 +3,7 @@
  */
 import type { MeihuaReading, SavedMeihuaRecord } from "./types";
 
-export const MEIHUA_STORAGE_KEY = "ys-meihua-records-v1";
+export const MEIHUA_STORAGE_KEY = "ys-meihua-records-v2";
 
 export function readRecords(storage: Pick<Storage, "getItem"> | null = typeof localStorage === "undefined" ? null : localStorage): SavedMeihuaRecord[] {
   if (!storage) return [];

@@ -2,7 +2,7 @@
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
 import "../../../styles/meihua.css";
 ---
-<GuanxingLayout title="梅花易数 · 观星演命 · 庸善文化" description="以时间或数字起卦，按体用、互变与四时旺衰推演所问之事。">
+<GuanxingLayout title="梅花易数 · 观星演命 · 庸善文化" description="以时间或数字起卦，按体用、互变与四时旺衰说明所问之事。">
   <main class="mh-page" id="mh-page" data-view="home">
     <div class="mh-scene" aria-hidden="true">
       <picture>
@@ -18,7 +18,7 @@ import "../../../styles/meihua.css";
           <p class="mh-kicker">观星演命 · 象数</p>
           <h1>梅花易数</h1>
           <p class="mh-en">MEIHUA · PLUM BLOSSOM YI</p>
-          <p class="mh-lead">以时间或数字起卦，先定本卦、互卦、变卦，再按体用生克与四时旺衰说明所问之事。</p>
+          <p class="mh-lead">以时间或数字起卦，先看本卦、互卦、变卦，再说明所问之事的传统解释与参考建议。</p>
         </header>
 
         <form class="mh-form" id="mh-form" novalidate>
@@ -92,8 +92,9 @@ import "../../../styles/meihua.css";
             <header class="mh-block-head"><span>03</span><h2>占问主题</h2></header>
             <div class="mh-topic-row" id="mh-topics" role="radiogroup" aria-label="占问主题"></div>
             <label class="mh-question">具体问题
-              <textarea id="mh-question" maxlength="80" rows="3" placeholder="可选，写下这次真正要问的事"></textarea>
+              <textarea id="mh-question" maxlength="80" rows="3" placeholder="写下这次真正要问的事。若只选主题，可以留空。"></textarea>
             </label>
+            <p class="mh-help">请填写可以理解的实际问题。乱码、纯符号或无法识别的内容不能起卦。</p>
           </section>
 
           <div class="mh-actions">
@@ -115,22 +116,17 @@ import "../../../styles/meihua.css";
         <div class="mh-result-head">
           <button class="mh-back" type="button" id="mh-result-home">返回梅花易数</button>
           <div>
-            <h1>卦象与报告</h1>
-            <p class="mh-en">CAST · TIYONG · CHANGE</p>
+            <h1>卦象报告</h1>
+            <p class="mh-en">READING</p>
           </div>
         </div>
 
-        <section class="mh-cast-board" id="mh-cast-board"></section>
-        <section class="mh-hex-board" id="mh-hex-board"></section>
-        <section class="mh-ty-board" id="mh-ty-board"></section>
-
         <nav class="mh-section-nav" id="mh-section-nav" role="tablist" aria-label="报告章节">
-          <button type="button" role="tab" data-chapter="01" class="is-on" aria-selected="true"><span>01</span>起卦信息</button>
-          <button type="button" role="tab" data-chapter="02" aria-selected="false"><span>02</span>卦象总览</button>
-          <button type="button" role="tab" data-chapter="03" aria-selected="false"><span>03</span>体用分析</button>
-          <button type="button" role="tab" data-chapter="04" aria-selected="false"><span>04</span>卦象变化</button>
-          <button type="button" role="tab" data-chapter="05" aria-selected="false"><span>05</span>事项分析</button>
-          <button type="button" role="tab" data-chapter="06" aria-selected="false"><span>06</span>综合判断</button>
+          <button type="button" role="tab" data-chapter="01" class="is-on" aria-selected="true"><span>01</span>起卦结果</button>
+          <button type="button" role="tab" data-chapter="02" aria-selected="false"><span>02</span>核心判断</button>
+          <button type="button" role="tab" data-chapter="03" aria-selected="false"><span>03</span>关键卦理</button>
+          <button type="button" role="tab" data-chapter="04" aria-selected="false"><span>04</span>具体事项解读</button>
+          <button type="button" role="tab" data-chapter="05" aria-selected="false"><span>05</span>综合建议</button>
         </nav>
 
         <article class="mh-chapter" id="mh-chapter"></article>

@@ -6,6 +6,8 @@ export * from "./casting";
 export * from "./wuxing";
 export * from "./tiyong";
 export * from "./analyzer";
+export * from "./question-validator";
+export * from "./filter";
 export * from "./report";
 export * from "./storage";
 export * from "./engine";
