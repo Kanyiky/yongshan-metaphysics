@@ -1,0 +1,140 @@
+---
+import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import "../../../styles/divination-form.css";
+import "../../../styles/daliuren.css";
+---
+<GuanxingLayout title="大六壬 · 观星演命 · 庸善文化" description="按六壬大全通行口径起天地盘、四课三传与十二天将，阅读七节报告。">
+  <main class="dlr-page df-page" id="dlr-page" data-view="home">
+    <div class="dlr-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/images/celestial/bg-mobile.webp" type="image/webp" />
+        <img src="/images/celestial/bg-desktop.webp" alt="" width="1344" height="756" />
+      </picture>
+    </div>
+    <div class="df-scene-mask" aria-hidden="true"></div>
+
+    <div class="dlr-shell df-shell">
+      <section class="dlr-view" id="dlr-view-home">
+        <header class="dlr-entry df-entry">
+          <a class="dlr-back" href="/divination/">返回观星演命</a>
+          <p class="dlr-kicker df-kicker">观星演命 · 大六壬</p>
+          <h1 class="df-title">大六壬</h1>
+          <p class="dlr-en">DALIUREN · FOUR LESSONS</p>
+          <p class="df-guide">本页固定《六壬大全》《御定六壬直指》通行排课口径。月将按十二中气精确交节切换，昼夜贵人按卯酉分界，不按农历月份，也不以 12:00 分昼夜。</p>
+        </header>
+
+        <form class="dlr-form df-workspace df-form" id="dlr-form" novalidate>
+          <div class="df-field">
+            <p class="df-moment" id="dlr-now-label">正在读取当前起课时间…</p>
+            <p class="df-lunar" id="dlr-zone-label">默认读取当前本地时区</p>
+            <details class="df-fold" id="dlr-time-more">
+              <summary>更多设置 / 手动修改起课时间</summary>
+              <div class="df-fold-body">
+                <div class="df-grid-2">
+                  <label class="df-field">日期
+                    <input class="df-control" id="dlr-date" type="date" />
+                  </label>
+                  <label class="df-field">时间
+                    <input class="df-control" id="dlr-time" type="time" />
+                  </label>
+                </div>
+                <p class="df-help">仅在需要回溯或改用其他时刻时修改。修改后将标明为重新指定的起课时间。</p>
+                <p class="df-error" id="dlr-error-time"></p>
+              </div>
+            </details>
+          </div>
+
+          <div class="df-field">
+            <span class="df-label" id="dlr-topic-label">占问主题</span>
+            <div class="df-seg" id="dlr-topics" role="radiogroup" aria-labelledby="dlr-topic-label"></div>
+            <p class="df-error" id="dlr-error-topic"></p>
+          </div>
+
+          <label class="df-field">具体问题
+            <textarea class="df-control" id="dlr-question" maxlength="80" rows="2" placeholder="可选。例如：这次合作能否按计划推进？"></textarea>
+            <span class="df-error" id="dlr-error-question"></span>
+          </label>
+          <p class="df-help">具体问题可留空，留空后按所选主题起课。</p>
+
+          <details class="df-fold" id="dlr-natal-more">
+            <summary>次要选项 / 本命资料（非必填）</summary>
+            <div class="df-fold-body">
+              <div class="df-field">
+                <span class="df-label">提问人性别 <span class="df-optional">可选</span></span>
+                <div class="df-seg" role="radiogroup" aria-label="提问人性别">
+                  <button class="df-seg-btn" type="button" data-gender="male">男</button>
+                  <button class="df-seg-btn" type="button" data-gender="female">女</button>
+                </div>
+              </div>
+              <label class="df-field">出生年份 <span class="df-optional">可选</span>
+                <input class="df-control" id="dlr-natal-year" type="text" maxlength="12" placeholder="例如 1990" />
+              </label>
+              <label class="df-field">补充说明 <span class="df-optional">可选</span>
+                <input class="df-control" id="dlr-natal-note" type="text" maxlength="40" placeholder="仅作记录，不改起课时刻" />
+              </label>
+            </div>
+          </details>
+
+          <div class="df-actions">
+            <button class="df-primary" type="submit" id="dlr-submit">开始起课</button>
+            <button class="df-quiet" type="button" id="dlr-reset">重置</button>
+          </div>
+          <p class="df-error" id="dlr-error"></p>
+        </form>
+
+        <details class="dlr-records df-workspace df-fold" id="dlr-records">
+          <summary>本地记录</summary>
+          <div class="df-fold-body">
+            <div id="dlr-record-empty" class="dlr-empty">尚无记录。完成起课后会保存在此设备。</div>
+            <div id="dlr-record-list"></div>
+            <button class="df-quiet" type="button" id="dlr-clear-records" hidden>清空全部记录</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="dlr-view" id="dlr-view-result" hidden>
+        <div class="dlr-result-head">
+          <button class="dlr-back" type="button" id="dlr-result-home">返回大六壬</button>
+          <div>
+            <h1>起课结果</h1>
+            <p class="dlr-en">KE PAN</p>
+          </div>
+        </div>
+
+        <section class="dlr-hero" id="dlr-hero" aria-live="polite"></section>
+        <p class="dlr-summary" id="dlr-summary"></p>
+        <div class="dlr-core" id="dlr-core"></div>
+
+        <details class="dlr-board-fold df-workspace df-fold" id="dlr-board-fold">
+          <summary>展开十二宫天地盘与十二天将</summary>
+          <div class="df-fold-body">
+            <p class="df-help">地盘固定，天盘由月将加占时排出。每宫上为天盘，下为地盘，并标注所乘天将。</p>
+            <div class="dlr-board" id="dlr-board" aria-label="十二宫天地盘"></div>
+          </div>
+        </details>
+
+        <nav class="dlr-section-nav" id="dlr-section-nav" role="tablist" aria-label="报告章节">
+          <button type="button" role="tab" data-section="01" class="is-on" aria-selected="true"><span>01</span>起课信息</button>
+          <button type="button" role="tab" data-section="02" aria-selected="false"><span>02</span>天地盘</button>
+          <button type="button" role="tab" data-section="03" aria-selected="false"><span>03</span>四课</button>
+          <button type="button" role="tab" data-section="04" aria-selected="false"><span>04</span>三传</button>
+          <button type="button" role="tab" data-section="05" aria-selected="false"><span>05</span>课体分析</button>
+          <button type="button" role="tab" data-section="06" aria-selected="false"><span>06</span>事项判断</button>
+          <button type="button" role="tab" data-section="07" aria-selected="false"><span>07</span>综合结论</button>
+        </nav>
+
+        <article class="dlr-chapter" id="dlr-chapter"></article>
+
+        <div class="dlr-actions">
+          <button class="df-primary" type="button" id="dlr-again">再起一课</button>
+          <button class="df-quiet" type="button" id="dlr-recalc">重新计算并核对</button>
+        </div>
+        <p class="df-help" id="dlr-recalc-status"></p>
+      </section>
+    </div>
+  </main>
+</GuanxingLayout>
+<script>
+  import { initDaliurenApp } from "../../../scripts/daliuren-app";
+  initDaliurenApp();
+</script>
