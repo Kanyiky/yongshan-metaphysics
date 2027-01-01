@@ -6,7 +6,7 @@ import { getGuanxingEntry, guanxingEntries } from "../../data/guanxing";
 
 export function getStaticPaths() {
   return guanxingEntries
-    .filter((entry) => entry.slug !== "bazi" && entry.slug !== "meihua")
+    .filter((entry) => entry.slug !== "bazi" && entry.slug !== "meihua" && entry.slug !== "liuyao")
     .map((entry) => ({
       params: { slug: entry.slug }
     }));

@@ -1,0 +1,157 @@
+---
+import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import "../../../styles/divination-form.css";
+import "../../../styles/liuyao.css";
+---
+<GuanxingLayout title="六爻测算 · 观星演命 · 庸善文化" description="以三枚铜钱或手动录入起卦，按京房八宫纳甲装卦说明所问之事。">
+  <main class="ly-page df-page" id="ly-page" data-view="home">
+    <div class="ly-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/images/celestial/bg-mobile.webp" type="image/webp" />
+        <img src="/images/celestial/bg-desktop.webp" alt="" width="1344" height="756" />
+      </picture>
+    </div>
+    <div class="df-scene-mask" aria-hidden="true"></div>
+
+    <div class="ly-shell df-shell">
+      <section class="ly-view" id="ly-view-home">
+        <header class="ly-entry df-entry">
+          <a class="ly-back" href="/divination/">返回观星演命</a>
+          <p class="ly-kicker df-kicker">观星演命 · 六爻</p>
+          <h1 class="df-title">六爻测算</h1>
+          <p class="ly-en">LIUYAO · SIX LINES</p>
+          <p class="df-guide">选择起卦方式，完成六爻后再填写主题。排盘与报告全部在本地完成。</p>
+        </header>
+
+        <form class="ly-form df-workspace df-form" id="ly-form" novalidate>
+          <div class="df-field">
+            <span class="df-label" id="ly-method-label">起卦方式</span>
+            <div class="ly-choice-row df-seg" role="tablist" aria-labelledby="ly-method-label">
+              <button class="ly-choice df-seg-btn is-on" type="button" data-method="coins">三枚铜钱摇卦</button>
+              <button class="ly-choice df-seg-btn" type="button" data-method="manual">手动录入</button>
+            </div>
+          </div>
+
+          <div class="df-field" id="ly-coin-fields">
+            <p class="ly-step" id="ly-coin-step">当前：初爻（自下而上，共六次）</p>
+            <div class="ly-coins" id="ly-coins" aria-hidden="true">
+              <span class="ly-coin" data-coin="0"><span>文</span></span>
+              <span class="ly-coin" data-coin="1"><span>文</span></span>
+              <span class="ly-coin" data-coin="2"><span>文</span></span>
+            </div>
+            <p class="ly-coin-result" id="ly-coin-result">尚未摇卦。正面为字面朝上，反面为背。</p>
+            <div class="ly-actions">
+              <button class="df-primary" type="button" id="ly-toss">摇这一爻</button>
+              <button class="df-quiet" type="button" id="ly-recast">重新起卦</button>
+            </div>
+          </div>
+
+          <div class="df-field" id="ly-manual-fields" hidden>
+            <p class="df-help">按初爻到上爻，逐爻选择老阴、少阳、少阴或老阳。</p>
+            <div class="ly-manual" id="ly-manual"></div>
+          </div>
+
+          <div class="ly-preview" id="ly-preview" aria-live="polite"></div>
+
+          <div class="df-field">
+            <p class="df-moment" id="ly-now-label">正在读取当前本地时刻…</p>
+            <p class="df-lunar" id="ly-lunar-label"></p>
+            <details class="df-fold" id="ly-time-more">
+              <summary>更多设置 / 自定义时间</summary>
+              <div class="df-fold-body">
+                <div class="df-grid-2">
+                  <label class="df-field">日期
+                    <input class="df-control" id="ly-date" type="date" />
+                  </label>
+                  <label class="df-field">时间
+                    <input class="df-control" id="ly-time" type="time" />
+                  </label>
+                </div>
+                <label class="df-field">问卦人性别（感情、婚姻可选）
+                  <select class="df-control" id="ly-gender">
+                    <option value="unspecified">不指定</option>
+                    <option value="male">男</option>
+                    <option value="female">女</option>
+                  </select>
+                </label>
+                <p class="df-help">仅在需要回溯特定时刻时修改。月建按节气交接，日辰按当地民用日。</p>
+                <p class="df-error" id="ly-error-time"></p>
+              </div>
+            </details>
+          </div>
+
+          <div class="df-field">
+            <span class="df-label" id="ly-topic-label">占问主题</span>
+            <div class="ly-topic-row df-seg" id="ly-topics" role="radiogroup" aria-labelledby="ly-topic-label"></div>
+            <label class="df-field" for="ly-topic-more">更多主题
+              <select class="df-control" id="ly-topic-more">
+                <option value="">求职、合作、出行、健康、寻人失物</option>
+              </select>
+            </label>
+            <label class="df-field" id="ly-topic-custom-wrap" hidden>具体主题
+              <input class="df-control" id="ly-topic-custom" type="text" maxlength="20" placeholder="可选，补充这次要问的主题" />
+            </label>
+            <p class="df-error" id="ly-error-topic"></p>
+          </div>
+
+          <label class="df-field ly-question">具体问题
+            <textarea class="df-control" id="ly-question" maxlength="80" rows="2" placeholder="可选。例如：这次岗位调整能否顺利落实？"></textarea>
+            <span class="df-error" id="ly-error-question"></span>
+          </label>
+          <p class="df-help" id="ly-question-scope" hidden>未填写具体问题时，将按所选主题作概括解读，分析范围有限。</p>
+
+          <div class="ly-actions df-actions">
+            <button class="ly-primary df-primary" type="submit" id="ly-submit">开始排盘</button>
+            <button class="df-quiet" type="button" id="ly-reset">重置</button>
+          </div>
+          <p class="ly-error df-error" id="ly-error"></p>
+        </form>
+
+        <details class="ly-records df-workspace df-fold" id="ly-records">
+          <summary id="ly-records-title">本地记录</summary>
+          <div class="df-fold-body">
+            <div id="ly-record-empty" class="ly-empty">尚无记录。完成排盘后会保存在此设备。</div>
+            <div id="ly-record-list"></div>
+          </div>
+        </details>
+      </section>
+
+      <section class="ly-view" id="ly-view-result" hidden>
+        <div class="ly-result-head">
+          <button class="ly-back" type="button" id="ly-result-home">返回六爻测算</button>
+          <div>
+            <h1>卦象报告</h1>
+            <p class="ly-en">READING</p>
+          </div>
+        </div>
+
+        <nav class="ly-section-nav" id="ly-section-nav" role="tablist" aria-label="报告章节">
+          <button type="button" role="tab" data-chapter="01" class="is-on" aria-selected="true"><span>01</span>卦象总览</button>
+          <button type="button" role="tab" data-chapter="02" aria-selected="false"><span>02</span>核心判断</button>
+          <button type="button" role="tab" data-chapter="03" aria-selected="false"><span>03</span>关键卦象解析</button>
+          <button type="button" role="tab" data-chapter="04" aria-selected="false"><span>04</span>具体事项分析</button>
+          <button type="button" role="tab" data-chapter="05" aria-selected="false"><span>05</span>综合结论与建议</button>
+        </nav>
+
+        <article class="ly-chapter" id="ly-chapter"></article>
+        <details class="ly-chart-fold df-fold" id="ly-chart-fold">
+          <summary>查看完整卦盘</summary>
+          <div class="df-fold-body" id="ly-chart-board"></div>
+        </details>
+        <p class="ly-disclaimer" id="ly-disclaimer"></p>
+
+        <div class="ly-actions">
+          <button class="ly-primary df-primary" type="button" id="ly-print">打印完整报告</button>
+          <button class="ly-text-btn" type="button" id="ly-recalc">重新计算并核对</button>
+        </div>
+        <p class="ly-help" id="ly-recalc-status"></p>
+      </section>
+    </div>
+
+    <article class="ly-print-doc" id="ly-print-doc" hidden></article>
+  </main>
+</GuanxingLayout>
+<script>
+  import { initLiuyaoApp } from "../../../scripts/liuyao-app";
+  initLiuyaoApp();
+</script>
