@@ -2,10 +2,8 @@
 import ZhouyiLayout from "../../../../layouts/ZhouyiLayout.astro";
 import { exams, PASS_SCORE } from "../../../../data/zhouyi/catalog.js";
 ---
-<ZhouyiLayout title="考试中心 · 周易研习课" current="exams">
+<ZhouyiLayout pageId="study-exams" current="exams">
   <section class="zhouyi-wrap" data-zhouyi-page="exams">
-    <p class="zhouyi-kicker en-editorial">EXAM CENTER</p>
-    <h1 class="zhouyi-section-title" style="margin-top:0">考试中心</h1>
     <p class="zhouyi-lead">所有考试均可自由进入，不限制补考次数。每次随机抽题且同一次考试不重复。{PASS_SCORE} 分仅作为学习评价参考，不影响任何课程访问。第六阶段六爻与梅花易数使用两套独立题库。</p>
     <div class="zhouyi-plain-list">
       {exams.map((exam) => (

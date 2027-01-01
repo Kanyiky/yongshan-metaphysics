@@ -1,0 +1,12 @@
+---
+import { getSiteIconMarkup, isSiteIconName } from "../../lib/site-icons";
+
+const { name, size = "md", class: className = "" } = Astro.props as {
+  name: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+};
+
+const iconName = isSiteIconName(name) ? name : "study";
+---
+<span class:list={["site-icon", `site-icon-${size}`, className]} data-site-icon={iconName} set:html={getSiteIconMarkup(iconName)} />

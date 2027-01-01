@@ -107,7 +107,7 @@ async function runViewport(browser, port, viewport, prefix) {
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-ziwei-board.png`), fullPage: true });
 
   await page.click("#zw-save");
-  await page.click("#zw-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click("#zw-records summary");
   await page.waitForSelector("#zw-record-list .zw-record");
   const historyText = await page.locator("#zw-record-list").innerText();

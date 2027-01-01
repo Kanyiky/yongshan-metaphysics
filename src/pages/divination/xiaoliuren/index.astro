@@ -1,9 +1,13 @@
 ---
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/xiaoliuren.css";
+
+const page = getSitePage("xiaoliuren");
 ---
-<GuanxingLayout title="小六壬 · 观星演命 · 庸善文化" description="以时间或三数起课，按民间六宫掌诀查看月日时或三步落宫。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="xlr-page df-page" id="xlr-page" data-view="home">
     <div class="xlr-scene" aria-hidden="true">
       <picture>
@@ -16,11 +20,7 @@ import "../../../styles/xiaoliuren.css";
     <div class="xlr-shell df-shell">
       <section class="xlr-view" id="xlr-view-home">
         <header class="xlr-entry df-entry">
-          <a class="xlr-back" href="/divination/">返回观星演命</a>
-          <p class="xlr-kicker df-kicker">观星演命 · 小六壬</p>
-          <h1 class="df-title">小六壬</h1>
-          <p class="xlr-en">XIAOLIUREN · SIX PALACES</p>
-          <p class="df-guide">采用民间通行的六宫掌诀：正月起大安、月上起日、日上起时、起点计为第一位。各家传承并不完全一致，本页只固定这一套计数口径。</p>
+          <PageHeader pageId="xiaoliuren" description="采用民间通行的六宫掌诀：正月起大安、月上起日、日上起时、起点计为第一位。各家传承并不完全一致，本页只固定这一套计数口径。" />
         </header>
 
         <form class="xlr-form df-workspace df-form" id="xlr-form" novalidate>
@@ -134,11 +134,8 @@ import "../../../styles/xiaoliuren.css";
 
       <section class="xlr-view" id="xlr-view-result" hidden>
         <div class="xlr-result-head">
-          <button class="xlr-back" type="button" id="xlr-result-home">返回小六壬</button>
-          <div>
-            <h1>起课结果</h1>
-            <p class="xlr-en">READING</p>
-          </div>
+          <PageHeader pageId="xiaoliuren-result" backMode="button" showDescription={false} compact />
+          <button class="xlr-back" type="button" id="xlr-result-home" hidden>返回小六壬</button>
         </div>
 
         <section class="xlr-hero" id="xlr-hero" aria-live="polite"></section>

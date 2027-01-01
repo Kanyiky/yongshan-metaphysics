@@ -90,7 +90,7 @@ async function runViewport(browser, port, viewport, prefix) {
   await assertNoOverflow(page);
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-qimen-result.png`), fullPage: true });
 
-  await page.click("#qm-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click("#qm-time-more summary");
   await page.locator("#qm-date").evaluate((el) => {
     el.value = "2020-06-08";
@@ -116,7 +116,7 @@ async function runViewport(browser, port, viewport, prefix) {
   await assertNoOverflow(page);
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-qimen-custom.png`), fullPage: true });
 
-  await page.click("#qm-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click("#qm-records summary");
   await page.waitForSelector("#qm-record-list .qm-record");
   const historyText = await page.locator("#qm-record-list").innerText();

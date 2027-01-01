@@ -10,7 +10,13 @@ export function getStaticPaths() {
 const meta = getExam(Astro.params.id);
 const exam = loadExam(meta.id);
 ---
-<ZhouyiLayout title={`${meta.title} · 周易研习课`} current="exams">
+<ZhouyiLayout
+  pageId="study-exam"
+  pageTitle={meta.title}
+  pageEnTitle="EXAM"
+  showDescription={false}
+  current="exams"
+>
   <section
     class="zhouyi-wrap"
     data-zhouyi-page="exam"
@@ -21,7 +27,6 @@ const exam = loadExam(meta.id);
     data-pass-score={PASS_SCORE}
   >
     <p class="zhouyi-kicker">考试答题</p>
-    <h1 class="zhouyi-section-title" style="margin-top:0">{meta.title}</h1>
     <p class="zhouyi-lead">考试期间不显示正确答案。提交后给出成绩、正确答案与逐项解析。可无限次重考。成绩不影响课程阅读。</p>
     <p class="zhouyi-meta" id="exam-history-line">读取考试记录…</p>
 
@@ -33,7 +38,7 @@ const exam = loadExam(meta.id);
         <div class="zhouyi-actions">
           <button class="zhouyi-btn" type="submit">提交试卷</button>
           <button class="zhouyi-btn" type="button" id="exam-redraw">重新抽题</button>
-          <a class="zhouyi-btn" href="/study/zhouyi/exams/">返回考试中心</a>
+          <a class="zhouyi-btn" href="/study/zhouyi/exams/">考核题库</a>
         </div>
       </form>
     )}
@@ -43,7 +48,7 @@ const exam = loadExam(meta.id);
         <div id="exam-essay"></div>
         <div class="zhouyi-actions">
           <button class="zhouyi-btn" type="submit">提交推演</button>
-          <a class="zhouyi-btn" href="/study/zhouyi/exams/">返回考试中心</a>
+          <a class="zhouyi-btn" href="/study/zhouyi/exams/">考核题库</a>
         </div>
       </form>
     )}

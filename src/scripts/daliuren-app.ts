@@ -16,6 +16,7 @@ import type {
   TopicId
 } from "../lib/daliuren/types";
 import { autosizeTextarea, detectLocalTimeZone, setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const TOPICS: TopicId[] = ["career", "wealth", "love", "cooperation", "travel", "study", "other"];
 const BOARD_LAYOUT = ["巳", "午", "未", "申", "辰", "", "", "酉", "卯", "", "", "戌", "寅", "丑", "子", "亥"] as const;
@@ -172,6 +173,7 @@ function showHome() {
   const result = $("dlr-view-result");
   if (home) home.hidden = false;
   if (result) result.hidden = true;
+  notifySiteView("home");
 }
 
 function showResult() {
@@ -180,6 +182,7 @@ function showResult() {
   const result = $("dlr-view-result");
   if (home) home.hidden = true;
   if (result) result.hidden = false;
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function renderCore(chart: DaliurenChart) {

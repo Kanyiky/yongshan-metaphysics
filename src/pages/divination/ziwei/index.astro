@@ -1,9 +1,13 @@
 ---
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/ziwei.css";
+
+const page = getSitePage("ziwei");
 ---
-<GuanxingLayout title="紫微斗数 · 观星演命 · 庸善文化" description="按农历生辰安命宫、五行局与十四主星，排出十二宫星盘并阅读七章报告。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="zw-page df-page" id="zw-page" data-view="home">
     <div class="zw-scene" aria-hidden="true">
       <picture>
@@ -16,11 +20,7 @@ import "../../../styles/ziwei.css";
     <div class="zw-shell df-shell">
       <section class="zw-view" id="zw-view-home">
         <header class="zw-entry df-entry">
-          <a class="zw-back" href="/divination/">返回观星演命</a>
-          <p class="zw-kicker df-kicker">观星演命 · 紫微</p>
-          <h1 class="df-title">紫微斗数</h1>
-          <p class="zw-en">ZIWEI · TWELVE PALACES</p>
-          <p class="df-guide">填写出生资料。命宫依农历月与时辰而定，五行局只查命宫干支纳音，不按出生年直接取局。</p>
+          <PageHeader pageId="ziwei" description="填写出生资料。命宫依农历月与时辰而定，五行局只查命宫干支纳音，不按出生年直接取局。" />
         </header>
 
         <form class="zw-form df-workspace df-form" id="zw-form" novalidate>
@@ -120,22 +120,16 @@ import "../../../styles/ziwei.css";
 
       <section class="zw-view" id="zw-view-unknown" hidden>
         <div class="zw-result-head">
-          <button class="zw-back" type="button" id="zw-unknown-home">返回紫微斗数</button>
-          <div>
-            <h1>时辰不详</h1>
-            <p class="zw-en">HOUR UNKNOWN</p>
-          </div>
+          <PageHeader pageId="ziwei-unknown" backMode="button" showDescription={false} compact />
+          <button class="zw-back" type="button" id="zw-unknown-home" hidden>返回紫微斗数</button>
         </div>
         <section class="zw-unknown df-workspace" id="zw-unknown-box" aria-live="polite"></section>
       </section>
 
       <section class="zw-view" id="zw-view-result" hidden>
         <div class="zw-result-head">
-          <button class="zw-back" type="button" id="zw-result-home">返回紫微斗数</button>
-          <div>
-            <h1>紫微命盘</h1>
-            <p class="zw-en">CHART</p>
-          </div>
+          <PageHeader pageId="ziwei-result" backMode="button" showDescription={false} compact />
+          <button class="zw-back" type="button" id="zw-result-home" hidden>返回紫微斗数</button>
         </div>
 
         <section class="zw-hero" id="zw-hero" aria-live="polite"></section>

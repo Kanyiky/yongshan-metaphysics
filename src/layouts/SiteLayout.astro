@@ -4,9 +4,17 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import "../styles/section-theme.css";
 import "../styles/en-typography.css";
+import "../styles/site-nav.css";
 import { resolveSiteSection } from "../lib/section-theme";
+import { HOME_BROWSER_TITLE, resolveSitePage } from "../lib/site-pages";
 
-const { title = "庸善文化", description = "东方玄学与传统术数数字平台", canonical = "" } = Astro.props;
+const {
+  title,
+  description = "东方玄学与传统术数数字平台",
+  canonical = ""
+} = Astro.props;
+const page = resolveSitePage(Astro.url.pathname);
+const resolvedTitle = title ?? (page.section === "home" ? HOME_BROWSER_TITLE : page.browserTitle);
 const section = resolveSiteSection(Astro.url.pathname);
 ---
 <!doctype html>
@@ -23,10 +31,14 @@ const section = resolveSiteSection(Astro.url.pathname);
     <link rel="preload" href="/fonts/SourceHanSerifSC-VF.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/SourceHanSansSC-VF.woff2" as="font" type="font/woff2" crossorigin />
     {canonical ? <link rel="canonical" href={canonical} /> : null}
-    <title>{title}</title>
+    <title>{resolvedTitle}</title>
     <slot name="head" />
   </head>
   <body>
     <slot />
+    <script>
+      import { initSiteNav } from "../scripts/site-nav";
+      initSiteNav();
+    </script>
   </body>
 </html>

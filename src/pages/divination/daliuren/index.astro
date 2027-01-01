@@ -1,9 +1,13 @@
 ---
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/daliuren.css";
+
+const page = getSitePage("daliuren");
 ---
-<GuanxingLayout title="大六壬 · 观星演命 · 庸善文化" description="按六壬大全通行口径起天地盘、四课三传与十二天将，阅读七节报告。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="dlr-page df-page" id="dlr-page" data-view="home">
     <div class="dlr-scene" aria-hidden="true">
       <picture>
@@ -16,11 +20,7 @@ import "../../../styles/daliuren.css";
     <div class="dlr-shell df-shell">
       <section class="dlr-view" id="dlr-view-home">
         <header class="dlr-entry df-entry">
-          <a class="dlr-back" href="/divination/">返回观星演命</a>
-          <p class="dlr-kicker df-kicker">观星演命 · 大六壬</p>
-          <h1 class="df-title">大六壬</h1>
-          <p class="dlr-en">DALIUREN · FOUR LESSONS</p>
-          <p class="df-guide">本页固定《六壬大全》《御定六壬直指》通行排课口径。月将按十二中气精确交节切换，昼夜贵人按卯酉分界，不按农历月份，也不以 12:00 分昼夜。</p>
+          <PageHeader pageId="daliuren" description="本页固定《六壬大全》《御定六壬直指》通行排课口径。月将按十二中气精确交节切换，昼夜贵人按卯酉分界，不按农历月份，也不以 12:00 分昼夜。" />
         </header>
 
         <form class="dlr-form df-workspace df-form" id="dlr-form" novalidate>
@@ -94,11 +94,8 @@ import "../../../styles/daliuren.css";
 
       <section class="dlr-view" id="dlr-view-result" hidden>
         <div class="dlr-result-head">
-          <button class="dlr-back" type="button" id="dlr-result-home">返回大六壬</button>
-          <div>
-            <h1>起课结果</h1>
-            <p class="dlr-en">KE PAN</p>
-          </div>
+          <PageHeader pageId="daliuren-result" backMode="button" showDescription={false} compact />
+          <button class="dlr-back" type="button" id="dlr-result-home" hidden>返回大六壬</button>
         </div>
 
         <section class="dlr-hero" id="dlr-hero" aria-live="polite"></section>

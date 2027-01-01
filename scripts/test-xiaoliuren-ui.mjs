@@ -97,7 +97,7 @@ async function runViewport(browser, port, viewport, prefix) {
     if (!title.startsWith(section)) throw new Error(`章节切换失败：${title}`);
   }
 
-  await page.click("#xlr-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click("#xlr-records summary");
   await page.waitForSelector("#xlr-record-list .xlr-record");
   const historyText = await page.locator("#xlr-record-list").innerText();
@@ -129,7 +129,7 @@ async function runViewport(browser, port, viewport, prefix) {
   await assertNoOverflow(page);
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-xiaoliuren-number-result.png`), fullPage: true });
 
-  await page.click("#xlr-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click('[data-method="number"]');
   await page.fill("#xlr-n1", "0");
   await page.fill("#xlr-n2", "3");

@@ -1,0 +1,72 @@
+---
+import { getSitePage, withPageOverrides, type SitePageMeta } from "../../lib/site-pages";
+import BackButton from "./BackButton.astro";
+import SiteIcon from "./SiteIcon.astro";
+
+const props = Astro.props as {
+  pageId: string;
+  title?: string;
+  enTitle?: string;
+  description?: string;
+  defaultBackPath?: string;
+  defaultBackLabel?: string;
+  showBack?: boolean;
+  showDescription?: boolean;
+  backMode?: "link" | "button";
+  backId?: string;
+  compact?: boolean;
+};
+
+const base = getSitePage(props.pageId);
+const page: SitePageMeta = withPageOverrides(base, {
+  title: props.title,
+  enTitle: props.enTitle,
+  description: props.description,
+  defaultBackPath: props.defaultBackPath,
+  defaultBackLabel: props.defaultBackLabel
+});
+const showBack = props.showBack ?? page.level > 1;
+const showDescription = props.showDescription ?? Boolean(page.description && page.level <= 4);
+---
+<header
+  class:list={["site-page-header", props.compact ? "is-compact" : ""]}
+  data-site-page-header
+  data-page-id={page.id}
+  data-page-title={page.title}
+  data-page-level={String(page.level)}
+  data-page-section={page.section}
+  data-page-section-label={page.sectionLabel}
+  data-default-back={page.defaultBackPath}
+  data-default-back-label={page.defaultBackLabel}
+  data-browser-title={page.browserTitle}
+>
+  {showBack ? (
+    <div class="site-page-header-bar">
+      <BackButton
+        href={page.defaultBackPath}
+        label={page.defaultBackLabel}
+        id={props.backId}
+        mode={props.backMode ?? "link"}
+      />
+      <div class="site-page-header-actions">
+        <slot name="actions" />
+      </div>
+    </div>
+  ) : null}
+
+  <div class="site-page-header-main">
+    <p class="site-page-section">
+      <span>{page.sectionLabel}</span>
+      {page.level >= 3 ? <span class="site-page-section-sep">·</span> : null}
+      {page.level >= 3 ? <span>{page.title}</span> : null}
+    </p>
+    <div class="site-page-heading">
+      <SiteIcon name={page.icon} size="md" />
+      <div class="site-page-heading-copy">
+        <h1 class="site-page-title">{page.title}</h1>
+        {page.enTitle ? <p class="site-page-en">{page.enTitle}</p> : null}
+        {showDescription && page.description ? <p class="site-page-desc">{page.description}</p> : null}
+      </div>
+    </div>
+  </div>
+</header>

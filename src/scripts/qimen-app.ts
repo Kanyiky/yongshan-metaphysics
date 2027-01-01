@@ -19,6 +19,7 @@ import type {
   TravelDirection
 } from "../lib/qimen/types";
 import { autosizeTextarea, setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const TOPICS: TopicId[] = ["career", "wealth", "love", "cooperation", "travel", "study", "other"];
 const CAREER_SUBTYPES: CareerSubtype[] = ["job", "promotion", "jump", "startup", "business"];
@@ -182,6 +183,7 @@ function showHome() {
   const result = $("qm-view-result");
   if (home) home.hidden = false;
   if (result) result.hidden = true;
+  notifySiteView("home");
 }
 
 function showResult() {
@@ -190,6 +192,7 @@ function showResult() {
   const result = $("qm-view-result");
   if (home) home.hidden = true;
   if (result) result.hidden = false;
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function palaceMarks(chart: QimenChart, id: PalaceId) {

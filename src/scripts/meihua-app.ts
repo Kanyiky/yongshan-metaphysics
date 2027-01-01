@@ -5,6 +5,7 @@ import { validateQuestion } from "../lib/meihua/question-validator";
 import { readRecords, saveReading, verifyRecord } from "../lib/meihua/storage";
 import type { CastInput, CastMethod, MeihuaReading, SavedMeihuaRecord, TopicId, Yao } from "../lib/meihua/types";
 import { autosizeTextarea, detectLocalTimeZone, setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const YAO_NAMES = ["初", "二", "三", "四", "五", "上"];
 const PRIMARY_TOPICS: TopicId[] = ["career", "wealth", "love", "marriage", "study", "other"];
@@ -261,6 +262,7 @@ function showResult(reading: MeihuaReading) {
   const status = $("mh-recalc-status");
   if (status) status.textContent = "";
   window.scrollTo(0, 0);
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function showHome() {
@@ -268,6 +270,7 @@ function showHome() {
   ($("mh-view-home") as HTMLElement).hidden = false;
   ($("mh-view-result") as HTMLElement).hidden = true;
   renderRecords();
+  notifySiteView("home");
 }
 
 function renderRecords() {

@@ -2,7 +2,9 @@
 import GuanxingLayout from "../../layouts/GuanxingLayout.astro";
 import GuanxingBrand from "../../components/guanxing/GuanxingBrand.astro";
 import GuanxingFooter from "../../components/guanxing/GuanxingFooter.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
 import { getGuanxingEntry, guanxingEntries } from "../../data/guanxing";
+import { getSitePage } from "../../lib/site-pages";
 
 export function getStaticPaths() {
   return guanxingEntries
@@ -18,15 +20,16 @@ const entry = getGuanxingEntry(slug || "");
 if (!entry) {
   throw new Error("未知的观星演命入口");
 }
+
+const page = getSitePage(entry.slug);
 ---
-<GuanxingLayout title={`${entry.name} · 观星演命 · 庸善文化`}>
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="gx-page">
     <GuanxingBrand />
+    <PageHeader pageId={entry.slug} />
     <section class="gx-placeholder">
-      <h1>{entry.name}</h1>
       <p class="gx-placeholder-summary">{entry.summary}</p>
       <p>该测算模块尚未开放，当前仅保留入口，不会生成或展示任何测算结果</p>
-      <a class="gx-back" href="/divination/">返回观星演命</a>
     </section>
     <GuanxingFooter />
   </main>

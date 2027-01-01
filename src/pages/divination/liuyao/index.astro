@@ -1,9 +1,13 @@
 ---
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/liuyao.css";
+
+const page = getSitePage("liuyao");
 ---
-<GuanxingLayout title="六爻测算 · 观星演命 · 庸善文化" description="以三枚铜钱或手动录入起卦，按京房八宫纳甲装卦说明所问之事。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="ly-page df-page" id="ly-page" data-view="home">
     <div class="ly-scene" aria-hidden="true">
       <picture>
@@ -16,11 +20,7 @@ import "../../../styles/liuyao.css";
     <div class="ly-shell df-shell">
       <section class="ly-view" id="ly-view-home">
         <header class="ly-entry df-entry">
-          <a class="ly-back" href="/divination/">返回观星演命</a>
-          <p class="ly-kicker df-kicker">观星演命 · 六爻</p>
-          <h1 class="df-title">六爻测算</h1>
-          <p class="ly-en">LIUYAO · SIX LINES</p>
-          <p class="df-guide">选择起卦方式，完成六爻后再填写主题。排盘与报告全部在本地完成。</p>
+          <PageHeader pageId="liuyao" />
         </header>
 
         <form class="ly-form df-workspace df-form" id="ly-form" novalidate>
@@ -118,11 +118,8 @@ import "../../../styles/liuyao.css";
 
       <section class="ly-view" id="ly-view-result" hidden>
         <div class="ly-result-head">
-          <button class="ly-back" type="button" id="ly-result-home">返回六爻测算</button>
-          <div>
-            <h1>卦象报告</h1>
-            <p class="ly-en">READING</p>
-          </div>
+          <PageHeader pageId="liuyao-result" backMode="button" showDescription={false} compact />
+          <button class="ly-back" type="button" id="ly-result-home" hidden>返回六爻预测</button>
         </div>
 
         <nav class="ly-section-nav" id="ly-section-nav" role="tablist" aria-label="报告章节">
