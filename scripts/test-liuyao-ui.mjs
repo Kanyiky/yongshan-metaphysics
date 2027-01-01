@@ -171,7 +171,7 @@ async function runViewport(browser, port, viewport, prefix) {
   }
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-liuyao-report.png`), fullPage: true });
 
-  await page.click("#ly-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click('[data-method="manual"]');
   const manualNames = await page.locator("#ly-manual .ly-manual-row span:first-child").allInnerTexts();
   if (manualNames.join(",") !== "上爻,五爻,四爻,三爻,二爻,初爻") {

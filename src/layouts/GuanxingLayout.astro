@@ -3,12 +3,16 @@ import "../styles/fonts.css";
 import "../styles/guanxing.css";
 import "../styles/section-theme.css";
 import "../styles/en-typography.css";
+import "../styles/site-nav.css";
 import { resolveSiteSection } from "../lib/section-theme";
+import { resolveSitePage } from "../lib/site-pages";
 
 const {
-  title = "观星演命 · 庸善文化",
+  title,
   description = "观天象，察命理。循传统术数之理，探天地运行之机。"
 } = Astro.props;
+const page = resolveSitePage(Astro.url.pathname);
+const resolvedTitle = title ?? page.browserTitle;
 const section = resolveSiteSection(Astro.url.pathname) ?? "divination";
 ---
 <!doctype html>
@@ -24,9 +28,13 @@ const section = resolveSiteSection(Astro.url.pathname) ?? "divination";
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     <link rel="preload" href="/fonts/SourceHanSerifSC-VF.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/SourceHanSansSC-VF.woff2" as="font" type="font/woff2" crossorigin />
-    <title>{title}</title>
+    <title>{resolvedTitle}</title>
   </head>
   <body class="gx-body">
     <slot />
+    <script>
+      import { initSiteNav } from "../scripts/site-nav";
+      initSiteNav();
+    </script>
   </body>
 </html>

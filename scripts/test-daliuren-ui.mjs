@@ -88,7 +88,7 @@ async function runViewport(browser, port, viewport, prefix) {
   await assertNoOverflow(page);
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-daliuren-result.png`), fullPage: true });
 
-  await page.click("#dlr-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click("#dlr-time-more summary");
   await page.locator("#dlr-date").evaluate((el) => {
     el.value = "2026-03-20";
@@ -113,7 +113,7 @@ async function runViewport(browser, port, viewport, prefix) {
   await assertNoOverflow(page);
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-daliuren-custom.png`), fullPage: true });
 
-  await page.click("#dlr-result-home");
+  await page.locator("[data-site-back]:visible").first().click();
   await page.click("#dlr-records summary");
   await page.waitForSelector("#dlr-record-list .dlr-record");
   const historyText = await page.locator("#dlr-record-list").innerText();

@@ -9,6 +9,7 @@ import {
 } from "../lib/chenggu/storage";
 import type { ChengguCalendar, ChengguChart, ChengguGender, ChengguInput, ChengguReport, ChengguShichen } from "../lib/chenggu/types";
 import { setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const YEAR_START = 1901;
 const YEAR_END = 2099;
@@ -113,6 +114,7 @@ function showHome() {
   const result = $("cg-view-result");
   if (home) home.hidden = false;
   if (result) result.hidden = true;
+  notifySiteView("home");
 }
 
 function showResult() {
@@ -121,6 +123,7 @@ function showResult() {
   const result = $("cg-view-result");
   if (home) home.hidden = true;
   if (result) result.hidden = false;
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function renderHero(chart: ChengguChart, report: ChengguReport) {

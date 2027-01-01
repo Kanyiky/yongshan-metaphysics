@@ -6,6 +6,7 @@ import { readRecords, saveReading, verifyRecord } from "../lib/liuyao/storage";
 import { TOPICS, topicLabel } from "../lib/liuyao/topics";
 import type { CastMethod, CoinFace, GenderHint, LineValue, LiuyaoInput, LiuyaoReading, TopicId } from "../lib/liuyao/types";
 import { autosizeTextarea, detectLocalTimeZone, setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const YAO_NAMES = ["初爻", "二爻", "三爻", "四爻", "五爻", "上爻"];
 /** 视觉自上而下：上爻在顶、初爻在底。底层数组仍是 [初爻 … 上爻]。 */
@@ -280,7 +281,7 @@ function renderPrint(reading: LiuyaoReading) {
   const root = $("ly-print-doc");
   if (!root) return;
   root.innerHTML = `
-    <h1>六爻测算报告</h1>
+    <h1>六爻预测报告</h1>
     <p>${reading.ben.fullName}${reading.movingPositions.length ? ` · 变 ${reading.bian.fullName}` : ""}</p>
     ${reading.report.chapters.map((chapter) => `<h2>${chapter.id} ${chapter.title}</h2>${chapter.paragraphs.map((text) => `<p>${text}</p>`).join("")}`).join("")}
     <h2>完整卦盘</h2>
@@ -303,6 +304,7 @@ function showResult(reading: LiuyaoReading) {
   const status = $("ly-recalc-status");
   if (status) status.textContent = "";
   window.scrollTo(0, 0);
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function showHome() {
@@ -310,6 +312,7 @@ function showHome() {
   ($("ly-view-home") as HTMLElement).hidden = false;
   ($("ly-view-result") as HTMLElement).hidden = true;
   renderRecords();
+  notifySiteView("home");
 }
 
 function renderRecords() {

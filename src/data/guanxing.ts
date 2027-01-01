@@ -29,7 +29,7 @@ export const guanxingEntries: GuanxingEntry[] = [
   },
   {
     slug: "liuyao",
-    name: "六爻测算",
+    name: "六爻预测",
     summary: "六爻起卦 · 卦象推演",
     intro: "以六爻卦象推演所问之事。",
     icon: "liuyao"

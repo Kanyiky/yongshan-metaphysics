@@ -11,6 +11,7 @@ import {
 import type { NayinCalendar, NayinChart, NayinGender, NayinInput, NayinLocation, NayinPillar, NayinReport, NayinShichen } from "../lib/nayin/types";
 import { loadCityDataset, parseHitToken, searchCities } from "./bazi/location-picker";
 import { setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const YEAR_START = 1901;
 const YEAR_END = 2099;
@@ -162,6 +163,7 @@ function showHome() {
   const result = $("ny-view-result");
   if (home) home.hidden = false;
   if (result) result.hidden = true;
+  notifySiteView("home");
 }
 
 function showResult() {
@@ -170,6 +172,7 @@ function showResult() {
   const result = $("ny-view-result");
   if (home) home.hidden = true;
   if (result) result.hidden = false;
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function pillarCard(pillar: NayinPillar | null, label: string) {

@@ -1,0 +1,40 @@
+---
+import SiteIcon from "./SiteIcon.astro";
+
+const {
+  href = "/",
+  label = "返回首页",
+  id,
+  mode = "link"
+} = Astro.props as {
+  href?: string;
+  label?: string;
+  id?: string;
+  mode?: "link" | "button";
+};
+---
+{mode === "button" ? (
+  <button
+    class="site-back"
+    type="button"
+    id={id}
+    data-site-back
+    data-site-back-mode="view"
+    aria-label={label}
+  >
+    <SiteIcon name="back" size="sm" />
+    <span data-site-back-label>{label}</span>
+  </button>
+) : (
+  <a
+    class="site-back"
+    id={id}
+    href={href}
+    data-site-back
+    data-site-back-mode="page"
+    aria-label={label}
+  >
+    <SiteIcon name="back" size="sm" />
+    <span data-site-back-label>{label}</span>
+  </a>
+)}

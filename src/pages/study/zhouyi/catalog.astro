@@ -2,10 +2,8 @@
 import ZhouyiLayout from "../../../layouts/ZhouyiLayout.astro";
 import { stages } from "../../../data/zhouyi/catalog.js";
 ---
-<ZhouyiLayout title="八阶段课程目录 · 周易研习课" current="catalog">
+<ZhouyiLayout pageId="study-catalog" current="catalog">
   <section class="zhouyi-wrap" data-zhouyi-page="catalog">
-    <p class="zhouyi-kicker en-editorial">CURRICULUM</p>
-    <h1 class="zhouyi-section-title" style="margin-top:0">八阶段课程目录</h1>
     <p class="zhouyi-lead">全部课程自始开放。完成标记与考试成绩分开保存。</p>
     {stages.map((stage) => (
       <section>

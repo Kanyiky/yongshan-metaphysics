@@ -29,6 +29,7 @@ import type {
   XiaoliurenReport
 } from "../lib/xiaoliuren/types";
 import { autosizeTextarea, detectLocalTimeZone, setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const PRIMARY_TOPICS: TopicId[] = ["career", "wealth", "love", "marriage", "study", "other"];
 const MORE_TOPICS: TopicId[] = ["cooperation", "travel", "find"];
@@ -299,6 +300,7 @@ function showHome() {
   const result = $("xlr-view-result");
   if (home) home.hidden = false;
   if (result) result.hidden = true;
+  notifySiteView("home");
 }
 
 function showResult() {
@@ -307,6 +309,7 @@ function showResult() {
   const result = $("xlr-view-result");
   if (home) home.hidden = true;
   if (result) result.hidden = false;
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function renderPalm(chart: XiaoliurenChart) {

@@ -4,9 +4,13 @@ import GuanxingBrand from "../../components/guanxing/GuanxingBrand.astro";
 import GuanxingHero from "../../components/guanxing/GuanxingHero.astro";
 import GuanxingGrid from "../../components/guanxing/GuanxingGrid.astro";
 import GuanxingFooter from "../../components/guanxing/GuanxingFooter.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
 import { GUANXING_SCROLL_KEY } from "../../data/guanxing";
+import { getSitePage } from "../../lib/site-pages";
+
+const page = getSitePage("divination");
 ---
-<GuanxingLayout title="观星演命 · 庸善文化">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="gx-page celestial-page">
     <div class="celestial-scene" aria-hidden="true">
       <picture class="gx-hero-media celestial-scene-media">
@@ -22,6 +26,7 @@ import { GUANXING_SCROLL_KEY } from "../../data/guanxing";
       <div class="gx-hero-veil celestial-scene-veil"></div>
     </div>
     <GuanxingBrand />
+    <PageHeader pageId="divination" showDescription={false} />
     <GuanxingHero />
     <GuanxingGrid />
     <GuanxingFooter />

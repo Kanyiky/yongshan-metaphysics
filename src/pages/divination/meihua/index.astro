@@ -1,9 +1,13 @@
 ---
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/meihua.css";
+
+const page = getSitePage("meihua");
 ---
-<GuanxingLayout title="梅花易数 · 观星演命 · 庸善文化" description="以时间或数字起卦，按体用、互变与四时旺衰说明所问之事。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="mh-page df-page" id="mh-page" data-view="home">
     <div class="mh-scene" aria-hidden="true">
       <picture>
@@ -16,11 +20,7 @@ import "../../../styles/meihua.css";
     <div class="mh-shell df-shell">
       <section class="mh-view" id="mh-view-home">
         <header class="mh-entry df-entry">
-          <a class="mh-back" href="/divination/">返回观星演命</a>
-          <p class="mh-kicker df-kicker">观星演命 · 象数</p>
-          <h1 class="df-title">梅花易数</h1>
-          <p class="mh-en">MEIHUA · PLUM BLOSSOM YI</p>
-          <p class="df-guide">选择起卦方式，填写相关信息后开始测算。</p>
+          <PageHeader pageId="meihua" />
         </header>
 
         <form class="mh-form df-workspace df-form" id="mh-form" novalidate>
@@ -108,11 +108,8 @@ import "../../../styles/meihua.css";
 
       <section class="mh-view" id="mh-view-result" hidden>
         <div class="mh-result-head">
-          <button class="mh-back" type="button" id="mh-result-home">返回梅花易数</button>
-          <div>
-            <h1>卦象报告</h1>
-            <p class="mh-en">READING</p>
-          </div>
+          <PageHeader pageId="meihua-result" backMode="button" showDescription={false} compact />
+          <button class="mh-back" type="button" id="mh-result-home" hidden>返回梅花易数</button>
         </div>
 
         <nav class="mh-section-nav" id="mh-section-nav" role="tablist" aria-label="报告章节">

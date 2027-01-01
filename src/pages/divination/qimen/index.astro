@@ -1,9 +1,13 @@
 ---
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/qimen.css";
+
+const page = getSitePage("qimen");
 ---
-<GuanxingLayout title="奇门遁甲 · 观星演命 · 庸善文化" description="按时家转盘与拆补法排出九宫局盘，查看值符值使与六节报告。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="qm-page df-page" id="qm-page" data-view="home">
     <div class="qm-scene" aria-hidden="true">
       <picture>
@@ -16,11 +20,7 @@ import "../../../styles/qimen.css";
     <div class="qm-shell df-shell">
       <section class="qm-view" id="qm-view-home">
         <header class="qm-entry df-entry">
-          <a class="qm-back" href="/divination/">返回观星演命</a>
-          <p class="qm-kicker df-kicker">观星演命 · 奇门</p>
-          <h1 class="df-title">奇门遁甲</h1>
-          <p class="qm-en">QIMEN · NINE PALACES</p>
-          <p class="df-guide">本页固定时家转盘与拆补法。起局默认读取当前时间，不填写出生资料。中五宫一律寄坤二宫。</p>
+          <PageHeader pageId="qimen" description="本页固定时家转盘与拆补法。起局默认读取当前时间，不填写出生资料。中五宫一律寄坤二宫。" />
         </header>
 
         <form class="qm-form df-workspace df-form" id="qm-form" novalidate>
@@ -96,11 +96,8 @@ import "../../../styles/qimen.css";
 
       <section class="qm-view" id="qm-view-result" hidden>
         <div class="qm-result-head">
-          <button class="qm-back" type="button" id="qm-result-home">返回奇门遁甲</button>
-          <div>
-            <h1>起局结果</h1>
-            <p class="qm-en">JU PAN</p>
-          </div>
+          <PageHeader pageId="qimen-result" backMode="button" showDescription={false} compact />
+          <button class="qm-back" type="button" id="qm-result-home" hidden>返回奇门遁甲</button>
         </div>
 
         <section class="qm-hero" id="qm-hero" aria-live="polite"></section>

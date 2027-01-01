@@ -21,6 +21,7 @@ import type {
 } from "../lib/ziwei/types";
 import { loadCityDataset, parseHitToken, searchCities } from "./bazi/location-picker";
 import { setFieldError } from "./divination-form";
+import { notifySiteView } from "./site-nav";
 
 const YEAR_START = 1901;
 const YEAR_END = 2099;
@@ -180,6 +181,7 @@ function showHome() {
   hideAllViews();
   const home = $("zw-view-home");
   if (home) home.hidden = false;
+  notifySiteView("home");
 }
 
 function showResult() {
@@ -187,6 +189,7 @@ function showResult() {
   hideAllViews();
   const result = $("zw-view-result");
   if (result) result.hidden = false;
+  notifySiteView("result", { fromHistory: sessionStorage.getItem("ysame-view-origin") === "history" });
 }
 
 function showUnknown() {
@@ -194,6 +197,7 @@ function showUnknown() {
   hideAllViews();
   const unknown = $("zw-view-unknown");
   if (unknown) unknown.hidden = false;
+  notifySiteView("unknown");
 }
 
 function starText(palace: ZiweiPalace) {

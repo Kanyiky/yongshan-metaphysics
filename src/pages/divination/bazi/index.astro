@@ -2,10 +2,14 @@
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
 import BaziHeroVisual from "../../../components/bazi/BaziHeroVisual.astro";
 import BaziChartPreview from "../../../components/bazi/BaziChartPreview.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/bazi.css";
+
+const page = getSitePage("bazi");
 ---
-<GuanxingLayout title="八字命理 · 观星演命 · 庸善文化" description="以出生时间为基础，按子平标准体系推演四柱命局。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="bz-page df-page" id="bz-page" data-view="home">
     <div class="bz-scene" aria-hidden="true">
       <picture>
@@ -18,14 +22,8 @@ import "../../../styles/bazi.css";
     <div class="bz-shell df-shell">
       <section class="bz-view" id="bz-view-home">
         <header class="bz-entry df-entry">
-          <a class="bz-back" href="/divination/">返回观星演命</a>
+          <PageHeader pageId="bazi" />
           <div class="bz-entry-stage">
-            <div class="bz-entry-copy">
-              <p class="bz-kicker df-kicker">观星演命 · 四柱</p>
-              <h1 class="df-title">八字命理</h1>
-              <p class="bz-en-kicker en-section">BAZI · FOUR PILLARS OF DESTINY</p>
-              <p class="df-guide">填写出生资料，生成个人八字命盘。</p>
-            </div>
             <BaziHeroVisual />
           </div>
         </header>
@@ -140,11 +138,8 @@ import "../../../styles/bazi.css";
 
       <section class="bz-view" id="bz-view-result" hidden>
         <div class="bz-page-head">
-          <button class="bz-back" type="button" id="bz-result-home">返回八字命理</button>
-          <div>
-            <h1>四柱命盘</h1>
-            <p class="bz-en-kicker en-section">BAZI CHART</p>
-          </div>
+          <PageHeader pageId="bazi-result" backMode="button" showDescription={false} compact />
+          <button class="bz-back" type="button" id="bz-result-home" hidden>返回八字命理</button>
         </div>
 
         <div class="bz-status" id="bz-status" hidden></div>

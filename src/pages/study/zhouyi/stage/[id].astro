@@ -9,10 +9,15 @@ export function getStaticPaths() {
 const stage = getStage(Astro.params.id);
 const stageExams = exams.filter((exam) => exam.stageId === stage.id);
 ---
-<ZhouyiLayout title={`${stage.title} · 周易研习课`} current="catalog">
+<ZhouyiLayout
+  pageId="study-stage"
+  pageTitle={stage.title}
+  pageEnTitle={`STAGE ${stage.number}`}
+  pageDescription={stage.goal}
+  current="catalog"
+>
   <section class="zhouyi-wrap" data-zhouyi-page="stage" data-stage-id={stage.id} data-lesson-count={stage.lessons.length}>
     <p class="zhouyi-kicker">第{stage.number}阶段</p>
-    <h1 class="zhouyi-section-title" style="margin-top:0">{stage.title}</h1>
     <p class="zhouyi-lead">{stage.goal}</p>
 
     <div class="zhouyi-stats">
@@ -61,7 +66,7 @@ const stageExams = exams.filter((exam) => exam.stageId === stage.id);
       {stageExams.map((exam) => (
         <a class="zhouyi-btn" href={`/study/zhouyi/exams/${exam.id}/`}>进入{exam.title}</a>
       ))}
-      <a class="zhouyi-btn" href="/study/zhouyi/catalog/">返回目录</a>
+      <a class="zhouyi-btn" href="/study/zhouyi/catalog/">课程目录</a>
     </div>
   </section>
 </ZhouyiLayout>

@@ -16,7 +16,15 @@ function paras(value) {
   return Array.isArray(value) ? value : [value];
 }
 ---
-<ZhouyiLayout title={`${meta.title} · 周易研习课`} current="catalog">
+<ZhouyiLayout
+  pageId="study-lesson"
+  pageTitle={meta.title}
+  pageEnTitle="LESSON"
+  defaultBackPath={`/study/zhouyi/stage/${meta.stageId}/`}
+  defaultBackLabel={`返回${meta.stageTitle}`}
+  showDescription={false}
+  current="catalog"
+>
   <article
     class="zhouyi-wrap zhouyi-article"
     data-zhouyi-page="lesson"
@@ -25,7 +33,6 @@ function paras(value) {
     data-lesson-title={meta.title}
   >
     <p class="zhouyi-kicker">{meta.stageNumber} {meta.stageTitle}{meta.branchTitle ? ` · ${meta.branchTitle}` : ""} · 第 {meta.orderInStage} 课</p>
-    <h1>{meta.title}</h1>
     <p class="zhouyi-lead">本课为文字教材。传统术数内容用于学习概念与方法，不作为科学定论。</p>
 
     <div class="zhouyi-toolbar">
@@ -121,7 +128,7 @@ function paras(value) {
     <div class="zhouyi-toolbar">
       {prev ? <a class="zhouyi-btn" href={`/study/zhouyi/lesson/${prev.id}/`}>上一课</a> : null}
       {next ? <a class="zhouyi-btn" href={`/study/zhouyi/lesson/${next.id}/`}>下一课</a> : null}
-      <a class="zhouyi-btn" href={`/study/zhouyi/stage/${meta.stageId}/`}>返回阶段</a>
+      <a class="zhouyi-btn" href={`/study/zhouyi/stage/${meta.stageId}/`}>{meta.stageTitle}</a>
     </div>
   </article>
 </ZhouyiLayout>

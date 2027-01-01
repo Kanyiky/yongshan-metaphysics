@@ -1,9 +1,13 @@
 ---
 import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import PageHeader from "../../../components/common/PageHeader.astro";
+import { getSitePage } from "../../../lib/site-pages";
 import "../../../styles/divination-form.css";
 import "../../../styles/nayin.css";
+
+const page = getSitePage("nayin");
 ---
-<GuanxingLayout title="纳音论命 · 观星演命 · 庸善文化" description="按出生四柱干支查六十甲子纳音，对照纳音五行生克与传统象意。">
+<GuanxingLayout title={page.browserTitle} description={page.description}>
   <main class="ny-page df-page" id="ny-page" data-view="home">
     <div class="ny-scene" aria-hidden="true">
       <picture>
@@ -16,11 +20,7 @@ import "../../../styles/nayin.css";
     <div class="ny-shell df-shell">
       <section class="ny-view" id="ny-view-home">
         <header class="ny-entry df-entry">
-          <a class="ny-back" href="/divination/">返回观星演命</a>
-          <p class="ny-kicker df-kicker">观星演命 · 纳音</p>
-          <h1 class="df-title">纳音论命</h1>
-          <p class="ny-en">NAYIN · SIXTY JIAZI</p>
-          <p class="df-guide">填写出生资料。四柱干支沿用八字历法引擎，再按六十甲子查出纳音名称与纳音五行。</p>
+          <PageHeader pageId="nayin" />
         </header>
 
         <form class="ny-form df-workspace df-form" id="ny-form" novalidate>
@@ -120,11 +120,8 @@ import "../../../styles/nayin.css";
 
       <section class="ny-view" id="ny-view-result" hidden>
         <div class="ny-result-head">
-          <button class="ny-back" type="button" id="ny-result-home">返回纳音论命</button>
-          <div>
-            <h1>纳音结果</h1>
-            <p class="ny-en">READING</p>
-          </div>
+          <PageHeader pageId="nayin-result" backMode="button" showDescription={false} compact />
+          <button class="ny-back" type="button" id="ny-result-home" hidden>返回纳音论命</button>
         </div>
 
         <section class="ny-hero" id="ny-hero" aria-live="polite"></section>

@@ -17,6 +17,7 @@ import {
 } from "./bazi/location-picker";
 import { buildPrintDoc } from "./bazi/print-doc";
 import { bindResultNav, createResultUiState, renderResultView } from "./bazi/result-view";
+import { notifySiteView } from "./site-nav";
 
 type ViewName = "home" | "result";
 type HomeScroll = "top" | "form" | "records";
@@ -168,9 +169,14 @@ export function initBaziApp() {
       fillForm();
       renderRecords();
       scrollToHomeTarget(homeScroll, homeScroll === "form");
+      notifySiteView("home");
     } else {
       window.scrollTo(0, 0);
       if (next === "result") renderResult();
+      notifySiteView("result", {
+        fromHistory: sessionStorage.getItem("ysame-view-origin") === "history",
+        replace: true
+      });
     }
   }
 
@@ -591,7 +597,7 @@ export function initBaziApp() {
       });
     });
 
-    $("#bz-result-home")?.addEventListener("click", () => go("home"));
+    $("#bz-result-home")?.addEventListener("click", () => go("home", true));
     $("#bz-modal-cancel")?.addEventListener("click", () => closeModal(false));
     $("#bz-modal-ok")?.addEventListener("click", () => closeModal(true));
 

@@ -32,7 +32,7 @@ export type HomeCopy = {
 export const homeCopy: Record<Locale, HomeCopy> = {
   zh: {
     htmlLang: "zh-CN",
-    title: "庸善文化 · 知命而行",
+    title: "YSAME CULTURE｜知命而行，观式而为",
     description: "探五术之理、寻万法之源",
     brandName: "庸善文化",
     brandAria: "庸善文化首页",
@@ -56,7 +56,7 @@ export const homeCopy: Record<Locale, HomeCopy> = {
   },
   en: {
     htmlLang: "en",
-    title: "YSAME CULTURE · Understand Your Destiny",
+    title: "YSAME CULTURE｜Understand Your Destiny",
     description: "Ancient Wisdom. Timeless Knowledge.",
     brandName: "YSAME CULTURE",
     brandAria: "YSAME CULTURE home",
