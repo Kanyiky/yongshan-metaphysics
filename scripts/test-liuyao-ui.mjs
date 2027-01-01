@@ -89,6 +89,12 @@ async function assertBottomUpPreview(page, doneCount) {
 async function tossOnce(page, index) {
   await page.click("#ly-toss");
   await page.waitForSelector(`#ly-preview [data-yao="${index}"].is-done`);
+  await page.waitForTimeout(620);
+}
+
+async function shotPreview(page, path) {
+  await page.locator("#ly-preview").scrollIntoViewIfNeeded();
+  await page.locator("#ly-preview").screenshot({ path });
 }
 
 async function runViewport(browser, port, viewport, prefix) {
@@ -114,6 +120,7 @@ async function runViewport(browser, port, viewport, prefix) {
   await page.locator("#ly-preview").scrollIntoViewIfNeeded();
   await assertBottomUpPreview(page, 0);
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-liuyao-form.png`), fullPage: true });
+  await shotPreview(page, join(ARTIFACTS, `${prefix}-liuyao-preview-start.png`));
 
   await tossOnce(page, 0);
   await tossOnce(page, 1);
@@ -125,6 +132,7 @@ async function runViewport(browser, port, viewport, prefix) {
   if (!afterTwo[3].current || afterTwo[3].name !== "三爻") throw new Error("摇完两爻后应高亮三爻");
   if (afterTwo[0].name !== "上爻" || !afterTwo[0].pending) throw new Error("上爻应仍在最顶且未完成");
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-liuyao-two-lines.png`), fullPage: true });
+  await shotPreview(page, join(ARTIFACTS, `${prefix}-liuyao-preview-two-lines.png`));
 
   for (let i = 2; i < 6; i += 1) {
     await tossOnce(page, i);
@@ -136,6 +144,7 @@ async function runViewport(browser, port, viewport, prefix) {
   }
   await page.locator("#ly-preview").scrollIntoViewIfNeeded();
   await page.screenshot({ path: join(ARTIFACTS, `${prefix}-liuyao-six-lines.png`), fullPage: true });
+  await shotPreview(page, join(ARTIFACTS, `${prefix}-liuyao-preview-six-lines.png`));
 
   await page.click('[data-topic="career"]');
   await page.fill("#ly-question", "这次项目推进能否顺利完成");
@@ -168,6 +177,8 @@ async function runViewport(browser, port, viewport, prefix) {
   if (manualNames.join(",") !== "上爻,五爻,四爻,三爻,二爻,初爻") {
     throw new Error(`手动录入视觉顺序错误：${manualNames.join("、")}`);
   }
+  await page.locator("#ly-manual").scrollIntoViewIfNeeded();
+  await page.locator("#ly-manual").screenshot({ path: join(ARTIFACTS, `${prefix}-liuyao-manual-order.png`) });
   const values = ["9", "8", "7", "8", "7", "6"];
   for (let i = 0; i < 6; i += 1) {
     await page.selectOption(`[data-manual="${i}"]`, values[i]);
