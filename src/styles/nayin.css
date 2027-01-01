@@ -1,0 +1,327 @@
+.ny-page {
+  --ny-bronze: #b88b58;
+  --ny-bronze-bright: #d4b07a;
+  --ny-bronze-rgb: 184, 139, 88;
+  --df-gold: var(--ny-bronze);
+  --df-gold-strong: var(--ny-bronze-bright);
+  --df-gold-ink: #1a140c;
+  --df-line: rgba(184, 139, 88, 0.42);
+  --df-line-soft: rgba(184, 139, 88, 0.22);
+  --df-focus: 0 0 0 3px rgba(184, 139, 88, 0.28);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow-x: hidden;
+  color: #f6f1e6;
+  background:
+    radial-gradient(ellipse at 16% -10%, rgba(28, 58, 92, 0.28), transparent 42%),
+    #07101c;
+}
+
+.ny-page [hidden] { display: none !important; }
+
+.ny-page button,
+.ny-page input,
+.ny-page select {
+  font-family: var(--font-sans);
+}
+
+.ny-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ny-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.1;
+}
+
+.ny-shell {
+  width: min(1040px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 20px 0 56px;
+}
+
+.ny-back {
+  border: 0;
+  background: transparent;
+  color: #d4b07a;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+
+.ny-kicker,
+.ny-en {
+  margin: 10px 0 0;
+  color: var(--ny-bronze);
+  letter-spacing: 0.16em;
+  font-size: 13px;
+}
+
+.ny-entry h1,
+.ny-result-head h1 {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4.4vw, 42px);
+  font-weight: 600;
+  color: #f6f1e6;
+}
+
+.ny-date-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ny-page .df-seg-btn.is-on {
+  border-color: var(--ny-bronze-bright);
+  background: linear-gradient(180deg, rgba(184, 139, 88, 0.3), rgba(184, 139, 88, 0.12));
+  color: #fff8ea;
+}
+
+.ny-page .df-primary {
+  border-color: var(--ny-bronze-bright);
+  background: linear-gradient(180deg, var(--ny-bronze-bright), var(--ny-bronze));
+  color: #1a140c;
+}
+
+.ny-place-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.ny-suggest {
+  display: grid;
+  margin-top: 6px;
+  border: 1px solid rgba(184, 139, 88, 0.28);
+  border-radius: 8px;
+  background: rgba(8, 18, 32, 0.96);
+}
+
+.ny-suggest button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(142, 160, 184, 0.12);
+  background: transparent;
+  color: #f6f1e6;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ny-suggest .df-help { margin: 8px 12px; }
+
+.ny-empty,
+.ny-help {
+  color: #c9d4e2;
+  line-height: 1.7;
+}
+
+.ny-record {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(184, 139, 88, 0.22);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.ny-record-main {
+  min-width: 0;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 0;
+}
+
+.ny-record-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ny-hero {
+  margin-top: 18px;
+  padding: 8px 0 16px;
+  border-bottom: 1px solid rgba(184, 139, 88, 0.28);
+}
+
+.ny-hero-day {
+  margin: 0;
+  color: var(--ny-bronze-bright);
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 5.4vw, 44px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.ny-hero-pillars,
+.ny-hero-note,
+.ny-chapter p,
+.ny-fact {
+  margin: 12px 0 0;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.ny-hero-pillars {
+  color: #f6f1e6;
+  font-size: 16px;
+}
+
+.ny-hero-note,
+.ny-fact span {
+  color: #c9d4e2;
+}
+
+.ny-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin-top: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(184, 139, 88, 0.22);
+}
+
+.ny-pillar {
+  min-width: 0;
+  padding: 4px 0 8px;
+}
+
+.ny-pillar-label {
+  margin: 0;
+  color: #d4b07a;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.ny-pillar-ganzhi {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: #f6f1e6;
+}
+
+.ny-pillar-nayin {
+  margin: 6px 0 0;
+  color: var(--ny-bronze-bright);
+  font-weight: 600;
+}
+
+.ny-pillar-meta {
+  margin: 4px 0 0;
+  color: #c9d4e2;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ny-pillar.is-missing .ny-pillar-ganzhi,
+.ny-pillar.is-missing .ny-pillar-nayin {
+  color: #c9d4e2;
+  font-size: 18px;
+}
+
+.ny-section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 18px;
+  padding: 10px 0 12px;
+  background: rgba(7, 16, 28, 0.94);
+  border-bottom: 1px solid rgba(184, 139, 88, 0.28);
+}
+
+.ny-section-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 8px 10px;
+  border: 1px solid rgba(184, 139, 88, 0.28);
+  background: rgba(16, 30, 51, 0.72);
+  color: #f0ebdd;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+}
+
+.ny-section-nav button.is-on {
+  border-color: var(--ny-bronze-bright);
+  background: linear-gradient(180deg, rgba(184, 139, 88, 0.24), rgba(184, 139, 88, 0.1));
+}
+
+.ny-section-nav span {
+  color: #d4b07a;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.ny-chapter h2 {
+  margin: 18px 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 3vw, 30px);
+}
+
+.ny-facts {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ny-fact {
+  display: grid;
+  gap: 2px;
+}
+
+.ny-fact strong {
+  color: #f6f1e6;
+  font-weight: 600;
+}
+
+.ny-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+
+@media (max-width: 860px) {
+  .ny-section-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ny-pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ny-shell { width: calc(100% - 24px); padding-top: 12px; }
+  .ny-en { display: none; }
+  .ny-date-grid { grid-template-columns: 1fr; }
+  .ny-section-nav { grid-template-columns: 1fr 1fr; }
+  .ny-pillars { grid-template-columns: 1fr; }
+  .ny-hero-day { font-size: 26px; }
+  .ny-record { flex-direction: column; }
+}
