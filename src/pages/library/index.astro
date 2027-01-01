@@ -2,25 +2,109 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import PageHeader from "../../components/common/PageHeader.astro";
 import { getSitePage } from "../../lib/site-pages";
+import { LIBRARY_CATEGORIES, LIBRARY_RESOURCES } from "../../data/library-resources";
+import "../../styles/library.css";
 
 const page = getSitePage("library");
-const books = [
-  ["01", "周易", "易学经典", "卦爻辞、象传、系辞及相关注释。"],
-  ["02", "梅花易数", "占筮典籍", "起卦方法、体用理论与传统卦例。"],
-  ["03", "滴天髓", "命理典籍", "四柱命理理论与历代注解。"],
-  ["04", "三命通会", "命理典籍", "传统命理体系与相关文献。"],
-  ["05", "增删卜易", "六爻典籍", "六爻占筮方法与案例资料。"],
-  ["06", "卜筮正宗", "六爻典籍", "传统卜筮理论及相关典籍内容。"]
-];
+const counts = Object.fromEntries(
+  LIBRARY_CATEGORIES.map((category) => [
+    category.id,
+    category.id === "all"
+      ? LIBRARY_RESOURCES.length
+      : LIBRARY_RESOURCES.filter((item) => item.category === category.id).length
+  ])
+);
+const allCategory = LIBRARY_CATEGORIES.find((item) => item.id === "all")!;
+const wushuCategories = LIBRARY_CATEGORIES.filter((item) => item.group === "wushu");
+const extendCategories = LIBRARY_CATEGORIES.filter((item) => item.group === "extend");
 ---
 <SiteLayout title={page.browserTitle} description={page.description}>
-  <main class="inner-page">
+  <main class="inner-page library-page" data-library-app>
     <PageHeader pageId="library" />
-    <section class="page-body">
-      <div class="content-heading"><span class="eyebrow">SELECTED COLLECTION</span><h2>传统术数经典</h2></div>
-      <div class="book-list">{books.map(book => (
-        <article class="book-row"><span class="path-index">{book[0]}</span><div class="path-info"><small>{book[2]}</small><h3>{book[1]}</h3><p>{book[3]}</p></div><span class="path-status">文献待整理</span></article>
-      ))}</div>
+    <section class="library-body">
+      <div class="library-cats" role="group" aria-label="典籍分类">
+        <div class="library-cat-all">
+          <button
+            type="button"
+            class="library-cat is-on"
+            data-library-cat="all"
+            aria-pressed="true"
+          >
+            <span>{allCategory.name}</span>
+            <span class="library-cat-count" data-library-count>{counts.all}</span>
+          </button>
+        </div>
+        <div class="library-cat-group">
+          <p class="library-cat-label">五术正宗</p>
+          <div class="library-cat-row">
+            {wushuCategories.map((category) => (
+              <button type="button" class="library-cat" data-library-cat={category.id} aria-pressed="false">
+                <span>{category.name}</span>
+                <span class="library-cat-count" data-library-count>{counts[category.id]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="library-cat-group">
+          <p class="library-cat-label">扩展门类</p>
+          <div class="library-cat-row">
+            {extendCategories.map((category) => (
+              <button type="button" class="library-cat" data-library-cat={category.id} aria-pressed="false">
+                <span>{category.name}</span>
+                <span class="library-cat-count" data-library-count>{counts[category.id]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <header class="library-intro">
+        <p class="library-intro-kicker">ARCHIVE NOTE</p>
+        <h2 data-library-intro-title>{allCategory.title}</h2>
+        <p data-library-intro-text>{allCategory.intro}</p>
+      </header>
+
+      <div class="library-toolbar">
+        <label class="library-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.2"></circle>
+            <path d="M16 16.2 20 20.2"></path>
+          </svg>
+          <input
+            id="library-search"
+            type="search"
+            name="q"
+            placeholder="检索标题、简介或分类"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="button" class="library-icon-btn" data-library-clear hidden aria-label="清空搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7 17 17"></path>
+              <path d="M17 7 7 17"></path>
+            </svg>
+          </button>
+        </label>
+        <p class="library-hit" data-library-hit>共 {LIBRARY_RESOURCES.length} 条</p>
+      </div>
+
+      <div class="library-empty" data-library-empty hidden>
+        <p data-library-empty-text>未找到相符典藏。</p>
+        <button type="button" class="library-btn" data-library-search-all hidden>在全部分类中搜索</button>
+      </div>
+
+      <div class="library-grid" data-library-grid></div>
+      <nav class="library-pager" data-library-pager hidden aria-label="资源分页"></nav>
     </section>
+    <button type="button" class="library-top" data-library-top hidden aria-label="回到顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 18.5V6.5"></path>
+        <path d="M7 11.2 12 6.2 17 11.2"></path>
+      </svg>
+    </button>
   </main>
 </SiteLayout>
+<script>
+  import { initLibraryApp } from "../../scripts/library-app";
+  initLibraryApp();
+</script>
