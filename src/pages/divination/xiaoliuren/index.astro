@@ -1,0 +1,170 @@
+---
+import GuanxingLayout from "../../../layouts/GuanxingLayout.astro";
+import "../../../styles/divination-form.css";
+import "../../../styles/xiaoliuren.css";
+---
+<GuanxingLayout title="小六壬 · 观星演命 · 庸善文化" description="以时间或三数起课，按民间六宫掌诀查看月日时或三步落宫。">
+  <main class="xlr-page df-page" id="xlr-page" data-view="home">
+    <div class="xlr-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/images/celestial/bg-mobile.webp" type="image/webp" />
+        <img src="/images/celestial/bg-desktop.webp" alt="" width="1344" height="756" />
+      </picture>
+    </div>
+    <div class="df-scene-mask" aria-hidden="true"></div>
+
+    <div class="xlr-shell df-shell">
+      <section class="xlr-view" id="xlr-view-home">
+        <header class="xlr-entry df-entry">
+          <a class="xlr-back" href="/divination/">返回观星演命</a>
+          <p class="xlr-kicker df-kicker">观星演命 · 小六壬</p>
+          <h1 class="df-title">小六壬</h1>
+          <p class="xlr-en">XIAOLIUREN · SIX PALACES</p>
+          <p class="df-guide">采用民间通行的六宫掌诀：正月起大安、月上起日、日上起时、起点计为第一位。各家传承并不完全一致，本页只固定这一套计数口径。</p>
+        </header>
+
+        <form class="xlr-form df-workspace df-form" id="xlr-form" novalidate>
+          <div class="df-field">
+            <span class="df-label" id="xlr-method-label">起课方式</span>
+            <div class="df-seg" role="tablist" aria-labelledby="xlr-method-label">
+              <button class="df-seg-btn is-on" type="button" data-method="time">时间起课</button>
+              <button class="df-seg-btn" type="button" data-method="number">数字起课</button>
+            </div>
+          </div>
+
+          <div class="df-field" id="xlr-time-fields">
+            <p class="df-moment" id="xlr-now-label">正在读取当前本地时刻…</p>
+            <p class="df-lunar" id="xlr-lunar-label"></p>
+            <p class="df-help">子时为 23:00–00:59。农历日按当地民用日换算，夜子时不提前改到次日。闰月按当月本月份计课。</p>
+            <details class="df-fold" id="xlr-time-more">
+              <summary>更多设置 / 自定义时间</summary>
+              <div class="df-fold-body">
+                <div class="df-seg" role="tablist" aria-label="历法选择">
+                  <button class="df-seg-btn is-on" type="button" data-calendar="solar">公历</button>
+                  <button class="df-seg-btn" type="button" data-calendar="lunar">农历</button>
+                </div>
+                <div class="xlr-date-grid">
+                  <label class="df-field">年
+                    <select class="df-control" id="xlr-year" aria-label="起课年"></select>
+                  </label>
+                  <label class="df-field">月
+                    <select class="df-control" id="xlr-month" aria-label="起课月"></select>
+                  </label>
+                  <label class="df-field">日
+                    <select class="df-control" id="xlr-day" aria-label="起课日"></select>
+                  </label>
+                </div>
+                <label class="df-check" id="xlr-leap-wrap" hidden>
+                  <input id="xlr-leap" type="checkbox" />
+                  <span>农历闰月</span>
+                </label>
+                <label class="df-field">十二时辰
+                  <select class="df-control" id="xlr-shichen" aria-label="十二时辰">
+                    <option value="zi">子时（23:00–00:59）</option>
+                    <option value="chou">丑时（01:00–02:59）</option>
+                    <option value="yin">寅时（03:00–04:59）</option>
+                    <option value="mao">卯时（05:00–06:59）</option>
+                    <option value="chen">辰时（07:00–08:59）</option>
+                    <option value="si">巳时（09:00–10:59）</option>
+                    <option value="wu">午时（11:00–12:59）</option>
+                    <option value="wei">未时（13:00–14:59）</option>
+                    <option value="shen">申时（15:00–16:59）</option>
+                    <option value="you">酉时（17:00–18:59）</option>
+                    <option value="xu">戌时（19:00–20:59）</option>
+                    <option value="hai">亥时（21:00–22:59）</option>
+                  </select>
+                </label>
+                <p class="df-help">仅在需要回溯特定日期或时辰时修改。公历与农历互换沿用本站农历库。</p>
+                <p class="df-error" id="xlr-error-time"></p>
+              </div>
+            </details>
+          </div>
+
+          <div class="df-field" id="xlr-number-fields" hidden>
+            <div class="df-grid-3">
+              <label class="df-field">第一数
+                <input class="df-control" id="xlr-n1" type="text" inputmode="numeric" autocomplete="off" placeholder="正整数，如 8" />
+                <span class="df-error" id="xlr-error-n1"></span>
+              </label>
+              <label class="df-field">第二数
+                <input class="df-control" id="xlr-n2" type="text" inputmode="numeric" autocomplete="off" placeholder="正整数，如 3" />
+                <span class="df-error" id="xlr-error-n2"></span>
+              </label>
+              <label class="df-field">第三数
+                <input class="df-control" id="xlr-n3" type="text" inputmode="numeric" autocomplete="off" placeholder="正整数，如 5" />
+                <span class="df-error" id="xlr-error-n3"></span>
+              </label>
+            </div>
+            <p class="df-help">三个数都须为正整数。从大安起数，起点计为第一位，超出六宫则循环。结果展示第一次、第二次、第三次落宫。</p>
+          </div>
+
+          <div class="df-field">
+            <span class="df-label" id="xlr-topic-label">占问主题</span>
+            <div class="df-seg" id="xlr-topics" role="radiogroup" aria-labelledby="xlr-topic-label"></div>
+            <label class="df-field" for="xlr-topic-more">更多主题
+              <select class="df-control" id="xlr-topic-more">
+                <option value="">合作、出行、寻物</option>
+              </select>
+            </label>
+            <p class="df-error" id="xlr-error-topic"></p>
+          </div>
+
+          <label class="df-field">具体问题
+            <textarea class="df-control" id="xlr-question" maxlength="80" rows="2" placeholder="可选。例如：这批货款这周能否收回？"></textarea>
+            <span class="df-error" id="xlr-error-question"></span>
+          </label>
+          <p class="df-help" id="xlr-question-scope" hidden>未填写具体问题时，将按所选主题作概括解读。</p>
+
+          <div class="df-actions">
+            <button class="df-primary" type="submit" id="xlr-submit">开始起课</button>
+            <button class="df-quiet" type="button" id="xlr-reset">重置</button>
+          </div>
+          <p class="df-error" id="xlr-error"></p>
+        </form>
+
+        <details class="xlr-records df-workspace df-fold" id="xlr-records">
+          <summary>本地记录</summary>
+          <div class="df-fold-body">
+            <div id="xlr-record-empty" class="xlr-empty">尚无记录。完成起课后会保存在此设备。</div>
+            <div id="xlr-record-list"></div>
+            <button class="df-quiet" type="button" id="xlr-clear-records" hidden>清空全部记录</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="xlr-view" id="xlr-view-result" hidden>
+        <div class="xlr-result-head">
+          <button class="xlr-back" type="button" id="xlr-result-home">返回小六壬</button>
+          <div>
+            <h1>起课结果</h1>
+            <p class="xlr-en">READING</p>
+          </div>
+        </div>
+
+        <section class="xlr-hero" id="xlr-hero" aria-live="polite"></section>
+        <div class="xlr-palm" id="xlr-palm" aria-label="六宫掌诀图"></div>
+        <p class="xlr-process" id="xlr-process"></p>
+
+        <nav class="xlr-section-nav" id="xlr-section-nav" role="tablist" aria-label="报告章节">
+          <button type="button" role="tab" data-section="01" class="is-on" aria-selected="true"><span>01</span>起课信息</button>
+          <button type="button" role="tab" data-section="02" aria-selected="false"><span>02</span>落宫结果</button>
+          <button type="button" role="tab" data-section="03" aria-selected="false"><span>03</span>过程变化</button>
+          <button type="button" role="tab" data-section="04" aria-selected="false"><span>04</span>事项解读</button>
+          <button type="button" role="tab" data-section="05" aria-selected="false"><span>05</span>参考建议</button>
+        </nav>
+
+        <article class="xlr-chapter" id="xlr-chapter"></article>
+
+        <div class="xlr-actions">
+          <button class="df-primary" type="button" id="xlr-again">再起一课</button>
+          <button class="df-quiet" type="button" id="xlr-recalc">重新计算并核对</button>
+        </div>
+        <p class="df-help" id="xlr-recalc-status"></p>
+      </section>
+    </div>
+  </main>
+</GuanxingLayout>
+<script>
+  import { initXiaoliurenApp } from "../../../scripts/xiaoliuren-app";
+  initXiaoliurenApp();
+</script>
