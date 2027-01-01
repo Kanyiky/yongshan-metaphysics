@@ -8,6 +8,8 @@ import type { CastMethod, CoinFace, GenderHint, LineValue, LiuyaoInput, LiuyaoRe
 import { autosizeTextarea, detectLocalTimeZone, setFieldError } from "./divination-form";
 
 const YAO_NAMES = ["初爻", "二爻", "三爻", "四爻", "五爻", "上爻"];
+/** 视觉自上而下：上爻在顶、初爻在底。底层数组仍是 [初爻 … 上爻]。 */
+const VISUAL_YAO_INDEXES = [5, 4, 3, 2, 1, 0];
 const PRIMARY_TOPICS: TopicId[] = ["career", "wealth", "love", "marriage", "study", "other"];
 const MORE_TOPICS: TopicId[] = ["job", "cooperation", "travel", "health", "find"];
 const MANUAL_OPTIONS: LineValue[] = [6, 7, 8, 9];
@@ -90,40 +92,48 @@ function completedCount() {
   return coinLines.filter(Boolean).length;
 }
 
-function renderPreview() {
+function nextOpenIndex(values: Array<LineValue | null>) {
+  return values.findIndex((item) => item == null);
+}
+
+function renderPreview(revealIndex: number | null = null) {
   const root = $("ly-preview");
   const step = $("ly-coin-step");
   if (!root) return;
   const method = currentMethod();
   const values = method === "coins" ? coinLines.map((item) => item?.value ?? null) : readManualValues();
   const done = values.filter((item) => item != null).length;
+  const currentIndex = method === "coins" ? (done < 6 ? done : -1) : nextOpenIndex(values);
   if (step) {
     step.textContent = done >= 6 ? "六爻已齐，可以开始排盘。" : `当前：${YAO_NAMES[done]}（自下而上，已完成 ${done} / 6）`;
   }
-  root.innerHTML = YAO_NAMES.map((name, index) => {
+  root.innerHTML = VISUAL_YAO_INDEXES.map((index) => {
+    const name = YAO_NAMES[index];
     const value = values[index];
-    const state = value == null ? (index === done ? "is-current" : "is-pending") : "is-done";
+    const state = value == null ? (index === currentIndex ? "is-current" : "is-pending") : "is-done";
+    const reveal = revealIndex === index ? " is-reveal" : "";
     const yin = value === 6 || value === 8;
     const bar = value == null ? "未定" : `<span class="ly-yao-mini${yin ? " is-yin" : ""}"></span>`;
     const label = value == null ? "未完成" : LINE_LABELS[value];
-    return `<div class="ly-preview-row ${state}"><span>${name}</span>${bar}<span>${label}</span></div>`;
+    return `<div class="ly-preview-row ${state}${reveal}" data-yao="${index}" data-yao-name="${name}"><span>${name}</span>${bar}<span>${label}</span></div>`;
   }).join("");
 }
 
 function renderManual() {
   const root = $("ly-manual");
   if (!root) return;
-  root.innerHTML = YAO_NAMES.map(
-    (name, index) => `
-      <label class="ly-manual-row">
+  root.innerHTML = VISUAL_YAO_INDEXES.map((index) => {
+    const name = YAO_NAMES[index];
+    return `
+      <label class="ly-manual-row" data-yao="${index}">
         <span>${name}</span>
         <select class="df-control" data-manual="${index}">
           <option value="">请选择</option>
           ${MANUAL_OPTIONS.map((value) => `<option value="${value}">${LINE_LABELS[value]}</option>`).join("")}
         </select>
         <span></span>
-      </label>`
-  ).join("");
+      </label>`;
+  }).join("");
 }
 
 function readManualValues(): Array<LineValue | null> {
@@ -401,7 +411,7 @@ export function initLiuyaoApp() {
       if (result) {
         result.textContent = `${YAO_NAMES[index]}：${coins.map((face) => (face === 3 ? "正" : "反")).join("、")}，合计 ${value}，${LINE_LABELS[value]}。`;
       }
-      renderPreview();
+      renderPreview(index);
     }, 280);
   });
 
